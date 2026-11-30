@@ -1,203 +1,99 @@
-import React, { useRef, useState, useEffect } from 'react';
-import { motion, useInView, animate, useReducedMotion } from 'framer-motion';
-import { 
-  X, 
-  Check, 
-  ArrowRight, 
-  ShieldCheck, 
-  Layers, 
-  Zap, 
-  CheckCircle2, 
-  FileText, 
-  Clock, 
-  Server,
-  Sparkles
-} from 'lucide-react';
+import React from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Check, X } from 'lucide-react';
 
 const SMOOTH_SLOW_EASING = [0.16, 1, 0.3, 1];
 
-/**
- * Smooth, high-precision scroll-triggered count-up metric component
- */
-function MetricCounter({
-  targetValue,
-  prefix = '',
-  suffix = '',
-  decimals = 0,
-  appendSuffixAtEnd = false,
-  inView = false,
-  duration = 1.8,
-  prefersReduced = false,
-}) {
-  const [displayValue, setDisplayValue] = useState(() => {
-    if (prefersReduced) {
-      return decimals > 0 ? targetValue.toFixed(decimals) : Math.floor(targetValue).toString();
-    }
-    return decimals > 0 ? (0).toFixed(decimals) : '0';
-  });
-  const [isCompleted, setIsCompleted] = useState(Boolean(prefersReduced));
-  const hasAnimated = useRef(false);
-
-  useEffect(() => {
-    if (prefersReduced) {
-      setDisplayValue(decimals > 0 ? targetValue.toFixed(decimals) : Math.floor(targetValue).toString());
-      setIsCompleted(true);
-      return;
-    }
-
-    if (!inView || hasAnimated.current) return;
-    hasAnimated.current = true;
-
-    const controls = animate(0, targetValue, {
-      duration: duration,
-      ease: SMOOTH_SLOW_EASING,
-      onUpdate: (latest) => {
-        if (decimals > 0) {
-          setDisplayValue(latest.toFixed(decimals));
-        } else {
-          setDisplayValue(Math.floor(latest).toString());
-        }
-      },
-      onComplete: () => {
-        if (decimals > 0) {
-          setDisplayValue(targetValue.toFixed(decimals));
-        } else {
-          setDisplayValue(Math.floor(targetValue).toString());
-        }
-        setIsCompleted(true);
-      },
-    });
-
-    return () => controls.stop();
-  }, [inView, targetValue, decimals, duration, prefersReduced]);
-
-  const activeSuffix = appendSuffixAtEnd ? (isCompleted ? suffix : '') : suffix;
-
-  return (
-    <span className="inline-flex items-baseline tabular-nums">
-      {prefix && <span className="select-none">{prefix}</span>}
-      <span>{displayValue}</span>
-      {activeSuffix && (
-        <motion.span
-          initial={appendSuffixAtEnd ? { opacity: 0, scale: 0.85 } : false}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.2, ease: "easeOut" }}
-          className="select-none"
-        >
-          {activeSuffix}
-        </motion.span>
-      )}
-    </span>
-  );
-}
-
-export default function OdooComparisonSection({ onOpenExpertModal, onExploreApps }) {
-  const statsRef = useRef(null);
-  const isStatsInView = useInView(statsRef, { once: true, amount: 0.25 });
+export default function OdooComparisonSection() {
   const prefersReduced = useReducedMotion();
 
   const PAIN_POINTS = [
-    { title: 'Multiple Expensive Subscriptions', desc: '5-8 separate software vendors with independent monthly license fees, per-user premiums, and disjointed renewal dates.' },
-    { title: 'Painful Manual CSV Imports', desc: 'Staff forced to spend hours downloading Excel sheets from one system to upload into another, creating errors.' },
-    { title: 'Delayed Operational Visibility', desc: 'Financial reports lag weeks behind shop-floor operations and warehouse dispatches.' },
-    { title: 'Brittle Custom API Connectors', desc: 'Custom webhook code breaks with every third-party software update, causing data pipeline freezes.' }
+    { title: 'Multiple Costly Subscriptions', desc: 'Managing 5 to 8 separate software vendors with independent monthly license fees, user tiers, and confusing renewal dates.' },
+    { title: 'Time-Consuming Manual Data Entry', desc: 'Teams spend hours downloading Excel files from one tool to upload into another, creating discrepancies and delays.' },
+    { title: 'Delayed Business Visibility', desc: 'Key financial and inventory numbers lag days or weeks behind actual factory production and customer shipments.' },
+    { title: 'Broken Tool Connections', desc: 'Custom links break whenever an external app updates, causing workflow delays and downtime.' }
   ];
 
   const GMARK_ADVANTAGES = [
-    { title: 'Single Unified Platform', desc: 'One integrated suite sharing a single relational database. Zero manual transfers or duplicate data entry.' },
-    { title: 'Sub-Second Real-Time Synchronization', desc: 'Shop-floor IoT telemetry immediately triggers CMMS maintenance work orders and balances general ledgers.' },
-    { title: '100% Indian Statutory & Ind AS Compliance', desc: 'Built-in intra/inter-state GST rules, automated HSN lookup, and print-ready 12-digit E-Way bills.' },
-    { title: 'Up to 40% Lower Total Cost of Ownership', desc: 'Replace costly patchwork tools with modular, scalable enterprise software built for long-term growth.' }
-  ];
-
-  const STATS = [
-    { 
-      targetValue: 10,
-      prefix: '',
-      suffix: '+',
-      decimals: 0,
-      appendSuffixAtEnd: true,
-      label: 'Integrated Platforms', 
-      sub: 'Single Relational Core' 
-    },
-    { 
-      targetValue: 50,
-      prefix: '< ',
-      suffix: 'ms',
-      decimals: 0,
-      appendSuffixAtEnd: false,
-      label: 'Telemetry Latency', 
-      sub: '50Hz Sub-Second Stream' 
-    },
-    { 
-      targetValue: 100,
-      prefix: '',
-      suffix: '%',
-      decimals: 0,
-      appendSuffixAtEnd: false,
-      label: 'Statutory GST & Ind AS', 
-      sub: 'Dual-Entry Mathematical Match' 
-    },
-    { 
-      targetValue: 99.99,
-      prefix: '',
-      suffix: '%',
-      decimals: 2,
-      appendSuffixAtEnd: false,
-      label: 'High Availability', 
-      sub: 'Enterprise SLA Guarantee' 
-    }
+    { title: 'One Connected Workspace', desc: 'Run all your operations in one connected system—with zero manual re-entry across departments.' },
+    { title: 'Real-Time Data Sync', desc: 'Factory machine activity instantly updates maintenance work orders, inventory stock, and accounting ledgers.' },
+    { title: '100% GST & Billing Ready', desc: 'Automatic GST calculations, HSN codes, and print-ready E-Way bills built straight into daily billing.' },
+    { title: 'Lower Long-Term Operating Costs', desc: 'Replace multiple costly tools with one flexible platform built to grow with your business.' }
   ];
 
   return (
-    <section 
-      className="w-full bg-white py-20 sm:py-24"
+    <section
+      className="w-full bg-[#F8FAFC] py-16 sm:py-20 border-b border-slate-200/60"
       style={{
         fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
       }}
     >
-      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+      <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
+
         {/* Section Heading: Authentic Odoo Style with Smooth Slow Slide Up */}
-        <motion.div 
-          initial={{ opacity: 0, y: 55 }}
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 1.05, ease: SMOOTH_SLOW_EASING }}
-          className="text-center max-w-3xl mx-auto mb-14 sm:mb-16"
+          transition={{ duration: 0.8, ease: SMOOTH_SLOW_EASING }}
+          className="text-center max-w-3xl mx-auto mb-12 sm:mb-16"
         >
-          
-          <h2 
+          <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-amber-700 bg-amber-50 border border-amber-200/80 px-3.5 py-1 rounded-full inline-block mb-3.5">
+            Clear Business Advantage
+          </span>
+
+          <h2
             className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-slate-900 tracking-tight leading-tight"
             style={{ color: '#1E293B' }}
           >
-            No more integration headaches.
+            No more{' '}
+            <span className="text-[#F45D5D] relative inline-block">
+              integration headaches.
+              {/* Hand-drawn coral underline stroke */}
+              <svg
+                className="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#F45D5D]/70 pointer-events-none select-none overflow-visible"
+                viewBox="0 0 240 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M 3 8 C 45 2.5, 110 10, 160 4 C 190 0.5, 220 5.5, 237 3.5"
+                  stroke="currentColor"
+                  strokeWidth="3.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="animate-svg-draw"
+                />
+              </svg>
+            </span>
           </h2>
-          <p 
+          <p
             className="mt-4 text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl mx-auto"
             style={{ color: '#4B5563' }}
           >
-            If you have separate software for accounting, separate tools for maintenance, and third-party apps for field tracking, you&apos;re paying too much and losing valuable operational velocity.
+            If you use separate software for accounting, maintenance, and field tracking, you&apos;re paying too much and slowing down your daily operations.
           </p>
         </motion.div>
 
         {/* Side-by-Side Comparison Grid (Smooth Slow Slide Up from Bottom) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16 sm:mb-20">
-          
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
           {/* Left Column: Traditional Fragmented Software */}
-          <motion.div 
-            initial={{ opacity: 0, y: 65 }}
+          <motion.div
+            initial={{ opacity: 0, y: 45 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 1.05, ease: SMOOTH_SLOW_EASING }}
-            className="p-6 sm:p-8 rounded-3xl bg-slate-50 border border-slate-200"
+            transition={{ duration: 0.85, ease: SMOOTH_SLOW_EASING }}
+            className="p-6 sm:p-9 rounded-3xl bg-slate-50/90 border border-slate-200/90 shadow-2xs"
           >
-            <div className="flex items-center gap-2 mb-6">
-              <span className="w-6 h-6 rounded-full bg-rose-100 flex items-center justify-center text-rose-600 shrink-0">
+            <div className="flex items-center gap-2.5 mb-6">
+              <span className="w-7 h-7 rounded-full bg-rose-100 flex items-center justify-center text-rose-600 shrink-0">
                 <X className="w-4 h-4" />
               </span>
               <h3 className="text-xl font-bold text-slate-800">
-                Traditional Disconnected Software
+                Separate, Disconnected Tools
               </h3>
             </div>
 
@@ -220,39 +116,40 @@ export default function OdooComparisonSection({ onOpenExpertModal, onExploreApps
             </div>
           </motion.div>
 
-          {/* Right Column: G Mark Unified Suite (Odoo Way) */}
-          <motion.div 
-            initial={{ opacity: 0, y: 65 }}
+          {/* Right Column: G Mark All-in-One Platform */}
+          <motion.div
+            initial={{ opacity: 0, y: 45 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 1.05, delay: 0.15, ease: SMOOTH_SLOW_EASING }}
-            className="p-6 sm:p-8 rounded-3xl bg-white border-2 shadow-lg relative overflow-hidden"
-            style={{ borderColor: '#FC787D' }}
+            transition={{ duration: 0.85, delay: 0.1, ease: SMOOTH_SLOW_EASING }}
+            className="p-6 sm:p-9 rounded-3xl bg-white border-2 border-[#F45D5D] shadow-[0_16px_40px_-10px_rgba(244,93,93,0.18)] relative overflow-hidden"
           >
-            <div 
-              className="absolute top-0 right-0 px-4 py-1 text-[11px] font-bold text-white rounded-bl-xl uppercase tracking-wider"
-              style={{ backgroundColor: '#FC787D' }}
+            {/* Soft coral-tinted header glow */}
+            <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-r from-rose-50/80 to-white -z-0 pointer-events-none" />
+
+            <div
+              className="absolute top-0 right-0 px-4 py-1 text-[11px] font-bold text-white rounded-bl-xl uppercase tracking-wider shadow-xs bg-[#F45D5D]"
             >
-              Recommended Architecture
+              All-in-One Choice
             </div>
 
-            <div className="flex items-center gap-2 mb-6">
-              <span className="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
+            <div className="relative z-10 flex items-center gap-2.5 mb-6">
+              <span className="w-7 h-7 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
                 <Check className="w-4 h-4" />
               </span>
               <h3 className="text-xl font-bold text-slate-900">
-                G Mark Unified Ecosystem
+                G Mark All-in-One Platform
               </h3>
             </div>
 
-            <div className="space-y-5">
+            <div className="relative z-10 space-y-5">
               {GMARK_ADVANTAGES.map((item, idx) => (
-                <div key={idx} className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 mt-0.5">
+                <div key={idx} className="group/item flex items-start gap-3">
+                  <div className="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 mt-0.5 transition-transform duration-200 group-hover/item:scale-110">
                     <Check className="w-3.5 h-3.5 text-emerald-600" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900">
+                    <h4 className="text-sm font-bold text-slate-900 group-hover/item:text-emerald-700 transition-colors">
                       {item.title}
                     </h4>
                     <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
@@ -265,99 +162,6 @@ export default function OdooComparisonSection({ onOpenExpertModal, onExploreApps
           </motion.div>
 
         </div>
-
-        {/* Odoo Key Enterprise Numbers Strip: Scroll-Triggered Animated Count-Up */}
-        <motion.div 
-          ref={statsRef}
-          initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-          animate={isStatsInView ? { opacity: 1, y: 0 } : (prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 })}
-          transition={{ duration: 1.0, ease: SMOOTH_SLOW_EASING }}
-          className="p-8 sm:p-10 rounded-3xl bg-[#F8FAFC] border border-slate-200/90 mb-16 sm:mb-20 shadow-[0_2px_16px_rgba(0,0,0,0.03)]"
-        >
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-center">
-            {STATS.map((stat, i) => (
-              <motion.div 
-                key={i} 
-                initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                animate={isStatsInView ? { opacity: 1, y: 0 } : (prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 })}
-                transition={{ duration: 0.8, delay: i * 0.1, ease: SMOOTH_SLOW_EASING }}
-                className="flex flex-col items-center group cursor-default"
-              >
-                <span 
-                  className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight select-none"
-                  style={{ color: '#FC787D' }}
-                >
-                  <MetricCounter
-                    targetValue={stat.targetValue}
-                    prefix={stat.prefix}
-                    suffix={stat.suffix}
-                    decimals={stat.decimals}
-                    appendSuffixAtEnd={stat.appendSuffixAtEnd}
-                    inView={isStatsInView}
-                    duration={1.8}
-                    prefersReduced={prefersReduced}
-                  />
-                </span>
-                <span className="text-sm font-bold text-slate-800 mt-2 group-hover:text-[#FC787D] transition-colors duration-200">
-                  {stat.label}
-                </span>
-                <span className="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                  {stat.sub}
-                </span>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Odoo Final Call-to-Action Banner: Smooth Slow Slide Up from Bottom */}
-        <motion.div 
-          initial={{ opacity: 0, y: 65 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 1.15, ease: SMOOTH_SLOW_EASING }}
-          className="rounded-3xl p-8 sm:p-12 text-center text-white relative overflow-hidden shadow-xl"
-          style={{ backgroundColor: '#FC787D' }}
-        >
-          {/* Subtle decorative circles */}
-          <div 
-            className="absolute -top-24 -left-24 w-72 h-72 rounded-full pointer-events-none opacity-20"
-            style={{ background: 'radial-gradient(circle, #ffffff 0%, transparent 70%)' }}
-          />
-          <div 
-            className="absolute -bottom-24 -right-24 w-72 h-72 rounded-full pointer-events-none opacity-20"
-            style={{ background: 'radial-gradient(circle, #ffffff 0%, transparent 70%)' }}
-          />
-
-          <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
-            <h3 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-4">
-              Unleash your enterprise growth.
-            </h3>
-            <p className="text-sm sm:text-base text-white/90 leading-relaxed font-normal mb-8 max-w-xl">
-              Join forward-thinking companies running on G Mark&apos;s unified software suite. Experience the seamless synergy of ERP, IoT, and industrial operations.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-md mx-auto">
-              <button
-                type="button"
-                onClick={onOpenExpertModal}
-                className="w-full sm:w-auto px-8 py-3.5 bg-white text-[#FC787D] hover:bg-slate-100 font-bold text-sm sm:text-base rounded-lg shadow-md transition-all cursor-pointer"
-              >
-                Request Free Consultation
-              </button>
-              <button
-                type="button"
-                onClick={onExploreApps}
-                className="w-full sm:w-auto px-8 py-3.5 bg-transparent border border-white text-white hover:bg-white/10 font-semibold text-sm sm:text-base rounded-lg transition-all cursor-pointer"
-              >
-                Explore All Modules
-              </button>
-            </div>
-
-            <p className="text-xs text-white/70 mt-6 font-medium">
-              Enterprise architecture consultation • Custom modules • On-premise or cloud hosting
-            </p>
-          </div>
-        </motion.div>
 
       </div>
     </section>

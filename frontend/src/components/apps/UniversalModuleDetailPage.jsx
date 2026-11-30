@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  ArrowLeft, 
-  ArrowRight, 
-  Check, 
-  Layers, 
-  Sparkles, 
-  ShieldCheck, 
-  Zap, 
-  Clock, 
-  Cpu, 
-  CheckCircle2, 
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Layers,
+  Sparkles,
+  ShieldCheck,
+  Zap,
+  Clock,
+  Cpu,
+  CheckCircle2,
   SlidersHorizontal,
   ChevronRight,
   Database,
@@ -22,7 +22,6 @@ import {
   Lock,
   Code2
 } from 'lucide-react';
-import CategoryModuleNavRibbon from './CategoryModuleNavRibbon';
 
 export default function UniversalModuleDetailPage({ module, onBack, onOpenExpertModal, onSelectApp }) {
   const [activeWorkflowStep, setActiveWorkflowStep] = useState(0);
@@ -33,17 +32,25 @@ export default function UniversalModuleDetailPage({ module, onBack, onOpenExpert
   const parentSectionLabel = isTechnology ? 'Technology' : 'Solutions';
 
   return (
-    <div style={{ backgroundColor: '#F8FAFC', minHeight: '100vh', overflowX: 'hidden', fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}>
+    <div
+      className="min-h-screen overflow-x-clip"
+      style={{
+        backgroundColor: '#F8FAFC',
+        minHeight: '100vh',
+        overflowX: 'clip',
+        fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+      }}
+    >
       {/* ========================================================================= */}
       {/* 1. HERO HEADER */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#FFFFFF', 
-          textAlign: 'center', 
-          paddingTop: 'clamp(1.5rem, 3vw, 2.5rem)', 
-          paddingBottom: 'clamp(2.5rem, 4vw, 4rem)', 
-          paddingLeft: '1.5rem', 
+      <section
+        style={{
+          backgroundColor: '#FFFFFF',
+          textAlign: 'center',
+          paddingTop: 'clamp(1.5rem, 3vw, 2.5rem)',
+          paddingBottom: 'clamp(2.5rem, 4vw, 4rem)',
+          paddingLeft: '1.5rem',
           paddingRight: '1.5rem',
           borderRadius: '0 0 1.5rem 1.5rem',
           boxShadow: '0 4px 20px -2px rgba(0,0,0,0.03)',
@@ -52,24 +59,24 @@ export default function UniversalModuleDetailPage({ module, onBack, onOpenExpert
         }}
       >
         {/* Ambient top radial gradient glow */}
-        <div 
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[360px] bg-gradient-to-b from-red-100/40 via-rose-50/20 to-transparent rounded-full blur-3xl pointer-events-none -z-0" 
+        <div
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[360px] bg-gradient-to-b from-red-100/40 via-rose-50/20 to-transparent rounded-full blur-3xl pointer-events-none -z-0"
           aria-hidden="true"
         />
 
         <div style={{ maxWidth: '1000px', margin: '0 auto', position: 'relative', zIndex: 10 }}>
-          
+
 
           {/* Heading */}
           <motion.h1
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            style={{ 
-              fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", 
-              fontSize: 'clamp(2rem, 4vw, 3.87rem)', 
-              fontWeight: 800, 
-              color: '#0F172A', 
+            style={{
+              fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+              fontSize: 'clamp(2rem, 4vw, 3.87rem)',
+              fontWeight: 800,
+              color: '#0F172A',
               letterSpacing: '-0.025em',
               lineHeight: 1.15,
               marginBottom: '1rem'
@@ -130,22 +137,6 @@ export default function UniversalModuleDetailPage({ module, onBack, onOpenExpert
               <span>Schedule Architecture Review</span>
               <ArrowRight size={16} />
             </button>
-            <button
-              onClick={onBack}
-              style={{
-                backgroundColor: '#FFFFFF',
-                color: '#334155',
-                padding: '0.75rem 1.5rem',
-                borderRadius: '6px',
-                fontWeight: 500,
-                fontSize: '0.9rem',
-                border: '1px solid #CBD5E1',
-                cursor: 'pointer'
-              }}
-              className="hover:bg-slate-50 hover:text-slate-900 transition-colors"
-            >
-              Explore Sibling Modules
-            </button>
           </div>
         </div>
       </section>
@@ -186,7 +177,7 @@ export default function UniversalModuleDetailPage({ module, onBack, onOpenExpert
               gap: '1.5rem'
             }}>
               {module.pillars.map((pillar, idx) => (
-                <div 
+                <div
                   key={idx}
                   style={{
                     backgroundColor: '#F9FAFB',
@@ -266,7 +257,7 @@ export default function UniversalModuleDetailPage({ module, onBack, onOpenExpert
               gap: '1.25rem'
             }}>
               {module.workflow.map((item, idx) => (
-                <div 
+                <div
                   key={idx}
                   style={{
                     backgroundColor: '#F9FAFB',

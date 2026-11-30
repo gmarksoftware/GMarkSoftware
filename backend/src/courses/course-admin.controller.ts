@@ -27,6 +27,7 @@ import { SuperAdminGuard } from '../site/super-admin.guard';
 import { CreateCourseDto, ImportCoursesDto, UpdateCourseDto } from '../dto';
 import { CoursesService } from './courses.service';
 import { S3Service } from '../common/s3.service';
+import { AuditService } from '../audit/audit.service';
 
 @UseGuards(AdminGuard)
 @Controller('admin/courses')
@@ -34,6 +35,7 @@ export class CourseAdminController {
   constructor(
     private readonly coursesService: CoursesService,
     private readonly s3Service: S3Service,
+    private readonly auditService: AuditService,
   ) { }
 
   @Get()
@@ -43,7 +45,19 @@ export class CourseAdminController {
 
   @Post()
   async createCourse(@Body() dto: CreateCourseDto, @Req() req: any) {
-    return this.coursesService.create(dto, req.user);
+    const res = await this.coursesService.create(dto, req.user);
+    await this.auditService.logAction({
+      actorId: req.user?.id || req.user?.sub,
+      actorEmail: req.user?.email,
+      actorRole: req.user?.role,
+      action: 'COURSE_CREATE',
+      entityType: 'COURSE',
+      entityId: (res as any)?.id || null,
+      details: `Created course: ${dto.courseName} (${dto.slug})`,
+      metadata: { courseName: dto.courseName, slug: dto.slug, category: dto.category },
+      ip: req.ip || req.connection?.remoteAddress,
+    });
+    return res;
   }
 
   @Put(':id')
@@ -54,7 +68,19 @@ export class CourseAdminController {
         throw new ForbiddenException('You are not authorized to edit this course.');
       }
     }
-    return this.coursesService.update(id, dto, req.user);
+    const res = await this.coursesService.update(id, dto, req.user);
+    await this.auditService.logAction({
+      actorId: req.user?.id || req.user?.sub,
+      actorEmail: req.user?.email,
+      actorRole: req.user?.role,
+      action: 'COURSE_UPDATE',
+      entityType: 'COURSE',
+      entityId: id,
+      details: `Updated course: ${dto.courseName || id}`,
+      metadata: { courseId: id, updatedFields: Object.keys(dto) },
+      ip: req.ip || req.connection?.remoteAddress,
+    });
+    return res;
   }
 
   @Put(':id/assessment')
@@ -95,7 +121,19 @@ export class CourseAdminController {
         throw new ForbiddenException('You are not authorized to delete this course.');
       }
     }
-    return this.coursesService.delete(id);
+    const res = await this.coursesService.delete(id);
+    await this.auditService.logAction({
+      actorId: req.user?.id || req.user?.sub,
+      actorEmail: req.user?.email,
+      actorRole: req.user?.role,
+      action: 'COURSE_DELETE',
+      entityType: 'COURSE',
+      entityId: id,
+      details: `Deleted course: ${id}`,
+      metadata: { courseId: id },
+      ip: req.ip || req.connection?.remoteAddress,
+    });
+    return res;
   }
 
   /**

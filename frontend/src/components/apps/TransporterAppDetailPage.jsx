@@ -1,29 +1,29 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  ArrowLeft, 
-  CheckCircle2, 
-  Smartphone, 
-  QrCode, 
-  Truck, 
-  ShieldCheck, 
-  Layers, 
-  Wallet, 
-  Server, 
-  RefreshCw, 
-  Users, 
-  ArrowRight, 
-  ChevronDown, 
-  Sparkles, 
-  PackageCheck, 
-  KeyRound, 
-  Store, 
-  Home, 
-  HeartHandshake, 
-  TrendingUp, 
-  Leaf, 
-  AlertTriangle, 
-  Maximize2, 
+import {
+  ArrowLeft,
+  CheckCircle2,
+  Smartphone,
+  QrCode,
+  Truck,
+  ShieldCheck,
+  Layers,
+  Wallet,
+  Server,
+  RefreshCw,
+  Users,
+  ArrowRight,
+  ChevronDown,
+  Sparkles,
+  PackageCheck,
+  KeyRound,
+  Store,
+  Home,
+  HeartHandshake,
+  TrendingUp,
+  Leaf,
+  AlertTriangle,
+  Maximize2,
   X,
   MapPin,
   FileCheck,
@@ -40,10 +40,38 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
   const [previewImage, setPreviewImage] = useState(null); // zoom modal
 
   const metricPills = [
-    { label: '< 2s Scan Ingest', sub: 'High-Speed Camera Engine', icon: QrCode },
-    { label: 'GPS Live Route', sub: 'Cluster Navigation & ETA', icon: Truck },
-    { label: '100% Intake Proof', sub: 'Digital Manifest & Scan', icon: ShieldCheck },
-    { label: 'Instant Settlement', sub: 'Automated Trip Credit', icon: Wallet }
+    {
+      label: 'Live Truck Tracking',
+      sub: 'Real-time GPS routes & delay alerts',
+      icon: Truck,
+      borderColor: '#E11D48',
+      iconColor: '#E11D48',
+      iconBg: '#FFE4E6'
+    },
+    {
+      label: 'Instant QR Handovers',
+      sub: 'Scan bags & crates at every stop',
+      icon: QrCode,
+      borderColor: '#10B981',
+      iconColor: '#059669',
+      iconBg: '#DCFCE7'
+    },
+    {
+      label: 'Auto E-Way & Delivery Proof',
+      sub: 'Digital signatures & photo PODs',
+      icon: FileCheck,
+      borderColor: '#2563EB',
+      iconColor: '#2563EB',
+      iconBg: '#DBEAFE'
+    },
+    {
+      label: 'Offline Rural Mode',
+      sub: 'Works without signal & auto-syncs',
+      icon: Smartphone,
+      borderColor: '#D97706',
+      iconColor: '#D97706',
+      iconBg: '#FEF3C7'
+    }
   ];
 
   // Real App Screenshots from public folder
@@ -89,49 +117,55 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
     }
   ];
 
-  // Core Values from PDF Section 6
+  // Core Operating Values (Section 6)
   const coreValues = [
     {
-      title: 'Empowerment',
-      desc: 'Enable transporters and rural fleet operators to manage logistics work and manifests digitally.',
-      icon: HeartHandshake,
-      color: '#16A34A',
+      title: 'Transparency',
+      desc: 'Clear live updates and pricing with no hidden costs across every trip and route.',
+      icon: ShieldCheck,
+      borderColor: '#E11D48',
+      color: '#E11D48',
+      bg: '#FFE4E6'
+    },
+    {
+      title: 'Reliability',
+      desc: 'Punctual hub collections and dependable deliveries every trip, on schedule.',
+      icon: TrendingUp,
+      borderColor: '#10B981',
+      color: '#059669',
       bg: '#DCFCE7'
     },
     {
-      title: 'Self-Reliance',
-      desc: 'Support organized, predictable, and trackable transportation operations across regional routes.',
-      icon: TrendingUp,
-      color: '#0284C7',
-      bg: '#E0F2FE'
+      title: 'Efficiency',
+      desc: 'Smarter route grouping that eliminates empty return runs and optimizes fuel use.',
+      icon: RefreshCw,
+      borderColor: '#2563EB',
+      color: '#2563EB',
+      bg: '#DBEAFE'
     },
     {
-      title: 'Transparency',
-      desc: 'Maintain clear assignment visibility, real-time status updates, and automated trip accounting.',
-      icon: ShieldCheck,
-      color: '#9333EA',
-      bg: '#F3E8FF'
-    },
-    {
-      title: 'Technology for Good',
-      desc: 'Make complex middle-mile transportation workflows simple, intuitive, and accessible on mobile.',
-      icon: Smartphone,
-      color: '#EA580C',
-      bg: '#FFEDD5'
-    },
-    {
-      title: 'Community Prosperity',
-      desc: 'Strengthen the rural logistics network through coordinated transport linking farmers and hubs.',
-      icon: Users,
+      title: 'Accountability',
+      desc: 'Digital proof at every handover for total delivery trust between centers and drivers.',
+      icon: PackageCheck,
+      borderColor: '#D97706',
       color: '#D97706',
       bg: '#FEF3C7'
     },
     {
-      title: 'Sustainability',
-      desc: 'Improve vehicle route coordination to consolidate loads and eliminate empty return trips.',
-      icon: Leaf,
-      color: '#059669',
-      bg: '#D1FAE5'
+      title: 'Adaptability',
+      desc: 'Handles sudden route changes and unexpected weather delays with dynamic re-routing.',
+      icon: Truck,
+      borderColor: '#8B5CF6',
+      color: '#7C3AED',
+      bg: '#F3E8FF'
+    },
+    {
+      title: 'Innovation',
+      desc: 'Modern mobile scanning that makes fieldwork fast, reliable, and completely paperless.',
+      icon: Smartphone,
+      borderColor: '#0D9488',
+      color: '#0D9488',
+      bg: '#CCFBF1'
     }
   ];
 
@@ -139,38 +173,34 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
   const phase1Steps = [
     {
       num: '1',
-      title: 'Pickup Notification & Route Dispatch',
+      title: 'Trip Assignment & Route Planning',
       tag: 'Driver Alert & Assignment',
-      desc: 'Transporter receives a high-priority app notification on Gship assigning the scheduled village SHG pickup cluster and optimal route.',
-      desc2: 'Displays parcel counts, verified weight estimates, and optimal navigation sequence before departure.',
-      status: 'PICKUP_TRANSPORTER_ASSIGNED',
+      desc: 'Driver receives an instant mobile notification assigning scheduled village collection points and the best travel route.',
+      desc2: 'Displays parcel quantities, estimated load weight, and turn-by-turn navigation before setting off.',
       icon: Truck
     },
     {
       num: '2',
-      title: 'SHG Village Handover Barcode Scan',
-      tag: 'Node Custody Transfer',
-      desc: 'Transporter arrives at the village SHG staging center and scans each parcel’s QR barcode label to transfer custody from SHG to vehicle.',
-      desc2: 'System validates item codes, updates status in real-time, and establishes digital transport manifest.',
-      status: 'PICKUP_TRANSPORTER_PICKED',
+      title: 'Barcode Handover at Village Centers',
+      tag: 'Item Collection & Custody',
+      desc: 'Driver arrives at the village center and scans each parcel or crate barcode to take custody into the vehicle.',
+      desc2: 'Verifies item counts instantly on mobile and automatically creates an accurate digital transport manifest.',
       icon: QrCode
     },
     {
       num: '3',
-      title: 'Middle-Mile GPS Transit to Hub',
-      tag: 'Fleet Telemetry',
-      desc: 'Vehicle navigates consolidated rural batch transit to the central GMU Regional Logistics Hub with live route tracking.',
-      desc2: 'Automated telemetry logs transit velocity, route compliance, and streams estimated time of arrival (ETA) to the hub.',
-      status: 'IN_TRANSIT_TO_HUB',
+      title: 'Live Route Tracking to Central Hub',
+      tag: 'Live Travel Updates',
+      desc: 'Truck travels along the route while sending real-time GPS location updates to the main logistics control desk.',
+      desc2: 'Keeps receiving warehouse teams informed with accurate arrival estimates so docks are prepared for intake.',
       icon: MapPin
     },
     {
       num: '4',
-      title: 'GMU Hub Scan-In & Warehouse Ingest',
-      tag: 'Hub Intake Verification',
-      desc: 'Vehicle docks at the GMU Regional Hub. Warehouse intake supervisor scans incoming barcodes to verify and ingest the batch.',
-      desc2: 'Custody transfers to GMU Hub sorting system, completing first-mile haul and locking trip mileage for freight settlement.',
-      status: 'HUB_INTAKE_VERIFIED',
+      title: 'Warehouse Unload & Receipt Verification',
+      tag: 'Warehouse Intake',
+      desc: 'Vehicle arrives at the central warehouse dock where staff quickly scan incoming parcels to confirm delivery.',
+      desc2: 'Transfers custody to the warehouse inventory system and automatically logs verified trip distance.',
       icon: PackageCheck
     }
   ];
@@ -179,82 +209,91 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
   const phase2Steps = [
     {
       num: '1',
-      title: 'Hub Outbound Dispatch Notification',
-      tag: 'Outbound Allocation',
-      desc: 'Driver receives real-time app alert for sorted outbound parcel batches ready at the GMU Regional Logistics Hub.',
-      desc2: 'App populates target village SHG drop-off nodes, delivery windows, and optimized rural drop routing schedule.',
-      status: 'DROP_TRANSPORTER_ASSIGNED',
+      title: 'Outbound Dispatch Alert',
+      tag: 'Order Allocation',
+      desc: 'Driver receives an instant mobile alert when sorted parcel batches are packed and ready at the central hub.',
+      desc2: 'The app displays all delivery stops, scheduled time windows, and the most efficient driving sequence.',
       icon: RefreshCw
     },
     {
       num: '2',
-      title: 'Transporter Hub Scan-Out',
-      tag: 'Vehicle Custody Intake',
-      desc: 'Transporter scans each outgoing parcel barcode at the GMU Hub dock to transfer custody from warehouse into the vehicle.',
-      desc2: 'Generates a tamper-proof digital transit manifest with verified parcel counts and destination mapping.',
-      status: 'DROP_TRANSPORTER_LOADED',
+      title: 'Vehicle Loading & Dock Scan-Out',
+      tag: 'Vehicle Loading Verification',
+      desc: 'Driver scans each outgoing crate or parcel at the hub loading dock to confirm every item is placed into the vehicle.',
+      desc2: 'Creates an auditable digital manifest matching the physical cargo loaded onto the truck.',
       icon: QrCode
     },
     {
       num: '3',
-      title: 'Regional Drop-Route Transit',
-      tag: 'Inter-Village Distribution',
-      desc: 'Transporter drives assigned regional circuit delivering to destination village SHG centers with live status tracking.',
-      desc2: 'Destination SHG centers receive proximity arrival notifications when the delivery vehicle approaches.',
-      status: 'IN_TRANSIT_TO_VILLAGE',
+      title: 'On-the-Road Delivery Tracking',
+      tag: 'En-Route Monitoring',
+      desc: 'Driver drives the delivery route with automatic GPS tracking sharing live progress with destination centers.',
+      desc2: 'Receiving distribution centers receive proximity alerts when the delivery vehicle is approaching.',
       icon: Truck
     },
     {
       num: '4',
-      title: 'Destination SHG Intake Barcode Scan',
-      tag: 'Node Staging Handover',
-      desc: 'Transporter reaches destination SHG center. SHG coordinator inspects packages and scans barcodes to take intake custody.',
-      desc2: 'Custody transitions to DROP_SHG_ACCEPTED for local doorstep runs, and automated freight settlement is credited to driver ledger.',
-      status: 'DROP_SHG_ACCEPTED',
+      title: 'Final Delivery Handover & Sign-Off',
+      tag: 'Delivery Confirmation',
+      desc: 'Driver arrives at destination centers where receiving staff inspects parcels and scans barcodes to accept delivery.',
+      desc2: 'Confirms successful delivery, records digital signatures, and instantly credits driver freight earnings.',
       icon: PackageCheck
     }
   ];
 
-  const ecosystemComponents = [
+  const supplyChainOps = [
     {
-      title: 'Buyer & Seller Commerce Apps',
-      desc: 'Create and manage the underlying rural e-commerce orders and farm produce demand.',
-      badge: 'Demand Core',
-      icon: Store
+      title: 'Offline Mobile App Sync',
+      desc: 'Drivers log pickups and deliveries without mobile signal; data auto-syncs seamlessly when online.',
+      badge: 'Offline-Ready',
+      icon: Smartphone,
+      borderColor: '#F59E0B',
+      iconColor: '#D97706',
+      iconBg: '#FEF3C7'
     },
     {
-      title: 'GHub Central Logistics Engine',
-      desc: 'Central logistics hub for automated order assignment, route optimization, and operational oversight.',
-      badge: 'Central Core',
-      icon: Server
+      title: 'Live GPS & Route Alerts',
+      desc: 'Continuous truck location sharing with smart delay and stoppage alerts to keep operations informed.',
+      badge: 'Live GPS',
+      icon: MapPin,
+      borderColor: '#2563EB',
+      iconColor: '#2563EB',
+      iconBg: '#DBEAFE'
     },
     {
-      title: 'Gkart (SHG Delivery App)',
-      desc: 'SHG-side mobile client for first-mile farmer pickups, village node staging, and doorstep deliveries.',
-      badge: 'SHG Operations',
-      icon: Smartphone
+      title: 'Instant E-Way Bill & Compliance',
+      desc: 'Automatic digital paperwork, tax compliance, and toll passes generated on the go without manual filing.',
+      badge: 'Compliance',
+      icon: ShieldCheck,
+      borderColor: '#10B981',
+      iconColor: '#059669',
+      iconBg: '#D1FAE5'
     },
     {
-      title: 'Gship (Transporter Fleet App)',
-      desc: 'Transporter-side mobile application for middle-mile hauling, hub transfers, and exception logging.',
-      badge: 'Middle Mile',
-      icon: Truck
+      title: 'Direct ERP & Stock Sync',
+      desc: 'Handover scans instantly update central warehouse inventory without delay or manual data entry.',
+      badge: 'Real-Time ERP',
+      icon: Server,
+      borderColor: '#E11D48',
+      iconColor: '#E11D48',
+      iconBg: '#FFE4E6'
     }
   ];
+
   return (
-    <div style={{ backgroundColor: '#F8FAFC', minHeight: '100vh', overflowX: 'hidden', fontFamily: 'var(--font-sans)' }}>
-      
+    <div style={{ backgroundColor: '#F8FAFC', minHeight: '100vh', overflowX: 'clip', fontFamily: 'var(--font-sans)' }}>
+
       {/* ========================================================================= */}
       {/* 1. HERO HEADER (WHITE WITH SAAS AMBIENT GLOW & CURVATURE ARC) */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#FFFFFF', 
+      <section
+        style={{
+          backgroundColor: '#FFFFFF',
           backgroundImage: 'radial-gradient(ellipse 80% 50% at 50% -10%, rgba(252, 120, 125, 0.08) 0%, rgba(255, 255, 255, 0) 70%)',
-          textAlign: 'center', 
-          paddingTop: 'clamp(1.25rem, 2.5vw, 2rem)', 
-          paddingBottom: 'clamp(2.5rem, 4vw, 3.75rem)', 
-          paddingLeft: '1.5rem', 
+          textAlign: 'center',
+          paddingTop: 'clamp(1.25rem, 2.5vw, 2rem)',
+          paddingBottom: 'clamp(2.5rem, 4vw, 3.75rem)',
+          paddingLeft: '1.5rem',
           paddingRight: '1.5rem',
           position: 'relative',
           overflow: 'hidden'
@@ -284,9 +323,9 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
 
           {/* Headline matching Plus Jakarta Sans font style and #FC787D brush underline */}
           <div className="relative inline-block">
-            <h1 
+            <h1
               className="text-balance text-slate-900"
-              style={{ 
+              style={{
                 fontFamily: 'var(--font-sans)',
                 fontSize: 'clamp(2rem, 5vw, 4rem)',
                 lineHeight: '1.15',
@@ -349,7 +388,7 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                 />
               </svg>
 
-              <div 
+              <div
                 style={{
                   width: '92px',
                   height: '92px',
@@ -365,9 +404,9 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                   overflow: 'hidden'
                 }}
               >
-                <img 
-                  src={getAssetUrl("/transporter-clean.png")} 
-                  alt="Transporter App Logo" 
+                <img
+                  src={getAssetUrl("/transporter-clean.png")}
+                  alt="Transporter App Logo"
                   style={{
                     width: '100%',
                     height: '100%',
@@ -380,19 +419,19 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
             </div>
           </div>
 
-          <p 
+          <p
             className="text-balance text-gray-700 font-normal"
-            style={{ 
-              fontSize: 'clamp(0.92rem, 1.58vw, 1.1rem)', 
-              lineHeight: '1.65', 
-              maxWidth: '760px',
+            style={{
+              fontSize: 'clamp(0.95rem, 1.6vw, 1.15rem)',
+              lineHeight: '1.65',
+              maxWidth: '780px',
               margin: '1.25rem auto 2.25rem',
               position: 'relative',
               zIndex: 1,
               fontWeight: 400
             }}
           >
-            Connecting middle-mile transporters with GramUnnati's centralized GHub logistics platform to manage shipment movement, execute node pickups, coordinate hub transfers, and record damage exceptions.
+            Manage your entire transport and delivery network in one place—track trucks live with GPS, verify hub pickups and drop-offs with QR scans, and collect digital delivery proofs even in low-network rural areas.
           </p>
 
           {/* Action Button */}
@@ -400,65 +439,57 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
             <button
               onClick={onOpenExpertModal}
               style={{
-                padding: '0.85rem 2rem',
-                borderRadius: '6px',
+                padding: '0.85rem 2.25rem',
+                borderRadius: '8px',
                 fontSize: '0.95rem',
                 fontWeight: '600',
-                backgroundColor: '#FC787D',
+                backgroundColor: '#E11D48',
                 color: '#FFFFFF',
                 border: 'none',
                 cursor: 'pointer',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                boxShadow: '0 4px 16px rgba(252, 120, 125, 0.35)'
+                boxShadow: '0 4px 16px rgba(225, 29, 72, 0.35)'
               }}
-              className="hover:bg-[#E86368] transition-colors"
+              className="hover:bg-[#BE123C] hover:scale-[1.02] active:scale-[0.98] transition-all"
             >
               <span>Schedule Fleet Demo</span>
               <ArrowRight size={16} />
             </button>
           </div>
 
-          {/* Support Highlights Ribbon */}
+          {/* 4 Metric Cards Ribbon */}
           <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
-              gap: '0.85rem',
-              maxWidth: '840px',
-              margin: '0 auto',
-              position: 'relative',
-              zIndex: 10,
-              paddingTop: '0.5rem'
-            }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto pt-2 relative z-10"
           >
             {metricPills.map((pill, idx) => {
               const IconC = pill.icon;
               return (
-                <div 
+                <div
                   key={idx}
                   style={{
                     backgroundColor: '#FFFFFF',
                     border: '1px solid #CBD5E1',
+                    borderTop: `3px solid ${pill.borderColor}`,
                     borderRadius: '16px',
-                    padding: '0.95rem 0.85rem',
+                    padding: '1.15rem 1rem',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '0.75rem',
-                    justifyContent: 'center',
+                    gap: '0.85rem',
                     boxShadow: '0 4px 14px rgba(0, 0, 0, 0.05)',
-                    transition: 'transform 0.2s ease'
+                    transition: 'all 0.2s ease'
                   }}
+                  className="hover:-translate-y-1 hover:shadow-md transition-all duration-200"
                 >
-                  <div style={{ width: '34px', height: '34px', borderRadius: '8px', backgroundColor: '#F1F5F9', color: '#475569', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <IconC size={16} />
+                  <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: pill.iconBg, color: pill.iconColor, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <IconC size={20} />
                   </div>
-                  <div style={{ textAlign: 'left' }}>
-                    <div style={{ fontSize: '0.85rem', fontWeight: '600', color: '#0F172A', lineHeight: 1.15 }}>
+                  <div style={{ textAlign: 'left', minWidth: 0, flex: 1 }}>
+                    <div style={{ fontSize: '0.92rem', fontWeight: '700', color: '#0F172A', lineHeight: 1.25 }}>
                       {pill.label}
                     </div>
-                    <div style={{ fontSize: '0.72rem', color: '#64748B', fontWeight: '400', marginTop: '2px' }}>
+                    <div style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: '400', marginTop: '3px', lineHeight: 1.35 }}>
                       {pill.sub}
                     </div>
                   </div>
@@ -473,20 +504,20 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
       {/* ========================================================================= */}
       {/* 2. VISUAL ODOO-STYLE SHOWCASE 1: "HAUL WITH PRECISION & REAL-TIME VISIBILITY" */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#F8FAFC', 
+      <section
+        style={{
+          backgroundColor: '#F8FAFC',
           borderTop: '1px solid #CBD5E1',
-          borderBottom: '1px solid #CBD5E1', 
-          padding: '4.5rem 0 5.5rem' 
+          borderBottom: '1px solid #CBD5E1',
+          padding: '4.5rem 0 5.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           {/* Odoo Style Heading with Floating Sticky Note */}
           <div style={{ textAlign: 'center', marginBottom: '3rem', position: 'relative' }}>
             <div className="inline-block relative">
-              
+
               {/* Floating Executive Quote Sticky Note */}
               <div className="hidden sm:flex absolute -top-12 sm:-top-14 -right-4 md:-right-24 z-20 items-start">
                 <div className="relative">
@@ -495,8 +526,8 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                       💬
                     </div>
                   </div>
-                  
-                  <div 
+
+                  <div
                     style={{
                       backgroundColor: '#0284C7',
                       borderRadius: '16px',
@@ -505,7 +536,7 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                       transform: 'rotate(2.5deg)'
                     }}
                   >
-                    <div 
+                    <div
                       style={{
                         backgroundColor: '#FFFFFF',
                         borderRadius: '12px',
@@ -533,10 +564,10 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
               </div>
 
               {/* Main Headline */}
-              <h2 style={{ 
+              <h2 style={{
                 fontFamily: 'var(--font-sans)',
-                fontSize: 'clamp(2rem, 3.7vw, 2.82rem)', 
-                fontWeight: 800, 
+                fontSize: 'clamp(2rem, 3.7vw, 2.82rem)',
+                fontWeight: 800,
                 color: '#0F172A',
                 letterSpacing: '-0.025em',
                 lineHeight: 1.2,
@@ -551,13 +582,13 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
 
                 {/* "precision" with blue highlighter brush background */}
                 <span className="relative inline-block px-3 py-0.5 my-1">
-                  <span 
+                  <span
                     className="absolute inset-0 rounded-md"
-                    style={{ 
-                      backgroundColor: '#0284C7', 
+                    style={{
+                      backgroundColor: '#0284C7',
                       transform: 'skewX(-4deg) rotate(-1.5deg)',
                       opacity: 0.95
-                    }} 
+                    }}
                   />
                   <span className="relative z-10 text-white font-bold">
                     precision
@@ -617,11 +648,11 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                   }}
                   className="hover:scale-[1.02] active:scale-[0.98]"
                 >
-                  <span style={{ 
-                    width: '6px', 
-                    height: '6px', 
-                    borderRadius: '50%', 
-                    backgroundColor: isSelected ? '#FFFFFF' : '#94A3B8' 
+                  <span style={{
+                    width: '6px',
+                    height: '6px',
+                    borderRadius: '50%',
+                    backgroundColor: isSelected ? '#FFFFFF' : '#94A3B8'
                   }} />
                   <span>{screen.title}</span>
                 </button>
@@ -631,7 +662,7 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
 
           {/* Main Elevated Application Window Frame */}
           <div className="relative w-full max-w-5xl mx-auto">
-            <div 
+            <div
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '24px',
@@ -654,7 +685,7 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                   <div style={{ width: '11px', height: '11px', borderRadius: '50%', backgroundColor: '#F59E0B' }} />
                   <div style={{ width: '11px', height: '11px', borderRadius: '50%', backgroundColor: '#10B981' }} />
                 </div>
-                
+
                 <div style={{
                   fontSize: '0.78rem',
                   fontWeight: '600',
@@ -679,17 +710,17 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
               {/* Main Showcase Split Body */}
               <div style={{ padding: '2rem', backgroundColor: '#F8FAFC' }}>
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                  
+
                   {/* Left Column: Feature Content & Highlights */}
                   <div className="lg:col-span-6 flex flex-col justify-center">
                     <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '0.75rem' }}>
-                      <span style={{ 
-                        fontSize: '0.72rem', 
-                        fontWeight: '700', 
-                        color: '#0284C7', 
-                        backgroundColor: '#E0F2FE', 
-                        padding: '4px 12px', 
-                        borderRadius: '100px', 
+                      <span style={{
+                        fontSize: '0.72rem',
+                        fontWeight: '700',
+                        color: '#0284C7',
+                        backgroundColor: '#E0F2FE',
+                        padding: '4px 12px',
+                        borderRadius: '100px',
                         letterSpacing: '0.06em',
                         textTransform: 'uppercase'
                       }}>
@@ -703,7 +734,7 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                     <h3 style={{ fontSize: '1.65rem', fontWeight: '700', color: '#0F172A', lineHeight: '1.25', margin: '0 0 4px' }}>
                       {appScreens[selectedScreenIndex].title}
                     </h3>
-                    
+
                     <p style={{ fontSize: '0.92rem', color: '#0284C7', fontWeight: '600', margin: '0 0 1rem' }}>
                       {appScreens[selectedScreenIndex].subtitle}
                     </p>
@@ -751,7 +782,7 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
 
                   {/* Right Column: High-Res Elevated Phone Mockup */}
                   <div className="lg:col-span-6 flex justify-center items-center">
-                    <div 
+                    <div
                       className="relative group cursor-pointer"
                       onClick={() => setPreviewImage(appScreens[selectedScreenIndex])}
                       style={{
@@ -766,7 +797,7 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                       }}
                     >
                       {/* Phone Speaker / Camera Notch */}
-                      <div 
+                      <div
                         style={{
                           width: '90px',
                           height: '18px',
@@ -779,7 +810,7 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                       />
 
                       {/* Screen Image Container */}
-                      <div 
+                      <div
                         style={{
                           width: '100%',
                           height: '520px',
@@ -792,8 +823,8 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                           justifyContent: 'center'
                         }}
                       >
-                        <img 
-                          src={appScreens[selectedScreenIndex].image} 
+                        <img
+                          src={appScreens[selectedScreenIndex].image}
                           alt={appScreens[selectedScreenIndex].title}
                           style={{
                             width: '100%',
@@ -811,7 +842,7 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                       </div>
 
                       {/* Phone Bottom Home Bar Indicator */}
-                      <div 
+                      <div
                         style={{
                           width: '110px',
                           height: '4px',
@@ -832,11 +863,11 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
           {/* Zoom Modal */}
           <AnimatePresence>
             {previewImage && (
-              <div 
+              <div
                 onClick={() => setPreviewImage(null)}
                 className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
               >
-                <div 
+                <div
                   onClick={(e) => e.stopPropagation()}
                   className="bg-white rounded-3xl p-6 max-w-lg w-full shadow-2xl relative flex flex-col items-center"
                 >
@@ -866,21 +897,21 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
       {/* ========================================================================= */}
       {/* 2.5 VISUAL ODOO-STYLE SHOWCASE 2: "NO UNTRACKED DELIVERIES! JUST INSTANT HUB SCANS" */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#FFFFFF', 
-          borderBottom: '1px solid #CBD5E1', 
-          padding: '4.5rem 0 5.5rem' 
+      <section
+        style={{
+          backgroundColor: '#FFFFFF',
+          borderBottom: '1px solid #CBD5E1',
+          padding: '4.5rem 0 5.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           {/* Odoo Style Handwritten Dual-Line Heading with Cross and Check Badges */}
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            
+
             {/* Line 1: No paper logs or delayed manifests */}
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }}>
-              <span 
+              <span
                 style={{
                   width: '26px',
                   height: '26px',
@@ -912,7 +943,7 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
 
             {/* Line 2: Just instant QR batch scans & automated hub intake */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'center', marginTop: '0.25rem' }}>
-              <span 
+              <span
                 style={{
                   width: '26px',
                   height: '26px',
@@ -949,10 +980,10 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
 
           {/* Centerpiece Showcase with Overlapping Highlight Card & Curved Arrow */}
           <div className="relative w-full max-w-4xl mx-auto">
-            
+
             {/* Overlapping Highlight Card (Top-Left) */}
             <div className="hidden md:flex absolute -top-6 -left-6 z-30 items-center">
-              <div 
+              <div
                 style={{
                   backgroundColor: '#FFFFFF',
                   borderRadius: '16px',
@@ -980,29 +1011,29 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
 
             {/* Overlapping Highlight Card (Bottom-Right) with Hand-Drawn Arrow */}
             <div className="hidden md:flex absolute -bottom-6 -right-6 z-30 items-center gap-3">
-              <svg 
+              <svg
                 className="w-16 h-12 text-slate-700 pointer-events-none overflow-visible"
-                viewBox="0 0 70 45" 
-                fill="none" 
+                viewBox="0 0 70 45"
+                fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                <path 
-                  d="M 6 36 C 25 44, 45 32, 58 10" 
-                  stroke="#0284C7" 
-                  strokeWidth="2.5" 
-                  strokeLinecap="round" 
+                <path
+                  d="M 6 36 C 25 44, 45 32, 58 10"
+                  stroke="#0284C7"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
                   fill="none"
                 />
-                <path 
-                  d="M 48 8 L 60 8 L 62 20" 
-                  stroke="#0284C7" 
-                  strokeWidth="2.5" 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round" 
+                <path
+                  d="M 48 8 L 60 8 L 62 20"
+                  stroke="#0284C7"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                   fill="none"
                 />
               </svg>
-              <div 
+              <div
                 style={{
                   backgroundColor: '#0F172A',
                   color: '#FFFFFF',
@@ -1091,7 +1122,7 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#F8FAFC', padding: '5.5rem 0', borderTop: '1px solid #CBD5E1', borderBottom: '1px solid #CBD5E1' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 mb-20 lg:mb-24">
             {/* Problem Statement Card */}
             <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #CBD5E1', borderRadius: '20px', padding: '2.25rem', boxShadow: '0 4px 16px rgba(0,0,0,0.03)' }}>
@@ -1181,7 +1212,7 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#FFFFFF', padding: '5rem 0' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#0284C7', fontWeight: '600', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
               SECTION 6 • GUIDING PRINCIPLES
@@ -1203,22 +1234,23 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                   style={{
                     backgroundColor: '#FFFFFF',
                     border: '1px solid #CBD5E1',
+                    borderTop: `3px solid ${val.borderColor}`,
                     borderRadius: '20px',
-                    padding: '1.5rem',
+                    padding: '1.75rem',
                     boxShadow: '0 4px 16px rgba(0,0,0,0.03)',
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '0.75rem'
+                    gap: '0.85rem'
                   }}
                   className="hover:-translate-y-1 hover:shadow-md transition-all duration-200"
                 >
-                  <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: val.bg, color: val.color, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '46px', height: '46px', borderRadius: '12px', backgroundColor: val.bg, color: val.color, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <IconC size={22} />
                   </div>
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: '700', color: '#0F172A', margin: 0 }}>
+                  <h3 style={{ fontSize: '1.15rem', fontWeight: '700', color: '#0F172A', margin: 0 }}>
                     {val.title}
                   </h3>
-                  <p style={{ fontSize: '0.85rem', color: '#475569', lineHeight: '1.55', margin: 0 }}>
+                  <p style={{ fontSize: '0.88rem', color: '#475569', lineHeight: '1.6', margin: 0 }}>
                     {val.desc}
                   </p>
                 </div>
@@ -1230,85 +1262,58 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
       </section>
 
       {/* ========================================================================= */}
-      {/* 5. PHASE 1: VILLAGE NODE PICKUP & GMU HUB INTAKE (CURVED RIGHT SECTION) */}
+      {/* 5. WORKFLOW A: COLLECTION CENTER PICKUP & STOCK RECEIPT */}
       {/* ========================================================================= */}
-      <section 
-        id="phase-1-section"
-        style={{ 
-          backgroundColor: '#F8FAFC', 
-          padding: '3rem 0 3.5rem',
+      <section
+        id="collection-pickup-section"
+        style={{
+          backgroundColor: '#F8FAFC',
+          padding: '4.5rem 0 5rem',
           position: 'relative',
-          overflow: 'hidden',
-          display: 'flex',
-          justifyContent: 'flex-end',
-          width: '100%'
+          borderTop: '1px solid #E2E8F0',
+          borderBottom: '1px solid #E2E8F0'
         }}
       >
-        <div 
-          style={{
-            position: 'relative',
-            width: '100%',
-            maxWidth: '1040px',
-            marginLeft: 'auto',
-            marginRight: 0,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'flex-end'
-          }}
-        >
-          {/* White Curved Background shape */}
-          <div 
-            className="absolute -top-4 sm:-top-6 md:-top-8 -bottom-4 sm:-bottom-6 md:-bottom-8 right-0 left-0 bg-white rounded-l-[24px] sm:rounded-l-[90px] md:rounded-l-[150px] lg:rounded-l-[180px] border-l border-y border-slate-200/80 shadow-[0_12px_44px_rgba(0,0,0,0.03)] pointer-events-none z-0"
-            style={{ right: 0 }}
-          />
+        <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
-          <div 
-            style={{
-              position: 'relative',
-              zIndex: 10,
-              width: '100%',
-              display: 'flex',
-              flexDirection: 'row',
-              flexWrap: 'wrap',
-              justifyContent: 'flex-end',
-              alignItems: 'flex-start'
-            }}
-            className="gap-6 sm:gap-8 lg:gap-10 py-5 sm:py-8 pl-4 sm:pl-14 md:pl-20 pr-3.5 sm:pr-6 md:pr-8"
-          >
-            
-            {/* LEFT: Phase 1 Info */}
-            <div className="w-full lg:max-w-[370px] flex flex-col gap-[0.85rem] shrink-0">
+            {/* LEFT: Section A Info (lg:col-span-5) */}
+            <div className="lg:col-span-5 flex flex-col gap-4">
               <div>
-                <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: 'clamp(1.35rem, 3.5vw, 2.07rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', lineHeight: '1.2', marginTop: '2px', marginBottom: '0.75rem' }}>
-                  Village Node Pickup <br className="hidden sm:inline" />
-                  & GMU Hub Intake
+                <span style={{ fontSize: '0.78rem', color: '#0284C7', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+                  STEP 01 • INBOUND COLLECTION
+                </span>
+                <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: 'clamp(1.5rem, 3.2vw, 2.2rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', lineHeight: '1.2', marginTop: '6px', marginBottom: '1rem' }}>
+                  Collection Center Pickup & Stock Receipt
                 </h2>
-                
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginTop: '0.5rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', color: '#475569', fontSize: '0.86rem', lineHeight: '1.5', fontWeight: '400' }}>
-                    <span style={{ color: '#0284C7', marginTop: '2px' }}>•</span>
-                    <span>Receives real-time app notification for village cluster pickup</span>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', color: '#475569', fontSize: '0.86rem', lineHeight: '1.5', fontWeight: '400' }}>
-                    <span style={{ color: '#0284C7', marginTop: '2px' }}>•</span>
-                    <span>Scans parcel QR barcodes at village node to accept custody</span>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', color: '#475569', fontSize: '0.86rem', lineHeight: '1.5', fontWeight: '400' }}>
-                    <span style={{ color: '#0284C7', marginTop: '2px' }}>•</span>
-                    <span>Transits middle-mile corridor with automated GPS telemetry</span>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', color: '#475569', fontSize: '0.86rem', lineHeight: '1.5', fontWeight: '400' }}>
-                    <span style={{ color: '#0284C7', marginTop: '2px' }}>•</span>
-                    <span>Completes intake scan at GMU Hub warehouse dock</span>
-                  </div>
+                <p style={{ fontSize: '0.95rem', color: '#64748B', lineHeight: '1.65', marginBottom: '1.5rem' }}>
+                  Coordinate local pickups from village collection points to central warehouse hubs with complete digital custody verification.
+                </p>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                  {[
+                    'Instant driver assignment sent directly to the mobile app',
+                    'Quick QR scan at collection centers to confirm loaded items',
+                    'Live GPS updates sent automatically as trucks travel to the hub',
+                    'Fast unloading and warehouse intake verification upon arrival'
+                  ].map((bullet, bIdx) => (
+                    <div key={bIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+                      <div style={{ width: '22px', height: '22px', borderRadius: '50%', backgroundColor: '#E0F2FE', color: '#0284C7', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px' }}>
+                        <CheckCircle2 size={14} />
+                      </div>
+                      <span style={{ fontSize: '0.88rem', color: '#334155', lineHeight: '1.5', fontWeight: '500' }}>
+                        {bullet}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
 
-            {/* RIGHT: Phase 1 Process Steps */}
-            <div className="relative w-full lg:max-w-[530px] shrink-0 min-w-0">
-              <div 
-                className="absolute left-[16px] sm:left-[20px] top-[20px] bottom-[20px] w-[2px] bg-slate-300 pointer-events-none" 
+            {/* RIGHT: Section A Process Steps (lg:col-span-7) */}
+            <div className="lg:col-span-7 relative min-w-0">
+              <div
+                className="absolute left-[16px] sm:left-[20px] top-[24px] bottom-[24px] w-[2px] bg-slate-300 pointer-events-none"
               />
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
@@ -1321,28 +1326,28 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                       key={step.num}
                       style={{ position: 'relative', display: 'flex', cursor: 'pointer', alignItems: 'flex-start' }}
                       className="gap-2.5 sm:gap-4"
-                      initial={{ opacity: 0, x: 20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
+                      initial={{ opacity: 0, y: 15 }}
+                      whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: index * 0.06 }}
+                      transition={{ duration: 0.35, delay: index * 0.05 }}
                       onClick={() => setActiveStepP1(prev => prev === index ? -1 : index)}
                     >
                       <div
-                        className="w-[34px] h-[34px] sm:w-[42px] sm:h-[42px] text-xs sm:text-sm font-medium"
+                        className="w-[34px] h-[34px] sm:w-[42px] sm:h-[42px] text-xs sm:text-sm font-semibold"
                         style={{
                           position: 'relative',
                           zIndex: 10,
                           borderRadius: '50%',
                           border: '2px solid',
-                          borderColor: isActive ? '#0F172A' : '#94A3B8',
-                          backgroundColor: isActive ? '#0F172A' : '#FFFFFF',
+                          borderColor: isActive ? '#0284C7' : '#CBD5E1',
+                          backgroundColor: isActive ? '#0284C7' : '#FFFFFF',
                           color: isActive ? '#FFFFFF' : '#475569',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
                           flexShrink: 0,
                           transition: 'all 0.25s ease',
-                          boxShadow: isActive ? '0 4px 12px rgba(15, 23, 42, 0.2)' : '0 2px 6px rgba(0,0,0,0.04)'
+                          boxShadow: isActive ? '0 4px 12px rgba(2, 132, 199, 0.25)' : '0 2px 6px rgba(0,0,0,0.04)'
                         }}
                       >
                         <span>{step.num}</span>
@@ -1351,35 +1356,35 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                       <div
                         className="flex-1 min-w-0 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl transition-all duration-200"
                         style={{
-                          border: `1.5px solid ${isActive ? '#0F172A' : '#CBD5E1'}`,
-                          backgroundColor: '#F8FAFC',
-                          boxShadow: isActive ? '0 8px 24px -4px rgba(15, 23, 42, 0.12)' : '0 2px 8px rgba(0, 0, 0, 0.04)',
+                          border: `1.5px solid ${isActive ? '#0284C7' : '#CBD5E1'}`,
+                          backgroundColor: '#FFFFFF',
+                          boxShadow: isActive ? '0 8px 24px -4px rgba(2, 132, 199, 0.12)' : '0 2px 8px rgba(0, 0, 0, 0.03)',
                         }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', minWidth: 0, flex: 1 }}>
-                            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg" style={{ backgroundColor: isActive ? '#0F172A' : '#E0F2FE', color: isActive ? '#FFFFFF' : '#0284C7', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg" style={{ backgroundColor: isActive ? '#0284C7' : '#E0F2FE', color: isActive ? '#FFFFFF' : '#0284C7', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                               <IconComp size={15} />
                             </div>
                             <div style={{ minWidth: 0, flex: 1 }}>
-                              <span style={{ fontSize: '0.65rem', color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: '500', display: 'block' }}>
+                              <span style={{ fontSize: '0.65rem', color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: '600', display: 'block' }}>
                                 {step.tag}
                               </span>
-                              <h3 style={{ fontSize: 'clamp(0.85rem, 2.2vw, 0.98rem)', fontWeight: 500, color: '#0F172A', margin: 0, lineHeight: '1.3', overflowWrap: 'break-word', wordBreak: 'break-word' }}>
+                              <h3 style={{ fontSize: 'clamp(0.88rem, 2vw, 1.02rem)', fontWeight: 600, color: '#0F172A', margin: 0, lineHeight: '1.3' }}>
                                 {step.title}
                               </h3>
                             </div>
                           </div>
 
-                          <div 
+                          <div
                             className="w-6 h-6 sm:w-[26px] sm:h-[26px]"
-                            style={{ 
-                              borderRadius: '50%', 
-                              backgroundColor: '#FFFFFF', 
+                            style={{
+                              borderRadius: '50%',
+                              backgroundColor: '#F8FAFC',
                               border: '1px solid #E2E8F0',
-                              display: 'flex', 
-                              alignItems: 'center', 
-                              justifyContent: 'center', 
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
                               color: '#64748B',
                               transform: isActive ? 'rotate(180deg)' : 'rotate(0deg)',
                               transition: 'transform 0.25s ease',
@@ -1400,21 +1405,12 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                               style={{ overflow: 'hidden' }}
                             >
                               <div style={{ paddingTop: '0.75rem', marginTop: '0.7rem', borderTop: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                                <p style={{ fontSize: '0.82rem', color: '#334155', lineHeight: '1.55', margin: 0 }}>
+                                <p style={{ fontSize: '0.85rem', color: '#334155', lineHeight: '1.6', margin: 0 }}>
                                   {step.desc}
                                 </p>
-                                <p style={{ fontSize: '0.78rem', color: '#64748B', lineHeight: '1.5', margin: 0 }}>
+                                <p style={{ fontSize: '0.80rem', color: '#64748B', lineHeight: '1.55', margin: 0 }}>
                                   {step.desc2}
                                 </p>
-
-                                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '6px', marginTop: '0.4rem', paddingTop: '0.45rem', borderTop: '1px dashed #CBD5E1' }}>
-                                  <span style={{ fontSize: '0.72rem', color: '#64748B', fontWeight: '500' }}>
-                                    System Status:
-                                  </span>
-                                  <code style={{ fontSize: '0.7rem', backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', padding: '2px 8px', borderRadius: '4px', color: '#0284C7', fontWeight: '500', wordBreak: 'break-all' }}>
-                                    {step.status}
-                                  </code>
-                                </div>
                               </div>
                             </motion.div>
                           )}
@@ -1427,61 +1423,27 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
             </div>
 
           </div>
-
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 6. PHASE 2: GMU HUB OUTBOUND DISPATCH & DESTINATION SHG DROP (CURVED LEFT SECTION) */}
+      {/* 6. WORKFLOW B: HUB DISPATCH & FINAL CUSTOMER DELIVERY */}
       {/* ========================================================================= */}
-      <section 
-        id="phase-2-section"
-        style={{ 
-          backgroundColor: '#F8FAFC', 
-          padding: '3rem 0 4rem',
-          position: 'relative',
-          overflow: 'hidden',
-          display: 'flex',
-          justifyContent: 'flex-start',
-          width: '100%'
+      <section
+        id="hub-dispatch-section"
+        style={{
+          backgroundColor: '#FFFFFF',
+          padding: '4.5rem 0 5rem',
+          position: 'relative'
         }}
       >
-        <div 
-          style={{
-            position: 'relative',
-            width: '100%',
-            maxWidth: '1040px',
-            marginRight: 'auto',
-            marginLeft: 0,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'flex-start'
-          }}
-        >
-          {/* White Curved Background shape */}
-          <div 
-            className="absolute -top-4 sm:-top-6 md:-top-8 -bottom-4 sm:-bottom-6 md:-bottom-8 left-0 right-0 bg-white rounded-r-[24px] sm:rounded-r-[90px] md:rounded-r-[150px] lg:rounded-r-[180px] border-r border-y border-slate-200/80 shadow-[0_12px_44px_rgba(0,0,0,0.03)] pointer-events-none z-0"
-            style={{ left: 0 }}
-          />
+        <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
-          <div 
-            style={{
-              position: 'relative',
-              zIndex: 10,
-              width: '100%',
-              display: 'flex',
-              flexDirection: 'row',
-              flexWrap: 'wrap',
-              justifyContent: 'flex-start',
-              alignItems: 'flex-start'
-            }}
-            className="gap-6 sm:gap-8 lg:gap-10 py-5 sm:py-8 pr-4 sm:pr-14 md:pr-20 pl-3.5 sm:pl-6 md:pl-8"
-          >
-            
-            {/* LEFT: Phase 2 Process Steps */}
-            <div className="relative w-full lg:max-w-[540px] shrink-0 min-w-0 order-1">
-              <div 
-                className="absolute left-[16px] sm:left-[20px] top-[20px] bottom-[20px] w-[2px] bg-slate-300 pointer-events-none" 
+            {/* LEFT: Section B Process Steps (lg:col-span-7) with Emerald / Teal accent */}
+            <div className="lg:col-span-7 relative min-w-0 order-2 lg:order-1">
+              <div
+                className="absolute left-[16px] sm:left-[20px] top-[24px] bottom-[24px] w-[2px] bg-emerald-200 pointer-events-none"
               />
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
@@ -1494,28 +1456,28 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                       key={step.num}
                       style={{ position: 'relative', display: 'flex', cursor: 'pointer', alignItems: 'flex-start' }}
                       className="gap-2.5 sm:gap-4"
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
+                      initial={{ opacity: 0, y: 15 }}
+                      whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: index * 0.06 }}
+                      transition={{ duration: 0.35, delay: index * 0.05 }}
                       onClick={() => setActiveStepP2(prev => prev === index ? -1 : index)}
                     >
                       <div
-                        className="w-[34px] h-[34px] sm:w-[42px] sm:h-[42px] text-xs sm:text-sm font-medium"
+                        className="w-[34px] h-[34px] sm:w-[42px] sm:h-[42px] text-xs sm:text-sm font-semibold"
                         style={{
                           position: 'relative',
                           zIndex: 10,
                           borderRadius: '50%',
                           border: '2px solid',
-                          borderColor: isActive ? '#0F172A' : '#94A3B8',
-                          backgroundColor: isActive ? '#0F172A' : '#FFFFFF',
+                          borderColor: isActive ? '#059669' : '#CBD5E1',
+                          backgroundColor: isActive ? '#059669' : '#FFFFFF',
                           color: isActive ? '#FFFFFF' : '#475569',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
                           flexShrink: 0,
                           transition: 'all 0.25s ease',
-                          boxShadow: isActive ? '0 4px 12px rgba(15, 23, 42, 0.2)' : '0 2px 6px rgba(0,0,0,0.04)'
+                          boxShadow: isActive ? '0 4px 12px rgba(5, 150, 105, 0.25)' : '0 2px 6px rgba(0,0,0,0.04)'
                         }}
                       >
                         <span>{step.num}</span>
@@ -1524,35 +1486,35 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                       <div
                         className="flex-1 min-w-0 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl transition-all duration-200"
                         style={{
-                          border: `1.5px solid ${isActive ? '#0F172A' : '#CBD5E1'}`,
+                          border: `1.5px solid ${isActive ? '#059669' : '#CBD5E1'}`,
                           backgroundColor: '#F8FAFC',
-                          boxShadow: isActive ? '0 8px 24px -4px rgba(15, 23, 42, 0.12)' : '0 2px 8px rgba(0, 0, 0, 0.04)',
+                          boxShadow: isActive ? '0 8px 24px -4px rgba(5, 150, 105, 0.12)' : '0 2px 8px rgba(0, 0, 0, 0.03)',
                         }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', minWidth: 0, flex: 1 }}>
-                            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg" style={{ backgroundColor: isActive ? '#0F172A' : '#E0F2FE', color: isActive ? '#FFFFFF' : '#0284C7', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg" style={{ backgroundColor: isActive ? '#059669' : '#DCFCE7', color: isActive ? '#FFFFFF' : '#059669', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                               <IconComp size={15} />
                             </div>
                             <div style={{ minWidth: 0, flex: 1 }}>
-                              <span style={{ fontSize: '0.65rem', color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: '500', display: 'block' }}>
+                              <span style={{ fontSize: '0.65rem', color: '#059669', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: '600', display: 'block' }}>
                                 {step.tag}
                               </span>
-                              <h3 style={{ fontSize: 'clamp(0.85rem, 2.2vw, 0.98rem)', fontWeight: 500, color: '#0F172A', margin: 0, lineHeight: '1.3', overflowWrap: 'break-word', wordBreak: 'break-word' }}>
+                              <h3 style={{ fontSize: 'clamp(0.88rem, 2vw, 1.02rem)', fontWeight: 600, color: '#0F172A', margin: 0, lineHeight: '1.3' }}>
                                 {step.title}
                               </h3>
                             </div>
                           </div>
 
-                          <div 
+                          <div
                             className="w-6 h-6 sm:w-[26px] sm:h-[26px]"
-                            style={{ 
-                              borderRadius: '50%', 
-                              backgroundColor: '#FFFFFF', 
+                            style={{
+                              borderRadius: '50%',
+                              backgroundColor: '#FFFFFF',
                               border: '1px solid #E2E8F0',
-                              display: 'flex', 
-                              alignItems: 'center', 
-                              justifyContent: 'center', 
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
                               color: '#64748B',
                               transform: isActive ? 'rotate(180deg)' : 'rotate(0deg)',
                               transition: 'transform 0.25s ease',
@@ -1573,21 +1535,12 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                               style={{ overflow: 'hidden' }}
                             >
                               <div style={{ paddingTop: '0.75rem', marginTop: '0.7rem', borderTop: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                                <p style={{ fontSize: '0.82rem', color: '#334155', lineHeight: '1.55', margin: 0 }}>
+                                <p style={{ fontSize: '0.85rem', color: '#334155', lineHeight: '1.6', margin: 0 }}>
                                   {step.desc}
                                 </p>
-                                <p style={{ fontSize: '0.78rem', color: '#64748B', lineHeight: '1.5', margin: 0 }}>
+                                <p style={{ fontSize: '0.80rem', color: '#64748B', lineHeight: '1.55', margin: 0 }}>
                                   {step.desc2}
                                 </p>
-
-                                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '6px', marginTop: '0.4rem', paddingTop: '0.45rem', borderTop: '1px dashed #CBD5E1' }}>
-                                  <span style={{ fontSize: '0.72rem', color: '#64748B', fontWeight: '500' }}>
-                                    System Status:
-                                  </span>
-                                  <code style={{ fontSize: '0.7rem', backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', padding: '2px 8px', borderRadius: '4px', color: '#0284C7', fontWeight: '500', wordBreak: 'break-all' }}>
-                                    {step.status}
-                                  </code>
-                                </div>
                               </div>
                             </motion.div>
                           )}
@@ -1599,60 +1552,63 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
               </div>
             </div>
 
-            {/* RIGHT: Phase 2 Info */}
-            <div className="w-full lg:max-w-[380px] flex flex-col gap-[0.85rem] shrink-0 order-2">
+            {/* RIGHT: Section B Info (lg:col-span-5) order-1 lg:order-2 */}
+            <div className="lg:col-span-5 flex flex-col gap-4 order-1 lg:order-2">
               <div>
-                <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: 'clamp(1.35rem, 3.5vw, 2.07rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', lineHeight: '1.2', marginTop: '2px', marginBottom: '0.75rem' }}>
-                  Hub Outbound Dispatch <br className="hidden sm:inline" />
-                  & Destination SHG Drop-off
+                <span style={{ fontSize: '0.78rem', color: '#059669', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+                  STEP 02 • OUTBOUND DISTRIBUTION
+                </span>
+                <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: 'clamp(1.5rem, 3.2vw, 2.2rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', lineHeight: '1.2', marginTop: '6px', marginBottom: '1rem' }}>
+                  Hub Dispatch & Final Customer Delivery
                 </h2>
-                
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginTop: '0.5rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', color: '#475569', fontSize: '0.86rem', lineHeight: '1.5', fontWeight: '400' }}>
-                    <span style={{ color: '#0284C7', marginTop: '2px' }}>•</span>
-                    <span>Receives outbound dispatch notification for sorted parcel batches at GMU Hub</span>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', color: '#475569', fontSize: '0.86rem', lineHeight: '1.5', fontWeight: '400' }}>
-                    <span style={{ color: '#0284C7', marginTop: '2px' }}>•</span>
-                    <span>Transporter scans parcels at hub dock to accept custody into delivery vehicle</span>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', color: '#475569', fontSize: '0.86rem', lineHeight: '1.5', fontWeight: '400' }}>
-                    <span style={{ color: '#0284C7', marginTop: '2px' }}>•</span>
-                    <span>Navigates delivery transit to destination village drop centers with live tracking</span>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', color: '#475569', fontSize: '0.86rem', lineHeight: '1.5', fontWeight: '400' }}>
-                    <span style={{ color: '#0284C7', marginTop: '2px' }}>•</span>
-                    <span>Destination SHG scans barcode to intake parcels for last-mile delivery</span>
-                  </div>
+                <p style={{ fontSize: '0.95rem', color: '#64748B', lineHeight: '1.65', marginBottom: '1.5rem' }}>
+                  Manage outbound sorting, truck scan-outs, and multi-drop delivery routes with automatic arrival alerts and digital sign-offs.
+                </p>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                  {[
+                    'Notification sent when packed crates are ready at the central hub',
+                    'Fast dock barcode scan confirms every parcel is securely loaded',
+                    'Real-time GPS guides the truck through village distribution stops',
+                    'Final delivery centers scan parcels to accept delivery and release driver payout'
+                  ].map((bullet, bIdx) => (
+                    <div key={bIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+                      <div style={{ width: '22px', height: '22px', borderRadius: '50%', backgroundColor: '#DCFCE7', color: '#059669', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px' }}>
+                        <CheckCircle2 size={14} />
+                      </div>
+                      <span style={{ fontSize: '0.88rem', color: '#334155', lineHeight: '1.5', fontWeight: '500' }}>
+                        {bullet}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
 
           </div>
-
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 7. PLATFORM ECOSYSTEM (PDF SECTION 8) */}
+      {/* 7. BUILT FOR SMOOTH SUPPLY CHAIN OPERATIONS */}
       {/* ========================================================================= */}
-      <section style={{ backgroundColor: '#FFFFFF', padding: '5rem 0', borderTop: '1px solid #E2E8F0' }}>
+      <section style={{ backgroundColor: '#F8FAFC', padding: '5rem 0', borderTop: '1px solid #E2E8F0', borderBottom: '1px solid #E2E8F0' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#0284C7', fontWeight: '600', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
-              SECTION 8 • PLATFORM ECOSYSTEM
+            <span style={{ fontSize: '0.78rem', color: '#E11D48', fontWeight: '700', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+              OPERATIONS ARCHITECTURE
             </span>
-            <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: 'clamp(1.8rem, 3.17vw, 2.42rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', marginTop: '4px' }}>
-              The GramUnnati Rural Supply Chain Architecture
+            <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: 'clamp(1.8rem, 3.17vw, 2.42rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', marginTop: '6px' }}>
+              Built for Smooth Supply Chain Operations
             </h2>
-            <p style={{ color: '#64748B', fontSize: '0.95rem', maxWidth: '650px', margin: '0.5rem auto 0', lineHeight: '1.6' }}>
-              Four specialized applications interlinked to connect farmers, fleet transporters, and village SHGs into one cohesive digital pipeline.
+            <p style={{ color: '#64748B', fontSize: '0.98rem', maxWidth: '650px', margin: '0.5rem auto 0', lineHeight: '1.6' }}>
+              Four specialized capabilities connecting field transporters, central warehouse hubs, and village distribution points.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {ecosystemComponents.map((item, idx) => {
+            {supplyChainOps.map((item, idx) => {
               const IconC = item.icon;
               return (
                 <div
@@ -1660,27 +1616,28 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                   style={{
                     backgroundColor: '#FFFFFF',
                     border: '1px solid #CBD5E1',
+                    borderTop: `3px solid ${item.borderColor}`,
                     borderRadius: '20px',
-                    padding: '1.5rem',
+                    padding: '1.75rem 1.5rem',
                     boxShadow: '0 4px 16px rgba(0,0,0,0.03)',
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '0.75rem'
+                    gap: '0.85rem'
                   }}
                   className="hover:-translate-y-1 hover:shadow-md transition-all duration-200"
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: '#E0F2FE', color: '#0284C7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ width: '42px', height: '42px', borderRadius: '10px', backgroundColor: item.iconBg, color: item.iconColor, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <IconC size={20} />
                     </div>
-                    <span style={{ fontSize: '0.68rem', fontWeight: '700', padding: '2px 8px', borderRadius: '100px', backgroundColor: '#F1F5F9', color: '#475569' }}>
+                    <span style={{ fontSize: '0.68rem', fontWeight: '700', padding: '3px 10px', borderRadius: '100px', backgroundColor: '#F1F5F9', color: '#475569' }}>
                       {item.badge}
                     </span>
                   </div>
-                  <h3 style={{ fontSize: '1.05rem', fontWeight: '700', color: '#0F172A', margin: '0.25rem 0 0' }}>
+                  <h3 style={{ fontSize: '1.08rem', fontWeight: '700', color: '#0F172A', margin: '0.25rem 0 0' }}>
                     {item.title}
                   </h3>
-                  <p style={{ fontSize: '0.82rem', color: '#475569', lineHeight: '1.55', margin: 0 }}>
+                  <p style={{ fontSize: '0.86rem', color: '#475569', lineHeight: '1.6', margin: 0 }}>
                     {item.desc}
                   </p>
                 </div>
@@ -1696,13 +1653,13 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#FFFFFF', padding: '4.5rem 0 5rem', borderTop: '1px solid #E2E8F0' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ marginBottom: '1.75rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '600', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+            <span style={{ fontSize: '0.78rem', color: '#E11D48', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               INTEGRATED ECOSYSTEM
             </span>
             <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: 'clamp(1.35rem, 3.5vw, 1.98rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', marginTop: '4px', lineHeight: '1.25' }}>
-              Connected GMU Logistics Applications
+              Connected Logistics Applications
             </h2>
           </div>
 
@@ -1713,7 +1670,7 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
               { id: 'g-track', name: 'G Track', tag: 'Field Force & GPS Telemetry', image: getAssetUrl('/G Track logo.png') },
               { id: 'erp', name: 'ERP', tag: 'Core Enterprise ERP', image: getAssetUrl('/ERP Logo.png') }
             ].map((app, idx) => (
-              <div 
+              <div
                 key={idx}
                 onClick={() => {
                   if (onSelectApp) {
@@ -1740,7 +1697,7 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                 }}
                 className="hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group"
               >
-                <div 
+                <div
                   style={{
                     width: '56px',
                     height: '44px',
@@ -1750,91 +1707,71 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                     flexShrink: 0
                   }}
                 >
-                  <img 
-                    src={app.image} 
-                    alt={app.name} 
-                    style={{ 
-                      maxWidth: '100%', 
-                      maxHeight: '100%', 
+                  <img
+                    src={app.image}
+                    alt={app.name}
+                    style={{
+                      maxWidth: '100%',
+                      maxHeight: '100%',
                       width: 'auto',
                       height: 'auto',
                       objectFit: 'contain',
                       display: 'block'
-                    }} 
+                    }}
                   />
                 </div>
                 <div style={{ minWidth: 0, flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                  <h4 style={{ 
-                    fontSize: '0.98rem', 
-                    fontWeight: '700', 
-                    color: '#0F172A', 
-                    margin: '0 0 3px', 
+                  <h4 style={{
+                    fontSize: '0.98rem',
+                    fontWeight: '700',
+                    color: '#0F172A',
+                    margin: '0 0 3px',
                     letterSpacing: '-0.01em',
-                    lineHeight: '1.25' 
+                    lineHeight: '1.25'
                   }}>
                     {app.name}
                   </h4>
-                  <p style={{ 
-                    fontSize: '0.76rem', 
-                    color: '#C2410C', 
-                    fontWeight: '600', 
-                    margin: 0, 
+                  <p style={{
+                    fontSize: '0.76rem',
+                    color: '#E11D48',
+                    fontWeight: '600',
+                    margin: 0,
                     lineHeight: '1.35',
                     letterSpacing: '0.01em'
                   }}>
                     {app.tag}
                   </p>
                 </div>
-                <ChevronRight 
-                  size={18} 
-                  className="text-slate-300 group-hover:text-slate-600 group-hover:translate-x-0.5 transition-all flex-shrink-0" 
+                <ChevronRight
+                  size={18}
+                  className="text-slate-300 group-hover:text-slate-600 group-hover:translate-x-0.5 transition-all flex-shrink-0"
                 />
               </div>
             ))}
           </div>
 
           {/* Bottom Action Controls */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginTop: '3rem', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', justifyContent: 'center', marginTop: '3.5rem' }}>
             <button
               onClick={onOpenExpertModal}
               style={{
-                padding: '0.65rem 1.5rem',
-                borderRadius: '6px',
-                fontSize: '0.88rem',
+                padding: '0.85rem 2.25rem',
+                borderRadius: '8px',
+                fontSize: '0.95rem',
                 fontWeight: '600',
-                backgroundColor: '#FC787D',
+                backgroundColor: '#E11D48',
                 color: '#FFFFFF',
                 border: 'none',
                 cursor: 'pointer',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '6px',
-                boxShadow: '0 4px 16px rgba(252, 120, 125, 0.35)'
+                gap: '8px',
+                boxShadow: '0 4px 16px rgba(225, 29, 72, 0.35)'
               }}
-              className="hover:bg-[#E86368] transition-colors"
+              className="hover:bg-[#BE123C] hover:scale-[1.02] active:scale-[0.98] transition-all"
             >
               <span>Schedule Fleet Consultation</span>
-              <ArrowRight size={14} />
-            </button>
-            <button
-              onClick={onBack}
-              style={{
-                padding: '0.65rem 1.35rem',
-                borderRadius: '6px',
-                fontSize: '0.88rem',
-                fontWeight: '500',
-                backgroundColor: '#FFFFFF',
-                color: '#334155',
-                border: '1px solid #CBD5E1',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px'
-              }}
-              className="hover:bg-slate-50 transition-colors"
-            >
-              <ArrowLeft size={14} />
-              <span>Back to Solutions</span>
+              <ArrowRight size={16} />
             </button>
           </div>
 

@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  ArrowLeft, 
-  CheckCircle2, 
-  Smartphone, 
-  QrCode, 
-  Truck, 
-  ShieldCheck, 
-  Layers, 
-  Wallet, 
+import {
+  ArrowLeft,
+  CheckCircle2,
+  Smartphone,
+  QrCode,
+  Truck,
+  ShieldCheck,
+  Layers,
+  Wallet,
   Server,
   RefreshCw,
   Users,
@@ -38,10 +38,38 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
   const [previewImage, setPreviewImage] = useState(null); // zoom modal
 
   const metricPills = [
-    { label: '₹15 / Completed Order', sub: 'Instant Commission Credit', icon: Wallet },
-    { label: '100% OTP Proof', sub: 'Secure Doorstep Handover', icon: KeyRound },
-    { label: 'Real-Time GHub Sync', sub: 'Batch & Hub Movement', icon: RefreshCw },
-    { label: 'Simple Mobile UI', sub: 'Self-Help Group Optimized', icon: Smartphone }
+    {
+      label: '4-Digit OTP Handover',
+      sub: 'Verified customer delivery confirmation',
+      icon: KeyRound,
+      borderColor: '#10B981',
+      iconColor: '#059669',
+      iconBg: '#DCFCE7'
+    },
+    {
+      label: 'Instant QR Scan',
+      sub: 'Zero paper registers or manual errors',
+      icon: QrCode,
+      borderColor: '#E11D48',
+      iconColor: '#E11D48',
+      iconBg: '#FFE4E6'
+    },
+    {
+      label: 'Same-Day Payouts',
+      sub: 'Transparent SHG partner earnings',
+      icon: Wallet,
+      borderColor: '#D97706',
+      iconColor: '#D97706',
+      iconBg: '#FEF3C7'
+    },
+    {
+      label: 'Works Offline',
+      sub: 'Saves entries without mobile signal',
+      icon: Smartphone,
+      borderColor: '#2563EB',
+      iconColor: '#2563EB',
+      iconBg: '#DBEAFE'
+    }
   ];
 
   // Real App Screenshots from public folder
@@ -100,52 +128,57 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
     }
   ];
 
-  // Core Values from PDF Section 6
+  // Core Operating Values from Section 6
   const coreValues = [
     {
       title: 'Empowerment',
-      desc: 'Enable SHG members to participate in organized digital delivery operations and build technological confidence.',
+      desc: 'Simple regional-language mobile app designed for Self-Help Group members.',
       icon: HeartHandshake,
+      borderColor: '#16A34A',
       color: '#16A34A',
       bg: '#DCFCE7'
     },
     {
-      title: 'Self-Reliance',
-      desc: 'Create recurring income opportunities for local women and youth through structured logistics tasks (₹15/order).',
-      icon: TrendingUp,
-      color: '#0284C7',
-      bg: '#E0F2FE'
+      title: 'Trust & Proof',
+      desc: '4-digit customer OTP and QR scans ensure every parcel reaches the right buyer.',
+      icon: ShieldCheck,
+      borderColor: '#2563EB',
+      color: '#2563EB',
+      bg: '#DBEAFE'
     },
     {
-      title: 'Transparency',
-      desc: 'Provide crystal-clear order assignments, live status tracking, and automated commission ledger logs.',
-      icon: ShieldCheck,
-      color: '#9333EA',
+      title: 'Simplicity',
+      desc: 'One-tap pickup and delivery screens with voice and visual guidance.',
+      icon: Sparkles,
+      borderColor: '#8B5CF6',
+      color: '#7C3AED',
       bg: '#F3E8FF'
     },
     {
-      title: 'Technology for Good',
-      desc: 'Keep mobile workflows simple, lightweight, and accessible to non-technical rural users across regional languages.',
-      icon: Smartphone,
-      color: '#EA580C',
-      bg: '#FFEDD5'
-    },
-    {
-      title: 'Community Prosperity',
-      desc: 'Strengthen the grassroots role of Self-Help Groups within GramUnnati’s expanding rural supply chain.',
-      icon: Users,
+      title: 'Fair Earnings',
+      desc: 'Automatic per-delivery commission tracking with direct bank payouts.',
+      icon: Wallet,
+      borderColor: '#D97706',
       color: '#D97706',
       bg: '#FEF3C7'
     },
     {
-      title: 'Sustainability',
-      desc: 'Support efficient, consolidated local movement of farm harvests and artisan products to eliminate empty miles.',
-      icon: Leaf,
-      color: '#059669',
-      bg: '#D1FAE5'
+      title: 'Offline Readiness',
+      desc: 'Works smoothly in remote villages without internet and syncs automatically later.',
+      icon: Smartphone,
+      borderColor: '#0D9488',
+      color: '#0D9488',
+      bg: '#CCFBF1'
+    },
+    {
+      title: 'Transparency',
+      desc: 'Live order status, payment history, and ratings visible to every partner.',
+      icon: TrendingUp,
+      borderColor: '#E11D48',
+      color: '#E11D48',
+      bg: '#FFE4E6'
     }
   ];
-
 
   // Phase 1 Workflow Steps
   const phase1Steps = [
@@ -155,7 +188,6 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
       tag: 'Pickup Assignment',
       desc: 'SHG representative receives notification on the Gkart app, visits the rural producer or farmer’s home, and verifies product condition.',
       desc2: 'Confirms item count, inspects packaging integrity, and affixes the standardized GMU barcode label.',
-      status: 'PICKUP_SHG_ACCEPTED',
       icon: Home
     },
     {
@@ -164,7 +196,6 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
       tag: 'Camera Scanner Engine',
       desc: 'SHG opens the camera scanner interface, scans the affixed parcel QR label, and logs the gross verified weight.',
       desc2: 'Status transitions in real-time to PICKUP_SHG_PICKED, establishing initial chain-of-custody in the cloud database.',
-      status: 'PICKUP_SHG_PICKED',
       icon: QrCode
     },
     {
@@ -173,7 +204,6 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
       tag: 'Local Aggregation',
       desc: 'Collected parcels are securely staged at the local village SHG center awaiting scheduled middle-mile transport.',
       desc2: 'Inventory view tracks all staged parcels grouped by destination hub pincodes.',
-      status: 'VILLAGE_NODE_STAGED',
       icon: Layers
     },
     {
@@ -182,7 +212,6 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
       tag: 'Middle-Mile Handoff',
       desc: 'Transporter vehicle arrives at the village node. The transporter scans the barcode to take physical custody of the batch.',
       desc2: 'Custody transfers from SHG to Transporter vehicle manifest, en route to the GMU Central Hub.',
-      status: 'PICKUP_TRANSPORTER_LOADED',
       icon: Truck
     }
   ];
@@ -195,7 +224,6 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
       tag: 'Inbound Batch Arrival',
       desc: 'Regional transporter drops consolidated parcel batches at the destination village SHG center.',
       desc2: 'SHG receives batch arrival notification with assigned local doorstep delivery routes.',
-      status: 'DROP_BATCH_ARRIVED',
       icon: Truck
     },
     {
@@ -204,7 +232,6 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
       tag: 'Custody Transfer',
       desc: 'SHG representative scans each incoming parcel barcode to verify parcel integrity and accept custody.',
       desc2: 'App populates the buyer address, contact navigation, and optimal village delivery sequence.',
-      status: 'DROP_SHG_ACCEPTED',
       icon: QrCode
     },
     {
@@ -213,7 +240,6 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
       tag: 'Final Mile Dispatch',
       desc: 'SHG representative carries the verified package directly to the buyer’s home doorstep.',
       desc2: 'Presents the package for buyer physical inspection prior to final confirmation.',
-      status: 'OUT_FOR_DELIVERY',
       icon: Home
     },
     {
@@ -222,52 +248,63 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
       tag: 'Tamper-Proof Handover',
       desc: 'Buyer provides the secret 4-digit OTP sent to their mobile. SHG inputs OTP into the app for instant cryptographic validation.',
       desc2: 'Order transitions to DROP_SHG_DELIVERED, closing the lifecycle and instantly crediting ₹15 commission to the SHG wallet.',
-      status: 'DROP_SHG_DELIVERED',
       icon: KeyRound
     }
   ];
 
-  const ecosystemComponents = [
+  const ruralNetworkFeatures = [
     {
-      title: 'Buyer & Seller Commerce Apps',
-      desc: 'Create, catalog, and manage the underlying rural e-commerce orders and farm produce demand.',
-      badge: 'Demand Generation',
-      icon: Store
+      title: 'Full Offline App Storage',
+      desc: 'Partners can scan QR codes and verify OTP deliveries without internet; all records sync automatically once back online.',
+      badge: 'Offline-First',
+      icon: Smartphone,
+      borderColor: '#F59E0B',
+      iconColor: '#D97706',
+      iconBg: '#FEF3C7'
     },
     {
-      title: 'GHub Central Logistics Engine',
-      desc: 'Central command cloud for automated order assignment, route optimization, and middle-mile oversight.',
-      badge: 'Central Core',
-      icon: Server
+      title: 'Verified Partner Login & KYC',
+      desc: 'Quick mobile OTP login with verified Aadhaar and bank account linking for safe, direct payouts.',
+      badge: 'Aadhaar Verified',
+      icon: ShieldCheck,
+      borderColor: '#2563EB',
+      iconColor: '#2563EB',
+      iconBg: '#DBEAFE'
     },
     {
-      title: 'Gkart (SHG Delivery App)',
-      desc: 'SHG-side mobile client for first-mile farmer pickups, village node staging, and doorstep deliveries.',
-      badge: 'SHG Operations',
-      icon: Smartphone
+      title: 'Instant Live Order Updates',
+      desc: 'Updates hub managers and buyers the second a parcel is picked up or delivered at the doorstep.',
+      badge: 'Live Sync',
+      icon: RefreshCw,
+      borderColor: '#10B981',
+      iconColor: '#059669',
+      iconBg: '#DCFCE7'
     },
     {
-      title: 'GKart (Transporter Fleet App)',
-      desc: 'Transporter-side mobile application for regional middle-mile batch hauling and hub transfers.',
-      badge: 'Middle Mile',
-      icon: Truck
+      title: 'Regional Language & Voice UI',
+      desc: 'Available in Marathi, Hindi, and English with clear icons and voice prompts for effortless daily use.',
+      badge: 'Voice & Regional',
+      icon: Users,
+      borderColor: '#E11D48',
+      iconColor: '#E11D48',
+      iconBg: '#FFE4E6'
     }
   ];
 
   return (
-    <div style={{ backgroundColor: '#F8FAFC', minHeight: '100vh', overflowX: 'hidden', fontFamily: 'var(--font-sans)' }}>
-      
+    <div style={{ backgroundColor: '#F8FAFC', minHeight: '100vh', overflowX: 'clip', fontFamily: 'var(--font-sans)' }}>
+
       {/* ========================================================================= */}
       {/* 1. HERO HEADER (FIRST PAGE - WHITE WITH SAAS AMBIENT GLOW & CURVATURE ARC) */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#FFFFFF', 
+      <section
+        style={{
+          backgroundColor: '#FFFFFF',
           backgroundImage: 'radial-gradient(ellipse 80% 50% at 50% -10%, rgba(252, 120, 125, 0.08) 0%, rgba(255, 255, 255, 0) 70%)',
-          textAlign: 'center', 
-          paddingTop: 'clamp(1.25rem, 2.5vw, 2rem)', 
-          paddingBottom: 'clamp(2.5rem, 4vw, 3.75rem)', 
-          paddingLeft: '1.5rem', 
+          textAlign: 'center',
+          paddingTop: 'clamp(1.25rem, 2.5vw, 2rem)',
+          paddingBottom: 'clamp(2.5rem, 4vw, 3.75rem)',
+          paddingLeft: '1.5rem',
           paddingRight: '1.5rem',
           position: 'relative',
           overflow: 'hidden'
@@ -297,9 +334,9 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
 
           {/* Headline matching Plus Jakarta Sans handwriting font style and #FC787D brush underline */}
           <div className="relative inline-block">
-            <h1 
+            <h1
               className="text-balance text-slate-900"
-              style={{ 
+              style={{
                 fontFamily: 'var(--font-sans)',
                 fontSize: 'clamp(2rem, 5vw, 4rem)',
                 lineHeight: '1.15',
@@ -360,7 +397,7 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                 />
               </svg>
 
-              <div 
+              <div
                 style={{
                   width: '92px',
                   height: '92px',
@@ -376,9 +413,9 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                   overflow: 'hidden'
                 }}
               >
-                <img 
-                  src={getAssetUrl("/shg-clean.png")} 
-                  alt="SHG App Logo" 
+                <img
+                  src={getAssetUrl("/shg-clean.png")}
+                  alt="SHG App Logo"
                   style={{
                     width: '100%',
                     height: '100%',
@@ -391,19 +428,19 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
             </div>
           </div>
 
-          <p 
+          <p
             className="text-balance text-gray-700 font-normal"
-            style={{ 
-              fontSize: 'clamp(0.92rem, 1.58vw, 1.1rem)', 
-              lineHeight: '1.65', 
-              maxWidth: '780px',
+            style={{
+              fontSize: 'clamp(0.95rem, 1.6vw, 1.15rem)',
+              lineHeight: '1.65',
+              maxWidth: '800px',
               margin: '1.25rem auto 2.25rem',
               position: 'relative',
               zIndex: 1,
               fontWeight: 400
             }}
           >
-            Connecting rural Self-Help Groups (SHGs) with GramUnnati’s centralized GHub logistics platform to manage assigned orders, coordinate pickups, update live movement, and execute verified doorstep deliveries.
+            Empower Self-Help Group (SHG) delivery partners with a simple mobile app—scan QR codes on farm produce and village orders, verify customer handovers with a 4-digit OTP, and track instant commission payouts even in low-network areas.
           </p>
 
           {/* Action Buttons */}
@@ -411,65 +448,57 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
             <button
               onClick={onOpenExpertModal}
               style={{
-                padding: '0.85rem 2rem',
-                borderRadius: '6px',
+                padding: '0.85rem 2.25rem',
+                borderRadius: '8px',
                 fontSize: '0.95rem',
                 fontWeight: '600',
-                backgroundColor: '#FC787D',
+                backgroundColor: '#E11D48',
                 color: '#FFFFFF',
                 border: 'none',
                 cursor: 'pointer',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                boxShadow: '0 4px 16px rgba(252, 120, 125, 0.35)'
+                boxShadow: '0 4px 16px rgba(225, 29, 72, 0.35)'
               }}
-              className="hover:bg-[#E86368] transition-colors"
+              className="hover:bg-[#BE123C] hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200"
             >
-              <span>Schedule Logistics Demo</span>
+              <span>Schedule Gkart App Demo</span>
               <ArrowRight size={16} />
             </button>
           </div>
 
-          {/* Support Highlights Ribbon */}
+          {/* 4 Hero Metric Cards Ribbon */}
           <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
-              gap: '0.85rem',
-              maxWidth: '880px',
-              margin: '0 auto',
-              position: 'relative',
-              zIndex: 10,
-              paddingTop: '0.5rem'
-            }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto pt-2 relative z-10"
           >
             {metricPills.map((pill, idx) => {
               const IconC = pill.icon;
               return (
-                <div 
+                <div
                   key={idx}
                   style={{
                     backgroundColor: '#FFFFFF',
                     border: '1px solid #CBD5E1',
+                    borderTop: `3px solid ${pill.borderColor}`,
                     borderRadius: '16px',
-                    padding: '0.95rem 0.85rem',
+                    padding: '1.15rem 1rem',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '0.75rem',
-                    justifyContent: 'center',
+                    gap: '0.85rem',
                     boxShadow: '0 4px 14px rgba(0, 0, 0, 0.05)',
-                    transition: 'transform 0.2s ease'
+                    transition: 'all 0.2s ease'
                   }}
+                  className="hover:-translate-y-1 hover:shadow-md transition-all duration-200"
                 >
-                  <div style={{ width: '36px', height: '36px', borderRadius: '10px', backgroundColor: '#F1F5F9', color: '#475569', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <IconC size={18} />
+                  <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: pill.iconBg, color: pill.iconColor, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <IconC size={20} />
                   </div>
-                  <div style={{ textAlign: 'left' }}>
-                    <div style={{ fontSize: '0.88rem', fontWeight: '600', color: '#0F172A', lineHeight: 1.15 }}>
+                  <div style={{ textAlign: 'left', minWidth: 0, flex: 1 }}>
+                    <div style={{ fontSize: '0.92rem', fontWeight: '700', color: '#0F172A', lineHeight: 1.25 }}>
                       {pill.label}
                     </div>
-                    <div style={{ fontSize: '0.72rem', color: '#64748B', fontWeight: '400', marginTop: '2px' }}>
+                    <div style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: '400', marginTop: '3px', lineHeight: 1.35 }}>
                       {pill.sub}
                     </div>
                   </div>
@@ -485,20 +514,20 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
       {/* ========================================================================= */}
       {/* 2. VISUAL ODOO-STYLE SHOWCASE 1: "DELIVER WITH CONFIDENCE & CLARITY" */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#F8FAFC', 
+      <section
+        style={{
+          backgroundColor: '#F8FAFC',
           borderTop: '1px solid #CBD5E1',
-          borderBottom: '1px solid #CBD5E1', 
-          padding: '4.5rem 0 5.5rem' 
+          borderBottom: '1px solid #CBD5E1',
+          padding: '4.5rem 0 5.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           {/* Odoo Style Heading with Floating Sticky Note */}
           <div style={{ textAlign: 'center', marginBottom: '3rem', position: 'relative' }}>
             <div className="inline-block relative">
-              
+
               {/* Floating Executive Quote Sticky Note (Top-Right matching reference) */}
               <div className="hidden sm:flex absolute -top-12 sm:-top-14 -right-4 md:-right-24 z-20 items-start">
                 <div className="relative">
@@ -508,9 +537,9 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                       💬
                     </div>
                   </div>
-                  
+
                   {/* Yellow folded note backing */}
-                  <div 
+                  <div
                     style={{
                       backgroundColor: '#F59E0B',
                       borderRadius: '16px',
@@ -519,7 +548,7 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                       transform: 'rotate(2.5deg)'
                     }}
                   >
-                    <div 
+                    <div
                       style={{
                         backgroundColor: '#FFFFFF',
                         borderRadius: '12px',
@@ -547,10 +576,10 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
               </div>
 
               {/* Main Headline */}
-              <h2 style={{ 
+              <h2 style={{
                 fontFamily: 'var(--font-sans)',
-                fontSize: 'clamp(2rem, 3.7vw, 2.82rem)', 
-                fontWeight: 800, 
+                fontSize: 'clamp(2rem, 3.7vw, 2.82rem)',
+                fontWeight: 800,
                 color: '#0F172A',
                 letterSpacing: '-0.025em',
                 lineHeight: 1.2,
@@ -565,13 +594,13 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
 
                 {/* "confidence" with green highlighter brush background */}
                 <span className="relative inline-block px-3 py-0.5 my-1">
-                  <span 
+                  <span
                     className="absolute inset-0 rounded-md"
-                    style={{ 
-                      backgroundColor: '#16A34A', 
+                    style={{
+                      backgroundColor: '#16A34A',
                       transform: 'skewX(-4deg) rotate(-1.5deg)',
                       opacity: 0.95
-                    }} 
+                    }}
                   />
                   <span className="relative z-10 text-white font-bold">
                     confidence
@@ -631,11 +660,11 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                   }}
                   className="hover:scale-[1.02] active:scale-[0.98]"
                 >
-                  <span style={{ 
-                    width: '6px', 
-                    height: '6px', 
-                    borderRadius: '50%', 
-                    backgroundColor: isSelected ? '#FFFFFF' : '#94A3B8' 
+                  <span style={{
+                    width: '6px',
+                    height: '6px',
+                    borderRadius: '50%',
+                    backgroundColor: isSelected ? '#FFFFFF' : '#94A3B8'
                   }} />
                   <span>{screen.title}</span>
                 </button>
@@ -645,7 +674,7 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
 
           {/* Main Elevated Application Window Frame */}
           <div className="relative w-full max-w-5xl mx-auto">
-            <div 
+            <div
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '24px',
@@ -668,7 +697,7 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                   <div style={{ width: '11px', height: '11px', borderRadius: '50%', backgroundColor: '#F59E0B' }} />
                   <div style={{ width: '11px', height: '11px', borderRadius: '50%', backgroundColor: '#10B981' }} />
                 </div>
-                
+
                 <div style={{
                   fontSize: '0.78rem',
                   fontWeight: '600',
@@ -693,17 +722,17 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
               {/* Main Showcase Split Body */}
               <div style={{ padding: '2rem', backgroundColor: '#F8FAFC' }}>
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                  
+
                   {/* Left Column: Feature Content & Highlights (5 cols) */}
                   <div className="lg:col-span-6 flex flex-col justify-center">
                     <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '0.75rem' }}>
-                      <span style={{ 
-                        fontSize: '0.72rem', 
-                        fontWeight: '700', 
-                        color: '#16A34A', 
-                        backgroundColor: '#DCFCE7', 
-                        padding: '4px 12px', 
-                        borderRadius: '100px', 
+                      <span style={{
+                        fontSize: '0.72rem',
+                        fontWeight: '700',
+                        color: '#16A34A',
+                        backgroundColor: '#DCFCE7',
+                        padding: '4px 12px',
+                        borderRadius: '100px',
                         letterSpacing: '0.06em',
                         textTransform: 'uppercase'
                       }}>
@@ -717,7 +746,7 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                     <h3 style={{ fontSize: '1.65rem', fontWeight: '700', color: '#0F172A', lineHeight: '1.25', margin: '0 0 4px' }}>
                       {appScreens[selectedScreenIndex].title}
                     </h3>
-                    
+
                     <p style={{ fontSize: '0.92rem', color: '#16A34A', fontWeight: '600', margin: '0 0 1rem' }}>
                       {appScreens[selectedScreenIndex].subtitle}
                     </p>
@@ -765,7 +794,7 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
 
                   {/* Right Column: High-Res Elevated Phone Mockup (6 cols) */}
                   <div className="lg:col-span-6 flex justify-center items-center">
-                    <div 
+                    <div
                       className="relative group cursor-pointer"
                       onClick={() => setPreviewImage(appScreens[selectedScreenIndex])}
                       style={{
@@ -780,7 +809,7 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                       }}
                     >
                       {/* Phone Speaker / Camera Notch */}
-                      <div 
+                      <div
                         style={{
                           width: '90px',
                           height: '18px',
@@ -793,7 +822,7 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                       />
 
                       {/* Screen Image Container */}
-                      <div 
+                      <div
                         style={{
                           width: '100%',
                           height: '520px',
@@ -806,8 +835,8 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                           justifyContent: 'center'
                         }}
                       >
-                        <img 
-                          src={appScreens[selectedScreenIndex].image} 
+                        <img
+                          src={appScreens[selectedScreenIndex].image}
                           alt={appScreens[selectedScreenIndex].title}
                           style={{
                             width: '100%',
@@ -825,7 +854,7 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                       </div>
 
                       {/* Phone Bottom Home Bar Indicator */}
-                      <div 
+                      <div
                         style={{
                           width: '110px',
                           height: '4px',
@@ -846,11 +875,11 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
           {/* Zoom Modal */}
           <AnimatePresence>
             {previewImage && (
-              <div 
+              <div
                 onClick={() => setPreviewImage(null)}
                 className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
               >
-                <div 
+                <div
                   onClick={(e) => e.stopPropagation()}
                   className="bg-white rounded-3xl p-6 max-w-lg w-full shadow-2xl relative flex flex-col items-center"
                 >
@@ -880,21 +909,21 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
       {/* ========================================================================= */}
       {/* 2.5 VISUAL ODOO-STYLE SHOWCASE 2: "NO MANUAL PAPERWORK! JUST VERIFIED SCANS" */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#FFFFFF', 
-          borderBottom: '1px solid #CBD5E1', 
-          padding: '4.5rem 0 5.5rem' 
+      <section
+        style={{
+          backgroundColor: '#FFFFFF',
+          borderBottom: '1px solid #CBD5E1',
+          padding: '4.5rem 0 5.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           {/* Odoo Style Handwritten Dual-Line Heading with Cross and Check Badges */}
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            
+
             {/* Line 1: No manual paperwork */}
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }}>
-              <span 
+              <span
                 style={{
                   width: '26px',
                   height: '26px',
@@ -926,7 +955,7 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
 
             {/* Line 2: Just instant barcode scans & verified OTP payouts */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'center', marginTop: '0.25rem' }}>
-              <span 
+              <span
                 style={{
                   width: '26px',
                   height: '26px',
@@ -963,10 +992,10 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
 
           {/* Centerpiece Showcase with Overlapping Highlight Card & Curved Arrow */}
           <div className="relative w-full max-w-4xl mx-auto">
-            
+
             {/* Overlapping Highlight Card (Top-Left) */}
             <div className="hidden md:flex absolute -top-6 -left-6 z-30 items-center">
-              <div 
+              <div
                 style={{
                   backgroundColor: '#FFFFFF',
                   borderRadius: '16px',
@@ -994,29 +1023,29 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
 
             {/* Overlapping Highlight Card (Bottom-Right) with Hand-Drawn Arrow */}
             <div className="hidden md:flex absolute -bottom-6 -right-6 z-30 items-center gap-3">
-              <svg 
+              <svg
                 className="w-16 h-12 text-slate-700 pointer-events-none overflow-visible"
-                viewBox="0 0 70 45" 
-                fill="none" 
+                viewBox="0 0 70 45"
+                fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                <path 
-                  d="M 6 36 C 25 44, 45 32, 58 10" 
-                  stroke="#16A34A" 
-                  strokeWidth="2.5" 
-                  strokeLinecap="round" 
+                <path
+                  d="M 6 36 C 25 44, 45 32, 58 10"
+                  stroke="#16A34A"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
                   fill="none"
                 />
-                <path 
-                  d="M 48 8 L 60 8 L 62 20" 
-                  stroke="#16A34A" 
-                  strokeWidth="2.5" 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round" 
+                <path
+                  d="M 48 8 L 60 8 L 62 20"
+                  stroke="#16A34A"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                   fill="none"
                 />
               </svg>
-              <div 
+              <div
                 style={{
                   backgroundColor: '#0F172A',
                   color: '#FFFFFF',
@@ -1106,7 +1135,7 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#F8FAFC', padding: '5.5rem 0', borderTop: '1px solid #CBD5E1', borderBottom: '1px solid #CBD5E1' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 mb-20 lg:mb-24">
             {/* Problem Statement Card */}
             <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #CBD5E1', borderRadius: '20px', padding: '2.25rem', boxShadow: '0 4px 16px rgba(0,0,0,0.03)' }}>
@@ -1196,7 +1225,7 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#FFFFFF', padding: '5rem 0' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#16A34A', fontWeight: '600', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
               SECTION 6 • GUIDING PRINCIPLES
@@ -1218,22 +1247,23 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                   style={{
                     backgroundColor: '#FFFFFF',
                     border: '1px solid #CBD5E1',
+                    borderTop: `3px solid ${val.borderColor}`,
                     borderRadius: '20px',
-                    padding: '1.5rem',
+                    padding: '1.75rem',
                     boxShadow: '0 4px 16px rgba(0,0,0,0.03)',
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '0.75rem'
+                    gap: '0.85rem'
                   }}
                   className="hover:-translate-y-1 hover:shadow-md transition-all duration-200"
                 >
-                  <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: val.bg, color: val.color, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '46px', height: '46px', borderRadius: '12px', backgroundColor: val.bg, color: val.color, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <IconC size={22} />
                   </div>
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: '700', color: '#0F172A', margin: 0 }}>
+                  <h3 style={{ fontSize: '1.15rem', fontWeight: '700', color: '#0F172A', margin: 0 }}>
                     {val.title}
                   </h3>
-                  <p style={{ fontSize: '0.85rem', color: '#475569', lineHeight: '1.55', margin: 0 }}>
+                  <p style={{ fontSize: '0.88rem', color: '#475569', lineHeight: '1.6', margin: 0 }}>
                     {val.desc}
                   </p>
                 </div>
@@ -1247,85 +1277,57 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
 
 
       {/* ========================================================================= */}
-      {/* 6. PHASE 1: FIRST-MILE COLLECTION (CURVED RIGHT SECTION) */}
+      {/* 5. WORKFLOW A: VILLAGE PICKUP & TRANSPORTER HANDOVER */}
       {/* ========================================================================= */}
-      <section 
-        id="phase-1-section"
-        style={{ 
-          backgroundColor: '#F8FAFC', 
-          padding: '3rem 0 3.5rem',
+      <section
+        id="village-pickup-section"
+        style={{
+          backgroundColor: '#F8FAFC',
+          padding: '4.5rem 0 5rem',
           position: 'relative',
-          overflow: 'hidden',
-          display: 'flex',
-          justifyContent: 'flex-end',
-          width: '100%'
+          borderTop: '1px solid #E2E8F0',
+          borderBottom: '1px solid #E2E8F0'
         }}
       >
-        <div 
-          style={{
-            position: 'relative',
-            width: '100%',
-            maxWidth: '1040px',
-            marginLeft: 'auto',
-            marginRight: 0,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'flex-end'
-          }}
-        >
-          {/* White Curved Background shape */}
-          <div 
-            className="absolute -top-4 sm:-top-6 md:-top-8 -bottom-4 sm:-bottom-6 md:-bottom-8 right-0 left-0 bg-white rounded-l-[24px] sm:rounded-l-[90px] md:rounded-l-[150px] lg:rounded-l-[180px] border-l border-y border-slate-200/80 shadow-[0_12px_44px_rgba(0,0,0,0.03)] pointer-events-none z-0"
-            style={{ right: 0 }}
-          />
+        <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
-          <div 
-            style={{
-              position: 'relative',
-              zIndex: 10,
-              width: '100%',
-              display: 'flex',
-              flexDirection: 'row',
-              flexWrap: 'wrap',
-              justifyContent: 'flex-end',
-              alignItems: 'flex-start'
-            }}
-            className="gap-6 sm:gap-8 lg:gap-10 py-5 sm:py-8 pl-4 sm:pl-14 md:pl-20 pr-3.5 sm:pr-6 md:pr-8"
-          >
-            
-            {/* LEFT: Phase 1 Info */}
-            <div className="w-full lg:max-w-[370px] flex flex-col gap-[0.85rem] shrink-0">
+            {/* LEFT: Section A Info (lg:col-span-5) */}
+            <div className="lg:col-span-5 flex flex-col gap-4">
               <div>
-                <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: 'clamp(1.35rem, 3.5vw, 2.07rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', lineHeight: '1.2', marginTop: '2px', marginBottom: '0.75rem' }}>
-                  First-Mile Collection <br className="hidden sm:inline" />
-                  & Transporter Pickup
+                <span style={{ fontSize: '0.78rem', color: '#16A34A', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+                  STEP 01 • FIRST-MILE AGGREGATION
+                </span>
+                <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: 'clamp(1.5rem, 3.2vw, 2.2rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', lineHeight: '1.2', marginTop: '6px', marginBottom: '1rem' }}>
+                  Village Pickup & Transporter Handover
                 </h2>
-                
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginTop: '0.5rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', color: '#475569', fontSize: '0.86rem', lineHeight: '1.5', fontWeight: '400' }}>
-                    <span style={{ color: '#16A34A', marginTop: '2px' }}>•</span>
-                    <span>Visits producer home & verifies item condition</span>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', color: '#475569', fontSize: '0.86rem', lineHeight: '1.5', fontWeight: '400' }}>
-                    <span style={{ color: '#16A34A', marginTop: '2px' }}>•</span>
-                    <span>Scans QR barcode & registers gross verified weight</span>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', color: '#475569', fontSize: '0.86rem', lineHeight: '1.5', fontWeight: '400' }}>
-                    <span style={{ color: '#16A34A', marginTop: '2px' }}>•</span>
-                    <span>Stages collected goods at the local village SHG node</span>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', color: '#475569', fontSize: '0.86rem', lineHeight: '1.5', fontWeight: '400' }}>
-                    <span style={{ color: '#16A34A', marginTop: '2px' }}>•</span>
-                    <span>Completes barcode custody handover to pickup transporter</span>
-                  </div>
+                <p style={{ fontSize: '0.95rem', color: '#64748B', lineHeight: '1.65', marginBottom: '1.5rem' }}>
+                  Coordinate local collections from rural farmers and producers to village hubs with digital custody tracking.
+                </p>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                  {[
+                    'Registers verified SHG members with Aadhaar KYC & bank payout details',
+                    'Scans QR labels on farm produce and SHG crates ready for pickup',
+                    'Confirms digital handover to the hub truck driver with timestamp proof'
+                  ].map((bullet, bIdx) => (
+                    <div key={bIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+                      <div style={{ width: '22px', height: '22px', borderRadius: '50%', backgroundColor: '#DCFCE7', color: '#16A34A', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px' }}>
+                        <CheckCircle2 size={14} />
+                      </div>
+                      <span style={{ fontSize: '0.88rem', color: '#334155', lineHeight: '1.5', fontWeight: '500' }}>
+                        {bullet}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
 
-            {/* RIGHT: Phase 1 Process Steps */}
-            <div className="relative w-full lg:max-w-[530px] shrink-0 min-w-0">
-              <div 
-                className="absolute left-[16px] sm:left-[20px] top-[20px] bottom-[20px] w-[2px] bg-slate-300 pointer-events-none" 
+            {/* RIGHT: Section A Process Steps (lg:col-span-7) */}
+            <div className="lg:col-span-7 relative min-w-0">
+              <div
+                className="absolute left-[16px] sm:left-[20px] top-[24px] bottom-[24px] w-[2px] bg-slate-300 pointer-events-none"
               />
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
@@ -1338,20 +1340,20 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                       key={step.num}
                       style={{ position: 'relative', display: 'flex', cursor: 'pointer', alignItems: 'flex-start' }}
                       className="gap-2.5 sm:gap-4"
-                      initial={{ opacity: 0, x: 20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
+                      initial={{ opacity: 0, y: 15 }}
+                      whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: index * 0.06 }}
+                      transition={{ duration: 0.35, delay: index * 0.05 }}
                       onClick={() => setActiveStepP1(prev => prev === index ? -1 : index)}
                     >
                       <div
-                        className="w-[34px] h-[34px] sm:w-[42px] sm:h-[42px] text-xs sm:text-sm font-medium"
+                        className="w-[34px] h-[34px] sm:w-[42px] sm:h-[42px] text-xs sm:text-sm font-semibold"
                         style={{
                           position: 'relative',
                           zIndex: 10,
                           borderRadius: '50%',
                           border: '2px solid',
-                          borderColor: isActive ? '#16A34A' : '#94A3B8',
+                          borderColor: isActive ? '#16A34A' : '#CBD5E1',
                           backgroundColor: isActive ? '#16A34A' : '#FFFFFF',
                           color: isActive ? '#FFFFFF' : '#475569',
                           display: 'flex',
@@ -1369,8 +1371,8 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                         className="flex-1 min-w-0 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl transition-all duration-200"
                         style={{
                           border: `1.5px solid ${isActive ? '#16A34A' : '#CBD5E1'}`,
-                          backgroundColor: '#F8FAFC',
-                          boxShadow: isActive ? '0 8px 24px -4px rgba(22, 163, 74, 0.12)' : '0 2px 8px rgba(0, 0, 0, 0.04)',
+                          backgroundColor: '#FFFFFF',
+                          boxShadow: isActive ? '0 8px 24px -4px rgba(22, 163, 74, 0.12)' : '0 2px 8px rgba(0, 0, 0, 0.03)',
                         }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
@@ -1379,24 +1381,24 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                               <IconComp size={15} />
                             </div>
                             <div style={{ minWidth: 0, flex: 1 }}>
-                              <span style={{ fontSize: '0.65rem', color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: '500', display: 'block' }}>
+                              <span style={{ fontSize: '0.65rem', color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: '600', display: 'block' }}>
                                 {step.tag}
                               </span>
-                              <h3 style={{ fontSize: 'clamp(0.85rem, 2.2vw, 0.98rem)', fontWeight: 500, color: '#0F172A', margin: 0, lineHeight: '1.3', overflowWrap: 'break-word', wordBreak: 'break-word' }}>
+                              <h3 style={{ fontSize: 'clamp(0.88rem, 2vw, 1.02rem)', fontWeight: 600, color: '#0F172A', margin: 0, lineHeight: '1.3' }}>
                                 {step.title}
                               </h3>
                             </div>
                           </div>
 
-                          <div 
+                          <div
                             className="w-6 h-6 sm:w-[26px] sm:h-[26px]"
-                            style={{ 
-                              borderRadius: '50%', 
-                              backgroundColor: '#FFFFFF', 
+                            style={{
+                              borderRadius: '50%',
+                              backgroundColor: '#F8FAFC',
                               border: '1px solid #E2E8F0',
-                              display: 'flex', 
-                              alignItems: 'center', 
-                              justifyContent: 'center', 
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
                               color: '#64748B',
                               transform: isActive ? 'rotate(180deg)' : 'rotate(0deg)',
                               transition: 'transform 0.25s ease',
@@ -1417,21 +1419,12 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                               style={{ overflow: 'hidden' }}
                             >
                               <div style={{ paddingTop: '0.75rem', marginTop: '0.7rem', borderTop: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                                <p style={{ fontSize: '0.82rem', color: '#334155', lineHeight: '1.55', margin: 0 }}>
+                                <p style={{ fontSize: '0.85rem', color: '#334155', lineHeight: '1.6', margin: 0 }}>
                                   {step.desc}
                                 </p>
-                                <p style={{ fontSize: '0.78rem', color: '#64748B', lineHeight: '1.5', margin: 0 }}>
+                                <p style={{ fontSize: '0.80rem', color: '#64748B', lineHeight: '1.55', margin: 0 }}>
                                   {step.desc2}
                                 </p>
-
-                                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '6px', marginTop: '0.4rem', paddingTop: '0.45rem', borderTop: '1px dashed #CBD5E1' }}>
-                                  <span style={{ fontSize: '0.72rem', color: '#64748B', fontWeight: '500' }}>
-                                    System Status:
-                                  </span>
-                                  <code style={{ fontSize: '0.7rem', backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', padding: '2px 8px', borderRadius: '4px', color: '#16A34A', fontWeight: '500', wordBreak: 'break-all' }}>
-                                    {step.status}
-                                  </code>
-                                </div>
                               </div>
                             </motion.div>
                           )}
@@ -1444,64 +1437,30 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
             </div>
 
           </div>
-
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 7. PHASE 2: LAST-MILE DELIVERY (CURVED LEFT SECTION) */}
+      {/* 6. WORKFLOW B: DOORSTEP DELIVERY & CUSTOMER OTP VERIFICATION */}
       {/* ========================================================================= */}
-      <section 
-        id="phase-2-section"
-        style={{ 
-          backgroundColor: '#F8FAFC', 
-          padding: '3rem 0 4rem',
-          position: 'relative',
-          overflow: 'hidden',
-          display: 'flex',
-          justifyContent: 'flex-start',
-          width: '100%'
+      <section
+        id="doorstep-delivery-section"
+        style={{
+          backgroundColor: '#FFFFFF',
+          padding: '4.5rem 0 5rem',
+          position: 'relative'
         }}
       >
-        <div 
-          style={{
-            position: 'relative',
-            width: '100%',
-            maxWidth: '1040px',
-            marginRight: 'auto',
-            marginLeft: 0,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'flex-start'
-          }}
-        >
-          {/* White Curved Background shape */}
-          <div 
-            className="absolute -top-4 sm:-top-6 md:-top-8 -bottom-4 sm:-bottom-6 md:-bottom-8 left-0 right-0 bg-white rounded-r-[24px] sm:rounded-r-[90px] md:rounded-r-[150px] lg:rounded-r-[180px] border-r border-y border-slate-200/80 shadow-[0_12px_44px_rgba(0,0,0,0.03)] pointer-events-none z-0"
-            style={{ left: 0 }}
-          />
+        <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
-          <div 
-            style={{
-              position: 'relative',
-              zIndex: 10,
-              width: '100%',
-              display: 'flex',
-              flexDirection: 'row',
-              flexWrap: 'wrap',
-              justifyContent: 'flex-start',
-              alignItems: 'flex-start'
-            }}
-            className="gap-6 sm:gap-8 lg:gap-10 py-5 sm:py-8 pr-4 sm:pr-14 md:pr-20 pl-3.5 sm:pl-6 md:pl-8"
-          >
-            
-            {/* LEFT: Phase 2 Process Steps */}
-            <div style={{ position: 'relative', width: '100%', maxWidth: '540px', flexShrink: 0, order: 1 }}>
-              <div 
-                className="absolute left-[16px] sm:left-[20px] top-[24px] bottom-[24px] w-[2px] bg-slate-300"
+            {/* LEFT: Section B Process Steps (lg:col-span-7) order-2 lg:order-1 */}
+            <div className="lg:col-span-7 relative min-w-0 order-2 lg:order-1">
+              <div
+                className="absolute left-[16px] sm:left-[20px] top-[24px] bottom-[24px] w-[2px] bg-emerald-200 pointer-events-none"
               />
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
                 {phase2Steps.map((step, index) => {
                   const isActive = activeStepP2 === index;
                   const IconComp = step.icon;
@@ -1509,76 +1468,74 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                   return (
                     <motion.div
                       key={step.num}
-                      style={{ position: 'relative', display: 'flex', cursor: 'pointer' }}
+                      style={{ position: 'relative', display: 'flex', cursor: 'pointer', alignItems: 'flex-start' }}
                       className="gap-2.5 sm:gap-4"
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
+                      initial={{ opacity: 0, y: 15 }}
+                      whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: index * 0.06 }}
+                      transition={{ duration: 0.35, delay: index * 0.05 }}
                       onClick={() => setActiveStepP2(prev => prev === index ? -1 : index)}
                     >
                       <div
-                        className="w-[34px] h-[34px] sm:w-[42px] sm:h-[42px]"
+                        className="w-[34px] h-[34px] sm:w-[42px] sm:h-[42px] text-xs sm:text-sm font-semibold"
                         style={{
                           position: 'relative',
                           zIndex: 10,
                           borderRadius: '50%',
                           border: '2px solid',
-                          borderColor: isActive ? '#16A34A' : '#94A3B8',
-                          backgroundColor: isActive ? '#16A34A' : '#FFFFFF',
+                          borderColor: isActive ? '#059669' : '#CBD5E1',
+                          backgroundColor: isActive ? '#059669' : '#FFFFFF',
                           color: isActive ? '#FFFFFF' : '#475569',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
                           flexShrink: 0,
                           transition: 'all 0.25s ease',
-                          boxShadow: isActive ? '0 4px 12px rgba(22, 163, 74, 0.25)' : '0 2px 6px rgba(0,0,0,0.04)'
+                          boxShadow: isActive ? '0 4px 12px rgba(5, 150, 105, 0.25)' : '0 2px 6px rgba(0,0,0,0.04)'
                         }}
                       >
-                        <span className="text-xs sm:text-sm font-semibold">{step.num}</span>
+                        <span>{step.num}</span>
                       </div>
 
                       <div
-                        className="flex-1 min-w-0 p-3.5 sm:p-5"
+                        className="flex-1 min-w-0 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl transition-all duration-200"
                         style={{
-                          borderRadius: '16px',
-                          border: `1.5px solid ${isActive ? '#16A34A' : '#CBD5E1'}`,
+                          border: `1.5px solid ${isActive ? '#059669' : '#CBD5E1'}`,
                           backgroundColor: '#F8FAFC',
-                          boxShadow: isActive ? '0 8px 24px -4px rgba(22, 163, 74, 0.12)' : '0 2px 8px rgba(0, 0, 0, 0.04)',
-                          transition: 'all 0.25s ease'
+                          boxShadow: isActive ? '0 8px 24px -4px rgba(5, 150, 105, 0.12)' : '0 2px 8px rgba(0, 0, 0, 0.03)',
                         }}
                       >
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0, flex: 1 }}>
-                            <div style={{ width: '32px', height: '32px', borderRadius: '8px', backgroundColor: isActive ? '#16A34A' : '#DCFCE7', color: isActive ? '#FFFFFF' : '#16A34A', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                              <IconComp size={16} />
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', minWidth: 0, flex: 1 }}>
+                            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg" style={{ backgroundColor: isActive ? '#059669' : '#DCFCE7', color: isActive ? '#FFFFFF' : '#059669', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                              <IconComp size={15} />
                             </div>
                             <div style={{ minWidth: 0, flex: 1 }}>
-                              <span style={{ fontSize: '0.68rem', color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: '600', display: 'block' }}>
+                              <span style={{ fontSize: '0.65rem', color: '#059669', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: '600', display: 'block' }}>
                                 {step.tag}
                               </span>
-                              <h3 style={{ fontSize: '0.98rem', fontWeight: '600', color: '#0F172A', margin: 0, overflowWrap: 'break-word', wordBreak: 'break-word' }}>
+                              <h3 style={{ fontSize: 'clamp(0.88rem, 2vw, 1.02rem)', fontWeight: 600, color: '#0F172A', margin: 0, lineHeight: '1.3' }}>
                                 {step.title}
                               </h3>
                             </div>
                           </div>
 
-                          <div 
-                            style={{ 
-                              width: '26px', 
-                              height: '26px', 
-                              borderRadius: '50%', 
-                              backgroundColor: '#FFFFFF', 
-                              display: 'flex', 
-                              alignItems: 'center', 
-                              justifyContent: 'center', 
+                          <div
+                            className="w-6 h-6 sm:w-[26px] sm:h-[26px]"
+                            style={{
+                              borderRadius: '50%',
+                              backgroundColor: '#FFFFFF',
+                              border: '1px solid #E2E8F0',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
                               color: '#64748B',
                               transform: isActive ? 'rotate(180deg)' : 'rotate(0deg)',
                               transition: 'transform 0.25s ease',
                               flexShrink: 0
                             }}
                           >
-                            <ChevronDown size={14} />
+                            <ChevronDown size={13} />
                           </div>
                         </div>
 
@@ -1591,22 +1548,13 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                               style={{ overflow: 'hidden' }}
                             >
-                              <div style={{ paddingTop: '0.85rem', marginTop: '0.75rem', borderTop: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                                <p style={{ fontSize: '0.82rem', color: '#334155', lineHeight: '1.6', margin: 0 }}>
+                              <div style={{ paddingTop: '0.75rem', marginTop: '0.7rem', borderTop: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                                <p style={{ fontSize: '0.85rem', color: '#334155', lineHeight: '1.6', margin: 0 }}>
                                   {step.desc}
                                 </p>
-                                <p style={{ fontSize: '0.8rem', color: '#64748B', lineHeight: '1.55', margin: 0 }}>
+                                <p style={{ fontSize: '0.80rem', color: '#64748B', lineHeight: '1.55', margin: 0 }}>
                                   {step.desc2}
                                 </p>
-
-                                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.5rem', paddingTop: '0.5rem', borderTop: '1px dashed #CBD5E1' }}>
-                                  <span style={{ fontSize: '0.72rem', color: '#64748B', fontWeight: '500' }}>
-                                    System Status:
-                                  </span>
-                                  <code style={{ fontSize: '0.72rem', backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', padding: '2px 8px', borderRadius: '4px', color: '#16A34A', fontWeight: '600', wordBreak: 'break-all', maxWidth: '100%' }}>
-                                    {step.status}
-                                  </code>
-                                </div>
                               </div>
                             </motion.div>
                           )}
@@ -1618,60 +1566,62 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
               </div>
             </div>
 
-            {/* RIGHT: Phase 2 Info */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', order: 2, width: '100%', maxWidth: '380px', flexShrink: 0 }}>
+            {/* RIGHT: Section B Info (lg:col-span-5) order-1 lg:order-2 */}
+            <div className="lg:col-span-5 flex flex-col gap-4 order-1 lg:order-2">
               <div>
-                <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: 'clamp(1.35rem, 3.5vw, 2.07rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', lineHeight: '1.2', marginTop: '2px', marginBottom: '0.75rem' }}>
-                  Last-Mile Delivery <br className="hidden sm:inline" />
-                  & Buyer OTP Verification
+                <span style={{ fontSize: '0.78rem', color: '#059669', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+                  STEP 02 • LAST-MILE DELIVERY
+                </span>
+                <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: 'clamp(1.5rem, 3.2vw, 2.2rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', lineHeight: '1.2', marginTop: '6px', marginBottom: '1rem' }}>
+                  Doorstep Delivery & Customer OTP Verification
                 </h2>
-                
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginTop: '0.5rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', color: '#475569', fontSize: '0.88rem', lineHeight: '1.5', fontWeight: '400' }}>
-                    <span style={{ color: '#16A34A', marginTop: '2px' }}>•</span>
-                    <span>Ingests consolidated transporter parcel batches at village node</span>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', color: '#475569', fontSize: '0.88rem', lineHeight: '1.5', fontWeight: '400' }}>
-                    <span style={{ color: '#16A34A', marginTop: '2px' }}>•</span>
-                    <span>Scans inbound barcodes & maps optimal village delivery route</span>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', color: '#475569', fontSize: '0.88rem', lineHeight: '1.5', fontWeight: '400' }}>
-                    <span style={{ color: '#16A34A', marginTop: '2px' }}>•</span>
-                    <span>Direct final-mile doorstep delivery visit to the buyer</span>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', color: '#475569', fontSize: '0.88rem', lineHeight: '1.5', fontWeight: '400' }}>
-                    <span style={{ color: '#16A34A', marginTop: '2px' }}>•</span>
-                    <span>4-digit secret OTP verification & instant ₹15 commission credit</span>
-                  </div>
+                <p style={{ fontSize: '0.95rem', color: '#64748B', lineHeight: '1.65', marginBottom: '1.5rem' }}>
+                  Manage daily customer delivery runs, address navigation, and verified handovers with guaranteed earnings.
+                </p>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                  {[
+                    'Shows daily customer delivery route, address & phone contact in one list',
+                    "Confirms doorstep handover using the customer's 4-digit OTP code",
+                    "Credits delivery earnings immediately to the SHG partner's payout ledger"
+                  ].map((bullet, bIdx) => (
+                    <div key={bIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+                      <div style={{ width: '22px', height: '22px', borderRadius: '50%', backgroundColor: '#DCFCE7', color: '#059669', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px' }}>
+                        <CheckCircle2 size={14} />
+                      </div>
+                      <span style={{ fontSize: '0.88rem', color: '#334155', lineHeight: '1.5', fontWeight: '500' }}>
+                        {bullet}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
 
           </div>
-
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 8. PLATFORM ECOSYSTEM (PDF SECTION 8) */}
+      {/* 7. BUILT FOR VILLAGE & RURAL DELIVERY NETWORKS */}
       {/* ========================================================================= */}
-      <section style={{ backgroundColor: '#FFFFFF', padding: '5rem 0', borderTop: '1px solid #E2E8F0' }}>
+      <section style={{ backgroundColor: '#F8FAFC', padding: '5rem 0', borderTop: '1px solid #E2E8F0', borderBottom: '1px solid #E2E8F0' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#16A34A', fontWeight: '600', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
-              SECTION 8 • PLATFORM ECOSYSTEM
+            <span style={{ fontSize: '0.78rem', color: '#16A34A', fontWeight: '700', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+              DESIGNED FOR EVERY VILLAGE
             </span>
-            <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: 'clamp(1.5rem, 3.17vw, 2.42rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', marginTop: '4px' }}>
-              The GramUnnati Rural Supply Chain Architecture
+            <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: 'clamp(1.8rem, 3.17vw, 2.42rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', marginTop: '6px' }}>
+              Built for Village & Rural Delivery Networks
             </h2>
-            <p style={{ color: '#64748B', fontSize: '0.95rem', maxWidth: '650px', margin: '0.5rem auto 0', lineHeight: '1.6' }}>
-              Four specialized applications interlinked to connect farmers, transporters, and village SHGs into one cohesive digital pipeline.
+            <p style={{ color: '#64748B', fontSize: '0.98rem', maxWidth: '650px', margin: '0.5rem auto 0', lineHeight: '1.6' }}>
+              Four specialized capabilities connecting field SHGs, central warehouse hubs, and village distribution points.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {ecosystemComponents.map((item, idx) => {
+            {ruralNetworkFeatures.map((item, idx) => {
               const IconC = item.icon;
               return (
                 <div
@@ -1679,27 +1629,28 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                   style={{
                     backgroundColor: '#FFFFFF',
                     border: '1px solid #CBD5E1',
+                    borderTop: `3px solid ${item.borderColor}`,
                     borderRadius: '20px',
-                    padding: '1.5rem',
+                    padding: '1.75rem 1.5rem',
                     boxShadow: '0 4px 16px rgba(0,0,0,0.03)',
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '0.75rem'
+                    gap: '0.85rem'
                   }}
                   className="hover:-translate-y-1 hover:shadow-md transition-all duration-200"
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: '#DCFCE7', color: '#16A34A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ width: '42px', height: '42px', borderRadius: '10px', backgroundColor: item.iconBg, color: item.iconColor, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <IconC size={20} />
                     </div>
-                    <span style={{ fontSize: '0.68rem', fontWeight: '700', padding: '2px 8px', borderRadius: '100px', backgroundColor: '#F1F5F9', color: '#475569' }}>
+                    <span style={{ fontSize: '0.68rem', fontWeight: '700', padding: '3px 10px', borderRadius: '100px', backgroundColor: '#F1F5F9', color: '#475569' }}>
                       {item.badge}
                     </span>
                   </div>
-                  <h3 style={{ fontSize: '1.05rem', fontWeight: '700', color: '#0F172A', margin: '0.25rem 0 0' }}>
+                  <h3 style={{ fontSize: '1.08rem', fontWeight: '700', color: '#0F172A', margin: '0.25rem 0 0' }}>
                     {item.title}
                   </h3>
-                  <p style={{ fontSize: '0.82rem', color: '#475569', lineHeight: '1.55', margin: 0 }}>
+                  <p style={{ fontSize: '0.86rem', color: '#475569', lineHeight: '1.6', margin: 0 }}>
                     {item.desc}
                   </p>
                 </div>
@@ -1711,11 +1662,11 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
       </section>
 
       {/* ========================================================================= */}
-      {/* 9. CONNECTED LOGISTICS APPS GRID */}
+      {/* 8. CONNECTED LOGISTICS APPS GRID */}
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#FFFFFF', padding: '4.5rem 0 5rem', borderTop: '1px solid #E2E8F0' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ marginBottom: '1.75rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '600', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               EXPLORE ADJACENT PLATFORMS
@@ -1732,7 +1683,7 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
               { id: 'g-track', name: 'G Track', tag: 'Field Force & GPS Telemetry', image: getAssetUrl('/G Track logo.png') },
               { id: 'erp', name: 'ERP', tag: 'Core Enterprise ERP', image: getAssetUrl('/ERP Logo.png') }
             ].map((app, idx) => (
-              <div 
+              <div
                 key={idx}
                 onClick={() => {
                   if (onSelectApp) {
@@ -1759,7 +1710,7 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                 }}
                 className="hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group"
               >
-                <div 
+                <div
                   style={{
                     width: '56px',
                     height: '44px',
@@ -1769,91 +1720,71 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                     flexShrink: 0
                   }}
                 >
-                  <img 
-                    src={app.image} 
-                    alt={app.name} 
-                    style={{ 
-                      maxWidth: '100%', 
-                      maxHeight: '100%', 
+                  <img
+                    src={app.image}
+                    alt={app.name}
+                    style={{
+                      maxWidth: '100%',
+                      maxHeight: '100%',
                       width: 'auto',
                       height: 'auto',
                       objectFit: 'contain',
                       display: 'block'
-                    }} 
+                    }}
                   />
                 </div>
                 <div style={{ minWidth: 0, flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                  <h4 style={{ 
-                    fontSize: '0.98rem', 
-                    fontWeight: '700', 
-                    color: '#0F172A', 
-                    margin: '0 0 3px', 
+                  <h4 style={{
+                    fontSize: '0.98rem',
+                    fontWeight: '700',
+                    color: '#0F172A',
+                    margin: '0 0 3px',
                     letterSpacing: '-0.01em',
-                    lineHeight: '1.25' 
+                    lineHeight: '1.25'
                   }}>
                     {app.name}
                   </h4>
-                  <p style={{ 
-                    fontSize: '0.76rem', 
-                    color: '#C2410C', 
-                    fontWeight: '600', 
-                    margin: 0, 
+                  <p style={{
+                    fontSize: '0.76rem',
+                    color: '#C2410C',
+                    fontWeight: '600',
+                    margin: 0,
                     lineHeight: '1.35',
                     letterSpacing: '0.01em'
                   }}>
                     {app.tag}
                   </p>
                 </div>
-                <ChevronRight 
-                  size={18} 
-                  className="text-slate-300 group-hover:text-slate-600 group-hover:translate-x-0.5 transition-all flex-shrink-0" 
+                <ChevronRight
+                  size={18}
+                  className="text-slate-300 group-hover:text-slate-600 group-hover:translate-x-0.5 transition-all flex-shrink-0"
                 />
               </div>
             ))}
           </div>
 
           {/* Bottom Action Controls */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginTop: '3rem', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', justifyContent: 'center', marginTop: '3.5rem' }}>
             <button
               onClick={onOpenExpertModal}
               style={{
-                padding: '0.65rem 1.5rem',
-                borderRadius: '6px',
-                fontSize: '0.88rem',
+                padding: '0.85rem 2.25rem',
+                borderRadius: '8px',
+                fontSize: '0.95rem',
                 fontWeight: '600',
-                backgroundColor: '#FC787D',
+                backgroundColor: '#E11D48',
                 color: '#FFFFFF',
                 border: 'none',
                 cursor: 'pointer',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '6px',
-                boxShadow: '0 4px 16px rgba(252, 120, 125, 0.35)'
+                gap: '8px',
+                boxShadow: '0 4px 16px rgba(225, 29, 72, 0.35)'
               }}
-              className="hover:bg-[#E86368] transition-colors"
+              className="hover:bg-[#BE123C] hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200"
             >
-              <span>Schedule SHG Consultation</span>
-              <ArrowRight size={14} />
-            </button>
-            <button
-              onClick={onBack}
-              style={{
-                padding: '0.65rem 1.35rem',
-                borderRadius: '6px',
-                fontSize: '0.88rem',
-                fontWeight: '500',
-                backgroundColor: '#FFFFFF',
-                color: '#334155',
-                border: '1px solid #CBD5E1',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px'
-              }}
-              className="hover:bg-slate-50 transition-colors"
-            >
-              <ArrowLeft size={14} />
-              <span>Back to Solutions</span>
+              <span>Schedule Gkart App Demo</span>
+              <ArrowRight size={16} />
             </button>
           </div>
 

@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  ArrowLeft, 
-  CheckCircle2, 
-  ShieldCheck, 
-  Layers, 
-  Globe, 
-  Activity, 
-  Zap, 
+import {
+  ArrowLeft,
+  CheckCircle2,
+  ShieldCheck,
+  Layers,
+  Globe,
+  Activity,
+  Zap,
   Server,
   RefreshCw,
   Clock,
@@ -35,7 +35,8 @@ import {
   FileSpreadsheet,
   CheckCheck,
   Power,
-  ChevronRight
+  ChevronRight,
+  Wrench
 } from 'lucide-react';
 import { APPLICATIONS } from '../ApplicationsGridSection';
 import { getAssetUrl } from '@/utils/asset';
@@ -44,139 +45,135 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
   const [activeGNovaTab, setActiveGNovaTab] = useState(0);
   const [digitalTwinState, setDigitalTwinState] = useState('running'); // 'running' | 'standby' | 'alarm'
 
-  const metricPills = [
-    { label: '< 500 ms', sub: 'Telemetry Latency', icon: Zap },
-    { label: '99.9%', sub: 'System Availability', icon: ShieldCheck },
-    { label: '35%', sub: 'Downtime Reduction', icon: Activity },
-    { label: '100%', sub: 'Digital Audit Trail', icon: FileCheck }
+  const metricCards = [
+    {
+      val: '99.98%',
+      label: 'Guaranteed system reliability',
+      accentColor: 'text-emerald-600',
+      icon: ShieldCheck,
+      iconBg: 'bg-emerald-50 text-emerald-600 border-emerald-200/80',
+      borderTop: 'border-t-emerald-500'
+    },
+    {
+      val: '< 150ms',
+      label: 'Instant live machine data speed',
+      accentColor: 'text-[#E11D48]',
+      icon: Zap,
+      iconBg: 'bg-rose-50 text-rose-600 border-rose-200/80',
+      borderTop: 'border-t-rose-500'
+    },
+    {
+      val: '24/7',
+      label: 'Round-the-clock sensor monitoring',
+      accentColor: 'text-blue-600',
+      icon: Activity,
+      iconBg: 'bg-blue-50 text-blue-600 border-blue-200/80',
+      borderTop: 'border-t-blue-500'
+    },
+    {
+      val: '100%',
+      label: 'Complete digital audit history',
+      accentColor: 'text-amber-600',
+      icon: FileCheck,
+      iconBg: 'bg-amber-50 text-amber-600 border-amber-200/80',
+      borderTop: 'border-t-amber-500'
+    }
+  ];
+
+  const architecturalPillars = [
+    {
+      title: 'Universal Machine Connectors',
+      desc: 'Connects directly to factory PLCs and sensors',
+      icon: Radio,
+      iconBg: 'bg-blue-50 text-blue-600 border-blue-200/80',
+      borderTop: 'border-t-blue-500',
+      badge: 'Connectivity'
+    },
+    {
+      title: 'Live Sensor Data Engine',
+      desc: 'Stores high-speed temperature, power & runtime logs',
+      icon: Database,
+      iconBg: 'bg-emerald-50 text-emerald-600 border-emerald-200/80',
+      borderTop: 'border-t-emerald-500',
+      badge: 'Live Data'
+    },
+    {
+      title: 'Automatic Repair Dispatch',
+      desc: 'Turns machine threshold alerts into instant repair jobs',
+      icon: Bell,
+      iconBg: 'bg-amber-50 text-amber-600 border-amber-200/80',
+      borderTop: 'border-t-amber-500',
+      badge: 'Automation'
+    },
+    {
+      title: 'ERP & Inventory Sync',
+      desc: 'Connects machine costs and spare parts to G-Mark ERP',
+      icon: Layers,
+      iconBg: 'bg-rose-50 text-rose-600 border-rose-200/80',
+      borderTop: 'border-t-rose-500',
+      badge: 'Enterprise'
+    }
   ];
 
   const fourMFramework = [
     {
       key: 'man',
       badge: 'MAN',
-      title: 'Workforce & Roles',
+      title: 'Workforce & Shift Roles',
       color: '#FC787D',
       bgColor: '#F1F5F9',
       icon: Users,
-      desc: 'Governance of operational personnel, shift technicians, and emergency responders across multi-facility operations.',
+      desc: 'Simple management of factory operators, technicians, and supervisors across all shifts and facilities.',
       bullets: [
-        'Granular Role-Based Access (Super Admin to Operator)',
-        'Direct Device & Facility User Assignment',
-        'Shift logging & technician accountability',
-        'Special permission overrides & audit logs'
+        'Clear role permissions from Plant Admin to Operator',
+        'Assign technicians to specific machines & lines',
+        'Digital shift logs & technician sign-offs',
+        'Manager overrides & complete activity history'
       ]
     },
     {
       key: 'machine',
       badge: 'MACHINE',
-      title: 'Asset & Telemetry',
+      title: 'Machine Health & Sensors',
       color: '#16A34A',
       bgColor: '#DCFCE7',
       icon: Cpu,
-      desc: 'Deep hardware telemetry instrumentation and continuous physical asset health monitoring.',
+      desc: 'Continuous live machine sensors and early breakdown warnings for every critical piece of equipment.',
       bullets: [
-        '7-step lifecycle asset builder & specs tracking',
-        'IoT edge controller linkage (MAC / Device ID)',
-        'Real-time sensor feeds (bar, PSI, kW, Amps)',
-        'Motor run hours & duty cycle rotation'
+        'Complete machine profiles & equipment specifications',
+        'Direct sensor connection to factory PLCs & motors',
+        'Live machine sensors (pressure, power, vibration, speed)',
+        'Motor run-hour tracking & early breakdown warnings'
       ]
     },
     {
       key: 'material',
       badge: 'MATERIAL',
-      title: 'Spares & Inventory',
+      title: 'Spare Parts & Stock',
       color: '#D97706',
       bgColor: '#FEF3C7',
       icon: Layers,
-      desc: 'Real-time synchronization of consumable parts, critical spares, and procurement buffers.',
+      desc: 'Automatic stock & accounting updates for spare parts, replacement filters, and maintenance supplies.',
       bullets: [
-        'Critical machine spare parts mapping',
-        'Minimum inventory threshold alerts',
-        'Replacement logs & supplier procurement data',
-        'Consumable consumption tracking'
+        'Maps critical spare parts to each machine',
+        'Instant alerts when replacement parts run low',
+        'Automatic stock & accounting updates via G-Mark ERP',
+        'Logs parts usage history & supplier warranty data'
       ]
     },
     {
       key: 'method',
       badge: 'METHOD',
-      title: 'SOPs & Maintenance',
+      title: 'Standard Checklists & Service',
       color: '#9333EA',
       bgColor: '#F3E8FF',
       icon: FileCheck,
-      desc: 'Standard operating procedures, preventative schedules, and automated emergency escalation.',
+      desc: 'Step-by-step digital checklists, scheduled servicing, and instant emergency escalation rules.',
       bullets: [
-        'Automated AMC & warranty tracking',
-        'Preventative maintenance scheduling',
-        'Digital document vault (manuals, circuit diagrams)',
-        'Automated emergency trip SOP escalation'
-      ]
-    }
-  ];
-
-  const gNovaTemplates = [
-    {
-      id: 'booster',
-      category: 'PUMPING',
-      title: 'Domestic Terrace Booster System',
-      badgeColor: '#0284C7',
-      badgeBg: '#E0F2FE',
-      summary: 'Designed for residential and commercial multi-story pressure management. Features dynamic 3-pump or multi-stage booster monitoring, header discharge pressure gauge (0-10 bar), line trip protections, suction tank dry-run cutoff, and auto-duty alternation to balance motor wear and prevent coil burnout.',
-      tags: ['Auto / Manual Modes', 'VFD Frequency Hz', 'Header Pressure'],
-      telemetry: [
-        { name: 'Discharge Header Pressure', value: '4.2 bar', normal: '3.8 - 4.5 bar', status: 'Optimal' },
-        { name: 'Suction Line Level', value: '88 %', normal: '> 20 %', status: 'Safe' },
-        { name: 'Pump 1 Status (Active)', value: '48.5 Hz', normal: '0 - 50 Hz', status: 'Running' },
-        { name: 'Pump 2 Status (Standby)', value: '0.0 Hz', normal: 'Ready', status: 'Standby' },
-        { name: 'Motor Draw Current', value: '14.2 A', normal: '< 18.0 A', status: 'Normal' }
-      ]
-    },
-    {
-      id: 'fire',
-      category: 'SAFETY',
-      title: 'Fire Fighting & Hydrant Panel',
-      badgeColor: '#DC2626',
-      badgeBg: '#FEE7E8',
-      summary: 'Mission-critical life-safety surveillance panel tracking Jockey Pump, Main Electric Hydrant Pump, and Diesel Standby Engine. Features real-time annunciator window alarms, battery voltage monitoring, engine cranking status, fuel tank level indicators, and NFPA/NBC compliant pressure threshold logging.',
-      tags: ['Diesel Cranking Status', 'Jockey Pump Cycling', 'Header Bar Alert'],
-      telemetry: [
-        { name: 'Hydrant Ring Pressure', value: '7.5 bar', normal: '7.0 - 8.5 bar', status: 'Armed' },
-        { name: 'Jockey Pump Cut-in', value: '6.0 bar', normal: 'Setpoint', status: 'Standby' },
-        { name: 'Diesel Engine Battery', value: '26.8 VDC', normal: '24.0 - 28.0 V', status: 'Charged' },
-        { name: 'Diesel Fuel Reservoir', value: '94 %', normal: '> 70 %', status: 'Optimal' },
-        { name: 'Annunciator Panel', value: 'ALL CLEAR', normal: '0 Trips', status: 'Normal' }
-      ]
-    },
-    {
-      id: 'sump',
-      category: 'TRANSFER',
-      title: 'Sump to Overhead Tank (OHT) Automation',
-      badgeColor: '#2563EB',
-      badgeBg: '#DBEAFE',
-      summary: 'Dual-reservoir automated liquid transfer control. Continuously computes sump suction levels and overhead tank availability using ultrasonic or magnetic level sensors. Automatically triggers transfer pump cycles, prevents dry-run cavitation, and signals overflow prevention interlocks.',
-      tags: ['High/Low Level Sensors', 'Overflow Protection', 'Runtime Counter'],
-      telemetry: [
-        { name: 'Raw Water Sump Level', value: '76 %', normal: '> 25 %', status: 'Sufficient' },
-        { name: 'Overhead Tank (OHT)', value: '42 %', normal: 'Trigger @ 35%', status: 'Pumping' },
-        { name: 'Transfer Pump 1', value: 'RUNNING', normal: 'Duty Mode', status: 'Active' },
-        { name: 'Dry Run Protection', value: 'INTERLOCKED', normal: 'Closed', status: 'Safe' },
-        { name: 'Total Gallons Shift', value: '48,500 L', normal: 'Daily Target', status: 'Logged' }
-      ]
-    },
-    {
-      id: 'hypn',
-      category: 'SUSTAINABILITY',
-      title: 'Hydro-Pneumatic (HYPN) & Flushing Systems',
-      badgeColor: '#059669',
-      badgeBg: '#D1FAE5',
-      summary: 'Constant-pressure variable flow pumping for sanitary flushing and recycled greywater loops. Monitors energy consumption per cubic meter pumped, bladder tank pre-charge pressures, and detects instantaneous micro-leaks in building risers before internal water damage can occur.',
-      tags: ['Micro-Leak Detection', 'Energy (kWh) Tracking', 'Greywater Recycle'],
-      telemetry: [
-        { name: 'Loop Delivery Pressure', value: '3.5 bar', normal: '3.2 - 3.8 bar', status: 'Constant' },
-        { name: 'Micro-Leak Detection', value: 'NO LEAK', normal: '0.00 L/min', status: 'Secured' },
-        { name: 'Energy Consumption', value: '0.42 kWh/m³', normal: '< 0.55 kWh/m³', status: 'Efficient' },
-        { name: 'Greywater Filtration', value: '99.2 %', normal: '> 95 %', status: 'Clean' },
-        { name: 'Bladder Tank Pressure', value: '2.8 bar', normal: '2.5 - 3.0 bar', status: 'Optimal' }
+        'Automatic service reminders & warranty renewals',
+        'Scheduled preventive maintenance routines',
+        'Digital document vault for user manuals & wiring diagrams',
+        'Instant supervisor alerts if emergency trip occurs'
       ]
     }
   ];
@@ -208,108 +205,180 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
     }
   ];
 
+  const multiPlantCards = [
+    {
+      title: 'Multi-Site Plant Structure',
+      desc: 'Organize assets cleanly from Company → Plant → Production Line → Machine → Sub-Part.',
+      icon: Building2,
+      borderTop: 'border-t-rose-500',
+      iconBg: 'bg-rose-50 text-rose-600 border-rose-200/80',
+      badge: 'Hierarchy'
+    },
+    {
+      title: 'Smart Alert Escalations',
+      desc: 'Send instant SMS, WhatsApp, or email alerts to engineers and managers when machines cross safe limits.',
+      icon: Bell,
+      borderTop: 'border-t-amber-500',
+      iconBg: 'bg-amber-50 text-amber-600 border-amber-200/80',
+      badge: 'Escalations'
+    },
+    {
+      title: 'Custom Shift & Machine Rules',
+      desc: 'Set unique alert thresholds for different shifts, product runs, or machine models.',
+      icon: SlidersHorizontal,
+      borderTop: 'border-t-blue-500',
+      iconBg: 'bg-blue-50 text-blue-600 border-blue-200/80',
+      badge: 'Flexibility'
+    },
+    {
+      title: '24/7 Live Equipment Monitoring',
+      desc: 'Monitor critical chillers, compressors, boilers, and production lines continuously.',
+      icon: Activity,
+      borderTop: 'border-t-emerald-500',
+      iconBg: 'bg-emerald-50 text-emerald-600 border-emerald-200/80',
+      badge: 'Uptime'
+    },
+    {
+      title: 'Automatic Repair Ticket Creation',
+      desc: 'Convert sensor warnings into assigned technician work orders with full context.',
+      icon: FileCheck,
+      borderTop: 'border-t-purple-500',
+      iconBg: 'bg-purple-50 text-purple-600 border-purple-200/80',
+      badge: 'Work Orders'
+    },
+    {
+      title: 'Separate Data for Every Plant',
+      desc: "Keep each factory's data private and secure while giving head office unified reports.",
+      icon: ShieldCheck,
+      borderTop: 'border-t-cyan-500',
+      iconBg: 'bg-cyan-50 text-cyan-600 border-cyan-200/80',
+      badge: 'Security'
+    }
+  ];
+
   const userRoles = [
     {
-      role: 'Super Admin',
-      scope: 'Global Multi-Tenant Authority',
-      desc: 'Full visibility across all societies, main facilities, user credentials, system configs, and master permission templates.',
-      caps: ['Global multi-facility dashboard', 'System threshold & alarm policy', 'Tenant provisioning & billing', 'Raw telemetry export & logs']
+      role: 'Plant Admin',
+      scope: 'Global Multi-Facility Control',
+      desc: 'Full visibility across all plant sites, safety thresholds, user logins, and organization settings.',
+      borderTop: 'border-t-rose-500',
+      caps: ['Global plant-wide dashboard', 'Master alarm threshold policies', 'User provisioning & permissions', 'Raw sensor data exports']
     },
     {
-      role: 'Facility Admin',
-      scope: 'Campus & Complex Management',
-      desc: 'Supervises all towers, pump rooms, employee shift assignments, and operational maintenance for their assigned complex.',
-      caps: ['Campus asset hierarchy control', 'Shift technician assignment', 'Preventative maintenance sign-off', 'Local setpoint overrides']
+      role: 'Maintenance Head',
+      scope: 'Facility & Line Management',
+      desc: 'Supervises production lines, technician shift assignments, work orders, and equipment schedules.',
+      borderTop: 'border-t-blue-500',
+      caps: ['Plant asset hierarchy control', 'Technician shift scheduling', 'Work order review & sign-off', 'Local threshold overrides']
     },
     {
-      role: 'Maintenance Eng.',
-      scope: 'Asset Lifecycle & Field Repairs',
-      desc: 'Manages equipment health, spare part inventories, AMC contract renewals, and responds to high-priority equipment alerts.',
-      caps: ['Asset calibration & builder', 'Spare inventory deduction', 'Fault snapshot diagnostics', 'AMC contract renewal logs']
+      role: 'Floor Technician',
+      scope: 'Equipment Health & Repairs',
+      desc: 'Manages equipment health, spare parts usage, routine servicing, and responds to machine alerts.',
+      borderTop: 'border-t-amber-500',
+      caps: ['Machine calibration & specs', 'Spare parts checkout', 'Fault snapshot diagnostics', 'Service & warranty logs']
     },
     {
-      role: 'Device Operator',
-      scope: 'Machine-Locked Execution',
-      desc: 'Dedicated access strictly locked to specific machines (e.g., booster pump operator). Prevents accidental cross-facility errors.',
-      caps: ['Live single-screen G-Nova view', 'Manual pump start / stop cycle', 'Physical shift checklist log', 'Direct SOS emergency trip button']
+      role: 'Quality Auditor',
+      scope: 'Audit & Compliance Review',
+      desc: 'Dedicated read-only inspection access to verify safety standards, runtime logs, and audit trails.',
+      borderTop: 'border-t-emerald-500',
+      caps: ['Digital compliance reports', 'Audit trail verification', 'Machine runtime logs', 'Zero tamper certification']
     }
   ];
 
   const techSpecs = [
-    { layer: 'Edge Protocols', spec: 'MQTT (v3.1.1 / v5.0), Modbus RTU over RS-485, Modbus TCP/IP, AIPCU Controller protocol, HTTP REST Webhooks' },
-    { layer: 'Supported Hardware', spec: 'Siemens, Schneider Electric, ABB, Delta, Custom IoT Microcontroller Gateways, Ultrasonic/Hydrostatic Level Transmitters' },
-    { layer: 'Cloud Core Engine', spec: 'NestJS (Enterprise TypeScript), Prisma ORM, PostgreSQL with TimescaleDB indexing, Redis pub/sub queueing' },
-    { layer: 'Frontend G-Nova UI', spec: 'React 18+, TypeScript, Tailwind CSS, Native Canvas/SVG Telemetry Visualizers, Socket.io Real-Time Client' },
-    { layer: 'Deployment Modes', spec: 'Multi-tenant Cloud SaaS (AWS / Azure / GCP), Private Cloud Dedicated Cluster, or Local On-Premise Server deployment' },
-    { layer: 'Data Export & APIs', spec: 'Automated CSV / Excel / PDF report generation, RESTful APIs for ERP / SAP integration, Third-Party BI connectors' }
+    { layer: 'Machine Connectivity', spec: 'Connects directly to factory machines, PLCs & sensors (MQTT, OPC-UA, Modbus)' },
+    { layer: 'Data Collection Speed', spec: '100ms to 1-second live sensor updates with offline local buffer' },
+    { layer: 'Live Sensor Storage', spec: 'High-speed history database storing 5+ years of searchable machine logs' },
+    { layer: 'ERP & Cloud Integration', spec: 'Automatic stock & accounting updates via G-Mark ERP, REST APIs & webhooks' },
+    { layer: 'Security & Encryption', spec: 'End-to-end encrypted data transfer (TLS 1.3) & role-based team permissions' },
+    { layer: 'Deployment Options', spec: 'Cloud-hosted, on-premise factory server, or hybrid setup' }
   ];
 
-  const targetIndustries = [
+  const archHighlights = [
     {
-      title: 'Smart Real Estate',
-      desc: 'High-rise residential societies, commercial IT parks, gated communities.',
-      badge: 'Commercial & Residential'
+      title: 'Local Offline Backup',
+      desc: 'Buffers sensor data locally during internet drops with zero data loss.',
+      icon: Radio,
+      borderTop: 'border-t-blue-500',
+      iconBg: 'bg-blue-50 text-blue-600'
     },
     {
-      title: 'Industrial Plants',
-      desc: 'Textile mills, automotive lines, food & beverage processing, utility rooms.',
-      badge: 'Manufacturing & Plants'
+      title: 'Encrypted Data Transfer',
+      desc: 'Bank-grade TLS 1.3 encryption keeps sensor streams completely private.',
+      icon: Lock,
+      borderTop: 'border-t-emerald-500',
+      iconBg: 'bg-emerald-50 text-emerald-600'
     },
     {
-      title: 'Healthcare & Hotels',
-      desc: 'Continuous water supply, hot water recirc loops, fire compliance monitoring.',
-      badge: 'Critical Infrastructure'
+      title: 'High-Speed Live Charts',
+      desc: 'Instant sub-second visual updates across all operator screens.',
+      icon: Gauge,
+      borderTop: 'border-t-amber-500',
+      iconBg: 'bg-amber-50 text-amber-600'
     },
     {
-      title: 'Municipal Utilities',
-      desc: 'Sewage treatment plants (STP), water pumping stations, storm-water sumps.',
-      badge: 'Public Sector & Water'
+      title: 'Instant Alert Delivery',
+      desc: 'Dispatches SMS, WhatsApp, and email alerts the second limits drift.',
+      icon: Bell,
+      borderTop: 'border-t-rose-500',
+      iconBg: 'bg-rose-50 text-rose-600'
     }
   ];
 
   return (
-    <div style={{ backgroundColor: '#F8FAFC', minHeight: '100vh', overflowX: 'hidden', fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)" }}>
-      
-      {/* 1. HERO SECTION (WHITE WITH GREY CURVATURE ARC) */}
-      <section 
-        style={{ 
-          backgroundColor: '#FFFFFF', 
-          textAlign: 'center', 
-          paddingTop: 'clamp(1.25rem, 2.5vw, 2rem)', 
-          paddingBottom: 'clamp(2.5rem, 4vw, 3.75rem)', 
-          paddingLeft: '1.5rem', 
-          paddingRight: '1.5rem', 
+    <div
+      className="min-h-screen overflow-x-clip"
+      style={{
+        backgroundColor: '#F8FAFC',
+        minHeight: '100vh',
+        overflowX: 'clip',
+        fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+      }}
+    >
+      {/* ========================================================================= */}
+      {/* 1. HERO SECTION */}
+      {/* ========================================================================= */}
+      <section
+        style={{
+          backgroundColor: '#FFFFFF',
+          textAlign: 'center',
+          paddingTop: 'clamp(1.5rem, 3vw, 2.25rem)',
+          paddingBottom: 'clamp(2.5rem, 4vw, 3.75rem)',
+          paddingLeft: '1.5rem',
+          paddingRight: '1.5rem',
           position: 'relative',
-          overflow: 'hidden'
+          overflow: 'hidden',
+          borderBottom: '1px solid #F1F5F9'
         }}
       >
-        {/* Subtle top grid background */}
+        {/* Subtle Ambient Radial Glow */}
         <div
-          className="absolute inset-0 opacity-70 pointer-events-none"
+          className="pointer-events-none absolute inset-x-0 top-0 h-96 z-0"
+          style={{
+            background: 'radial-gradient(ellipse 80% 50% at 50% -10%, rgba(225, 29, 72, 0.08) 0%, rgba(255, 255, 255, 0) 70%)'
+          }}
+          aria-hidden="true"
+        />
+
+        {/* Subtle Background Grid Pattern */}
+        <div
+          className="absolute inset-0 opacity-40 pointer-events-none"
           style={{
             backgroundImage: 'linear-gradient(to right, #f1f5f9 1px, transparent 1px), linear-gradient(to bottom, #f1f5f9 1px, transparent 1px)',
             backgroundSize: '4rem 4rem'
           }}
-        />
-
-        {/* Ambient Top Glow */}
-        <div 
-          className="pointer-events-none absolute inset-x-0 top-0 h-96 z-0"
-          style={{
-            background: 'radial-gradient(ellipse 80% 50% at 50% -10%, rgba(252, 120, 125, 0.08) 0%, rgba(255, 255, 255, 0) 70%)'
-          }}
+          aria-hidden="true"
         />
 
         <div style={{ maxWidth: '880px', margin: '0 auto', position: 'relative', zIndex: 10 }}>
-          
-
-
-          {/* Headline matching modern bold font style with plum highlight */}
+          {/* Headline with curved G-Mark crimson underline and floating logo card */}
           <div className="relative inline-block">
-            <h1 
-              className="text-balance text-slate-900"
-              style={{ 
-                fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
+            <h1
+              className="text-balance text-slate-900 font-extrabold tracking-tight"
+              style={{
+                fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
                 fontSize: 'clamp(1.75rem, 4.5vw, 3.87rem)',
                 lineHeight: '1.15',
                 letterSpacing: '-0.025em',
@@ -317,28 +386,32 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                 paddingBottom: '0.75rem',
                 display: 'inline-block',
                 position: 'relative',
-                zIndex: 1,
-                fontWeight: 800
+                zIndex: 1
               }}
             >
               <span>Intelligent Facility </span>
               <br className="hidden sm:inline" />
-              <span>Automation & </span>
+              <span>Automation &amp; </span>
               <span className="relative inline-block whitespace-nowrap">
-                <span className="relative z-10 font-extrabold" style={{ color: '#FC787D' }}>
+                <span className="relative z-10 font-extrabold text-[#E11D48]">
                   Industrial IoT
                 </span>
+                {/* Hand-drawn curved SVG brush underline */}
                 <svg
-                  className="absolute -bottom-2 sm:-bottom-3 left-0 w-full h-3 sm:h-4.5 pointer-events-none z-0 overflow-visible"
-                  viewBox="0 0 260 22"
+                  className="absolute -bottom-2 sm:-bottom-2.5 left-0 w-full h-2.5 sm:h-3 text-[#E11D48] pointer-events-none select-none overflow-visible z-0"
+                  viewBox="0 0 200 12"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                   preserveAspectRatio="none"
+                  aria-hidden="true"
                 >
                   <path
-                    d="M 4,14 Q 130,5 256,12 Q 130,20 6,17"
-                    fill="#FC787D"
-                    fillOpacity="0.2"
+                    d="M 3 8.5 C 45 2.5, 95 10.5, 145 4.5 C 165 2, 185 6, 197 3.5"
+                    stroke="currentColor"
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="animate-svg-draw opacity-90"
                   />
                 </svg>
               </span>
@@ -346,25 +419,23 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
 
             {/* Floating App Logo Square Card with Hand-drawn Curved Arrow */}
             <div className="hidden sm:flex absolute -right-28 md:-right-36 lg:-right-44 bottom-1 md:bottom-2 items-end z-20 pointer-events-none">
-              {/* Hand-drawn curved arrow pointing to the text */}
               <svg
                 className="w-14 h-10 md:w-16 md:h-12 lg:w-20 lg:h-14 pointer-events-none overflow-visible -mr-1 mb-2"
                 viewBox="0 0 80 50"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
               >
-                {/* Curved arc from logo towards the text */}
                 <path
                   d="M 76 38 C 55 46, 24 38, 8 14"
-                  stroke="#FC787D"
+                  stroke="#E11D48"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   fill="none"
                 />
-                {/* Arrowhead */}
                 <path
                   d="M 6 24 L 8 12 L 20 16"
-                  stroke="#FC787D"
+                  stroke="#E11D48"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -372,8 +443,7 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                 />
               </svg>
 
-              {/* App Logo Square Card */}
-              <div 
+              <div
                 style={{
                   width: '92px',
                   height: '92px',
@@ -389,134 +459,117 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                   overflow: 'hidden'
                 }}
               >
-                <img 
-                  src={getAssetUrl("/g-nova-clean.png")} 
-                  alt="G-Nova IoT Logo" 
+                <img
+                  src={getAssetUrl('/g-nova-clean.png')}
+                  alt="G-Nova IoT Logo"
                   style={{ width: '100%', height: '100%', objectFit: 'contain', transform: 'scale(1.4)' }}
                 />
               </div>
             </div>
           </div>
 
-          <p 
-            className="text-balance text-gray-600 font-normal"
-            style={{ 
-              fontSize: 'clamp(0.92rem, 1.58vw, 1.1rem)', 
-              lineHeight: '1.65', 
-              maxWidth: '760px',
-              margin: '1.25rem auto 2rem',
-              position: 'relative',
-              zIndex: 1,
-              fontWeight: 400
-            }}
-          >
-            A unified cloud-native platform providing sub-second G-Nova visualization, predictive fault alarms, and complete 4M (Man, Machine, Material, Method) asset governance for commercial towers, residential townships, and industrial facilities.
-          </p>
-
-          {/* Action Button styled in #FC787D with matching enterprise radius */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '2.5rem', position: 'relative', zIndex: 1 }}>
-            <button
-              onClick={onOpenExpertModal}
-              style={{
-                padding: '0.85rem 2.15rem',
-                borderRadius: '6px',
-                fontSize: '0.95rem',
-                fontWeight: '600',
-                backgroundColor: '#FC787D',
-                color: '#FFFFFF',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 4px 14px rgba(252, 120, 125, 0.25)',
-                transition: 'all 0.2s ease'
-              }}
-              className="hover:bg-[#E86368] hover:shadow-lg transition-all"
-            >
-              <span>Schedule Live G-Nova Demo</span>
-              <ArrowRight size={16} />
-            </button>
-          </div>
-
-          {/* Metric Badges */}
-          <div 
+          {/* Plain-English Subtitle */}
+          <p
+            className="text-balance text-slate-600 font-normal"
             style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
-              gap: '1rem',
+              fontSize: 'clamp(0.95rem, 1.55vw, 1.1rem)',
+              lineHeight: '1.68',
+              maxWidth: '820px',
+              margin: '1.25rem auto 2.25rem',
               position: 'relative',
               zIndex: 1
             }}
           >
-            {metricPills.map((m, idx) => {
+            Connect factory machines, live sensors, and maintenance teams in one real-time command center—so you spot issues early and automate repair tasks before production stops.
+          </p>
+
+          {/* Primary Action Button */}
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '2.5rem', position: 'relative', zIndex: 1 }}>
+            <button
+              onClick={onOpenExpertModal}
+              className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 text-base font-bold text-white rounded-xl shadow-lg shadow-rose-600/25 bg-[#E11D48] hover:bg-[#BE123C] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 cursor-pointer select-none"
+            >
+              <span>Schedule IoT Architecture Demo</span>
+              <ArrowRight className="w-4 h-4 ml-0.5 transition-transform duration-200 group-hover:translate-x-1" />
+            </button>
+          </div>
+
+          {/* 4 Hero Metric Cards with hover lift and Odoo-inspired top accents */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative z-10">
+            {metricCards.map((m, idx) => {
               const IconComp = m.icon;
               return (
-                <div 
+                <div
                   key={idx}
-                  style={{
-                    backgroundColor: '#F8FAFC',
-                    border: '1px solid #E2E8F0',
-                    borderRadius: '12px',
-                    padding: '1rem',
-                    textAlign: 'center',
-                    boxShadow: '0 2px 6px rgba(15, 23, 42, 0.04)'
-                  }}
+                  className={`bg-white rounded-2xl p-5 border border-slate-200/80 border-t-2 ${m.borderTop} shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-200 text-center flex flex-col justify-between`}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.4rem', color: '#FC787D' }}>
-                    <IconComp size={20} />
+                  <div className="flex justify-center mb-2">
+                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${m.iconBg}`}>
+                      <IconComp size={18} />
+                    </div>
                   </div>
-                  <div style={{ fontSize: '1.35rem', fontWeight: '600', color: '#0F172A', letterSpacing: '-0.02em' }}>
-                    {m.label}
-                  </div>
-                  <div style={{ fontSize: '0.78rem', color: '#64748B', marginTop: '2px', fontWeight: '400' }}>
-                    {m.sub}
+                  <div>
+                    <div className={`text-2xl sm:text-3xl font-extrabold ${m.accentColor} tracking-tight mb-1`}>
+                      {m.val}
+                    </div>
+                    <div className="text-xs sm:text-sm font-medium text-slate-600 leading-snug">
+                      {m.label}
+                    </div>
                   </div>
                 </div>
               );
             })}
           </div>
-
         </div>
       </section>
 
-      {/* 2. EXECUTIVE SUMMARY & ARCHITECTURE FLOW */}
-      <section 
-        style={{ 
-          backgroundColor: '#F8FAFC', 
-          borderBottom: '1px solid #CBD5E1', 
-          padding: '3rem 0 4.5rem' 
+      {/* ========================================================================= */}
+      {/* 2. HOW IT CONNECTS: SHOP-FLOOR MACHINES TO DAILY OPERATIONS */}
+      {/* ========================================================================= */}
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+        style={{
+          backgroundColor: '#F8FAFC',
+          borderBottom: '1px solid #E2E8F0',
+          padding: '3.5rem 0 4.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
           <div style={{ marginBottom: '2.5rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-              EXECUTIVE OVERVIEW
+            <span className="text-xs font-bold uppercase tracking-wider text-[#E11D48] mb-1 block">
+              HOW IT CONNECTS
             </span>
-            <h2 style={{ 
-              fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
-              fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)', 
-              fontWeight: 800, 
-              color: '#0F172A',
-              letterSpacing: '-0.025em',
-              display: 'block',
-              marginTop: '4px'
-            }}>
-              Bridging Edge Telemetry with Enterprise Workflows
-              <span style={{ 
-                display: 'block', 
-                height: '4px', 
-                backgroundColor: '#D97706', 
-                borderRadius: '2px', 
-                width: '60px', 
-                marginTop: '6px' 
-              }} />
+            <h2
+              style={{
+                fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+                fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)',
+                fontWeight: 800,
+                color: '#0F172A',
+                letterSpacing: '-0.025em',
+                display: 'block',
+                marginTop: '4px'
+              }}
+            >
+              Connecting Shop-Floor Machines to Daily Operations
+              <span
+                style={{
+                  display: 'block',
+                  height: '4px',
+                  backgroundColor: '#E11D48',
+                  borderRadius: '2px',
+                  width: '60px',
+                  marginTop: '8px'
+                }}
+              />
             </h2>
           </div>
         </div>
 
-        {/* Full-width container extending white background to the RIGHT */}
-        <div 
+        {/* Wide summary card container */}
+        <div
           style={{
             width: '100%',
             display: 'flex',
@@ -524,7 +577,7 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
             marginBottom: '3rem'
           }}
         >
-          <div 
+          <div
             style={{
               width: '100%',
               maxWidth: 'min(100%, calc(50vw + 560px))',
@@ -548,133 +601,103 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
             }}
           >
             <p style={{ fontSize: '1.05rem', color: '#334155', lineHeight: '1.7', margin: 0, fontWeight: '400', maxWidth: '1072px' }}>
-              Modern infrastructure facilities and smart buildings depend heavily on critical electromechanical systems—including booster water pumps, fire hydrants, sewage treatment plants (STP), and HVAC systems. Traditionally, these assets operate in silos, requiring manual paper logs and reactive repairs after catastrophic breakdowns occur. <strong>G-Nova IoT & 4M ERP</strong> bridges this gap by marrying real-time edge telemetry (G-Nova) with rigorous enterprise operational workflows, giving management, facility directors, and field engineers complete transparency over equipment health, energy draw, and operational safety.
+              G-Mark Industrial IoT connects directly to your shop-floor machines, PLCs, and sensors—turning live temperature, vibration, and energy readings into clear dashboards and automatic maintenance alerts. Instead of relying on manual logbooks, supervisors and technicians get real-time machine health updates and instant repair tickets in one system.
             </p>
           </div>
         </div>
 
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          {/* High-Level Architecture & Signal Flow */}
-          <div style={{ marginTop: '2.5rem' }}>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: '500', color: '#0F172A', marginBottom: '1.25rem' }}>
-              High-Level Architecture & Signal Flow
+          {/* 4 Architectural Pillars row */}
+          <div>
+            <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: '#0F172A', marginBottom: '1.25rem' }}>
+              4 Core Foundation Pillars
             </h3>
-            
-            <div 
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
-                gap: '1rem',
-                position: 'relative'
-              }}
-            >
-              {[
-                {
-                  step: '1',
-                  title: 'Field Sensors & PLC',
-                  desc: 'Pressure transducers, flow meters, energy meters, AIPCU controllers.',
-                  icon: Radio
-                },
-                {
-                  step: '2',
-                  title: 'Edge IoT Gateway',
-                  desc: 'Modbus RS485 / Ethernet / 4G GSM MQTT Publisher pipelines.',
-                  icon: Cpu
-                },
-                {
-                  step: '3',
-                  title: 'G Mark Core Engine',
-                  desc: 'NestJS Microservices, TimescaleDB, Prisma ORM, Redis Event Bus.',
-                  icon: Server
-                },
-                {
-                  step: '4',
-                  title: 'Real-time G-Nova UI',
-                  desc: 'React WebSocket Dashboard, Sub-second visualizer, Multi-channel Alerts.',
-                  icon: Gauge
-                }
-              ].map((flow, idx) => {
-                const FlowIcon = flow.icon;
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {architecturalPillars.map((p, idx) => {
+                const PillarIcon = p.icon;
                 return (
-                  <div 
+                  <div
                     key={idx}
-                    style={{
-                      backgroundColor: '#FFFFFF',
-                      border: '1px solid #CBD5E1',
-                      borderRadius: '16px',
-                      padding: '1.5rem',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)'
-                    }}
+                    className={`bg-white rounded-2xl p-5 border border-slate-200/80 border-t-2 ${p.borderTop} shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between`}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-                      <div style={{ width: '36px', height: '36px', borderRadius: '10px', backgroundColor: '#F1F5F9', color: '#475569', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <FlowIcon size={20} />
+                    <div>
+                      <div className="flex items-center justify-between mb-3.5">
+                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${p.iconBg}`}>
+                          <PillarIcon size={20} />
+                        </div>
+                        <span className="text-[11px] font-bold tracking-wider uppercase text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">
+                          {p.badge}
+                        </span>
                       </div>
-                      <span style={{ fontSize: '0.8rem', fontWeight: '600', color: '#64748B', backgroundColor: '#F1F5F9', padding: '2px 8px', borderRadius: '6px' }}>
-                        PHASE {flow.step}
-                      </span>
+                      <h4 className="text-base font-bold text-slate-900 mb-1.5 leading-snug">
+                        {p.title}
+                      </h4>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        {p.desc}
+                      </p>
                     </div>
-                    <h4 style={{ fontSize: '1rem', fontWeight: '500', color: '#0F172A', margin: 0, marginBottom: '6px' }}>
-                      {flow.title}
-                    </h4>
-                    <p style={{ fontSize: '0.85rem', color: '#64748B', margin: 0, lineHeight: '1.5' }}>
-                      {flow.desc}
-                    </p>
                   </div>
                 );
               })}
             </div>
           </div>
-
         </div>
-      </section>
+      </motion.section>
 
+      {/* ========================================================================= */}
       {/* 3. THE CORE 4M OPERATIONAL FRAMEWORK */}
-      <section 
-        style={{ 
-          backgroundColor: '#F8FAFC', 
-          borderBottom: '1px solid #CBD5E1', 
-          padding: '3.5rem 0 4.5rem' 
+      {/* ========================================================================= */}
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+        style={{
+          backgroundColor: '#FFFFFF',
+          borderBottom: '1px solid #E2E8F0',
+          padding: '3.5rem 0 4.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
           <div style={{ marginBottom: '2.5rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+            <span className="text-xs font-bold uppercase tracking-wider text-[#E11D48] mb-1 block">
               PROVEN INDUSTRIAL METHODOLOGY
             </span>
-            <h2 style={{ 
-              fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
-              fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)', 
-              fontWeight: 800, 
-              color: '#0F172A',
-              letterSpacing: '-0.025em',
-              display: 'block',
-              marginTop: '4px'
-            }}>
+            <h2
+              style={{
+                fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+                fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)',
+                fontWeight: 800,
+                color: '#0F172A',
+                letterSpacing: '-0.025em',
+                display: 'block',
+                marginTop: '4px'
+              }}
+            >
               The Core 4M Operational Framework
-              <span style={{ 
-                display: 'block', 
-                height: '4px', 
-                backgroundColor: '#D97706', 
-                borderRadius: '2px', 
-                width: '60px', 
-                marginTop: '6px' 
-              }} />
+              <span
+                style={{
+                  display: 'block',
+                  height: '4px',
+                  backgroundColor: '#D97706',
+                  borderRadius: '2px',
+                  width: '60px',
+                  marginTop: '8px'
+                }}
+              />
             </h2>
             <p style={{ fontSize: '0.95rem', color: '#64748B', marginTop: '0.5rem' }}>
-              The platform is engineered around the proven industrial 4M methodology to guarantee holistic plant and facility management:
+              The platform is engineered around the proven Japanese 4M methodology to guarantee holistic plant and facility management:
             </p>
           </div>
 
-          {/* 4M Grid - 4 Columns in 1 Row on Desktop */}
+          {/* 4M Grid - 4 Columns in 1 Row on Desktop with hover lift */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-4.5">
             {fourMFramework.map((item, idx) => {
               const IconComponent = item.icon;
               return (
-                <div 
+                <div
                   key={idx}
                   style={{
                     backgroundColor: '#FFFFFF',
@@ -685,19 +708,19 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                     flexDirection: 'column',
                     boxShadow: '0 2px 10px rgba(0, 0, 0, 0.04)'
                   }}
-                  className="hover:shadow-md transition-all duration-200"
+                  className="hover:shadow-md hover:-translate-y-1 transition-all duration-200"
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.85rem' }}>
                     <div style={{ width: '38px', height: '38px', borderRadius: '10px', backgroundColor: item.bgColor, color: item.color, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <IconComponent size={20} />
                     </div>
-                    <span 
-                      style={{ 
-                        fontSize: '0.72rem', 
-                        fontWeight: '700', 
-                        color: item.color, 
-                        backgroundColor: item.bgColor, 
-                        padding: '3px 8px', 
+                    <span
+                      style={{
+                        fontSize: '0.72rem',
+                        fontWeight: '700',
+                        color: item.color,
+                        backgroundColor: item.bgColor,
+                        padding: '3px 8px',
                         borderRadius: '100px',
                         letterSpacing: '0.05em'
                       }}
@@ -727,38 +750,37 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
               );
             })}
           </div>
-
         </div>
-      </section>
+      </motion.section>
 
       {/* ========================================================================= */}
       {/* 4. VISUAL ODOO-STYLE SHOWCASE 1: "LEVEL UP YOUR QUALITY OF WORK" (iot2.jpeg) */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#F8FAFC', 
-          borderBottom: '1px solid #CBD5E1', 
-          padding: '4.5rem 0 5.5rem' 
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+        style={{
+          backgroundColor: '#F8FAFC',
+          borderBottom: '1px solid #CBD5E1',
+          padding: '4.5rem 0 5.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
           {/* Odoo Style Heading with Floating Sticky Note */}
           <div style={{ textAlign: 'center', marginBottom: '3.5rem', position: 'relative' }}>
             <div className="inline-block relative">
-              
-              {/* Floating Executive Quote Sticky Note (Top-Right matching reference) */}
+              {/* Floating Executive Quote Sticky Note */}
               <div className="hidden sm:flex absolute -top-12 sm:-top-14 -right-4 md:-right-24 z-20 items-start">
                 <div className="relative">
-                  {/* Speech Bubble Icon on Top */}
                   <div className="absolute -top-4 left-6 z-30">
                     <div className="w-6 h-6 bg-white rounded-full shadow-md border border-gray-200 flex items-center justify-center text-xs">
                       💬
                     </div>
                   </div>
-                  
-                  {/* Yellow folded note backing */}
-                  <div 
+
+                  <div
                     style={{
                       backgroundColor: '#F59E0B',
                       borderRadius: '16px',
@@ -767,7 +789,7 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                       transform: 'rotate(2.5deg)'
                     }}
                   >
-                    <div 
+                    <div
                       style={{
                         backgroundColor: '#FFFFFF',
                         borderRadius: '12px',
@@ -795,29 +817,30 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
               </div>
 
               {/* Main Headline */}
-              <h2 style={{ 
-                fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
-                fontSize: 'clamp(1.4rem, 3.5vw, 2.82rem)', 
-                fontWeight: 800, 
-                color: '#0F172A',
-                letterSpacing: '-0.025em',
-                lineHeight: 1.2,
-                margin: 0,
-                display: 'inline-flex',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                justifyContent: 'center',
-                gap: '0.35em'
-              }}>
-                {/* "Level up" with plum highlighter brush background */}
+              <h2
+                style={{
+                  fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+                  fontSize: 'clamp(1.4rem, 3.5vw, 2.82rem)',
+                  fontWeight: 800,
+                  color: '#0F172A',
+                  letterSpacing: '-0.025em',
+                  lineHeight: 1.2,
+                  margin: 0,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  justifyContent: 'center',
+                  gap: '0.35em'
+                }}
+              >
                 <span className="relative inline-block px-3 py-0.5 my-1">
-                  <span 
+                  <span
                     className="absolute inset-0 rounded-md"
-                    style={{ 
-                      backgroundColor: '#FC787D', 
+                    style={{
+                      backgroundColor: '#E11D48',
                       transform: 'skewX(-4deg) rotate(-1.5deg)',
                       opacity: 0.95
-                    }} 
+                    }}
                   />
                   <span className="relative z-10 text-white font-bold">
                     Level up
@@ -826,7 +849,6 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
 
                 <span>your quality of</span>
 
-                {/* "work" with cyan/teal brush underline */}
                 <span className="relative inline-block">
                   <span className="relative z-10" style={{ color: '#0F172A' }}>
                     work
@@ -837,6 +859,7 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                     preserveAspectRatio="none"
+                    aria-hidden="true"
                   >
                     <path
                       d="M 2,7 Q 50,1 98,6 Q 50,11 2,8"
@@ -852,11 +875,9 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
             </p>
           </div>
 
-          {/* Elevated Showcase Frame with Elevated Window and Playback Scrubber (Exact Odoo Reference) */}
+          {/* Elevated Showcase Frame with Elevated Window */}
           <div className="relative w-full max-w-5xl mx-auto">
-            
-            {/* Main Application Window Card */}
-            <div 
+            <div
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '24px',
@@ -866,32 +887,36 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
               }}
             >
               {/* Browser Header Bar */}
-              <div style={{
-                backgroundColor: '#F8FAFC',
-                borderBottom: '1px solid #E2E8F0',
-                padding: '0.85rem 1.5rem',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between'
-              }}>
+              <div
+                style={{
+                  backgroundColor: '#F8FAFC',
+                  borderBottom: '1px solid #E2E8F0',
+                  padding: '0.85rem 1.5rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between'
+                }}
+              >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <div style={{ width: '11px', height: '11px', borderRadius: '50%', backgroundColor: '#EF4444' }} />
                   <div style={{ width: '11px', height: '11px', borderRadius: '50%', backgroundColor: '#F59E0B' }} />
                   <div style={{ width: '11px', height: '11px', borderRadius: '50%', backgroundColor: '#10B981' }} />
                 </div>
-                
-                <div style={{
-                  fontSize: '0.78rem',
-                  fontWeight: '600',
-                  color: '#475569',
-                  backgroundColor: '#FFFFFF',
-                  padding: '4px 14px',
-                  borderRadius: '100px',
-                  border: '1px solid #E2E8F0',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px'
-                }}>
+
+                <div
+                  style={{
+                    fontSize: '0.78rem',
+                    fontWeight: '600',
+                    color: '#475569',
+                    backgroundColor: '#FFFFFF',
+                    padding: '4px 14px',
+                    borderRadius: '100px',
+                    border: '1px solid #E2E8F0',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px'
+                  }}
+                >
                   <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#10B981' }} />
                   Dashboard / Flushing Terrace Booster System
                 </div>
@@ -903,8 +928,8 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
 
               {/* Real Booster System Dashboard Screenshot */}
               <div style={{ padding: '0.85rem', backgroundColor: '#F1F5F9' }}>
-                <img 
-                  src={getAssetUrl("/iot2.jpeg")} 
+                <img
+                  src={getAssetUrl('/iot2.jpeg')}
                   alt="Flushing Terrace Booster System G-Nova Dashboard"
                   style={{
                     width: '100%',
@@ -915,32 +940,29 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                   }}
                 />
               </div>
-
             </div>
-
           </div>
-
         </div>
-      </section>
+      </motion.section>
 
       {/* ========================================================================= */}
-      {/* 5. VISUAL ODOO-STYLE SHOWCASE 2: "NO MANUAL INSPECTIONS! JUST AUTOMATION" WITH OVERLAPPING CARD & CURVED ARROW (iot1.jpeg) */}
+      {/* 5. VISUAL ODOO-STYLE SHOWCASE 2: "NO MANUAL INSPECTIONS! JUST ZERO-FAULT AUTOMATION!" (iot1.jpeg) */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#FFFFFF', 
-          borderBottom: '1px solid #CBD5E1', 
-          padding: '4.5rem 0 5.5rem' 
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+        style={{
+          backgroundColor: '#FFFFFF',
+          borderBottom: '1px solid #CBD5E1',
+          padding: '4.5rem 0 5.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
-          {/* Odoo Style Handwritten Dual-Line Heading with Cross and Check Badges (Exact Reference 2) */}
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            
-            {/* Line 1: No manual inspections! */}
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }}>
-              <span 
+              <span
                 style={{
                   width: '26px',
                   height: '26px',
@@ -958,40 +980,42 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
               >
                 ✕
               </span>
-              <h2 style={{ 
-                fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
-                fontSize: 'clamp(1.25rem, 3.34vw, 2.55rem)', 
-                fontWeight: 800, 
-                color: '#0F172A',
-                letterSpacing: '-0.025em',
-                lineHeight: 1.1,
-                margin: 0
-              }}>
+              <h2
+                style={{
+                  fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+                  fontSize: 'clamp(1.25rem, 3.34vw, 2.55rem)',
+                  fontWeight: 800,
+                  color: '#0F172A',
+                  letterSpacing: '-0.025em',
+                  lineHeight: 1.1,
+                  margin: 0
+                }}
+              >
                 No manual inspections!
               </h2>
             </div>
 
-            {/* Wavy plum brush stroke */}
             <div style={{ display: 'flex', justifyContent: 'center', marginTop: '-4px', marginBottom: '4px' }}>
-              <svg className="w-56 h-3 text-[#FC787D]" viewBox="0 0 200 12" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+              <svg className="w-56 h-3 text-[#E11D48]" viewBox="0 0 200 12" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
                 <path d="M 4,6 Q 28,1 54,6 T 104,6 T 154,6 T 196,6" />
               </svg>
             </div>
 
-            {/* Line 2: Just zero-fault automation */}
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }}>
-              <h2 style={{ 
-                fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
-                fontSize: 'clamp(1.25rem, 3.34vw, 2.55rem)', 
-                fontWeight: 800, 
-                color: '#0F172A',
-                letterSpacing: '-0.025em',
-                lineHeight: 1.1,
-                margin: 0
-              }}>
+              <h2
+                style={{
+                  fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+                  fontSize: 'clamp(1.25rem, 3.34vw, 2.55rem)',
+                  fontWeight: 800,
+                  color: '#0F172A',
+                  letterSpacing: '-0.025em',
+                  lineHeight: 1.1,
+                  margin: 0
+                }}
+              >
                 Just zero-fault automation
               </h2>
-              <span 
+              <span
                 style={{
                   width: '26px',
                   height: '26px',
@@ -1012,43 +1036,40 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
             </div>
 
             <p style={{ fontSize: '1.05rem', color: '#64748B', maxWidth: '620px', margin: '1rem auto 0' }}>
-              Experience zero false alarms. Our NFPA & NBC compliant edge telemetry continuously monitors hydrant & sprinkler pressure rings with instant incident escalation.
+              Experience zero false alarms. Our NFPA &amp; NBC compliant edge telemetry continuously monitors hydrant &amp; sprinkler pressure rings with instant incident escalation.
             </p>
-
           </div>
 
-          {/* Overlapping Dual-Card Layout with Hand-Drawn Curved Arrow (Exact Odoo Reference 2) */}
+          {/* Overlapping Dual-Card Layout */}
           <div className="relative w-full max-w-5xl mx-auto mt-8">
-            
-            {/* Prominent Curved Hand-Drawn Arrow in Berry Plum (#FC787D) pointing from floating card to main fire panel */}
             <div className="hidden lg:block absolute top-6 right-64 z-30 pointer-events-none">
-              <svg 
-                width="90" 
-                height="80" 
-                viewBox="0 0 90 80" 
-                fill="none" 
+              <svg
+                width="90"
+                height="80"
+                viewBox="0 0 90 80"
+                fill="none"
                 xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
               >
-                <path 
-                  d="M 75,5 C 25,10 15,55 35,70" 
-                  stroke="#FC787D" 
-                  strokeWidth="3.5" 
-                  strokeLinecap="round" 
+                <path
+                  d="M 75,5 C 25,10 15,55 35,70"
+                  stroke="#E11D48"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
                   fill="none"
                 />
-                <path 
-                  d="M 23,60 L 35,70 L 40,55" 
-                  stroke="#FC787D" 
-                  strokeWidth="3.5" 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round" 
+                <path
+                  d="M 23,60 L 35,70 L 40,55"
+                  stroke="#E11D48"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                   fill="none"
                 />
               </svg>
             </div>
 
-            {/* Floating Overlapping Telemetry & Pump Inspector Card (Top-Right) */}
-            <div 
+            <div
               className="hidden sm:block absolute -top-8 -right-4 lg:-right-6 z-20"
               style={{
                 width: '270px',
@@ -1069,16 +1090,15 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                   0 FAULTS
                 </span>
               </div>
-              
+
               <h4 style={{ fontSize: '0.95rem', fontWeight: '700', color: '#FFFFFF', margin: '0 0 6px' }}>
-                Hydrant & Sprinkler Zone
+                Hydrant &amp; Sprinkler Zone
               </h4>
-              
+
               <p style={{ fontSize: '0.75rem', color: '#94A3B8', margin: '0 0 10px' }}>
                 Upper Zone: <strong style={{ color: '#38BDF8' }}>8.6 bar (NORMAL)</strong>
               </p>
 
-              {/* Mini Readiness Bar */}
               <div style={{ width: '100%', height: '6px', backgroundColor: '#334155', borderRadius: '100px', overflow: 'hidden' }}>
                 <div style={{ width: '100%', height: '100%', backgroundColor: '#10B981', borderRadius: '100px' }} />
               </div>
@@ -1088,8 +1108,7 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
               </div>
             </div>
 
-            {/* Main Application Window Card displaying iot1.jpeg */}
-            <div 
+            <div
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '24px',
@@ -1098,33 +1117,36 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                 overflow: 'hidden'
               }}
             >
-              {/* Browser Header Bar */}
-              <div style={{
-                backgroundColor: '#F8FAFC',
-                borderBottom: '1px solid #E2E8F0',
-                padding: '0.85rem 1.5rem',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between'
-              }}>
+              <div
+                style={{
+                  backgroundColor: '#F8FAFC',
+                  borderBottom: '1px solid #E2E8F0',
+                  padding: '0.85rem 1.5rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between'
+                }}
+              >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <div style={{ width: '11px', height: '11px', borderRadius: '50%', backgroundColor: '#EF4444' }} />
                   <div style={{ width: '11px', height: '11px', borderRadius: '50%', backgroundColor: '#F59E0B' }} />
                   <div style={{ width: '11px', height: '11px', borderRadius: '50%', backgroundColor: '#10B981' }} />
                 </div>
-                
-                <div style={{
-                  fontSize: '0.78rem',
-                  fontWeight: '600',
-                  color: '#475569',
-                  backgroundColor: '#FFFFFF',
-                  padding: '4px 14px',
-                  borderRadius: '100px',
-                  border: '1px solid #E2E8F0',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px'
-                }}>
+
+                <div
+                  style={{
+                    fontSize: '0.78rem',
+                    fontWeight: '600',
+                    color: '#475569',
+                    backgroundColor: '#FFFFFF',
+                    padding: '4px 14px',
+                    borderRadius: '100px',
+                    border: '1px solid #E2E8F0',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px'
+                  }}
+                >
                   <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#DC2626' }} />
                   Dashboard / Fire Panel System 3004202546
                 </div>
@@ -1134,10 +1156,9 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                 </div>
               </div>
 
-              {/* Real Fire Panel G-Nova Screenshot */}
               <div style={{ padding: '0.85rem', backgroundColor: '#F1F5F9' }}>
-                <img 
-                  src={getAssetUrl("/iot1.jpeg")} 
+                <img
+                  src={getAssetUrl('/iot1.jpeg')}
                   alt="Fire Panel System G-Nova Dashboard"
                   style={{
                     width: '100%',
@@ -1148,50 +1169,59 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                   }}
                 />
               </div>
-
             </div>
-
           </div>
-
         </div>
-      </section>
+      </motion.section>
 
-      {/* 6. TELEMETRY SENSOR & PARAMETER MATRIX (FULL TABLE) */}
-      <section 
-        style={{ 
-          backgroundColor: '#F8FAFC', 
-          borderBottom: '1px solid #CBD5E1', 
-          padding: '3.5rem 0 4.5rem' 
+      {/* ========================================================================= */}
+      {/* 6. LIVE SENSOR & MACHINE ALERT MATRIX (CENTER-ALIGNED COLUMNS) */}
+      {/* ========================================================================= */}
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+        style={{
+          backgroundColor: '#F8FAFC',
+          borderBottom: '1px solid #CBD5E1',
+          padding: '3.5rem 0 4.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
           <div style={{ marginBottom: '2.5rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+            <span className="text-xs font-bold uppercase tracking-wider text-[#E11D48] mb-1 block">
               INSTRUMENTATION MATRIX
             </span>
-            <h2 style={{ 
-              fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
-              fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)', 
-              fontWeight: 800, 
-              color: '#0F172A',
-              letterSpacing: '-0.025em',
-              display: 'block',
-              marginTop: '4px'
-            }}>
-              Telemetry Sensor & Parameter Matrix
-              <span style={{ 
-                display: 'block', 
-                height: '4px', 
-                backgroundColor: '#D97706', 
-                borderRadius: '2px', 
-                width: '60px', 
-                marginTop: '6px' 
-              }} />
+            <h2
+              style={{
+                fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+                fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)',
+                fontWeight: 800,
+                color: '#0F172A',
+                letterSpacing: '-0.025em',
+                display: 'block',
+                marginTop: '4px'
+              }}
+            >
+              Live Sensor &amp; Machine Alert Matrix
+              <span
+                style={{
+                  display: 'block',
+                  height: '4px',
+                  backgroundColor: '#D97706',
+                  borderRadius: '2px',
+                  width: '60px',
+                  marginTop: '8px'
+                }}
+              />
             </h2>
+            <p style={{ fontSize: '0.95rem', color: '#64748B', marginTop: '0.5rem' }}>
+              Live sensor limits that automatically create repair tickets the moment a machine shows signs of wear or overload.
+            </p>
           </div>
 
-          <div 
+          <div
             style={{
               backgroundColor: '#FFFFFF',
               border: '1px solid #CBD5E1',
@@ -1201,35 +1231,48 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
             }}
           >
             <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.88rem' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem' }}>
                 <thead>
                   <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '1px solid #CBD5E1' }}>
-                    <th style={{ padding: '1.1rem 1.5rem', fontWeight: '600', color: '#0F172A', width: '22%' }}>System Module</th>
-                    <th style={{ padding: '1.1rem 1.5rem', fontWeight: '600', color: '#0F172A', width: '32%' }}>Monitored Telemetry Parameters</th>
-                    <th style={{ padding: '1.1rem 1.5rem', fontWeight: '600', color: '#0F172A', width: '26%' }}>Safety Interlocks</th>
-                    <th style={{ padding: '1.1rem 1.5rem', fontWeight: '600', color: '#0F172A', width: '20%' }}>Control Options</th>
+                    <th className="text-left font-bold text-slate-900" style={{ padding: '1.1rem 1.5rem', width: '22%' }}>
+                      MONITORED EQUIPMENT
+                    </th>
+                    <th className="text-left font-bold text-slate-900" style={{ padding: '1.1rem 1.5rem', width: '34%' }}>
+                      PARAMETER
+                    </th>
+                    <th className="text-center font-bold text-slate-900" style={{ padding: '1.1rem 1.5rem', width: '24%' }}>
+                      ALERT TRIGGER
+                    </th>
+                    <th className="text-center font-bold text-slate-900" style={{ padding: '1.1rem 1.5rem', width: '20%' }}>
+                      AUTO ACTION
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
                   {telemetryMatrix.map((row, idx) => (
-                    <tr 
-                      key={idx} 
-                      style={{ 
+                    <tr
+                      key={idx}
+                      style={{
                         borderBottom: idx < telemetryMatrix.length - 1 ? '1px solid #E2E8F0' : 'none',
                         backgroundColor: idx % 2 === 0 ? '#FFFFFF' : '#FBFDFF'
                       }}
+                      className="hover:bg-slate-50/60 transition-colors"
                     >
-                      <td style={{ padding: '1.1rem 1.5rem', fontWeight: '500', color: '#0F172A' }}>
+                      <td className="text-left font-semibold text-slate-900" style={{ padding: '1.1rem 1.5rem' }}>
                         {row.module}
                       </td>
-                      <td style={{ padding: '1.1rem 1.5rem', color: '#334155', lineHeight: '1.5' }}>
+                      <td className="text-left text-slate-600 leading-relaxed" style={{ padding: '1.1rem 1.5rem' }}>
                         {row.parameters}
                       </td>
-                      <td style={{ padding: '1.1rem 1.5rem', color: '#DC2626', fontWeight: '500' }}>
-                        {row.interlocks}
+                      <td className="text-center text-rose-600 font-semibold" style={{ padding: '1.1rem 1.5rem' }}>
+                        <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 border border-rose-200/80 text-rose-700">
+                          {row.interlocks}
+                        </span>
                       </td>
-                      <td style={{ padding: '1.1rem 1.5rem', color: '#16A34A', fontWeight: '500' }}>
-                        {row.control}
+                      <td className="text-center text-emerald-600 font-semibold" style={{ padding: '1.1rem 1.5rem' }}>
+                        <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 border border-emerald-200/80 text-emerald-700">
+                          {row.control}
+                        </span>
                       </td>
                     </tr>
                   ))}
@@ -1237,247 +1280,158 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
               </table>
             </div>
           </div>
-
         </div>
-      </section>
+      </motion.section>
 
-      {/* 6. ENTERPRISE GOVERNANCE, TENANCY & ALERTS */}
-      <section 
-        style={{ 
-          backgroundColor: '#F8FAFC', 
-          borderBottom: '1px solid #CBD5E1', 
-          padding: '3.5rem 0 4.5rem' 
+      {/* ========================================================================= */}
+      {/* 7. PLANT STRUCTURE, SMART ALERTS & MULTI-SITE CONTROL (BALANCED 3x2 GRID) */}
+      {/* ========================================================================= */}
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+        style={{
+          backgroundColor: '#FFFFFF',
+          borderBottom: '1px solid #CBD5E1',
+          padding: '3.5rem 0 4.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
           <div style={{ marginBottom: '2.5rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-              GOVERNANCE & SECURITY
+            <span className="text-xs font-bold uppercase tracking-wider text-[#E11D48] mb-1 block">
+              MULTI-PLANT SCALABILITY
             </span>
-            <h2 style={{ 
-              fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
-              fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)', 
-              fontWeight: 800, 
-              color: '#0F172A',
-              letterSpacing: '-0.025em',
-              display: 'block',
-              marginTop: '4px'
-            }}>
-              Multi-Tier Hierarchy, Alerts & Tenancy
-              <span style={{ 
-                display: 'block', 
-                height: '4px', 
-                backgroundColor: '#D97706', 
-                borderRadius: '2px', 
-                width: '60px', 
-                marginTop: '6px' 
-              }} />
-            </h2>
-          </div>
-
-          {/* 3-Tier Hierarchy Cards */}
-          <div 
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
-              gap: '1.25rem',
-              marginBottom: '2.5rem'
-            }}
-          >
-            {[
-              {
-                tier: '1. Organization / Society',
-                desc: 'The top-level enterprise boundary. Defines corporate policies, global user pools, GST/billing compliance, and master administrative privileges.'
-              },
-              {
-                tier: '2. Main & Sub-Facilities',
-                desc: 'Physical properties, corporate campuses, residential towers, or manufacturing units with localized facility heads and geospatial mapping.'
-              },
-              {
-                tier: '3. Machines & IoT Nodes',
-                desc: 'Discrete equipment items linked to hardware telemetry controllers. Complete with specifications, AMC contracts, spare parts, and live telemetry feeds.'
-              }
-            ].map((t, idx) => (
-              <div 
-                key={idx}
+            <h2
+              style={{
+                fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+                fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)',
+                fontWeight: 800,
+                color: '#0F172A',
+                letterSpacing: '-0.025em',
+                display: 'block',
+                marginTop: '4px'
+              }}
+            >
+              Plant Structure, Smart Alerts &amp; Multi-Site Control
+              <span
                 style={{
-                  backgroundColor: '#FFFFFF',
-                  border: '1px solid #CBD5E1',
-                  borderRadius: '16px',
-                  padding: '1.5rem',
-                  boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)'
+                  display: 'block',
+                  height: '4px',
+                  backgroundColor: '#D97706',
+                  borderRadius: '2px',
+                  width: '60px',
+                  marginTop: '8px'
                 }}
-              >
-                <div style={{ fontSize: '0.78rem', fontWeight: '700', color: '#FC787D', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '6px' }}>
-                  TIER LEVEL 0{idx + 1}
-                </div>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: '500', color: '#0F172A', margin: 0, marginBottom: '8px' }}>
-                  {t.tier}
-                </h3>
-                <p style={{ fontSize: '0.85rem', color: '#64748B', margin: 0, lineHeight: '1.6' }}>
-                  {t.desc}
-                </p>
-              </div>
-            ))}
+              />
+            </h2>
+            <p style={{ fontSize: '0.95rem', color: '#64748B', marginTop: '0.5rem' }}>
+              Organize enterprise assets, automate alert escalations, and maintain multi-site governance across all facilities.
+            </p>
           </div>
 
-          {/* Alerting & Incident Diagnostics 2-Col Card */}
-          <div 
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-              gap: '1.25rem',
-              marginBottom: '2.5rem'
-            }}
-          >
-            <div 
-              style={{
-                backgroundColor: '#FFFFFF',
-                border: '1px solid #CBD5E1',
-                borderRadius: '16px',
-                padding: '1.75rem',
-                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '0.75rem' }}>
-                <div style={{ width: '36px', height: '36px', borderRadius: '8px', backgroundColor: '#F1F5F9', color: '#475569', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Bell size={20} />
+          {/* Balanced 3x2 Grid (6 Cards) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {multiPlantCards.map((c, idx) => {
+              const IconComp = c.icon;
+              return (
+                <div
+                  key={idx}
+                  className={`bg-white rounded-2xl p-6 border border-slate-200/80 border-t-2 ${c.borderTop} shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${c.iconBg}`}>
+                        <IconComp size={20} />
+                      </div>
+                      <span className="text-[11px] font-bold tracking-wider uppercase text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">
+                        {c.badge}
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-bold text-slate-900 mb-2 leading-snug">
+                      {c.title}
+                    </h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      {c.desc}
+                    </p>
+                  </div>
                 </div>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: '500', color: '#0F172A', margin: 0 }}>
-                  Automated Multi-Channel Notifications
-                </h3>
-              </div>
-              <p style={{ fontSize: '0.88rem', color: '#475569', lineHeight: '1.6', margin: 0 }}>
-                Configurable alert triggers evaluate parameter thresholds (e.g. pressure below 2.0 bar, motor trip, thermal breach). Instant HTML email summaries with device location, current values, and direct G-Nova dashboard deep-links are dispatched to assigned engineers and technicians.
-              </p>
-            </div>
-
-            <div 
-              style={{
-                backgroundColor: '#FFFFFF',
-                border: '1px solid #CBD5E1',
-                borderRadius: '16px',
-                padding: '1.75rem',
-                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '0.75rem' }}>
-                <div style={{ width: '36px', height: '36px', borderRadius: '8px', backgroundColor: '#FEF3C7', color: '#D97706', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <AlertTriangle size={20} />
-                </div>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: '500', color: '#0F172A', margin: 0 }}>
-                  Fault History & Snapshot Logging
-                </h3>
-              </div>
-              <p style={{ fontSize: '0.88rem', color: '#475569', lineHeight: '1.6', margin: 0 }}>
-                Every alarm incident automatically captures a sub-second time-series snapshot of all registers before and after the event. This forensic log allows maintenance teams to pinpoint root causes (e.g., power surge vs. pipe burst) without guesswork.
-              </p>
-            </div>
+              );
+            })}
           </div>
-
-          {/* Security & Compliance Footer Box */}
-          <div 
-            style={{
-              backgroundColor: '#FFFFFF',
-              border: '1px solid #CBD5E1',
-              borderRadius: '16px',
-              padding: '1.5rem 2rem',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '1.25rem',
-              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)'
-            }}
-          >
-            <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: '#DCFCE7', color: '#16A34A', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              <Lock size={22} />
-            </div>
-            <div>
-              <h4 style={{ fontSize: '1rem', fontWeight: '600', color: '#0F172A', margin: 0, marginBottom: '4px' }}>
-                Enterprise Security & Compliance Standards
-              </h4>
-              <p style={{ fontSize: '0.85rem', color: '#64748B', margin: 0, lineHeight: '1.5' }}>
-                Built with state-of-the-art web security: JWT authentication with rotating access tokens, bcrypt password hashing, encrypted TLS WebSocket pipelines, and automated tamper-evident Audit Logging tracking every user click, export, and configuration edit.
-              </p>
-            </div>
-          </div>
-
         </div>
-      </section>
+      </motion.section>
 
-      {/* 7. ROLE-BASED ACCESS CONTROL (RBAC) */}
-      <section 
-        style={{ 
-          backgroundColor: '#F8FAFC', 
-          borderBottom: '1px solid #CBD5E1', 
-          padding: '3.5rem 0 4.5rem' 
+      {/* ========================================================================= */}
+      {/* 8. TEAM ROLES & ACCESS PERMISSIONS */}
+      {/* ========================================================================= */}
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+        style={{
+          backgroundColor: '#F8FAFC',
+          borderBottom: '1px solid #CBD5E1',
+          padding: '3.5rem 0 4.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
           <div style={{ marginBottom: '2.5rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-              ACCESS DELEGATION
+            <span className="text-xs font-bold uppercase tracking-wider text-[#E11D48] mb-1 block">
+              TEAM PERMISSIONS
             </span>
-            <h2 style={{ 
-              fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
-              fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)', 
-              fontWeight: 800, 
-              color: '#0F172A',
-              letterSpacing: '-0.025em',
-              display: 'block',
-              marginTop: '4px'
-            }}>
-              Role-Based Access Control (RBAC)
-              <span style={{ 
-                display: 'block', 
-                height: '4px', 
-                backgroundColor: '#D97706', 
-                borderRadius: '2px', 
-                width: '60px', 
-                marginTop: '6px' 
-              }} />
+            <h2
+              style={{
+                fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+                fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)',
+                fontWeight: 800,
+                color: '#0F172A',
+                letterSpacing: '-0.025em',
+                display: 'block',
+                marginTop: '4px'
+              }}
+            >
+              Team Roles &amp; Access Permissions
+              <span
+                style={{
+                  display: 'block',
+                  height: '4px',
+                  backgroundColor: '#D97706',
+                  borderRadius: '2px',
+                  width: '60px',
+                  marginTop: '8px'
+                }}
+              />
             </h2>
             <p style={{ fontSize: '0.95rem', color: '#64748B', marginTop: '0.5rem' }}>
               Security is enforced at every layer. Users only see and control the facilities and machines explicitly delegated to their profile:
             </p>
           </div>
 
-          <div 
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
-              gap: '1.25rem'
-            }}
-          >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {userRoles.map((r, idx) => (
-              <div 
+              <div
                 key={idx}
-                style={{
-                  backgroundColor: '#FFFFFF',
-                  border: '1px solid #CBD5E1',
-                  borderRadius: '16px',
-                  padding: '1.5rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)'
-                }}
+                className={`bg-white rounded-2xl p-6 border border-slate-200/80 border-t-2 ${r.borderTop} shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between`}
               >
-                <div style={{ fontSize: '0.75rem', fontWeight: '600', color: '#FC787D', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '4px' }}>
-                  {r.scope}
+                <div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                    {r.scope}
+                  </div>
+                  <h3 className="text-lg font-bold text-slate-900 mb-2 leading-snug">
+                    {r.role}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
+                    {r.desc}
+                  </p>
                 </div>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: '500', color: '#0F172A', margin: 0, marginBottom: '6px' }}>
-                  {r.role}
-                </h3>
-                <p style={{ fontSize: '0.82rem', color: '#64748B', margin: 0, marginBottom: '1.25rem', lineHeight: '1.5' }}>
-                  {r.desc}
-                </p>
 
-                <div style={{ marginTop: 'auto', borderTop: '1px solid #F1F5F9', paddingTop: '0.9rem' }}>
-                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                <div className="mt-auto border-t border-slate-100 pt-3.5">
+                  <ul className="space-y-2">
                     {r.caps.map((c, cIdx) => (
-                      <li key={cIdx} style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', color: '#334155' }}>
-                        <Check size={14} style={{ color: '#16A34A', flexShrink: 0 }} />
+                      <li key={cIdx} className="flex items-start gap-2 text-xs text-slate-700 leading-snug">
+                        <Check size={14} className="text-emerald-600 shrink-0 mt-0.5" />
                         <span>{c}</span>
                       </li>
                     ))}
@@ -1486,46 +1440,57 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
               </div>
             ))}
           </div>
-
         </div>
-      </section>
+      </motion.section>
 
-      {/* 8. PLATFORM TECHNICAL SPECIFICATIONS */}
-      <section 
-        style={{ 
-          backgroundColor: '#F8FAFC', 
-          borderBottom: '1px solid #CBD5E1', 
-          padding: '3.5rem 0 4.5rem' 
+      {/* ========================================================================= */}
+      {/* 9. SYSTEM CAPABILITIES & TECHNICAL STANDARDS */}
+      {/* ========================================================================= */}
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+        style={{
+          backgroundColor: '#FFFFFF',
+          borderBottom: '1px solid #CBD5E1',
+          padding: '3.5rem 0 4.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
           <div style={{ marginBottom: '2.5rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-              TECHNICAL ARCHITECTURE
+            <span className="text-xs font-bold uppercase tracking-wider text-[#E11D48] mb-1 block">
+              SYSTEM ARCHITECTURE
             </span>
-            <h2 style={{ 
-              fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
-              fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)', 
-              fontWeight: 800, 
-              color: '#0F172A',
-              letterSpacing: '-0.025em',
-              display: 'block',
-              marginTop: '4px'
-            }}>
-              Platform Technical Specifications
-              <span style={{ 
-                display: 'block', 
-                height: '4px', 
-                backgroundColor: '#D97706', 
-                borderRadius: '2px', 
-                width: '60px', 
-                marginTop: '6px' 
-              }} />
+            <h2
+              style={{
+                fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+                fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)',
+                fontWeight: 800,
+                color: '#0F172A',
+                letterSpacing: '-0.025em',
+                display: 'block',
+                marginTop: '4px'
+              }}
+            >
+              System Capabilities &amp; Technical Standards
+              <span
+                style={{
+                  display: 'block',
+                  height: '4px',
+                  backgroundColor: '#D97706',
+                  borderRadius: '2px',
+                  width: '60px',
+                  marginTop: '8px'
+                }}
+              />
             </h2>
+            <p style={{ fontSize: '0.95rem', color: '#64748B', marginTop: '0.5rem' }}>
+              Built for high reliability, fast sensor updates, and seamless integration with existing plant PLCs and ERP software.
+            </p>
           </div>
 
-          <div 
+          <div
             style={{
               backgroundColor: '#FFFFFF',
               border: '1px solid #CBD5E1',
@@ -1539,20 +1504,25 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
               <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.88rem' }}>
                 <thead>
                   <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '1px solid #CBD5E1' }}>
-                    <th style={{ padding: '1.1rem 1.5rem', fontWeight: '600', color: '#0F172A', width: '28%' }}>Architectural Layer</th>
-                    <th style={{ padding: '1.1rem 1.5rem', fontWeight: '600', color: '#0F172A', width: '72%' }}>Technical Specification & Capabilities</th>
+                    <th style={{ padding: '1.1rem 1.5rem', fontWeight: '700', color: '#0F172A', width: '28%' }}>
+                      CAPABILITY
+                    </th>
+                    <th style={{ padding: '1.1rem 1.5rem', fontWeight: '700', color: '#0F172A', width: '72%' }}>
+                      WHAT YOU GET
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
                   {techSpecs.map((row, idx) => (
-                    <tr 
-                      key={idx} 
-                      style={{ 
+                    <tr
+                      key={idx}
+                      style={{
                         borderBottom: idx < techSpecs.length - 1 ? '1px solid #E2E8F0' : 'none',
                         backgroundColor: idx % 2 === 0 ? '#FFFFFF' : '#FBFDFF'
                       }}
+                      className="hover:bg-slate-50/60 transition-colors"
                     >
-                      <td style={{ padding: '1.1rem 1.5rem', fontWeight: '600', color: '#0F172A' }}>
+                      <td style={{ padding: '1.1rem 1.5rem', fontWeight: '700', color: '#0F172A' }}>
                         {row.layer}
                       </td>
                       <td style={{ padding: '1.1rem 1.5rem', color: '#334155', lineHeight: '1.5' }}>
@@ -1565,52 +1535,46 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
             </div>
           </div>
 
-          {/* Key Target Industries */}
-          <div>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: '500', color: '#0F172A', marginBottom: '1.25rem' }}>
-              Key Target Industries & Implementations
-            </h3>
-
-            <div 
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
-                gap: '1rem'
-              }}
-            >
-              {targetIndustries.map((ind, idx) => (
-                <div 
+          {/* 4 Architecture Highlights row */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {archHighlights.map((item, idx) => {
+              const IconC = item.icon;
+              return (
+                <div
                   key={idx}
-                  style={{
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #CBD5E1',
-                    borderRadius: '16px',
-                    padding: '1.5rem',
-                    boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)'
-                  }}
+                  className={`bg-white rounded-2xl p-5 border border-slate-200/80 border-t-2 ${item.borderTop} shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-200`}
                 >
-                  <span style={{ fontSize: '0.75rem', fontWeight: '600', color: '#475569', backgroundColor: '#F1F5F9', padding: '3px 8px', borderRadius: '6px' }}>
-                    {ind.badge}
-                  </span>
-                  <h4 style={{ fontSize: '1.05rem', fontWeight: '500', color: '#0F172A', margin: '8px 0 4px' }}>
-                    {ind.title}
+                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center mb-3 ${item.iconBg}`}>
+                    <IconC size={18} />
+                  </div>
+                  <h4 className="text-sm font-bold text-slate-900 mb-1 leading-snug">
+                    {item.title}
                   </h4>
-                  <p style={{ fontSize: '0.82rem', color: '#64748B', margin: 0, lineHeight: '1.5' }}>
-                    {ind.desc}
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    {item.desc}
                   </p>
                 </div>
-              ))}
-            </div>
+              );
+            })}
           </div>
 
           {/* Connected Ecosystem Applications */}
           <div style={{ marginTop: '3.5rem', paddingTop: '3rem', borderTop: '1px solid #CBD5E1' }}>
             <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-              <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#E11D48] mb-1 block">
                 INTEGRATED PLATFORM ARCHITECTURE
               </span>
-              <h2 style={{ fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)", fontSize: 'clamp(1.35rem, 2.64vw, 1.98rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', marginTop: '4px' }}>
-                Seamlessly Connected to the G Mark Ecosystem
+              <h2
+                style={{
+                  fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+                  fontSize: 'clamp(1.35rem, 2.64vw, 1.98rem)',
+                  fontWeight: 800,
+                  color: '#0F172A',
+                  letterSpacing: '-0.025em',
+                  marginTop: '4px'
+                }}
+              >
+                Seamlessly Connected to the G-Mark Ecosystem
               </h2>
             </div>
 
@@ -1620,15 +1584,15 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                 { id: 'g-track', name: 'G Track', tag: 'Field Force & GPS Telemetry', image: getAssetUrl('/G Track logo.png') },
                 { id: 'gram-unnati', name: 'GramUnnati', tag: 'Agri-Commerce Platform', image: getAssetUrl('/gramunnati-clean.png') },
                 { id: 'task-management', name: 'SynkroBoard', tag: 'Task Management & Collaboration', image: getAssetUrl('/SynkroBoard.png') }
-              ].map((app, idx) => (
-                <div 
+              ].map((appItem, idx) => (
+                <div
                   key={idx}
                   onClick={() => {
                     if (onSelectApp) {
-                      const found = APPLICATIONS.find(a => a.id === app.id) || { id: app.id };
+                      const found = APPLICATIONS.find(a => a.id === appItem.id) || { id: appItem.id };
                       onSelectApp(found);
                     } else {
-                      window.history.pushState({ page: 'app-detail', appId: app.id }, '', `/app/${app.id}`);
+                      window.history.pushState({ page: 'app-detail', appId: appItem.id }, '', `/app/${appItem.id}`);
                       window.dispatchEvent(new PopStateEvent('popstate'));
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }
@@ -1643,12 +1607,11 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                     gap: '0.9rem',
                     cursor: 'pointer',
                     boxShadow: '0 2px 8px rgba(0, 0, 0, 0.03)',
-                    transition: 'all 0.2s ease',
                     minHeight: '88px'
                   }}
-                  className="hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group"
+                  className="hover:border-slate-300 hover:shadow-md hover:-translate-y-1 transition-all duration-200 group"
                 >
-                  <div 
+                  <div
                     style={{
                       width: '56px',
                       height: '44px',
@@ -1658,95 +1621,93 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                       flexShrink: 0
                     }}
                   >
-                    <img 
-                      src={app.image} 
-                      alt={app.name} 
-                      style={{ 
-                        maxWidth: '100%', 
-                        maxHeight: '100%', 
+                    <img
+                      src={appItem.image}
+                      alt={appItem.name}
+                      style={{
+                        maxWidth: '100%',
+                        maxHeight: '100%',
                         width: 'auto',
                         height: 'auto',
                         objectFit: 'contain',
                         display: 'block'
-                      }} 
+                      }}
                     />
                   </div>
                   <div style={{ minWidth: 0, flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                    <h4 style={{ 
-                      fontSize: '0.98rem', 
-                      fontWeight: '700', 
-                      color: '#0F172A', 
-                      margin: '0 0 3px', 
-                      letterSpacing: '-0.01em',
-                      lineHeight: '1.25' 
-                    }}>
-                      {app.name}
+                    <h4
+                      style={{
+                        fontSize: '0.98rem',
+                        fontWeight: '700',
+                        color: '#0F172A',
+                        margin: '0 0 3px',
+                        letterSpacing: '-0.01em',
+                        lineHeight: '1.25'
+                      }}
+                    >
+                      {appItem.name}
                     </h4>
-                    <p style={{ 
-                      fontSize: '0.76rem', 
-                      color: '#C2410C', 
-                      fontWeight: '600', 
-                      margin: 0, 
-                      lineHeight: '1.35',
-                      letterSpacing: '0.01em'
-                    }}>
-                      {app.tag}
+                    <p
+                      style={{
+                        fontSize: '0.76rem',
+                        color: '#C2410C',
+                        fontWeight: '600',
+                        margin: 0,
+                        lineHeight: '1.35',
+                        letterSpacing: '0.01em'
+                      }}
+                    >
+                      {appItem.tag}
                     </p>
                   </div>
-                  <ChevronRight 
-                    size={18} 
-                    className="text-slate-300 group-hover:text-slate-600 group-hover:translate-x-0.5 transition-all flex-shrink-0" 
+                  <ChevronRight
+                    size={18}
+                    className="text-slate-300 group-hover:text-slate-600 group-hover:translate-x-0.5 transition-all flex-shrink-0"
                   />
                 </div>
               ))}
             </div>
           </div>
-
         </div>
-      </section>
+      </motion.section>
 
-      {/* 9. BOTTOM CTA BANNER (WHITE BACKGROUND) */}
-      <section 
-        style={{ 
-          backgroundColor: '#FFFFFF', 
+      {/* ========================================================================= */}
+      {/* 10. BOTTOM CTA BANNER (CLEAN SINGLE G-MARK CRIMSON BUTTON) */}
+      {/* ========================================================================= */}
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+        style={{
+          backgroundColor: '#FFFFFF',
           borderTop: '1px solid #CBD5E1',
-          padding: '5rem 0' 
+          padding: '5rem 0'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem', textAlign: 'center' }}>
-          
-          <span 
-            style={{ 
-              fontSize: '0.78rem', 
-              color: '#FC787D', 
-              fontWeight: '700', 
-              letterSpacing: '0.12em', 
-              textTransform: 'uppercase',
-              display: 'inline-block',
-              marginBottom: '0.5rem'
-            }}
-          >
+          <span className="text-xs font-bold uppercase tracking-wider text-[#E11D48] mb-2 inline-block">
             ENTERPRISE DEPLOYMENT
           </span>
 
-          <h2 
-            style={{ 
-              fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
-              fontSize: 'clamp(1.5rem, 3.17vw, 2.24rem)', 
-              fontWeight: 800, 
-              color: '#0F172A', 
+          <h2
+            style={{
+              fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+              fontSize: 'clamp(1.5rem, 3.17vw, 2.24rem)',
+              fontWeight: 800,
+              color: '#0F172A',
               letterSpacing: '-0.025em',
-              margin: '0 0 1rem' 
+              margin: '0 0 1rem'
             }}
           >
             Ready to Transform Your Facility Operations?
           </h2>
 
-          <p 
-            style={{ 
-              fontSize: '1.1rem', 
-              color: '#64748B', 
-              maxWidth: '680px', 
+          <p
+            style={{
+              fontSize: '1.1rem',
+              color: '#64748B',
+              maxWidth: '680px',
               margin: '0 auto 2rem',
               lineHeight: '1.6'
             }}
@@ -1754,54 +1715,17 @@ export default function IotAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
             Schedule a live proof-of-concept demonstration or connect with our IoT solution architects.
           </p>
 
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
             <button
               onClick={onOpenExpertModal}
-              style={{
-                padding: '0.75rem 1.6rem',
-                borderRadius: '6px',
-                fontSize: '0.9rem',
-                fontWeight: '600',
-                backgroundColor: '#FC787D',
-                color: '#FFFFFF',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 4px 14px rgba(252, 120, 125, 0.25)',
-                transition: 'all 0.2s ease'
-              }}
-              className="hover:bg-[#E86368] hover:shadow-lg transition-all"
+              className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 text-base font-bold text-white rounded-xl shadow-lg shadow-rose-600/25 bg-[#E11D48] hover:bg-[#BE123C] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 cursor-pointer select-none"
             >
-              <span>Schedule Live G-Nova Demo</span>
-              <ArrowRight size={14} />
-            </button>
-            <button
-              onClick={onBack}
-              style={{
-                padding: '0.75rem 1.4rem',
-                borderRadius: '6px',
-                fontSize: '0.9rem',
-                fontWeight: '500',
-                backgroundColor: '#F1F5F9',
-                color: '#334155',
-                border: '1px solid #CBD5E1',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px'
-              }}
-              className="hover:bg-slate-100 hover:text-slate-900 transition-colors"
-            >
-              <ArrowLeft size={14} />
-              <span>Back to Solutions</span>
+              <span>Schedule IoT Architecture Demo</span>
+              <ArrowRight className="w-4 h-4 ml-0.5 transition-transform duration-200 group-hover:translate-x-1" />
             </button>
           </div>
-
         </div>
-      </section>
-
+      </motion.section>
     </div>
   );
 }

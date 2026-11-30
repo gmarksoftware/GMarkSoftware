@@ -14,7 +14,7 @@ export default function Footer({ onSelectTab, onNavigate, onOpenExpertModal }) {
         return;
       }
     }
-    
+
     if (onSelectTab && tabId) {
       onSelectTab(tabId);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -34,19 +34,16 @@ export default function Footer({ onSelectTab, onNavigate, onOpenExpertModal }) {
 
   return (
     <footer className="w-full relative bg-black text-white pt-7 sm:pt-8 md:pt-9 pb-5 sm:pb-6 overflow-hidden flex flex-col items-center justify-center font-['Inter',sans-serif]">
-      {/* Background Subtle Micro Dot Grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:24px_24px] opacity-25 pointer-events-none" />
-
       {/* Centered Main Container */}
       <div className="w-full max-w-5xl mx-auto px-4 sm:px-8 lg:px-12 relative z-10 flex flex-col">
-        <motion.div 
+        <motion.div
           initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.65, ease: ENTERPRISE_EASING }}
           className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-5 lg:gap-8 pb-5 sm:pb-6 border-b border-neutral-800"
         >
-          
+
           {/* Col 1: Brand & Contact Info */}
           <div className="md:col-span-5 flex flex-col gap-3 sm:gap-3.5">
             <div className="flex items-center gap-3">
@@ -59,7 +56,7 @@ export default function Footer({ onSelectTab, onNavigate, onOpenExpertModal }) {
             </div>
 
             <p className="text-xs sm:text-[13px] text-neutral-400 leading-relaxed max-w-sm font-normal">
-              Delivering high-performance industrial telemetry, 4M maintenance solutions, and intelligent IoT architectures to empower modern manufacturing.
+              Delivering smart factory operations, 4M maintenance solutions, and connected business software to power modern manufacturing.
             </p>
 
             {/* Direct Contact Info */}
@@ -104,7 +101,7 @@ export default function Footer({ onSelectTab, onNavigate, onOpenExpertModal }) {
                   onClick={() => handleNav('home', 'value-proposition-section')}
                   className="hover:text-white hover:translate-x-0.5 transition-all text-left cursor-pointer py-0.5 md:py-0 min-h-[26px] md:min-h-0 flex items-center"
                 >
-                  Industrial IoT Telemetry
+                  Smart Factory Monitoring
                 </button>
               </li>
               <li>
@@ -122,7 +119,7 @@ export default function Footer({ onSelectTab, onNavigate, onOpenExpertModal }) {
                   onClick={() => handleNav('home', 'data-vision-section')}
                   className="hover:text-white hover:translate-x-0.5 transition-all text-left cursor-pointer py-0.5 md:py-0 min-h-[26px] md:min-h-0 flex items-center"
                 >
-                  Cloud Edge Ecosystem
+                  Cloud ERP & Operations
                 </button>
               </li>
             </ul>
@@ -197,7 +194,7 @@ export default function Footer({ onSelectTab, onNavigate, onOpenExpertModal }) {
               Connect
             </h4>
             <p className="text-xs text-neutral-400 leading-relaxed">
-              Partner with us to build robust industrial IoT & automation architectures.
+              Partner with us to build smart manufacturing and business automation solutions.
             </p>
             <div>
               <button
@@ -213,7 +210,7 @@ export default function Footer({ onSelectTab, onNavigate, onOpenExpertModal }) {
         </motion.div>
 
         {/* Bottom Bar: Copyright and Legal */}
-        <motion.div 
+        <motion.div
           initial={prefersReduced ? { opacity: 1 } : { opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -221,7 +218,7 @@ export default function Footer({ onSelectTab, onNavigate, onOpenExpertModal }) {
           className="w-full pt-4 sm:pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-400"
         >
           <p className="text-center sm:text-left">© {new Date().getFullYear()} G Mark Software Pvt. Ltd. All Rights Reserved.</p>
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1.5 sm:gap-6">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-6 gap-y-1.5 sm:gap-6">
             <button
               type="button"
               onClick={() => handleNav('help')}
@@ -229,7 +226,6 @@ export default function Footer({ onSelectTab, onNavigate, onOpenExpertModal }) {
             >
               Privacy Policy
             </button>
-            <span className="text-neutral-700">•</span>
             <button
               type="button"
               onClick={() => handleNav('help')}
@@ -237,11 +233,6 @@ export default function Footer({ onSelectTab, onNavigate, onOpenExpertModal }) {
             >
               Terms of Service
             </button>
-            <span className="text-neutral-700">•</span>
-            <span className="inline-flex items-center gap-1.5 text-neutral-300 bg-neutral-900 px-2.5 py-1 rounded-full border border-neutral-800">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="font-medium text-[11px] text-neutral-200">Telemetry Systems Live</span>
-            </span>
           </div>
         </motion.div>
       </div>

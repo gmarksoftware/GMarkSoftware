@@ -1,14 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import logoBlack from '../assets/G Mark-black.png';
-import { useAuth } from '../lib/AuthContext.jsx';
-import { 
-  Wrench, 
-  Radio, 
-  Sprout, 
-  Menu, 
+import {
+  Wrench,
+  Radio,
+  Sprout,
+  Menu,
   X,
   ArrowLeft,
+  ArrowRight,
   Cpu,
   Layers,
   Activity,
@@ -51,10 +51,7 @@ import {
   Edit3,
   ChevronDown,
   ChevronUp,
-  ChevronRight,
-  LogIn,
-  LogOut,
-  LayoutDashboard
+  ChevronRight
 } from 'lucide-react';
 import { APPLICATIONS, findAppOrModule } from './ApplicationsGridSection';
 import { getModuleById } from '../data/modulesRegistry';
@@ -72,10 +69,10 @@ const SOLUTION_CATEGORIES = [
     ]
   },
   {
-    title: '4M OPERATIONS & CMMS',
+    title: '4M SMART MAINTENANCE',
     items: [
       { name: '4M Smart CMMS Suite', appId: 'cmms-suite' },
-      { name: 'Machine Health & MTBF/MTTR', appId: 'machine-health-mtbf' },
+      { name: 'Machine Health & Uptime', appId: 'machine-health-mtbf' },
       { name: 'Preventive Maintenance', appId: 'preventive-maintenance' },
       { name: 'Digital SOPs & Checklists', appId: 'digital-sops-checklists' },
       { name: 'Spare Parts & Inventory', appId: 'spare-parts-inventory' },
@@ -83,33 +80,33 @@ const SOLUTION_CATEGORIES = [
     ]
   },
   {
-    title: 'INDUSTRIAL IOT & G-NOVA',
+    title: 'G-NOVA SMART IOT',
     items: [
       { name: 'G-Nova IoT Dashboard', appId: 'g-nova-iot-dashboard' },
-      { name: 'Sub-Second 50Hz Telemetry', appId: 'sub-second-telemetry' },
+      { name: 'Live 50Hz Sensor Monitoring', appId: 'sub-second-telemetry' },
       { name: 'Terrace Booster Automation', appId: 'terrace-booster-automation' },
-      { name: 'Fire Hydrant Safety G-Nova', appId: 'fire-hydrant-safety' },
+      { name: 'Fire Hydrant Safety Monitor', appId: 'fire-hydrant-safety' },
       { name: 'STP & Water Automation', appId: 'stp-water-automation' },
-      { name: 'AI Vibration Diagnostics', appId: 'ai-vibration-diagnostics' }
+      { name: 'Smart Vibration Diagnostics', appId: 'ai-vibration-diagnostics' }
     ]
   },
   {
     title: 'SUPPLY CHAIN & LOGISTICS',
     items: [
-      { name: 'Transporter Middle-Mile Fleet', appId: 'transporter-middle-mile' },
-      { name: 'SHG Rural Delivery Network', appId: 'shg-rural-delivery' },
-      { name: 'QR & Barcode Scan Ingest', appId: 'qr-barcode-scan-ingest' },
+      { name: 'Transporter Fleet Control', appId: 'transporter-middle-mile' },
+      { name: 'Rural Delivery Network', appId: 'shg-rural-delivery' },
+      { name: 'QR & Barcode Scan Tracking', appId: 'qr-barcode-scan-ingest' },
       { name: 'Cluster Batch Routing', appId: 'cluster-batch-routing' },
-      { name: 'Village Node Ingestion', appId: 'village-node-ingestion' },
+      { name: 'Collection Center Sync', appId: 'village-node-ingestion' },
       { name: 'Doorstep Buyer OTP Handover', appId: 'doorstep-buyer-otp-handover' }
     ]
   },
   {
-    title: 'FIELD FORCE & TELEMETRY',
+    title: 'FIELD & FLEET TRACKING',
     items: [
       { name: 'G Track Field Operations', appId: 'g-track-field-operations' },
-      { name: 'Live GPS Telemetry & Trails', appId: 'live-gps-telemetry-trails' },
-      { name: 'Geo-Fenced Mobile Attendance', appId: 'geofenced-mobile-attendance' },
+      { name: 'Live GPS Route Tracking', appId: 'live-gps-telemetry-trails' },
+      { name: 'Geo-Fenced Staff Attendance', appId: 'geofenced-mobile-attendance' },
       { name: 'Beat & Route Planning', appId: 'beat-route-planning' },
       { name: 'On-Field Digital Order Booking', appId: 'on-field-order-booking' },
       { name: 'Client Visit Verification', appId: 'client-visit-verification' }
@@ -123,29 +120,29 @@ const SOLUTION_CATEGORIES = [
       { name: 'B2B Bulk Buyer Platform', appId: 'b2b-bulk-buyer-platform' },
       { name: 'Digital Mandi Price Discovery', appId: 'digital-mandi-price-discovery' },
       { name: 'Master Product Catalog', appId: 'master-product-catalog' },
-      { name: 'T+1 Direct Bank Payouts', appId: 't1-direct-bank-payouts' }
+      { name: 'Direct Bank Settlement', appId: 't1-direct-bank-payouts' }
     ]
   },
   {
-    title: 'TASK MANAGEMENT (SYNKRO)',
+    title: 'TASK & PROJECT SUITE',
     items: [
       { name: 'SynkroBoard Workspace', appId: 'synkroboard-workspace' },
       { name: 'Interactive Kanban & Sprints', appId: 'interactive-kanban-sprints' },
-      { name: 'RACI Governance Matrix', appId: 'raci-governance-matrix' },
+      { name: 'Role & Approval Matrix', appId: 'raci-governance-matrix' },
       { name: 'Gantt Timelines & Calendar', appId: 'gantt-timelines-calendar' },
-      { name: 'Absence & Leave Scheduling Sync', appId: 'absence-leave-scheduling' },
+      { name: 'Leave & Shift Scheduling Sync', appId: 'absence-leave-scheduling' },
       { name: 'Role-Based Dashboards', appId: 'role-based-dashboards' }
     ]
   },
   {
-    title: 'PLATFORM & EDGE CLOUD',
+    title: 'CLOUD & INTEGRATIONS',
     items: [
-      { name: 'Real-Time WebSocket Bus', appId: 'real-time-websocket-bus' },
+      { name: 'Real-Time Live Data Sync', appId: 'real-time-websocket-bus' },
       { name: 'Multi-Channel Alert Engine', appId: 'multichannel-alert-engine' },
-      { name: 'TimescaleDB Timeseries', appId: 'timescaledb-timeseries' },
+      { name: 'High-Speed Historical Logs', appId: 'timescaledb-timeseries' },
       { name: 'Digital Document Vault', appId: 'digital-document-vault' },
       { name: 'Enterprise REST & Webhook APIs', appId: 'enterprise-rest-webhook-apis' },
-      { name: 'Edge Microservice Gateways', appId: 'edge-microservice-gateways' }
+      { name: 'Cloud & Edge Gateways', appId: 'edge-microservice-gateways' }
     ]
   }
 ];
@@ -154,31 +151,31 @@ const TECHNOLOGY_CATEGORIES = [
   {
     title: 'CORE STACK & CLOUD PLATFORM',
     items: [
-      { label: 'React 18 & Vite Architecture', desc: 'Fast, modular single-page interface with dynamic UI states', appId: 'tech-react-vite' },
-      { label: 'NestJS Enterprise Backend', desc: 'Scalable TypeScript microservices with event-driven architecture', appId: 'tech-nestjs-backend' },
-      { label: 'PostgreSQL & TimescaleDB', desc: 'Relational ledger storage and high-concurrency timeseries telemetry', appId: 'tech-postgresql-timescaledb' },
-      { label: 'Redis Event Streaming & Cache', desc: 'Sub-15ms real-time state pub/sub and distributed job queues', appId: 'tech-redis-streaming' },
-      { label: 'Prisma ORM & Multi-Tenancy', desc: 'Type-safe data layer with tenant-level data isolation', appId: 'tech-prisma-multitenancy' }
+      { label: 'Modern Fast Web Interface', desc: 'Fast, responsive web interface with smooth real-time interactions', appId: 'tech-react-vite' },
+      { label: 'Modular Enterprise Cloud Backend', desc: 'Scalable cloud architecture built for high reliability', appId: 'tech-nestjs-backend' },
+      { label: 'Dual Financial & Sensor Databases', desc: 'Secure financial database paired with high-speed sensor logs', appId: 'tech-postgresql-timescaledb' },
+      { label: 'High-Speed Live Cache & Alerts', desc: 'Instant live notifications and ultra-fast data caching', appId: 'tech-redis-streaming' },
+      { label: 'Isolated Multi-Company Data Security', desc: 'Strict company-level data isolation and safe data access', appId: 'tech-prisma-multitenancy' }
     ]
   },
   {
-    title: 'EDGE TELEMETRY & PROTOCOLS',
+    title: 'EDGE IOT & CONNECTIVITY',
     items: [
-      { label: 'MQTT Telemetry Broker (QoS 2)', desc: 'Guaranteed edge sensor pub/sub for booster & fire systems', appId: 'tech-mqtt-broker' },
-      { label: 'Modbus RTU / TCP Field Bus', desc: 'Direct industrial RS485 connection to PLCs and digital meters', appId: 'tech-modbus-fieldbus' },
-      { label: 'Real-Time WebSocket Engine', desc: 'Bidirectional live telemetry streams and collaborative Kanban sync', appId: 'tech-websocket-engine' },
-      { label: 'AIPCU Hardware Edge Gateways', desc: 'Embedded microcontroller telemetry capture & automated trip relays', appId: 'tech-aipcu-hardware' },
-      { label: 'GPS Telemetry & Geo-Fencing', desc: 'Sub-second field vehicle trails and mobile radius verification', appId: 'tech-gps-telemetry' }
+      { label: 'Real-Time Sensor Messaging Hub', desc: 'Reliable live sensor messaging for pumps, tanks & fire lines', appId: 'tech-mqtt-broker' },
+      { label: 'Direct PLC & Machine Connectivity', desc: 'Direct plug-and-play connection to shop-floor machines and meters', appId: 'tech-modbus-fieldbus' },
+      { label: 'Live Two-Way Dashboard Sync', desc: 'Instant live dashboard updates without refreshing the page', appId: 'tech-websocket-engine' },
+      { label: 'Smart On-Site Edge Gateways', desc: 'Local hardware capture with automatic motor protection relays', appId: 'tech-aipcu-hardware' },
+      { label: 'Live GPS & Location Verification', desc: 'Accurate vehicle route tracking and location-verified check-ins', appId: 'tech-gps-telemetry' }
     ]
   },
   {
     title: 'ENTERPRISE LOGIC & GOVERNANCE',
     items: [
-      { label: 'RACI Governance & Sprint Engine', desc: 'Role-based ownership matrix, Kanban boards & team timeline sync', appId: 'tech-raci-governance' },
-      { label: '4M Asset Governance Framework', desc: 'Integrated Man, Machine, Material & Method maintenance tracking', appId: 'tech-4m-asset-framework' },
-      { label: 'QR Code Scanning & OTP Dispatch', desc: 'Package custody verification and secure doorstep delivery', appId: 'tech-qrcode-otp-dispatch' },
-      { label: 'Double-Entry GST & Invoicing Engine', desc: 'Automated tax invoicing, E-Way bills and financial ledgers', appId: 'tech-double-entry-gst' },
-      { label: 'RESTful APIs & Webhook Webbus', desc: 'Secure third-party enterprise integrations, SAP & data exports', appId: 'tech-restful-webhooks' }
+      { label: 'Role-Based Task & Project Engine', desc: 'Structured team ownership, task boards & timeline sync', appId: 'tech-raci-governance' },
+      { label: '4M Maintenance & Asset Framework', desc: 'Connected Man, Machine, Material & Method maintenance tracking', appId: 'tech-4m-asset-framework' },
+      { label: 'QR Code Scanning & OTP Delivery', desc: 'Verified package tracking and secure doorstep customer handover', appId: 'tech-qrcode-otp-dispatch' },
+      { label: 'Automated GST & Invoicing Engine', desc: 'Automated tax calculation, E-Way bills & live financial accounts', appId: 'tech-double-entry-gst' },
+      { label: 'Open ERP & Third-Party Integrations', desc: 'Seamless connections with SAP, Tally & external business software', appId: 'tech-restful-webhooks' }
     ]
   }
 ];
@@ -187,28 +184,28 @@ const INDUSTRY_CATEGORIES = [
   {
     title: 'FACILITIES & INFRASTRUCTURE',
     items: [
-      { label: 'Residential Societies & Townships', desc: 'Centralized domestic booster water pumps, STP & sump automation', appId: 'g-nova-iot' },
-      { label: 'Commercial Complexes & IT Parks', desc: '24/7 Energy monitoring, HVAC baseline & multi-facility dashboards', appId: 'g-nova-iot' },
-      { label: 'Life Safety & Fire Protection', desc: 'Real-time hydrant pressure, jockey pump monitoring & zero-fault alarms', appId: 'g-nova-iot' },
-      { label: 'Water & Sewage Treatment (STP)', desc: 'Level transmitter telemetry, automated pump cycling & effluent logs', appId: 'g-nova-iot' }
+      { label: 'Residential Societies & Townships', desc: 'Automated water booster pumps, sewage treatment & tank monitoring', appId: 'g-nova-iot' },
+      { label: 'Commercial Complexes & IT Parks', desc: '24/7 energy monitoring, cooling optimization & multi-building dashboards', appId: 'g-nova-iot' },
+      { label: 'Life Safety & Fire Protection', desc: 'Live fire hydrant pressure monitoring, backup pump checks & instant alerts', appId: 'g-nova-iot' },
+      { label: 'Water & Sewage Treatment (STP)', desc: 'Live tank level monitoring, automated pump cycling & water quality logs', appId: 'g-nova-iot' }
     ]
   },
   {
     title: 'RURAL COMMERCE & AGRI-SUPPLY',
     items: [
-      { label: 'Farmers & Producer Groups (FPOs)', desc: 'Direct digital mandi price discovery, product combos & bulk trade', appId: 'gram-unnati' },
-      { label: 'Self-Help Groups (SHG Networks)', desc: 'Rural women micro-entrepreneur order aggregation & doorstep delivery', appId: 'shg-app' },
-      { label: 'Agri-Inputs & Rural Distribution', desc: 'Verified vendor KYC, batch purchasing and T+1 direct bank payouts', appId: 'gram-unnati' },
-      { label: 'Cold Chain & Perishables Storage', desc: 'Live temperature & humidity logging during rural transit', appId: 'g-track' }
+      { label: 'Farmers & Producer Groups (FPOs)', desc: 'Direct market price discovery, bundled products & bulk crop trade', appId: 'gram-unnati' },
+      { label: 'Self-Help Groups (SHG Networks)', desc: 'Order collection & doorstep delivery powered by rural women entrepreneurs', appId: 'shg-app' },
+      { label: 'Agri-Inputs & Rural Distribution', desc: 'Verified supplier onboarding, bulk purchasing & next-day direct bank payouts', appId: 'gram-unnati' },
+      { label: 'Cold Chain & Perishables Storage', desc: 'Live temperature & humidity tracking during farm-to-market transit', appId: 'g-track' }
     ]
   },
   {
-    title: 'MANUFACTURING & FLEET OPERATIONS',
+    title: 'MANUFACTURING & FLEET',
     items: [
-      { label: 'Industrial Manufacturing Plants', desc: '4M CMMS preventive maintenance, MTTR tracking & downtime reduction', appId: 'cmms' },
-      { label: 'Middle-Mile Transporter Fleets', desc: 'Cluster batch routing, vehicle capacity fill & barcode manifests', appId: 'transporter-app' },
-      { label: 'Field Force & Sales Operations', desc: 'Geo-fenced attendance, beat planning & on-field digital order booking', appId: 'g-track' },
-      { label: 'Multi-Branch Corporate Enterprises', desc: 'Consolidated ERP accounting, branch ledgers & task boards', appId: 'erp' }
+      { label: 'Industrial Manufacturing Plants', desc: 'Preventive maintenance scheduling, faster repair tracking & less downtime', appId: 'cmms' },
+      { label: 'Middle-Mile Transporter Fleets', desc: 'Smart batch routing, full vehicle load planning & barcode dispatch lists', appId: 'transporter-app' },
+      { label: 'Field Force & Sales Operations', desc: 'Location-verified staff attendance, daily route planning & on-site order booking', appId: 'g-track' },
+      { label: 'Multi-Branch Corporate Enterprises', desc: 'Unified company accounting, branch financial reports & team task boards', appId: 'erp' }
     ]
   }
 ];
@@ -217,68 +214,137 @@ const SOLUTION_CATEGORY_CONFIG = {
   'CORE ERP & FINANCE': {
     icon: Layers,
     color: 'text-teal-600',
+    dotColor: 'bg-teal-500',
+    topBar: 'border-t-teal-500',
+    badgeRing: 'ring-teal-200/80',
     bg: 'bg-teal-50 border-teal-200/70',
-    badgeText: '6 Apps'
+    headerBg: 'bg-teal-50/40',
+    arrowColor: 'text-teal-500',
+    hoverBorder: 'hover:border-teal-200'
   },
-  '4M OPERATIONS & CMMS': {
+  '4M SMART MAINTENANCE': {
     icon: Settings,
     color: 'text-amber-600',
+    dotColor: 'bg-amber-500',
+    topBar: 'border-t-amber-500',
+    badgeRing: 'ring-amber-200/80',
     bg: 'bg-amber-50 border-amber-200/70',
-    badgeText: '6 Apps'
+    headerBg: 'bg-amber-50/40',
+    arrowColor: 'text-amber-500',
+    hoverBorder: 'hover:border-amber-200'
   },
-  'INDUSTRIAL IOT & G-NOVA': {
+  'G-NOVA SMART IOT': {
     icon: Activity,
-    color: 'text-sky-600',
-    bg: 'bg-sky-50 border-sky-200/70',
-    badgeText: '6 Apps'
+    color: 'text-blue-600',
+    dotColor: 'bg-blue-500',
+    topBar: 'border-t-blue-500',
+    badgeRing: 'ring-blue-200/80',
+    bg: 'bg-blue-50 border-blue-200/70',
+    headerBg: 'bg-blue-50/40',
+    arrowColor: 'text-blue-500',
+    hoverBorder: 'hover:border-blue-200'
   },
   'SUPPLY CHAIN & LOGISTICS': {
     icon: Truck,
-    color: 'text-blue-600',
-    bg: 'bg-blue-50 border-blue-200/70',
-    badgeText: '6 Apps'
+    color: 'text-sky-600',
+    dotColor: 'bg-sky-500',
+    topBar: 'border-t-sky-500',
+    badgeRing: 'ring-sky-200/80',
+    bg: 'bg-sky-50 border-sky-200/70',
+    headerBg: 'bg-sky-50/40',
+    arrowColor: 'text-sky-500',
+    hoverBorder: 'hover:border-sky-200'
   },
-  'FIELD FORCE & TELEMETRY': {
+  'FIELD & FLEET TRACKING': {
     icon: MapPin,
     color: 'text-violet-600',
+    dotColor: 'bg-violet-500',
+    topBar: 'border-t-violet-500',
+    badgeRing: 'ring-violet-200/80',
     bg: 'bg-violet-50 border-violet-200/70',
-    badgeText: '6 Apps'
+    headerBg: 'bg-violet-50/40',
+    arrowColor: 'text-violet-500',
+    hoverBorder: 'hover:border-violet-200'
   },
   'AGRI-COMMERCE & RURAL': {
     icon: Sprout,
     color: 'text-emerald-600',
+    dotColor: 'bg-emerald-500',
+    topBar: 'border-t-emerald-500',
+    badgeRing: 'ring-emerald-200/80',
     bg: 'bg-emerald-50 border-emerald-200/70',
-    badgeText: '6 Apps'
+    headerBg: 'bg-emerald-50/40',
+    arrowColor: 'text-emerald-500',
+    hoverBorder: 'hover:border-emerald-200'
   },
-  'TASK MANAGEMENT (SYNKRO)': {
+  'TASK & PROJECT SUITE': {
     icon: ClipboardList,
     color: 'text-rose-600',
+    dotColor: 'bg-rose-500',
+    topBar: 'border-t-rose-500',
+    badgeRing: 'ring-rose-200/80',
     bg: 'bg-rose-50 border-rose-200/70',
-    badgeText: '6 Apps'
+    headerBg: 'bg-rose-50/40',
+    arrowColor: 'text-rose-500',
+    hoverBorder: 'hover:border-rose-200'
   },
-  'PLATFORM & EDGE CLOUD': {
+  'CLOUD & INTEGRATIONS': {
     icon: Server,
     color: 'text-indigo-600',
+    dotColor: 'bg-indigo-500',
+    topBar: 'border-t-indigo-500',
+    badgeRing: 'ring-indigo-200/80',
     bg: 'bg-indigo-50 border-indigo-200/70',
-    badgeText: '6 Apps'
+    headerBg: 'bg-indigo-50/40',
+    arrowColor: 'text-indigo-500',
+    hoverBorder: 'hover:border-indigo-200'
   }
 };
 
 const TECH_CATEGORY_CONFIG = {
   'CORE STACK & CLOUD PLATFORM': {
     icon: Server,
-    color: 'text-indigo-600',
-    bg: 'bg-indigo-50 border-indigo-200/70'
+    color: 'text-blue-600',
+    dotColor: 'bg-blue-500',
+    topBar: 'border-t-blue-500',
+    badgeRing: 'ring-blue-200/80',
+    bg: 'bg-blue-50 border-blue-200/70',
+    headerBg: 'bg-blue-50/40',
+    arrowColor: 'text-blue-600',
+    hoverBorder: 'hover:border-blue-200'
+  },
+  'EDGE IOT & CONNECTIVITY': {
+    icon: Zap,
+    color: 'text-amber-600',
+    dotColor: 'bg-amber-500',
+    topBar: 'border-t-amber-500',
+    badgeRing: 'ring-amber-200/80',
+    bg: 'bg-amber-50 border-amber-200/70',
+    headerBg: 'bg-amber-50/40',
+    arrowColor: 'text-amber-600',
+    hoverBorder: 'hover:border-amber-200'
   },
   'EDGE TELEMETRY & PROTOCOLS': {
     icon: Zap,
     color: 'text-amber-600',
-    bg: 'bg-amber-50 border-amber-200/70'
+    dotColor: 'bg-amber-500',
+    topBar: 'border-t-amber-500',
+    badgeRing: 'ring-amber-200/80',
+    bg: 'bg-amber-50 border-amber-200/70',
+    headerBg: 'bg-amber-50/40',
+    arrowColor: 'text-amber-600',
+    hoverBorder: 'hover:border-amber-200'
   },
   'ENTERPRISE LOGIC & GOVERNANCE': {
     icon: ShieldCheck,
-    color: 'text-teal-600',
-    bg: 'bg-teal-50 border-teal-200/70'
+    color: 'text-emerald-600',
+    dotColor: 'bg-emerald-500',
+    topBar: 'border-t-emerald-500',
+    badgeRing: 'ring-emerald-200/80',
+    bg: 'bg-emerald-50 border-emerald-200/70',
+    headerBg: 'bg-emerald-50/40',
+    arrowColor: 'text-emerald-600',
+    hoverBorder: 'hover:border-emerald-200'
   }
 };
 
@@ -286,24 +352,50 @@ const INDUSTRY_CATEGORY_CONFIG = {
   'FACILITIES & INFRASTRUCTURE': {
     icon: Building2,
     color: 'text-sky-600',
-    bg: 'bg-sky-50 border-sky-200/70'
+    dotColor: 'bg-sky-500',
+    topBar: 'border-t-sky-500',
+    badgeRing: 'ring-sky-200/80',
+    bg: 'bg-sky-50 border-sky-200/70',
+    headerBg: 'bg-sky-50/40',
+    arrowColor: 'text-sky-600',
+    hoverBorder: 'hover:border-sky-200'
   },
   'RURAL COMMERCE & AGRI-SUPPLY': {
     icon: Sprout,
     color: 'text-emerald-600',
-    bg: 'bg-emerald-50 border-emerald-200/70'
+    dotColor: 'bg-emerald-500',
+    topBar: 'border-t-emerald-500',
+    badgeRing: 'ring-emerald-200/80',
+    bg: 'bg-emerald-50 border-emerald-200/70',
+    headerBg: 'bg-emerald-50/40',
+    arrowColor: 'text-emerald-600',
+    hoverBorder: 'hover:border-emerald-200'
+  },
+  'MANUFACTURING & FLEET': {
+    icon: Factory,
+    color: 'text-blue-600',
+    dotColor: 'bg-blue-500',
+    topBar: 'border-t-blue-500',
+    badgeRing: 'ring-blue-200/80',
+    bg: 'bg-blue-50 border-blue-200/70',
+    headerBg: 'bg-blue-50/40',
+    arrowColor: 'text-blue-600',
+    hoverBorder: 'hover:border-blue-200'
   },
   'MANUFACTURING & FLEET OPERATIONS': {
     icon: Factory,
     color: 'text-blue-600',
-    bg: 'bg-blue-50 border-blue-200/70'
+    dotColor: 'bg-blue-500',
+    topBar: 'border-t-blue-500',
+    badgeRing: 'ring-blue-200/80',
+    bg: 'bg-blue-50 border-blue-200/70',
+    headerBg: 'bg-blue-50/40',
+    arrowColor: 'text-blue-600',
+    hoverBorder: 'hover:border-blue-200'
   }
 };
 
 export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertModal, onScrollToSection, onSelectApp }) {
-  const navigate = useNavigate();
-  const { user, logout } = useAuth();
-  const isAdmin = user?.role === 'admin' || user?.role === 'super_admin';
   const [activeMenu, setActiveMenu] = useState(null); // 'solutions' | 'technology' | 'industries' | null
   const [isClosing, setIsClosing] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -543,13 +635,13 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
       {/* ========================================================================= */}
       {/* ODOO-STYLE GREY BACKDROP OVERLAY (Gentle & Slow Cinematic Fade) */}
       {/* ========================================================================= */}
-      <div 
+      <div
         onClick={closeAllMenus}
         className={`backdrop-overlay ${(activeMenu && !isClosing) || mobileMenuOpen ? 'backdrop-visible' : ''}`}
         aria-hidden="true"
       />
 
-      <header 
+      <header
         ref={navRef}
         className="fixed top-0 left-0 right-0 z-50 max-w-[1440px] mx-auto"
         style={{
@@ -562,8 +654,8 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
           borderBottom: (activeMenu || mobileMenuOpen)
             ? '1px solid #E2E8F0'
             : (scrolled ? '1px solid rgba(226, 232, 240, 0.8)' : '1px solid transparent'),
-          boxShadow: activeMenu 
-            ? '0 16px 36px -4px rgba(15, 23, 42, 0.12)' 
+          boxShadow: activeMenu
+            ? '0 16px 36px -4px rgba(15, 23, 42, 0.12)'
             : (scrolled ? '0 4px 16px -2px rgba(15, 23, 42, 0.08)' : 'none'),
           transform: isVisible ? 'translateY(0)' : 'translateY(-100%)',
           pointerEvents: isVisible ? 'auto' : 'none',
@@ -571,19 +663,19 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
           zIndex: 60
         }}
       >
-        <div 
-          style={{ 
-            backgroundColor: (activeMenu || mobileMenuOpen) ? '#FFFFFF' : 'transparent', 
-            position: 'relative', 
+        <div
+          style={{
+            backgroundColor: (activeMenu || mobileMenuOpen) ? '#FFFFFF' : 'transparent',
+            position: 'relative',
             zIndex: 61,
             transition: 'background-color 0.25s ease'
           }}
         >
           <div className="nav-header-full">
             <div className="nav-header-inner">
-              
+
               {/* Left Side Brand Logo */}
-              <div 
+              <div
                 onClick={() => handlePageNav('home')}
                 className="nav-logo-wrap"
                 title="G Mark Software"
@@ -591,9 +683,9 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                 tabIndex={0}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handlePageNav('home'); } }}
               >
-                <img 
-                  src={logoBlack} 
-                  alt="G Mark Software Pvt. Ltd" 
+                <img
+                  src={logoBlack}
+                  alt="G Mark Software Pvt. Ltd"
                   className="nav-logo-img"
                   draggable={false}
                 />
@@ -602,7 +694,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
               {/* Center: Odoo-Style Clean Minimalist Navigation Links */}
               <nav className="desktop-nav">
                 {/* HOME */}
-                <button 
+                <button
                   type="button"
                   onClick={() => handlePageNav('home')}
                   className={`nav-link-odoo ${currentPage === 'home' && !activeMenu ? 'nav-link-odoo-active' : ''}`}
@@ -611,49 +703,49 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                 </button>
 
                 {/* SOLUTIONS (Dropdown) */}
-                <button 
+                <button
                   type="button"
                   onClick={() => toggleMenu('solutions')}
                   className={`nav-link-odoo ${activeMenu === 'solutions' ? 'nav-link-odoo-active' : ''}`}
                   aria-expanded={activeMenu === 'solutions'}
                 >
                   <span>Solutions</span>
-                  <ChevronDown 
-                    size={13} 
-                    className={`nav-link-chevron ${activeMenu === 'solutions' ? 'nav-link-chevron-open' : ''}`} 
+                  <ChevronDown
+                    size={13}
+                    className={`nav-link-chevron ${activeMenu === 'solutions' ? 'nav-link-chevron-open' : ''}`}
                   />
                 </button>
 
                 {/* TECHNOLOGY (Dropdown) */}
-                <button 
+                <button
                   type="button"
                   onClick={() => toggleMenu('technology')}
                   className={`nav-link-odoo ${activeMenu === 'technology' ? 'nav-link-odoo-active' : ''}`}
                   aria-expanded={activeMenu === 'technology'}
                 >
                   <span>Technology</span>
-                  <ChevronDown 
-                    size={13} 
-                    className={`nav-link-chevron ${activeMenu === 'technology' ? 'nav-link-chevron-open' : ''}`} 
+                  <ChevronDown
+                    size={13}
+                    className={`nav-link-chevron ${activeMenu === 'technology' ? 'nav-link-chevron-open' : ''}`}
                   />
                 </button>
 
                 {/* INDUSTRIES (Dropdown) */}
-                <button 
+                <button
                   type="button"
                   onClick={() => toggleMenu('industries')}
                   className={`nav-link-odoo ${activeMenu === 'industries' ? 'nav-link-odoo-active' : ''}`}
                   aria-expanded={activeMenu === 'industries'}
                 >
                   <span>Industries</span>
-                  <ChevronDown 
-                    size={13} 
-                    className={`nav-link-chevron ${activeMenu === 'industries' ? 'nav-link-chevron-open' : ''}`} 
+                  <ChevronDown
+                    size={13}
+                    className={`nav-link-chevron ${activeMenu === 'industries' ? 'nav-link-chevron-open' : ''}`}
                   />
                 </button>
 
                 {/* ABOUT */}
-                <button 
+                <button
                   type="button"
                   onClick={() => handlePageNav('about')}
                   className={`nav-link-odoo ${currentPage === 'about' && !activeMenu ? 'nav-link-odoo-active' : ''}`}
@@ -662,7 +754,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                 </button>
 
                 {/* HELP */}
-                <button 
+                <button
                   type="button"
                   onClick={() => handlePageNav('help')}
                   className={`nav-link-odoo ${currentPage === 'help' && !activeMenu ? 'nav-link-odoo-active' : ''}`}
@@ -671,64 +763,9 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                 </button>
               </nav>
 
-              {/* Right Side: Auth / Portal Controls + Contact Us Action Button */}
+              {/* Right Side: Contact Us Action Button */}
               <div className="desktop-nav-actions">
-                {!user ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      closeAllMenus();
-                      navigate('/login');
-                    }}
-                    className="nav-action-text-btn border border-slate-200 hover:border-slate-300"
-                    style={{ border: '1px solid #E2E8F0', gap: '0.375rem' }}
-                  >
-                    <LogIn size={14} />
-                    <span>Login</span>
-                  </button>
-                ) : (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        closeAllMenus();
-                        navigate('/dashboard');
-                      }}
-                      className="nav-action-text-btn"
-                      style={{ border: '1px solid #E2E8F0', gap: '0.375rem' }}
-                    >
-                      <LayoutDashboard size={14} />
-                      <span>Dashboard</span>
-                    </button>
-                    {isAdmin && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          closeAllMenus();
-                          navigate('/admin');
-                        }}
-                        className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-[13.5px] font-semibold text-blue-700 bg-blue-50 border border-blue-200 hover:bg-blue-100 transition-colors cursor-pointer"
-                      >
-                        <ShieldCheck size={14} />
-                        <span>Admin Panel</span>
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        closeAllMenus();
-                        logout();
-                        navigate('/login');
-                      }}
-                      className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-[13.5px] font-medium text-slate-600 hover:text-red-600 hover:bg-red-50 border border-slate-200 hover:border-red-200 transition-colors cursor-pointer"
-                      title="Sign out"
-                    >
-                      <LogOut size={14} />
-                      <span>Logout</span>
-                    </button>
-                  </>
-                )}
-                <button 
+                <button
                   type="button"
                   onClick={onOpenExpertModal}
                   className="nav-action-primary-btn"
@@ -759,7 +796,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
         {/* ========================================================================= */}
         {/* MEGA-MENU EXPANSION CONTAINER (Extra Slow & Smooth Curtain Transition) */}
         {/* ========================================================================= */}
-        <div 
+        <div
           className={`mega-menu-wrapper ${activeMenu && !isClosing ? 'mega-menu-expanded' : 'mega-menu-collapsed'}`}
           style={{
             backgroundColor: '#FFFFFF',
@@ -772,10 +809,10 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
 
             {/* 1. SOLUTIONS MEGA-MENU (ODOO STYLE MINIMALIST 8-CATEGORY DIRECTORY FOR MARKG APPS) */}
             {activeMenu === 'solutions' && (
-              <div className="mega-menu-content-fade solutions-mega-menu-wrapper w-full max-w-full overflow-x-hidden box-border" style={{ backgroundColor: '#FFFFFF', borderTop: '1px solid #F1F5F9', borderBottom: '1px solid #E2E8F0' }}>
+              <div className="mega-menu-content-fade solutions-mega-menu-wrapper w-full max-w-full overflow-x-clip box-border" style={{ backgroundColor: '#FFFFFF', borderTop: '1px solid #F1F5F9', borderBottom: '1px solid #E2E8F0' }}>
                 {/* Mobile Navigation Header Bar */}
                 <div className="mega-menu-mobile-nav-bar lg:hidden">
-                  <button 
+                  <button
                     type="button"
                     onClick={handleBackToMobileMenu}
                     className="mega-menu-nav-back-btn"
@@ -798,15 +835,15 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                 </div>
 
                 <div className="solutions-mega-menu-inner w-full box-border" style={{ maxWidth: '1240px', margin: '0 auto', backgroundColor: '#FFFFFF' }}>
-                  
+
                   {/* Desktop Directory Header */}
-                  <div className="hidden lg:flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100">
+                  <div className="hidden lg:flex items-center justify-between pb-3.5 mb-5 border-b border-slate-100">
                     <div>
                       <h2 className="text-sm font-bold text-slate-900 tracking-wide uppercase">
                         Solutions & Application Directory
                       </h2>
                       <p className="text-xs text-slate-500 mt-0.5">
-                        Integrated industrial platforms, ERP modules, IoT telemetry and field operations
+                        Explore our complete suite of connected business, industrial, and field operations software
                       </p>
                     </div>
                     <button
@@ -820,41 +857,43 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                     </button>
                   </div>
 
-                  {/* Desktop/Laptop Clean Minimalist 4-Column Directory Grid (Original Desktop Layout) */}
-                  <div className="solutions-directory-grid hidden lg:grid lg:grid-cols-4 gap-x-8 gap-y-8 lg:gap-x-10 lg:gap-y-9 py-2">
+                  {/* Desktop/Laptop Clean Minimalist 4-Column Directory Grid (4x2 Card Layout) */}
+                  <div className="solutions-directory-grid hidden lg:grid lg:grid-cols-4 gap-4 py-1">
                     {SOLUTION_CATEGORIES.map((cat, catIdx) => {
                       const config = SOLUTION_CATEGORY_CONFIG[cat.title] || {
                         icon: Layers,
                         color: 'text-slate-700',
-                        bg: 'bg-slate-50 border-slate-200/70'
+                        dotColor: 'bg-slate-400',
+                        topBar: 'border-t-slate-400',
+                        badgeRing: 'ring-slate-200/80',
+                        bg: 'bg-slate-50 border-slate-200/70',
+                        headerBg: 'bg-slate-50/40',
+                        arrowColor: 'text-slate-500',
+                        hoverBorder: 'hover:border-slate-300'
                       };
                       const CatIcon = config.icon;
 
                       return (
-                        <div 
-                          key={catIdx} 
-                          className="flex flex-col group/category min-w-0"
+                        <div
+                          key={catIdx}
+                          style={{ animationDelay: `${catIdx * 25}ms` }}
+                          className={`animate-mega-card flex flex-col group/category min-w-0 rounded-2xl p-4 bg-white border border-slate-100 border-t-2 ${config.topBar} ${config.hoverBorder} hover:shadow-md transition-shadow duration-200`}
                         >
-                          {/* Category Header */}
-                          <div className="flex items-center justify-between pb-2.5 mb-2 border-b border-slate-200/70 gap-1">
-                            <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                              <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border ${config.bg} ${config.color} transition-transform group-hover/category:scale-105 duration-200`}>
-                                <CatIcon className="w-[15px] h-[15px]" />
-                              </div>
-                              <h3 className="text-[13px] font-bold tracking-wider text-slate-900 uppercase truncate font-sans">
-                                {cat.title}
-                              </h3>
+                          {/* Category Header with subtle tint */}
+                          <div className={`flex items-center pb-2.5 mb-2.5 border-b border-slate-100/90 gap-2.5 -mx-4 -mt-4 px-4 pt-3.5 rounded-t-2xl ${config.headerBg}`}>
+                            <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ring-1 ${config.badgeRing} ${config.bg} ${config.color} transition-transform duration-200 shadow-2xs`}>
+                              <CatIcon className="w-4 h-4" />
                             </div>
-                            <span className="text-[11px] font-semibold text-slate-500 bg-slate-100/90 border border-slate-200/70 px-2 py-0.5 rounded-full shrink-0">
-                              {cat.items.length} Apps
-                            </span>
+                            <h3 className="text-[12.5px] font-extrabold tracking-wide text-slate-900 uppercase font-sans leading-tight">
+                              {cat.title}
+                            </h3>
                           </div>
 
-                          {/* Associated Apps List directly on Section Background */}
+                          {/* Associated Apps List with animated subpoints */}
                           <div className="space-y-0.5">
                             {cat.items.map((item, idx) => (
-                              <div 
-                                key={idx} 
+                              <div
+                                key={idx}
                                 onClick={() => handleAppItemClick(item.appId, 'solutions')}
                                 onKeyDown={(e) => {
                                   if (e.key === 'Enter' || e.key === ' ') {
@@ -862,13 +901,18 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                                     handleAppItemClick(item.appId, 'solutions');
                                   }
                                 }}
-                                className="group/item flex items-center gap-2 px-2 py-1.5 rounded-lg cursor-pointer select-none transition-colors duration-150 hover:bg-slate-50 active:bg-slate-100 min-w-0"
+                                className="group/item flex items-center justify-between py-1 px-2 -mx-2 rounded-lg hover:bg-slate-100/80 transition-all duration-200 cursor-pointer select-none min-w-0"
                                 role="button"
                                 tabIndex={0}
                               >
-                                <span className="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover/item:bg-[#EF3A3E] transition-colors shrink-0" />
-                                <span className="text-[13px] font-medium text-slate-700 group-hover/item:text-[#EF3A3E] truncate transition-colors leading-tight">
-                                  {item.name}
+                                <div className="flex items-center gap-2 min-w-0 flex-1">
+                                  <span className={`w-1.5 h-1.5 rounded-full ${config.dotColor || 'bg-slate-300'} group-hover/item:scale-125 transition-transform duration-200 shrink-0`} />
+                                  <span className="text-[12.5px] font-medium text-slate-600 group-hover/item:text-slate-900 group-hover/item:translate-x-1.5 transition-all duration-200 truncate leading-tight">
+                                    {item.name}
+                                  </span>
+                                </div>
+                                <span className={`text-xs font-bold ${config.arrowColor} opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all duration-200 shrink-0 pl-1`}>
+                                  →
                                 </span>
                               </div>
                             ))}
@@ -891,21 +935,19 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                       const CatIcon = config.icon;
 
                       return (
-                        <div 
-                          key={catIdx} 
-                          className={`category-accordion-card w-full max-w-full min-w-0 box-border rounded-xl border transition-all duration-200 overflow-hidden ${
-                            isExpanded 
-                              ? 'border-[#EF3A3E]/50 bg-white shadow-md shadow-[#EF3A3E]/5 ring-1 ring-[#EF3A3E]/20' 
-                              : 'border-slate-200/80 bg-white hover:border-slate-300 hover:shadow-xs'
-                          }`}
+                        <div
+                          key={catIdx}
+                          className={`category-accordion-card w-full max-w-full min-w-0 box-border rounded-xl border transition-all duration-200 overflow-hidden ${isExpanded
+                            ? 'border-[#EF3A3E]/50 bg-white shadow-md shadow-[#EF3A3E]/5 ring-1 ring-[#EF3A3E]/20'
+                            : 'border-slate-200/80 bg-white hover:border-slate-300 hover:shadow-xs'
+                            }`}
                         >
                           {/* Clickable Category Header Trigger */}
                           <button
                             type="button"
                             onClick={() => setActiveCategoryIndex(isExpanded ? null : catIdx)}
-                            className={`w-full max-w-full min-w-0 box-border flex items-center justify-between px-3.5 py-3 sm:px-5 sm:py-3.5 text-left cursor-pointer transition-colors select-none ${
-                              isExpanded ? 'bg-gradient-to-r from-[#FFF5F5] via-white to-white' : 'bg-white hover:bg-slate-50/70'
-                            }`}
+                            className={`w-full max-w-full min-w-0 box-border flex items-center justify-between px-3.5 py-3 sm:px-5 sm:py-3.5 text-left cursor-pointer transition-colors select-none ${isExpanded ? 'bg-gradient-to-r from-[#FFF5F5] via-white to-white' : 'bg-white hover:bg-slate-50/70'
+                              }`}
                             aria-expanded={isExpanded}
                             aria-controls={`solutions-cat-panel-${catIdx}`}
                           >
@@ -914,30 +956,27 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                                 <CatIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                               </div>
                               <div className="flex flex-col min-w-0 flex-1 overflow-hidden">
-                                <span className={`text-[12px] sm:text-[13.5px] font-bold tracking-wide uppercase transition-colors truncate block ${
-                                  isExpanded ? 'text-[#EF3A3E]' : 'text-slate-900'
-                                }`}>
+                                <span className={`text-[12px] sm:text-[13.5px] font-bold tracking-wide uppercase transition-colors truncate block ${isExpanded ? 'text-[#EF3A3E]' : 'text-slate-900'
+                                  }`}>
                                   {cat.title}
                                 </span>
                                 <span className="text-[10px] sm:text-[11px] text-slate-500 font-normal truncate block mt-0.5">
-                                  {cat.title === 'CORE ERP & FINANCE' 
-                                    ? 'Enterprise Resource Planning, Accounting & Financial Operations' 
+                                  {cat.title === 'CORE ERP & FINANCE'
+                                    ? 'Enterprise Resource Planning, Accounting & Financial Operations'
                                     : `${cat.items.length} integrated modules & features`}
                                 </span>
                               </div>
                             </div>
 
                             <div className="flex items-center gap-2 sm:gap-3 shrink-0 ml-2">
-                              <span className={`text-[10px] sm:text-[11.5px] font-semibold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full border transition-colors ${
-                                isExpanded 
-                                  ? 'bg-[#EF3A3E] text-white border-[#EF3A3E]' 
-                                  : 'bg-slate-100/80 text-slate-600 border-slate-200/80'
-                              }`}>
+                              <span className={`text-[10px] sm:text-[11.5px] font-semibold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full border transition-colors ${isExpanded
+                                ? 'bg-[#EF3A3E] text-white border-[#EF3A3E]'
+                                : 'bg-slate-100/80 text-slate-600 border-slate-200/80'
+                                }`}>
                                 {cat.items.length} Apps
                               </span>
-                              <div className={`w-6 h-6 rounded-full flex items-center justify-center transition-transform duration-200 ${
-                                isExpanded ? 'rotate-180 text-[#EF3A3E] bg-[#FFF5F5]' : 'text-slate-400 bg-slate-50'
-                              }`}>
+                              <div className={`w-6 h-6 rounded-full flex items-center justify-center transition-transform duration-200 ${isExpanded ? 'rotate-180 text-[#EF3A3E] bg-[#FFF5F5]' : 'text-slate-400 bg-slate-50'
+                                }`}>
                                 <ChevronDown size={16} />
                               </div>
                             </div>
@@ -945,7 +984,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
 
                           {/* Expanded 6-Module Display Layout */}
                           {isExpanded && (
-                            <div 
+                            <div
                               id={`solutions-cat-panel-${catIdx}`}
                               className="w-full max-w-full min-w-0 box-border p-3 sm:p-4 bg-slate-50/60 border-t border-slate-100 animate-fadeIn"
                             >
@@ -970,8 +1009,8 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                               {/* Responsive Grid/List of the 6 Sub-Modules */}
                               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-2.5 w-full max-w-full box-border">
                                 {cat.items.map((item, idx) => (
-                                  <div 
-                                    key={idx} 
+                                  <div
+                                    key={idx}
                                     onClick={() => handleAppItemClick(item.appId, 'solutions')}
                                     onKeyDown={(e) => {
                                       if (e.key === 'Enter' || e.key === ' ') {
@@ -1017,21 +1056,21 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
 
                   {/* Bottom Utility Row (Exact Odoo Style for MarkG) */}
                   <div className="solutions-bottom-utility stagger-bottom w-full max-w-full min-w-0 box-border">
-                    <div 
+                    <div
                       onClick={() => { closeMenu(); handleSolutionNav('solutions'); }}
                       className="solutions-utility-link hover:text-slate-900 transition-colors min-w-0 box-border"
                     >
                       <Package size={16} className="solutions-utility-icon shrink-0" />
                       <span className="solutions-utility-text truncate">Connected Ecosystem Apps</span>
                     </div>
-                    <div 
+                    <div
                       onClick={() => { closeMenu(); onOpenExpertModal?.(); }}
                       className="solutions-utility-link hover:text-slate-900 transition-colors min-w-0 box-border"
                     >
                       <Edit3 size={16} className="solutions-utility-icon shrink-0" />
                       <span className="solutions-utility-text truncate">G Mark Studio & Custom ERP</span>
                     </div>
-                    <div 
+                    <div
                       onClick={() => { closeMenu(); handleSolutionNav('solutions'); }}
                       className="solutions-utility-link hover:text-slate-900 transition-colors min-w-0 box-border"
                     >
@@ -1049,7 +1088,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
               <div className="mega-menu-content-fade technology-mega-menu-wrapper" style={{ backgroundColor: '#FFFFFF', borderTop: '1px solid #F1F5F9', borderBottom: '1px solid #E2E8F0' }}>
                 {/* Mobile Navigation Header Bar */}
                 <div className="mega-menu-mobile-nav-bar lg:hidden">
-                  <button 
+                  <button
                     type="button"
                     onClick={handleBackToMobileMenu}
                     className="mega-menu-nav-back-btn"
@@ -1072,15 +1111,15 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                 </div>
 
                 <div className="technology-mega-menu-inner" style={{ maxWidth: '1240px', margin: '0 auto', backgroundColor: '#FFFFFF' }}>
-                  
+
                   {/* Desktop Tech Header */}
                   <div className="hidden lg:flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100">
                     <div>
                       <h2 className="text-sm font-bold text-slate-900 tracking-wide uppercase">
-                        Enterprise Technology & Cloud Stack
+                        Enterprise Technology &amp; Cloud Stack
                       </h2>
                       <p className="text-xs text-slate-500 mt-0.5">
-                        Enterprise stack architecture, industrial protocols, edge telemetry and distributed logic
+                        Modern, scalable cloud architecture, real-time IoT connectivity, and enterprise automation engines
                       </p>
                     </div>
                     <button
@@ -1094,41 +1133,43 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                     </button>
                   </div>
 
-                  {/* Flat Clean Minimalist Grid Layout */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-7 sm:gap-y-8 lg:gap-x-10 lg:gap-y-9 py-2">
+                  {/* 3 Color-Coded Stationary Cards Grid (NO movement on hover) */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 py-2">
                     {TECHNOLOGY_CATEGORIES.map((cat, catIdx) => {
                       const config = TECH_CATEGORY_CONFIG[cat.title] || {
                         icon: Server,
-                        color: 'text-slate-700',
-                        bg: 'bg-slate-50 border-slate-200/70'
+                        color: 'text-blue-600',
+                        dotColor: 'bg-blue-500',
+                        topBar: 'border-t-blue-500',
+                        badgeRing: 'ring-blue-200/80',
+                        bg: 'bg-blue-50 border-blue-200/70',
+                        headerBg: 'bg-blue-50/40',
+                        arrowColor: 'text-blue-600',
+                        hoverBorder: 'hover:border-blue-200'
                       };
                       const CatIcon = config.icon;
 
                       return (
-                        <div 
-                          key={catIdx} 
-                          className="flex flex-col group/category"
+                        <div
+                          key={catIdx}
+                          style={{ animationDelay: `${catIdx * 35 + 150}ms` }}
+                          className={`animate-mega-card flex flex-col min-w-0 rounded-2xl p-5 bg-white border border-slate-100 border-t-2 ${config.topBar} ${config.hoverBorder} shadow-sm hover:shadow-md transition-shadow duration-200`}
                         >
-                          {/* Category Header */}
-                          <div className="flex items-center justify-between pb-2.5 mb-2 border-b border-slate-200/70">
-                            <div className="flex items-center gap-2.5 min-w-0">
-                              <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border ${config.bg} ${config.color} transition-transform group-hover/category:scale-105 duration-200`}>
-                                <CatIcon size={15} />
-                              </div>
-                              <h3 className="text-xs sm:text-[13px] font-bold tracking-wider text-slate-900 uppercase truncate font-sans">
-                                {cat.title}
-                              </h3>
+                          {/* Category Header with subtle pastel tint & NO repetitive pill */}
+                          <div className={`flex items-center pb-3 mb-3 border-b border-slate-100/90 gap-2.5 -mx-5 -mt-5 px-5 pt-4 rounded-t-2xl ${config.headerBg}`}>
+                            <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ring-1 ${config.badgeRing} ${config.bg} ${config.color} shadow-2xs`}>
+                              <CatIcon className="w-4 h-4" />
                             </div>
-                            <span className="text-[11px] font-semibold text-slate-500 bg-slate-100/90 border border-slate-200/70 px-2 py-0.5 rounded-full shrink-0 ml-2">
-                              {cat.items.length} Tech
-                            </span>
+                            <h3 className="text-xs sm:text-[13px] font-extrabold tracking-wide text-slate-900 uppercase font-sans leading-tight">
+                              {cat.title}
+                            </h3>
                           </div>
 
-                          {/* Associated Tech Items directly on Section Background */}
+                          {/* Associated Tech Items (Only the individual subpoints animate on hover) */}
                           <div className="space-y-1">
                             {cat.items.map((item, idx) => (
-                              <div 
-                                key={idx} 
+                              <div
+                                key={idx}
                                 onClick={() => handleAppItemClick(item.appId, 'technology')}
                                 onKeyDown={(e) => {
                                   if (e.key === 'Enter' || e.key === ' ') {
@@ -1136,19 +1177,24 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                                     handleAppItemClick(item.appId, 'technology');
                                   }
                                 }}
-                                className="group/item flex items-start gap-2 px-2 py-1.5 rounded-lg cursor-pointer select-none transition-colors duration-150 hover:bg-slate-50 active:bg-slate-100"
+                                className="group/tech flex items-start justify-between gap-3 p-2.5 -mx-2.5 rounded-xl hover:bg-slate-50/90 transition-all duration-200 cursor-pointer select-none"
                                 role="button"
                                 tabIndex={0}
                               >
-                                <span className="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover/item:bg-blue-600 transition-colors shrink-0 mt-1.5" />
-                                <div className="min-w-0 flex-1">
-                                  <span className="text-[13px] font-medium text-slate-700 group-hover/item:text-slate-950 transition-colors block leading-snug">
-                                    {item.label}
-                                  </span>
-                                  <p className="text-[11.5px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">
-                                    {item.desc}
-                                  </p>
+                                <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                                  <span className={`w-1.5 h-1.5 rounded-full ${config.dotColor} group-hover/tech:scale-125 transition-transform duration-200 shrink-0 mt-1.5`} />
+                                  <div className="min-w-0 flex-1 group-hover/tech:translate-x-1.5 transition-transform duration-200">
+                                    <span className="text-[13px] font-semibold text-slate-800 group-hover/tech:text-slate-950 transition-colors block leading-snug">
+                                      {item.label}
+                                    </span>
+                                    <p className="text-[11.5px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">
+                                      {item.desc}
+                                    </p>
+                                  </div>
                                 </div>
+                                <span className={`text-xs font-bold ${config.arrowColor} opacity-0 -translate-x-1 group-hover/tech:opacity-100 group-hover/tech:translate-x-0 transition-all duration-200 shrink-0 mt-1 pl-1`}>
+                                  →
+                                </span>
                               </div>
                             ))}
                           </div>
@@ -1157,29 +1203,40 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                     })}
                   </div>
 
-                  {/* Bottom Utility Row (Odoo Style) */}
-                  <div className="technology-bottom-utility stagger-bottom">
-                    <div 
-                      onClick={() => { closeMenu(); handleSolutionNav('solutions'); }}
-                      className="technology-utility-link hover:text-slate-900 transition-colors"
-                    >
-                      <Zap size={16} className="technology-utility-icon" />
-                      <span className="technology-utility-text">Sub-Second 50Hz MQTT Streams</span>
+                  {/* Bottom Highlight Pills (Interactive Sleek Row) */}
+                  <div className="pt-4 mt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <div
+                        onClick={() => { closeMenu(); handleSolutionNav('solutions'); }}
+                        className="inline-flex items-center gap-2 bg-slate-50 hover:bg-rose-50/60 border border-slate-200/70 rounded-full px-4 py-1.5 transition-colors cursor-pointer text-slate-700 hover:text-slate-900 font-medium"
+                      >
+                        <Zap size={14} className="text-amber-500 shrink-0" />
+                        <span>Live 50Hz Sensor Streams</span>
+                      </div>
+                      <div
+                        onClick={() => { closeMenu(); onOpenExpertModal?.(); }}
+                        className="inline-flex items-center gap-2 bg-slate-50 hover:bg-rose-50/60 border border-slate-200/70 rounded-full px-4 py-1.5 transition-colors cursor-pointer text-slate-700 hover:text-slate-900 font-medium"
+                      >
+                        <ShieldCheck size={14} className="text-emerald-500 shrink-0" />
+                        <span>Enterprise Multi-Tenant Security</span>
+                      </div>
+                      <div
+                        onClick={() => { closeMenu(); handleSolutionNav('solutions'); }}
+                        className="inline-flex items-center gap-2 bg-slate-50 hover:bg-rose-50/60 border border-slate-200/70 rounded-full px-4 py-1.5 transition-colors cursor-pointer text-slate-700 hover:text-slate-900 font-medium"
+                      >
+                        <Cloud size={14} className="text-blue-500 shrink-0" />
+                        <span>Open Third-Party Integrations</span>
+                      </div>
                     </div>
-                    <div 
+
+                    <button
+                      type="button"
                       onClick={() => { closeMenu(); onOpenExpertModal?.(); }}
-                      className="technology-utility-link hover:text-slate-900 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FC787D] hover:text-[#E86368] transition-colors cursor-pointer"
                     >
-                      <ShieldCheck size={16} className="technology-utility-icon" />
-                      <span className="technology-utility-text">Enterprise Multi-Tenant Security</span>
-                    </div>
-                    <div 
-                      onClick={() => { closeMenu(); handleSolutionNav('solutions'); }}
-                      className="technology-utility-link hover:text-slate-900 transition-colors"
-                    >
-                      <Cloud size={16} className="technology-utility-icon" />
-                      <span className="technology-utility-text">Open REST & Webhook APIs</span>
-                    </div>
+                      <span>Explore Technical Architecture</span>
+                      <ArrowRight size={13} />
+                    </button>
                   </div>
 
                 </div>
@@ -1191,7 +1248,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
               <div className="mega-menu-content-fade industries-mega-menu-wrapper" style={{ backgroundColor: '#FFFFFF', borderTop: '1px solid #F1F5F9', borderBottom: '1px solid #E2E8F0' }}>
                 {/* Mobile Navigation Header Bar */}
                 <div className="mega-menu-mobile-nav-bar lg:hidden">
-                  <button 
+                  <button
                     type="button"
                     onClick={handleBackToMobileMenu}
                     className="mega-menu-nav-back-btn"
@@ -1214,7 +1271,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                 </div>
 
                 <div className="industries-mega-menu-inner" style={{ maxWidth: '1240px', margin: '0 auto', backgroundColor: '#FFFFFF' }}>
-                  
+
                   {/* Desktop Industry Header */}
                   <div className="hidden lg:flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100">
                     <div>
@@ -1222,7 +1279,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                         Industry Verticals & Deployments
                       </h2>
                       <p className="text-xs text-slate-500 mt-0.5">
-                        Field-proven operational systems across smart facilities, rural commerce and manufacturing fleets
+                        Proven software solutions tailored for smart buildings, rural commerce, and manufacturing operations
                       </p>
                     </div>
                     <button
@@ -1236,41 +1293,43 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                     </button>
                   </div>
 
-                  {/* Flat Clean Minimalist Grid Layout */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-7 sm:gap-y-8 lg:gap-x-10 lg:gap-y-9 py-2">
+                  {/* Odoo-Inspired 3-Column Card Layout (Cards stay stationary, only subpoints animate) */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 py-2">
                     {INDUSTRY_CATEGORIES.map((cat, catIdx) => {
                       const config = INDUSTRY_CATEGORY_CONFIG[cat.title] || {
                         icon: Building2,
-                        color: 'text-slate-700',
-                        bg: 'bg-slate-50 border-slate-200/70'
+                        color: 'text-sky-600',
+                        dotColor: 'bg-sky-500',
+                        topBar: 'border-t-sky-500',
+                        badgeRing: 'ring-sky-200/80',
+                        bg: 'bg-sky-50 border-sky-200/70',
+                        headerBg: 'bg-sky-50/40',
+                        arrowColor: 'text-sky-600',
+                        hoverBorder: 'hover:border-sky-200'
                       };
                       const CatIcon = config.icon;
 
                       return (
-                        <div 
-                          key={catIdx} 
-                          className="flex flex-col group/category"
+                        <div
+                          key={catIdx}
+                          style={{ animationDelay: `${catIdx * 35 + 150}ms` }}
+                          className={`animate-mega-card flex flex-col min-w-0 rounded-2xl p-5 bg-white border border-slate-100 border-t-2 ${config.topBar} ${config.hoverBorder} shadow-sm hover:shadow-md transition-shadow duration-200`}
                         >
-                          {/* Category Header */}
-                          <div className="flex items-center justify-between pb-2.5 mb-2 border-b border-slate-200/70">
-                            <div className="flex items-center gap-2.5 min-w-0">
-                              <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border ${config.bg} ${config.color} transition-transform group-hover/category:scale-105 duration-200`}>
-                                <CatIcon size={15} />
-                              </div>
-                              <h3 className="text-xs sm:text-[13px] font-bold tracking-wider text-slate-900 uppercase truncate font-sans">
-                                {cat.title}
-                              </h3>
+                          {/* Category Header with subtle pastel tint & NO repetitive pill */}
+                          <div className={`flex items-center pb-3 mb-3 border-b border-slate-100/90 gap-2.5 -mx-5 -mt-5 px-5 pt-4 rounded-t-2xl ${config.headerBg}`}>
+                            <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ring-1 ${config.badgeRing} ${config.bg} ${config.color} shadow-2xs`}>
+                              <CatIcon className="w-4 h-4" />
                             </div>
-                            <span className="text-[11px] font-semibold text-slate-500 bg-slate-100/90 border border-slate-200/70 px-2 py-0.5 rounded-full shrink-0 ml-2">
-                              {cat.items.length} Verticals
-                            </span>
+                            <h3 className="text-xs sm:text-[13px] font-extrabold tracking-wide text-slate-900 uppercase font-sans leading-tight">
+                              {cat.title}
+                            </h3>
                           </div>
 
-                          {/* Associated Industry Items directly on Section Background */}
+                          {/* Associated Industry Items (Only the individual subpoints animate on hover) */}
                           <div className="space-y-1">
                             {cat.items.map((item, idx) => (
-                              <div 
-                                key={idx} 
+                              <div
+                                key={idx}
                                 onClick={() => handleAppItemClick(item.appId, 'industries')}
                                 onKeyDown={(e) => {
                                   if (e.key === 'Enter' || e.key === ' ') {
@@ -1278,19 +1337,24 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                                     handleAppItemClick(item.appId, 'industries');
                                   }
                                 }}
-                                className="group/item flex items-start gap-2 px-2 py-1.5 rounded-lg cursor-pointer select-none transition-colors duration-150 hover:bg-slate-50 active:bg-slate-100"
+                                className="group/ind flex items-start justify-between gap-3 p-2.5 -mx-2.5 rounded-xl hover:bg-slate-50/90 transition-all duration-200 cursor-pointer select-none"
                                 role="button"
                                 tabIndex={0}
                               >
-                                <span className="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover/item:bg-blue-600 transition-colors shrink-0 mt-1.5" />
-                                <div className="min-w-0 flex-1">
-                                  <span className="text-[13px] font-medium text-slate-700 group-hover/item:text-slate-950 transition-colors block leading-snug">
-                                    {item.label}
-                                  </span>
-                                  <p className="text-[11.5px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">
-                                    {item.desc}
-                                  </p>
+                                <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                                  <span className={`w-1.5 h-1.5 rounded-full ${config.dotColor} group-hover/ind:scale-125 transition-transform duration-200 shrink-0 mt-1.5`} />
+                                  <div className="min-w-0 flex-1 group-hover/ind:translate-x-1.5 transition-transform duration-200">
+                                    <span className="text-[13px] font-semibold text-slate-800 group-hover/ind:text-slate-950 transition-colors block leading-snug">
+                                      {item.label}
+                                    </span>
+                                    <p className="text-[11.5px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">
+                                      {item.desc}
+                                    </p>
+                                  </div>
                                 </div>
+                                <span className={`text-xs font-bold ${config.arrowColor} opacity-0 -translate-x-1 group-hover/ind:opacity-100 group-hover/ind:translate-x-0 transition-all duration-200 shrink-0 mt-1 pl-1`}>
+                                  →
+                                </span>
                               </div>
                             ))}
                           </div>
@@ -1299,29 +1363,40 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                     })}
                   </div>
 
-                  {/* Bottom Utility Row (Odoo Style) */}
-                  <div className="industries-bottom-utility stagger-bottom">
-                    <div 
-                      onClick={() => { closeMenu(); handleSolutionNav('solutions'); }}
-                      className="industries-utility-link hover:text-slate-900 transition-colors"
-                    >
-                      <Building2 size={16} className="industries-utility-icon" />
-                      <span className="industries-utility-text">50+ Smart Facility Deployments</span>
+                  {/* Bottom Highlight Pills (Interactive Sleek Row) */}
+                  <div className="pt-4 mt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <div
+                        onClick={() => { closeMenu(); handleSolutionNav('solutions'); }}
+                        className="inline-flex items-center gap-2 bg-slate-50 hover:bg-rose-50/60 border border-slate-200/70 rounded-full px-4 py-1.5 transition-colors cursor-pointer text-slate-700 hover:text-slate-900 font-medium"
+                      >
+                        <Building2 size={14} className="text-sky-500 shrink-0" />
+                        <span>50+ Smart Facility Deployments</span>
+                      </div>
+                      <div
+                        onClick={() => { closeMenu(); handleAppItemClick('gram-unnati'); }}
+                        className="inline-flex items-center gap-2 bg-slate-50 hover:bg-rose-50/60 border border-slate-200/70 rounded-full px-4 py-1.5 transition-colors cursor-pointer text-slate-700 hover:text-slate-900 font-medium"
+                      >
+                        <Sprout size={14} className="text-emerald-500 shrink-0" />
+                        <span>100k+ Farmers & Rural SHGs</span>
+                      </div>
+                      <div
+                        onClick={() => { closeMenu(); handleAppItemClick('g-track'); }}
+                        className="inline-flex items-center gap-2 bg-slate-50 hover:bg-rose-50/60 border border-slate-200/70 rounded-full px-4 py-1.5 transition-colors cursor-pointer text-slate-700 hover:text-slate-900 font-medium"
+                      >
+                        <Truck size={14} className="text-blue-500 shrink-0" />
+                        <span>10M+ Live Fleet Trips Tracked</span>
+                      </div>
                     </div>
-                    <div 
-                      onClick={() => { closeMenu(); handleAppItemClick('gram-unnati'); }}
-                      className="industries-utility-link hover:text-slate-900 transition-colors"
+
+                    <button
+                      type="button"
+                      onClick={() => { closeMenu(); onOpenExpertModal?.(); }}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FC787D] hover:text-[#E86368] transition-colors cursor-pointer"
                     >
-                      <Sprout size={16} className="industries-utility-icon" />
-                      <span className="industries-utility-text">100k+ Farmers & Rural SHGs</span>
-                    </div>
-                    <div 
-                      onClick={() => { closeMenu(); handleAppItemClick('g-track'); }}
-                      className="industries-utility-link hover:text-slate-900 transition-colors"
-                    >
-                      <Truck size={16} className="industries-utility-icon" />
-                      <span className="industries-utility-text">10M+ Logistics & Fleet Pings</span>
-                    </div>
+                      <span>Explore Industry Deployments</span>
+                      <ArrowRight size={13} />
+                    </button>
                   </div>
 
                 </div>
@@ -1333,19 +1408,19 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div 
+          <div
             className="mobile-nav-drawer"
             role="dialog"
             aria-label="Mobile Navigation Menu"
           >
-            <button 
+            <button
               type="button"
               onClick={() => handlePageNav('home')}
               className={`mobile-nav-link ${(currentPage === 'home' && !activeMenu) ? 'mobile-nav-link-active' : ''}`}
             >
               <span>Home</span>
             </button>
-            <button 
+            <button
               type="button"
               onClick={() => { toggleMenu('solutions'); setMobileMenuOpen(false); }}
               className={`mobile-nav-link ${activeMenu === 'solutions' ? 'mobile-nav-link-active' : ''}`}
@@ -1353,7 +1428,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
               <span>Solutions</span>
               <span className="mobile-nav-badge">Directory →</span>
             </button>
-            <button 
+            <button
               type="button"
               onClick={() => { toggleMenu('technology'); setMobileMenuOpen(false); }}
               className={`mobile-nav-link ${activeMenu === 'technology' ? 'mobile-nav-link-active' : ''}`}
@@ -1361,7 +1436,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
               <span>Technology</span>
               <span className="mobile-nav-badge">Stack →</span>
             </button>
-            <button 
+            <button
               type="button"
               onClick={() => { toggleMenu('industries'); setMobileMenuOpen(false); }}
               className={`mobile-nav-link ${activeMenu === 'industries' ? 'mobile-nav-link-active' : ''}`}
@@ -1369,14 +1444,14 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
               <span>Industries</span>
               <span className="mobile-nav-badge">Verticals →</span>
             </button>
-            <button 
+            <button
               type="button"
               onClick={() => handlePageNav('about')}
               className={`mobile-nav-link ${currentPage === 'about' ? 'mobile-nav-link-active' : ''}`}
             >
               <span>About</span>
             </button>
-            <button 
+            <button
               type="button"
               onClick={() => handlePageNav('help')}
               className={`mobile-nav-link ${currentPage === 'help' ? 'mobile-nav-link-active' : ''}`}
@@ -1384,44 +1459,6 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
               <span>Help & Support</span>
             </button>
             <div className="mobile-nav-action-wrap space-y-2">
-              {!user ? (
-                <button
-                  type="button"
-                  onClick={() => { setMobileMenuOpen(false); navigate('/login'); }}
-                  className="mobile-nav-link border border-slate-200 bg-slate-50 justify-center gap-2"
-                >
-                  <LogIn size={15} />
-                  <span>Login</span>
-                </button>
-              ) : (
-                <div className="flex flex-col gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => { setMobileMenuOpen(false); navigate('/dashboard'); }}
-                    className="mobile-nav-link border border-slate-200 bg-slate-50"
-                  >
-                    <span className="flex items-center gap-2"><LayoutDashboard size={15} /> Dashboard</span>
-                    <span className="mobile-nav-badge">Portal →</span>
-                  </button>
-                  {isAdmin && (
-                    <button
-                      type="button"
-                      onClick={() => { setMobileMenuOpen(false); navigate('/admin'); }}
-                      className="mobile-nav-link border border-blue-200 bg-blue-50 text-blue-700"
-                    >
-                      <span className="flex items-center gap-2"><ShieldCheck size={15} /> Admin Panel</span>
-                      <span className="text-[11px] font-bold text-blue-700">Admin →</span>
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => { setMobileMenuOpen(false); logout(); navigate('/login'); }}
-                    className="mobile-nav-link border border-red-200 bg-red-50 text-red-600"
-                  >
-                    <span className="flex items-center gap-2"><LogOut size={15} /> Logout</span>
-                  </button>
-                </div>
-              )}
               <button
                 type="button"
                 onClick={() => { setMobileMenuOpen(false); onOpenExpertModal?.(); }}
@@ -2568,21 +2605,21 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
         .nav-link-odoo:hover,
         .nav-link-odoo:focus,
         .nav-link-odoo:focus-visible {
-          color: #FC787D;
-          background: rgba(252, 120, 125, 0.04) !important;
+          color: #F45D5D;
+          background: rgba(244, 93, 93, 0.04) !important;
           outline: none;
         }
 
         .nav-link-odoo:active {
-          color: #E86368;
-          background: rgba(252, 120, 125, 0.08) !important;
+          color: #E84E4E;
+          background: rgba(244, 93, 93, 0.08) !important;
         }
 
         .nav-link-odoo-active {
-          color: #FC787D !important;
+          color: #F45D5D !important;
           font-weight: 600 !important;
           letter-spacing: -0.012em;
-          background: rgba(252, 120, 125, 0.06) !important;
+          background: #FFF1F2 !important; /* bg-rose-50 */
         }
 
         /* Smooth Rotating Chevron for Dropdown Links */
@@ -2592,16 +2629,16 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
         }
 
         .nav-link-odoo:hover .nav-link-chevron {
-          color: #FC787D;
+          color: #F45D5D;
         }
 
         .nav-link-odoo-active .nav-link-chevron {
-          color: #FC787D;
+          color: #F45D5D;
         }
 
         .nav-link-chevron-open {
           transform: rotate(180deg);
-          color: #FC787D !important;
+          color: #F45D5D !important;
         }
 
         /* Odoo Right Actions Group */
@@ -2633,8 +2670,8 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
         .nav-action-text-btn:hover,
         .nav-action-text-btn:focus,
         .nav-action-text-btn:active {
-          color: #FC787D;
-          background: rgba(252, 120, 125, 0.04) !important;
+          color: #F45D5D;
+          background: rgba(244, 93, 93, 0.04) !important;
           outline: none;
         }
 
@@ -2643,24 +2680,25 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
           align-items: center;
           justify-content: center;
           gap: 0.375rem;
-          padding: 0.5rem 1.15rem;
+          padding: 0.55rem 1.25rem;
           font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
           font-size: 13.5px;
           font-weight: 600;
           letter-spacing: -0.01em;
           color: #FFFFFF;
-          background-color: #FC787D; /* Primary brand red */
+          background-color: #F45D5D; /* G-Mark Reddish Coral */
           border: 1px solid transparent;
-          border-radius: 6px;
+          border-radius: 8px;
           cursor: pointer;
           transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
-          box-shadow: 0 1px 2px rgba(252, 120, 125, 0.15);
+          box-shadow: 0 4px 14px rgba(244, 93, 93, 0.25);
           -webkit-font-smoothing: antialiased;
         }
 
         .nav-action-primary-btn:hover {
-          background-color: #E86368;
-          box-shadow: 0 2px 6px rgba(252, 120, 125, 0.25);
+          background-color: #E84E4E;
+          box-shadow: 0 6px 20px rgba(244, 93, 93, 0.35);
+          transform: translateY(-1px);
         }
 
         .nav-action-primary-btn:active {

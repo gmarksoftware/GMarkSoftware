@@ -377,6 +377,28 @@ export const adminApi = (token) => {
     getLmsAnalytics: () => request('/admin/lms/analytics', { headers }),
     getStudentReports: () => request('/admin/lms/reports/students', { headers }),
     getCourseReports: () => request('/admin/lms/reports/courses', { headers }),
+    exportLmsReport: (params = {}) => {
+      const sp = new URLSearchParams();
+      if (params.type) sp.set('type', params.type);
+      if (params.courseSlug) sp.set('courseSlug', params.courseSlug);
+      if (params.from) sp.set('from', params.from);
+      if (params.to) sp.set('to', params.to);
+      const q = sp.toString();
+      return request(`/admin/lms/reports/export${q ? `?${q}` : ''}`, { headers });
+    },
+    getAuditLogs: (params = {}) => {
+      const sp = new URLSearchParams();
+      if (params.page) sp.set('page', params.page);
+      if (params.limit) sp.set('limit', params.limit);
+      if (params.action) sp.set('action', params.action);
+      if (params.entityType) sp.set('entityType', params.entityType);
+      if (params.actorEmail) sp.set('actorEmail', params.actorEmail);
+      if (params.search) sp.set('search', params.search);
+      if (params.from) sp.set('from', params.from);
+      if (params.to) sp.set('to', params.to);
+      const q = sp.toString();
+      return request(`/admin/audit-logs${q ? `?${q}` : ''}`, { headers });
+    },
     getQueries: (status) => request(`/admin/queries${status && status !== 'all' ? `?status=${encodeURIComponent(status)}` : ''}`, { headers }),
     replyQuery: (id, reply, status = 'Answered') => request(`/admin/queries/${encodeURIComponent(id)}`, { method: 'PUT', body: { reply, status }, headers }),
     updateQueryStatus: (id, status) => request(`/admin/queries/${encodeURIComponent(id)}/status`, { method: 'PATCH', body: { status }, headers }),

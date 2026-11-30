@@ -96,19 +96,20 @@ export default function SoftwareProductsSection({ onSelectApp }) {
   };
 
   return (
-    <div className="w-full bg-[#FAF8FC]/40 py-12 sm:py-16 relative overflow-hidden">
-      {/* Subtle ambient radial background glow */}
+    <div className="w-full bg-gradient-to-br from-blue-50/30 via-white to-emerald-50/40 py-16 lg:py-24 relative overflow-hidden border-y border-slate-200/60">
+      {/* Decorative ambient radial glows */}
       <div
-        className="absolute inset-0 pointer-events-none -z-10"
-        style={{
-          background: 'radial-gradient(ellipse 70% 50% at 50% 30%, rgba(252, 120, 125, 0.06) 0%, rgba(255, 255, 255, 0) 75%)'
-        }}
+        className="absolute -top-24 -left-24 w-96 h-96 rounded-full pointer-events-none bg-blue-400/10 blur-3xl -z-10"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full pointer-events-none bg-emerald-400/10 blur-3xl -z-10"
         aria-hidden="true"
       />
 
       {/* Decorative framing curves & node dots on left and right sides */}
       <svg
-        className="absolute inset-0 w-full h-full pointer-events-none -z-10"
+        className="absolute inset-0 w-full h-full pointer-events-none -z-10 opacity-70"
         viewBox="0 0 1440 600"
         fill="none"
         preserveAspectRatio="xMidYMid slice"
@@ -117,184 +118,160 @@ export default function SoftwareProductsSection({ onSelectApp }) {
         {/* Left Side Curved Lines */}
         <path
           d="M -40 50 C 130 90, 160 260, 40 420"
-          stroke="rgba(252, 120, 125, 0.28)"
+          stroke="rgba(37, 99, 235, 0.20)"
           strokeWidth="1.2"
           fill="none"
         />
         <path
           d="M -10 10 C 200 60, 230 280, 80 460"
-          stroke="rgba(252, 120, 125, 0.20)"
+          stroke="rgba(37, 99, 235, 0.14)"
           strokeWidth="1.2"
           fill="none"
         />
-        {/* Left Side Pink Dots */}
-        <circle cx="58" cy="170" r="3.5" fill="#FC787D" />
-        <circle cx="98" cy="290" r="3.5" fill="#FC787D" />
+        <circle cx="58" cy="170" r="3.5" fill="#2563EB" />
+        <circle cx="98" cy="290" r="3.5" fill="#10B981" />
 
         {/* Right Side Curved Lines */}
         <path
           d="M 1480 50 C 1310 90, 1280 260, 1400 420"
-          stroke="rgba(252, 120, 125, 0.28)"
+          stroke="rgba(16, 185, 129, 0.20)"
           strokeWidth="1.2"
           fill="none"
         />
         <path
           d="M 1450 10 C 1240 60, 1210 280, 1360 460"
-          stroke="rgba(252, 120, 125, 0.20)"
+          stroke="rgba(16, 185, 129, 0.14)"
           strokeWidth="1.2"
           fill="none"
         />
-        {/* Right Side Pink Dots */}
-        <circle cx="1378" cy="150" r="3.5" fill="#FC787D" />
-        <circle cx="1342" cy="300" r="3.5" fill="#FC787D" />
+        <circle cx="1378" cy="150" r="3.5" fill="#10B981" />
+        <circle cx="1342" cy="300" r="3.5" fill="#2563EB" />
       </svg>
 
-      <div className="w-full max-w-5xl mx-auto px-4 sm:px-6">
+      <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
+        {(() => {
+          const fourMApp = HERO_APPS.find((app) => app.id === 'cmms') || HERO_APPS[1];
 
-        {/* Centered Section Header */}
-        <motion.div
-          initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: SMOOTH_SLOW_EASING }}
-          className="text-center max-w-2xl mx-auto mb-6 sm:mb-8"
-        >
-          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-[#0F172A] tracking-tight">
-            Explore Our <span className="text-[#FC787D]">Software Products</span>
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-2 font-normal max-w-xl mx-auto">
-            Eight specialized enterprise applications engineered to run your entire operations.
-          </p>
-        </motion.div>
-
-        {/* 4-Column x 2-Row Compact Grid of Apps */}
-        <div
-          className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4 lg:gap-5"
-          onMouseLeave={() => setActiveAppId(null)}
-        >
-          {HERO_APPS.map((app, index) => {
-            const isActive = activeAppId === app.id;
-
-            return (
+          return (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+              {/* Left Column (Bold Editorial Anchor) */}
               <motion.div
-                key={app.id}
-                initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 35 }}
+                initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{
-                  duration: 0.85,
-                  delay: (index % 4) * 0.06,
-                  ease: SMOOTH_SLOW_EASING
-                }}
-                onClick={() => handleAppClick(app)}
-                onMouseEnter={() => setActiveAppId(app.id)}
-                onMouseLeave={() => setActiveAppId(null)}
-                role="button"
-                tabIndex={0}
-                className={`group relative bg-white rounded-2xl flex flex-col items-center justify-center transition-all duration-300 ease-out cursor-pointer overflow-hidden text-center focus-visible:outline-2 focus-visible:outline-[#FC787D] ${isActive
-                    ? 'border-[1.5px] border-[#FC787D] shadow-[0_12px_28px_-6px_rgba(252,120,125,0.22)] -translate-y-1'
-                    : 'border border-slate-200/70 shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_28px_-6px_rgba(252,120,125,0.22)] hover:border-[#FC787D] hover:border-[1.5px] hover:-translate-y-1'
-                  }`}
-                style={{
-                  height: '155px'
-                }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.6, ease: SMOOTH_SLOW_EASING }}
+                className="lg:col-span-5 flex flex-col items-start text-left"
               >
-                {/* Hover / Active Soft Coral-Pink Gradient Wash */}
-                <div
-                  className={`absolute inset-0 transition-opacity duration-300 pointer-events-none rounded-2xl ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                    }`}
-                  style={{
-                    background: 'linear-gradient(180deg, #FFFFFF 0%, #FFF5F6 50%, #FFE8EA 100%)'
-                  }}
-                  aria-hidden="true"
-                />
-
-                {/* Default State: Soft Brand Accent Corner Waves in Bottom-Right */}
-                <div className={`absolute inset-0 overflow-hidden rounded-2xl pointer-events-none transition-opacity duration-300 ${isActive ? 'opacity-0' : 'opacity-100 group-hover:opacity-0'
-                  }`}>
-                  <svg
-                    className="absolute -bottom-1 -right-1 w-32 h-24 pointer-events-none"
-                    viewBox="0 0 160 120"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    {/* Outer gentle wave */}
-                    <path
-                      d="M 40 120 C 68 80, 102 55, 160 28 L 160 120 Z"
-                      fill={app.waveLight}
-                    />
-                    {/* Inner subtle wave */}
-                    <path
-                      d="M 80 120 C 102 90, 128 75, 160 58 L 160 120 Z"
-                      fill={app.waveDark}
-                    />
-                  </svg>
+                {/* Visual Flow Divider Between Upper (Benefits) & Lower (Product Details) */}
+                <div className="mb-4">
+                  <span className="text-[10.5px] sm:text-xs font-extrabold uppercase tracking-widest text-[#059669] bg-emerald-50 border border-emerald-200/80 px-3.5 py-1.5 rounded-full inline-block shadow-2xs">
+                    Explore Our Platform in Detail
+                  </span>
                 </div>
 
-                {/* Hover / Active State: Coral-Pink Ambient Waves at Bottom */}
-                <div className={`absolute inset-0 overflow-hidden rounded-2xl pointer-events-none transition-opacity duration-300 ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                  }`}>
-                  <svg
-                    className="absolute bottom-0 inset-x-0 w-full h-18 pointer-events-none"
-                    viewBox="0 0 280 90"
-                    fill="none"
-                    preserveAspectRatio="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    {/* Left rising wave */}
-                    <path
-                      d="M 0 52 C 45 38, 85 52, 130 74 C 160 88, 220 90, 280 62 L 280 90 L 0 90 Z"
-                      fill="rgba(252, 120, 125, 0.12)"
+                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0F172A] tracking-tight leading-[1.12] relative">
+                  Meet 4M —{' '}
+                  <span className="text-[#F45D5D] relative inline-block">
+                    Smart Manufacturing &amp; Maintenance
+                    {/* Hand-drawn coral underline stroke */}
+                    <svg
+                      className="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#F45D5D]/70 pointer-events-none select-none overflow-visible"
+                      viewBox="0 0 260 12"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M 3 8.5 C 50 2.5, 120 10.5, 175 4.5 C 210 0.5, 245 5.5, 257 3.5"
+                        stroke="currentColor"
+                        strokeWidth="3.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="animate-svg-draw"
+                      />
+                    </svg>
+                  </span>
+                </h2>
+
+                <p className="text-base sm:text-lg text-slate-600 mt-5 mb-8 font-normal leading-relaxed">
+                  Engineered for modern factories to track assets, preventive maintenance, and shop-floor efficiency.
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => handleAppClick(fourMApp)}
+                  className="group/btn inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-[#F45D5D] to-[#E11D48] hover:from-[#E84E4E] hover:to-[#BE123C] active:brightness-95 text-white font-bold text-sm sm:text-base shadow-[0_12px_28px_-5px_rgba(244,93,93,0.38)] hover:shadow-[0_16px_34px_-5px_rgba(244,93,93,0.48)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
+                >
+                  <span>Explore 4M Platform</span>
+                  <ArrowRight className="w-4 h-4 stroke-[2.5] transition-transform duration-200 group-hover/btn:translate-x-1" />
+                </button>
+              </motion.div>
+
+              {/* Right Column (Rich Full-Width 4M Interactive Visual Card) */}
+              <motion.div
+                initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.75, ease: SMOOTH_SLOW_EASING }}
+                className="lg:col-span-7 group w-full bg-white rounded-3xl border border-slate-200/80 shadow-[0_24px_60px_-15px_rgba(16,185,129,0.14)] hover:shadow-[0_30px_70px_-15px_rgba(16,185,129,0.20)] hover:border-emerald-300/80 hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+              >
+                {/* Top Brand Header Strip */}
+                <div className="relative bg-gradient-to-r from-emerald-50/90 via-teal-50/50 to-white px-7 py-6 border-b border-emerald-100/80 flex items-center">
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={fourMApp.image}
+                      alt={fourMApp.name}
+                      className="w-auto h-12 sm:h-14 max-w-[200px] object-contain select-none filter drop-shadow-xs transition-transform duration-300 group-hover:scale-102"
+                      loading="lazy"
                     />
-                    {/* Right rising wave */}
-                    <path
-                      d="M 0 74 C 60 70, 120 84, 180 62 C 220 48, 255 56, 280 48 L 280 90 L 0 90 Z"
-                      fill="rgba(252, 120, 125, 0.18)"
-                    />
-                  </svg>
-                </div>
-
-                {/* Centered Logo Stage (Transitions upwards on hover/active) */}
-                <div className={`w-full flex items-center justify-center relative z-10 px-4 transition-transform duration-300 ease-out pointer-events-none ${isActive ? '-translate-y-9' : 'group-hover:-translate-y-9'
-                  }`}>
-                  <img
-                    src={app.image}
-                    alt={app.name}
-                    className={`w-auto max-w-[78%] object-contain select-none transition-transform duration-300 ease-out group-hover:scale-90 filter drop-shadow-xs ${app.id === 'gram-unnati' ? 'h-16 sm:h-18' : 'h-10 sm:h-11'
-                      }`}
-                    loading="lazy"
-                  />
-                </div>
-
-                {/* Hover / Active Reveal Card Panel (Divider + Title + Subtitle + Pink Circle Arrow Button) */}
-                <div className={`absolute bottom-2 sm:bottom-2.5 inset-x-0 flex flex-col items-center justify-center px-3 z-20 transition-all duration-300 ease-out pointer-events-none ${isActive
-                    ? 'opacity-100 translate-y-0'
-                    : 'opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0'
-                  }`}>
-                  {/* Subtle hairline glow divider */}
-                  <div className="w-14 h-[1px] bg-gradient-to-r from-transparent via-[#FC787D]/40 to-transparent mb-1" />
-
-                  {/* App Title in Bold Coral-Pink */}
-                  <h3 className="text-[13px] sm:text-[14px] font-bold text-[#FC787D] tracking-tight leading-none">
-                    {app.name}
-                  </h3>
-
-                  {/* App Subtitle / Tagline */}
-                  <p className="text-[10px] sm:text-[10.5px] text-slate-500 font-normal leading-tight mt-0.5 max-w-[190px] line-clamp-1">
-                    {app.subtitle}
-                  </p>
-
-                  {/* Action Circular Pink Button with Arrow */}
-                  <div className="w-6 h-6 sm:w-6.5 sm:h-6.5 rounded-full bg-[#FC787D] text-white flex items-center justify-center shadow-xs shadow-[#FC787D]/35 mt-1 transition-transform duration-200 group-hover:scale-105">
-                    <ArrowRight className="w-3 h-3 text-white stroke-[2.5]" />
                   </div>
                 </div>
 
-              </motion.div>
-            );
-          })}
-        </div>
+                {/* Middle Content Body */}
+                <div className="p-7 sm:p-8 text-left bg-white">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight leading-snug">
+                    Unified Shop-Floor &amp; Maintenance Control
+                  </h3>
 
+                  <p className="text-sm sm:text-[15px] text-slate-600 font-normal leading-relaxed mt-2.5 mb-6">
+                    Monitor machine health, schedule preventive maintenance, and track production workflows in real time from a single dashboard.
+                  </p>
+
+                  {/* Bottom 4M Visual Pillar Strip */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                    {[
+                      { letter: 'M', word: 'Man', desc: 'Shift & Team Tracking', color: '#059669', bg: 'bg-emerald-50/70', border: 'border-emerald-100', hoverBg: 'hover:bg-emerald-50 hover:border-emerald-300' },
+                      { letter: 'M', word: 'Machine', desc: 'Preventive Maintenance', color: '#0284C7', bg: 'bg-sky-50/70', border: 'border-sky-100', hoverBg: 'hover:bg-sky-50 hover:border-sky-300' },
+                      { letter: 'M', word: 'Method', desc: 'Standard Workflows', color: '#F59E0B', bg: 'bg-amber-50/70', border: 'border-amber-100', hoverBg: 'hover:bg-amber-50 hover:border-amber-300' },
+                      { letter: 'M', word: 'Material', desc: 'Spare Parts & Stock', color: '#E11D48', bg: 'bg-rose-50/70', border: 'border-rose-100', hoverBg: 'hover:bg-rose-50 hover:border-rose-300' },
+                    ].map((pillar, idx) => (
+                      <div
+                        key={idx}
+                        className={`rounded-2xl p-3.5 sm:p-4 border ${pillar.border} ${pillar.bg} ${pillar.hoverBg} hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between cursor-default shadow-2xs hover:shadow-xs`}
+                      >
+                        <div className="flex items-center gap-1.5 mb-1.5">
+                          <span
+                            className="w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-extrabold text-white shadow-2xs shrink-0"
+                            style={{ backgroundColor: pillar.color }}
+                          >
+                            {pillar.letter}
+                          </span>
+                          <span className="font-extrabold text-slate-900 text-xs sm:text-sm tracking-tight">
+                            {pillar.word}
+                          </span>
+                        </div>
+                        <p className="text-[11px] sm:text-xs text-slate-600 font-medium leading-tight">
+                          {pillar.desc}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          );
+        })()}
       </div>
     </div>
   );

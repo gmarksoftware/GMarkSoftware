@@ -216,215 +216,215 @@ export const MODULES_REGISTRY = {
   },
 
   // =========================================================================
-  // SOLUTIONS — CATEGORY 2: 4M OPERATIONS & CMMS
+  // SOLUTIONS — CATEGORY 2: INDUSTRIAL & IOT SUITE (4M CMMS)
   // =========================================================================
   'cmms-suite': {
     id: 'cmms-suite',
     name: '4M Smart CMMS Suite',
-    category: '4M OPERATIONS & CMMS',
+    category: 'INDUSTRIAL & IOT SUITE',
     categorySlug: '4m-operations-cmms',
     navigationOrigin: 'solutions',
     badge: 'Industrial Operations',
-    tagline: 'Integrated Man, Machine, Material & Method industrial maintenance suite with computerized workflow management',
-    description: 'Comprehensive Computerized Maintenance Management System (CMMS) built upon the Japanese 4M industrial framework. Synchronizes technician staffing (Man), asset telemetry (Machine), spare parts buffers (Material), and standard operating procedures (Method).',
+    tagline: 'Complete equipment maintenance software built on the proven 4M industrial framework',
+    description: 'Complete equipment maintenance software built on the proven 4M industrial framework—connecting your technicians (Man), machines (Machine), spare parts (Material), and safety checklists (Method) in one place.',
     metrics: [
-      { label: 'Downtime Reduction', sub: 'Predictive & PM Scheduling', val: '42%' },
-      { label: 'MTTR Improvement', sub: 'Mean Time to Repair', val: '- 38%' },
-      { label: 'Work Order Digitalization', sub: 'Zero Paper Paperless Floor', val: '100%' },
-      { label: 'Compliance Audit', sub: 'ISO 55000 Asset Standard', val: 'Certified' }
+      { label: 'Less unplanned machine downtime', sub: 'Predictive & PM Scheduling', val: '42%' },
+      { label: 'Faster breakdown repair time', sub: 'Mean Time to Repair', val: '-38%' },
+      { label: 'Digital job & audit trail', sub: 'Zero Paper Paperless Floor', val: '100%' },
+      { label: 'ISO 55000 maintenance standards', sub: 'ISO 55000 Asset Standard', val: 'Certified' }
     ],
     pillars: [
-      { title: '4M Integrated Framework', desc: 'Holistic maintenance model linking technician skill ratings, machine vibrations, parts inventory, and digital procedures.', badge: '4M Core' },
-      { title: 'Dynamic Work Order Dispatch', desc: 'Automated work order creation from runtime counters, calendar triggers, or edge IoT anomaly alerts.', badge: 'Work Orders' },
-      { title: 'Asset Hierarchy & Tree View', desc: 'Multi-level parent-child equipment trees representing plant sections, production lines, and sub-assemblies.', badge: 'Asset Trees' },
-      { title: 'Autonomous Mobile Maintenance', desc: 'Shop-floor technician app with barcode equipment scanning, photo defect uploads, and digital sign-offs.', badge: 'Shop Floor App' }
+      { title: '4M Maintenance Framework', desc: 'Connects technician schedules, live machine health, spare parts stock, and step-by-step repair checklists in every job.', badge: '4M Core' },
+      { title: 'Automatic Breakdown Work Orders', desc: 'Creates and assigns repair tickets automatically when a machine sensor triggers an alert or a scheduled service is due.', badge: 'Work Orders' },
+      { title: 'Complete Machine & Equipment Directory', desc: 'Organizes every plant, production line, machine, and sub-part with full warranty, manual, and service history.', badge: 'Asset Directory' },
+      { title: 'Mobile Technician App', desc: 'Lets technicians scan machine QR codes, upload repair photos, log spare parts used, and sign off jobs on mobile.', badge: 'Mobile App' }
     ],
     workflow: [
-      { step: '1', title: 'Plant Asset Tree Setup', desc: 'Structure facilities into sections, machines, drives, pumps, and instrumentation.' },
-      { step: '2', title: 'Maintenance Schedule Mapping', desc: 'Define calendar-based, runtime-hour, and sensor-triggered PM task cards.' },
-      { step: '3', title: 'Mobile Work Order Execution', desc: 'Technicians scan machine QR codes, complete digital checklists, and log replaced spares.' },
-      { step: '4', title: 'KPI & Reliability Analysis', desc: 'Compute live MTBF, MTTR, maintenance costs, and technician labor utilization rates.' }
+      { step: '1', title: 'Machine & Asset Setup', desc: 'Register machines, organize plant lines, and attach manuals and safety checklists.' },
+      { step: '2', title: 'Preventive Service Schedules', desc: 'Set automatic service reminders based on calendar dates, machine runtime hours, or sensor alerts.' },
+      { step: '3', title: 'Mobile Repair Execution', desc: 'Technicians scan the machine QR code, complete checklist steps, and log spare parts used.' },
+      { step: '4', title: 'Downtime & Cost Reports', desc: 'Track repair speed, recurring breakdowns, and maintenance costs to prevent future bottlenecks.' }
     ],
     technicalSpecs: [
-      { label: 'Asset Framework', value: 'ISO 55001 Asset Management Architecture' },
-      { label: 'Trigger Mechanisms', value: 'Calendar, Runtime Hours, Machine Cycles & Edge Alarms' },
-      { label: 'Mobile Compatibility', value: 'Offline-capable PWA with local SQLite sync' },
-      { label: 'ERP Spares Link', value: 'Direct integration with central inventory stock ledger' }
+      { label: 'Asset Framework', value: '4M Maintenance Method (Man, Machine, Material, Method)' },
+      { label: 'Service Triggers', value: 'Calendar Dates, Meter Readings, Runtime Hours & Live Sensor Alerts' },
+      { label: 'Performance Metrics', value: 'Repair Speed (MTTR), Uptime Reliability (MTBF), Equipment Efficiency (OEE) & Staff Workload' },
+      { label: 'ERP & Stock Sync', value: 'Direct sync with G-Mark Accounting & Warehouse Spare Parts Inventory' }
     ]
   },
 
   'machine-health-mtbf': {
     id: 'machine-health-mtbf',
     name: 'Machine Health & MTBF/MTTR',
-    category: '4M OPERATIONS & CMMS',
+    category: 'INDUSTRIAL & IOT SUITE',
     categorySlug: '4m-operations-cmms',
     navigationOrigin: 'solutions',
     badge: 'Reliability Analytics',
     tagline: 'Real-time Mean Time Between Failures (MTBF) and Mean Time to Repair (MTTR) calculation engine',
-    description: 'Scientific reliability engineering platform for manufacturing assets. Computes instantaneous MTBF, MTTR, equipment availability, and Overall Equipment Effectiveness (OEE) while identifying repeat breakdown patterns.',
+    description: 'Track machine health, uptime reliability (MTBF), repair speed (MTTR), and overall equipment efficiency (OEE) in real time—so you spot recurring breakdown patterns before they halt production.',
     metrics: [
-      { label: 'MTBF Accuracy', sub: 'Algorithmic Runtime Tracking', val: '99.9%' },
-      { label: 'MTTR Tracking', sub: 'Time-to-Resolve Stopwatch', val: 'Minute-Level' },
-      { label: 'OEE Visibility', sub: 'Availability × Perf × Quality', val: 'Live Dash' },
-      { label: 'Failure RCA', sub: 'Root Cause Taxonomy', val: '5-Why Guided' }
+      { label: 'Uptime tracking accuracy (MTBF)', sub: 'Mean Time Between Failures', val: '99.9%' },
+      { label: 'Repair speed tracking (MTTR)', sub: 'Time to Detect vs. Resolve', val: 'Minute-Level' },
+      { label: 'Availability, speed & output quality', sub: 'Availability, Perf., Quality', val: 'Live OEE' },
+      { label: 'Step-by-step root cause checks', sub: 'Root Cause Analysis', val: '5-Why Guided' }
     ],
     pillars: [
-      { title: 'Algorithmic MTBF Tracking', desc: 'Continuous calculation of operating runtime between breakdown events across high-duty machinery.', badge: 'MTBF Metric' },
-      { title: 'Stage-Gated MTTR Analysis', desc: 'Breaks down repair duration into Notification, Dispatch, Diagnosis, Spare Fetching, and Repair Execution.', badge: 'MTTR Stopwatch' },
-      { title: '5-Why Guided Root Cause', desc: 'Built-in Ishikawa fishbone and 5-Why diagnostic templates to prevent recurring breakdown incidents.', badge: 'RCA Engine' },
-      { title: 'Asset Degradation Curves', desc: 'Predictive mathematical wear modeling alerting engineers before catastrophic component seizure.', badge: 'Degradation Curve' }
+      { title: 'Automatic Uptime Tracking (MTBF)', desc: 'Continuously measures how long each machine runs between breakdowns so you know which equipment needs attention.', badge: 'Uptime Tracking' },
+      { title: 'Step-by-Step Repair Time Breakdown (MTTR)', desc: 'Splits total repair time into alert response, diagnosis, spare parts pickup, and actual fix time to remove delays.', badge: 'Repair Breakdown' },
+      { title: '5-Why Root Cause Analysis', desc: 'Guides maintenance teams through Fishbone and 5-Why checklists after every breakdown so the same issue never repeats.', badge: 'Root Cause Check' },
+      { title: 'Early Wear & Failure Warnings', desc: 'Watches gradual drops in machine performance and alerts your team before minor wear turns into a major breakdown.', badge: 'Early Warnings' }
     ],
     workflow: [
-      { step: '1', title: 'Breakdown Event Ingestion', desc: 'Machine trips via IoT dry-contact or manual line-operator mobile alarm.' },
-      { step: '2', title: 'Timer Clock Initiation', desc: 'MTTR timer initiates automatically and pings on-duty electrical/mechanical teams.' },
-      { step: '3', title: 'Diagnosis & Resolution', desc: 'Technician records corrective actions taken, parts replaced, and machine restart confirmation.' },
-      { step: '4', title: 'Reliability Curve Update', desc: 'Engine recalibrates asset MTBF, updating preventative maintenance intervals dynamically.' }
+      { step: '1', title: 'Instant Breakdown Alert', desc: 'A machine sensor or operator logs a stop event and immediately opens a live repair ticket.' },
+      { step: '2', title: 'Automatic Repair Timer', desc: 'The repair timer starts automatically and alerts supervisors if a fix takes longer than expected.' },
+      { step: '3', title: 'Guided Fix & Root Cause', desc: 'Technicians record the exact root cause, parts replaced, and sign off once the machine restarts.' },
+      { step: '4', title: 'Live Health Score Update', desc: 'Machine uptime (MTBF) and repair speed (MTTR) scores update automatically for future planning.' }
     ],
     technicalSpecs: [
-      { label: 'Calculation Formula', value: 'MTBF = Total Operating Hours / Total Failure Count' },
-      { label: 'MTTR Formula', value: 'MTTR = Total Maintenance Downtime / Number of Breakdowns' },
-      { label: 'Root Cause Templates', value: 'Ishikawa Fishbone, 5-Why, Failure Mode & Effects Analysis (FMEA)' },
-      { label: 'Reporting Formats', value: 'PDF Reliability Audits, Excel Loss Tree Summaries' }
+      { label: 'Uptime Formula (MTBF)', value: 'Total Operating Hours ÷ Total Breakdown Count' },
+      { label: 'Repair Speed Formula (MTTR)', value: 'Total Downtime Hours ÷ Total Breakdowns Resolved' },
+      { label: 'Root Cause Templates', value: 'Built-in 5-Why, Fishbone (Ishikawa) & Failure Mode Checklists' },
+      { label: 'Exportable Reports', value: 'One-click PDF Audit Packs, Excel Logs & Executive Summaries' }
     ]
   },
 
   'preventive-maintenance': {
     id: 'preventive-maintenance',
     name: 'Preventive Maintenance',
-    category: '4M OPERATIONS & CMMS',
+    category: 'INDUSTRIAL & IOT SUITE',
     categorySlug: '4m-operations-cmms',
     navigationOrigin: 'solutions',
     badge: 'Proactive Care',
     tagline: 'Automated calendar, operating-hour, and telemetry-triggered PM scheduling with parts reservation',
-    description: 'Replaces reactive firefighting with scheduled preventive upkeep. Automatically schedules daily, weekly, and overhaul maintenance tasks based on elapsed days or operational equipment run-hours.',
+    description: 'Replace last-minute breakdown firefighting with scheduled preventive care. Automatically schedule daily, weekly, and overhaul maintenance tasks based on calendar dates or actual machine run-hours.',
     metrics: [
-      { label: 'Unplanned Stops', sub: 'Breakdown Avoidance Rate', val: '- 65%' },
-      { label: 'PM Compliance', sub: 'On-Time Task Execution', val: '98.4%' },
-      { label: 'Equipment Lifespan', sub: 'Extended Capital Longevity', val: '+ 3.5 Yrs' },
-      { label: 'Schedule Automation', sub: 'Hands-Free PM Dispatch', val: '100%' }
+      { label: 'Fewer sudden breakdowns', sub: 'Unexpected Line Halts', val: '-65%' },
+      { label: 'On-time service completion', sub: 'On-Time Task Execution', val: '98.4%' },
+      { label: 'Longer machine lifespan', sub: 'Extended Asset Longevity', val: '+3.5 Yrs' },
+      { label: 'Automatic service reminders', sub: 'Auto-Gen PM Work Orders', val: '100%' }
     ],
     pillars: [
-      { title: 'Multi-Trigger Scheduling', desc: 'Support for fixed calendar intervals, accumulated motor run hours, or production cycle count triggers.', badge: 'Hybrid Triggers' },
-      { title: 'Automated Spares Staging', desc: 'Automatically reserves required lubricants, gaskets, and filters in warehouse before PM launch.', badge: 'Spare Staging' },
-      { title: 'Technician Skill Matching', desc: 'Routes high-voltage or complex mechanical tasks strictly to certified technician skill brackets.', badge: 'Skills Matrix' },
-      { title: 'Compliance Audit Logs', desc: 'Digital signatures with GPS location stamps verifying physical maintenance inspection completion.', badge: 'Zero Fake Logs' }
+      { title: 'Flexible Schedule Triggers', desc: 'Schedule maintenance automatically by calendar dates, machine operating hours, cycle counts, or live sensor alerts.', badge: 'Flexible Triggers' },
+      { title: 'Automatic Spare Parts Reservation', desc: 'Reserves required lubricants, filters, gaskets, and belts in your warehouse before the scheduled service window begins.', badge: 'Parts Reservation' },
+      { title: 'Skill-Based Technician Assignment', desc: 'Assigns high-voltage, hydraulic, or specialized jobs only to certified technicians with the right safety clearance.', badge: 'Certified Staff' },
+      { title: 'Digital Inspection & Audit Logs', desc: 'Captures digital technician sign-offs and location-verified timestamps to prove every safety check was completed.', badge: 'Digital Logs' }
     ],
     workflow: [
-      { step: '1', title: 'PM Master Plan Creation', desc: 'Define maintenance cycles for each asset classification with step-by-step instructions.' },
-      { step: '2', title: 'Threshold Monitoring', desc: 'System checks calendar dates or polls PLC runtime telemetry daily.' },
-      { step: '3', title: 'Work Order & Spare Allocation', desc: 'System generates work orders and reserves required gaskets/oils from warehouse.' },
-      { step: '4', title: 'Inspection & Closure', desc: 'Technician completes checklist items, logs machine parameters, and signs off digitally.' }
+      { step: '1', title: 'Service Plan Setup', desc: 'Set up service intervals and attach step-by-step inspection checklists for every machine.' },
+      { step: '2', title: 'Usage & Timer Tracking', desc: 'System tracks calendar days, runtime hours, or machine cycle counts automatically.' },
+      { step: '3', title: 'Auto Work Order & Parts Reserve', desc: 'Creates the service ticket and reserves needed spare parts in stock ahead of time.' },
+      { step: '4', title: 'Digital Sign-Off & History', desc: 'Technician completes the checklist, logs spare parts used, and signs off digitally.' }
     ],
     technicalSpecs: [
-      { label: 'Trigger Modes', value: 'Calendar (Daily/Weekly/Monthly), Run-Hours, Stroke Count' },
-      { label: 'Checklist Types', value: 'Numerical readings (temp/pressure), Pass/Fail, Multi-choice' },
-      { label: 'Spare Reservation', value: 'Automatic BOM reservation in G Mark ERP inventory' },
-      { label: 'Notification Channels', value: 'SMS, WhatsApp Business API, Mobile Push, Email' }
+      { label: 'Schedule Triggers', value: 'Calendar (Daily / Weekly / Monthly), Machine Run-Hours & Cycle Counts' },
+      { label: 'Checklist Types', value: 'Pass / Fail Checks, Meter Readings, Photo Proof & Safety Sign-Offs' },
+      { label: 'Spare Parts Sync', value: 'Direct connection with G-Mark Warehouse Inventory & Auto-Reorder' },
+      { label: 'Instant Alerts', value: 'SMS, WhatsApp, Email & Mobile App Push Notifications' }
     ]
   },
 
   'digital-sops-checklists': {
     id: 'digital-sops-checklists',
     name: 'Digital SOPs & Checklists',
-    category: '4M OPERATIONS & CMMS',
+    category: 'INDUSTRIAL & IOT SUITE',
     categorySlug: '4m-operations-cmms',
     navigationOrigin: 'solutions',
     badge: 'Standardization',
     tagline: 'Interactive step-by-step procedures, photo defect logging & mandatory safety checklist protocols',
-    description: 'Converts dusty paper binders into interactive, fool-proof mobile checklists. Enforces strict sequencing, parameter tolerance checks (e.g., motor winding resistance between 4.2Ω - 4.8Ω), and mandatory photographic proof before work order sign-off.',
+    description: 'Turn paper instruction binders into easy, step-by-step mobile checklists. Enforce exact order of steps, automatic safe-range checks on meter readings, and mandatory photo proof before any job is signed off.',
     metrics: [
-      { label: 'Error Reduction', sub: 'Standardized SOP Execution', val: '80%' },
-      { label: 'Photo Verification', sub: 'Mandatory Inspection Snaps', val: '100%' },
-      { label: 'Audit Readiness', sub: 'Instant Historical Retrieval', val: '< 10s' },
-      { label: 'Language Options', sub: 'Vernacular Floor Support', val: '3 Langs' }
+      { label: 'Fewer human errors on the floor', sub: 'Standardized SOP Checklists', val: '80%' },
+      { label: 'Mandatory photo proof on jobs', sub: 'Mandatory Inspection Proof', val: '100%' },
+      { label: 'Instant audit record lookup', sub: 'Instant Evidence Retrieval', val: '< 10s' },
+      { label: 'English, Hindi & regional support', sub: 'Vernacular Text Support', val: '3 Langs' }
     ],
     pillars: [
-      { title: 'Tolerance-Bounded Fields', desc: 'Rejects out-of-range sensor readings and prompts immediate escalation if readings exceed safety thresholds.', badge: 'Range Guard' },
-      { title: 'Mandatory Photographic Proof', desc: 'Requires technicians to snap live photos of equipment condition, thermal gauges, or oil sight glasses.', badge: 'Photo Proof' },
-      { title: 'Digital LOTO Safety Protocols', desc: 'Enforces Lockout/Tagout verification checklists prior to initiating high-risk electrical/hydraulic tasks.', badge: 'LOTO Safety' },
-      { title: 'Multilingual Voice Guidance', desc: 'Allows field operators to view instructions or listen to checklist steps in regional vernacular languages.', badge: 'Voice SOP' }
+      { title: 'Safe-Range Value Checks', desc: 'Checks technician meter readings against safe min/max limits and flags any unsafe values immediately.', badge: 'Value Guard' },
+      { title: 'Mandatory Photo Proof', desc: 'Requires technicians to capture live photos of completed repairs, panel settings, and safety gauges before closing a job.', badge: 'Photo Proof' },
+      { title: 'Digital Lockout-Tagout (LOTO) Safety', desc: 'Enforces mandatory power-isolation and safety verification checklists before high-risk electrical or machine repairs begin.', badge: 'LOTO Safety' },
+      { title: 'Regional Language & Voice Guidance', desc: 'Lets technicians read instructions or listen to voice-guided checklist steps in English, Hindi, or local regional languages.', badge: 'Vernacular Floor' }
     ],
     workflow: [
-      { step: '1', title: 'Digital SOP Drafting', desc: 'Engineers configure procedures with rich diagrams, videos, and acceptable measurement limits.' },
-      { step: '2', title: 'Work Order Binding', desc: 'Attach SOP to routine preventive maintenance or corrective breakdown tickets.' },
-      { step: '3', title: 'Step-by-Step Mobile Guidance', desc: 'Technician executes steps in mandatory sequence on ruggedized mobile tablets.' },
-      { step: '4', title: 'Quality Assurance Sign-Off', desc: 'Supervisors review uploaded photos and out-of-spec warnings before approving ticket.' }
+      { step: '1', title: 'Create Digital Checklist', desc: 'Build reusable step-by-step checklists with diagrams, safe-value limits, and safety warnings.' },
+      { step: '2', title: 'Attach to Maintenance Jobs', desc: 'Link checklists automatically to scheduled maintenance or breakdown repair tickets.' },
+      { step: '3', title: 'Guided Mobile Walkthrough', desc: 'Technicians follow steps one by one on mobile, entering readings and taking photos.' },
+      { step: '4', title: 'Supervisor Review & Sign-Off', desc: 'Supervisors verify completed steps and sign off digitally with a permanent audit log.' }
     ],
     technicalSpecs: [
-      { label: 'Input Formats', value: 'Numeric with Min/Max gates, Barcode Scanner, Geolocation, Photos' },
-      { label: 'Photo Storage', value: 'Compressed cloud S3 storage with tamper-resistant watermarks' },
-      { label: 'Version Control', value: 'Full change history with engineering revision approval flow' },
-      { label: 'Offline Execution', value: 'Runs fully offline with automatic cloud synchronization' }
+      { label: 'Checklist Inputs', value: 'Yes / No Toggles, Number Readings, Text Notes, Photos & Digital Signatures' },
+      { label: 'Photo Evidence Storage', value: 'Secure cloud storage with automatic date, time & location stamps' },
+      { label: 'Version & Change History', value: 'Full revision history with engineering manager approval workflows' },
+      { label: 'Offline Mobile Mode', value: 'Works smoothly without internet and auto-syncs once back online' }
     ]
   },
 
   'spare-parts-inventory': {
     id: 'spare-parts-inventory',
     name: 'Spare Parts & Inventory',
-    category: '4M OPERATIONS & CMMS',
+    category: 'INDUSTRIAL & IOT SUITE',
     categorySlug: '4m-operations-cmms',
     navigationOrigin: 'solutions',
     badge: 'MRO Optimization',
     tagline: 'Maintenance, Repair & Operations (MRO) spare parts tracking, bin locations & automated reorder triggers',
-    description: 'Eliminates maintenance downtime caused by missing replacement parts. Tracks critical spares across central toolrooms, line-side lockers, and technician vans with min-max reorder buffers and direct ERP purchase indents.',
+    description: 'Prevent machine delays caused by missing spare parts. Track critical parts across main store rooms, production-line lockers, and technician vans with automatic low-stock alerts and one-click purchase requests.',
     metrics: [
-      { label: 'Stockout Incidents', sub: 'Critical Spare Availability', val: '< 0.5%' },
-      { label: 'Holding Cost', sub: 'Carrying Cost Reduction', val: '- 24%' },
-      { label: 'Pick Accuracy', sub: 'Barcode Bin Identification', val: '99.8%' },
-      { label: 'Reorder Automation', sub: 'Direct Purchase Requisitions', val: 'Automated' }
+      { label: 'Critical spare part stockouts', sub: 'Critical Spares Deficit', val: '< 0.5%' },
+      { label: 'Lower excess inventory cost', sub: 'Carrying Cost Reduction', val: '-24%' },
+      { label: 'Barcode & shelf accuracy', sub: 'Barcode & Bin Verification', val: '99.8%' },
+      { label: 'Low-stock purchase requests', sub: 'Direct Purchase Requisitions', val: 'Automated' }
     ],
     pillars: [
-      { title: 'Criticality Categorization (ABC/VED)', desc: 'Classifies spares by operational impact (Vital, Essential, Desirable) to prevent stockouts on single points of failure.', badge: 'ABC/VED Matrix' },
-      { title: 'Bin & Locker Geolocation', desc: 'Maps exact aisle, shelf, bin, and locker positions for swift part retrieval during emergency breakdowns.', badge: 'Bin Mapping' },
-      { title: 'Direct Work Order Deductions', desc: 'Scanning spare barcode immediately deducts quantity from inventory and charges cost directly to machine asset ledger.', badge: 'Cost Allocation' },
-      { title: 'Refurbishment & Reconditioned Stock', desc: 'Tracks repairable components (motors, pumps, PCB cards) through external overhaul cycles.', badge: 'Reconditioning' }
+      { title: 'Priority Stock Classification (ABC / VED)', desc: 'Groups spare parts by cost and machine criticality (Vital, Essential, Desirable) so must-have components are always in stock.', badge: 'ABC / VED Matrix' },
+      { title: 'Exact Shelf, Bin & Locker Location', desc: 'Maps every part to its exact store aisle, rack, bin, or line-side locker so technicians find parts in seconds during emergencies.', badge: 'Shelf & Bin Mapping' },
+      { title: 'Instant Barcode Issue to Work Orders', desc: 'Scanning a spare part during a repair automatically deducts it from stock and adds the cost directly to that machine\'s maintenance record.', badge: 'Instant Barcode Deduct' },
+      { title: 'Repairable & Refurbished Parts Tracking', desc: 'Tracks high-value repairable parts (such as motors, pumps, and gearboxes) across multiple repair and reuse cycles.', badge: 'Refurbished Stock' }
     ],
     workflow: [
-      { step: '1', title: 'Cataloging & Criticality Grading', desc: 'Register part OEM numbers, cross-references, and Vital/Essential/Desirable tags.' },
-      { step: '2', title: 'Bin Location Mapping', desc: 'Assign physical storage bins with scannable QR/barcode labels.' },
-      { step: '3', title: 'Work Order Issue & Scanning', desc: 'Technician scans part out of stores; system deducts inventory and links cost to asset.' },
-      { step: '4', title: 'Automated Reorder Trigger', desc: 'System triggers purchase requisition when buffer dips below safety threshold.' }
+      { step: '1', title: 'Part Setup & Priority Rating', desc: 'Register part codes, compatible machines, and priority levels (Vital, Essential, Desirable).' },
+      { step: '2', title: 'Shelf & Bin Barcode Labeling', desc: 'Assign parts to exact store shelves or lockers with scannable QR and barcode labels.' },
+      { step: '3', title: 'Mobile Scan & Repair Issue', desc: 'Technicians scan parts out on mobile, linking usage straight to the repair job and machine cost.' },
+      { step: '4', title: 'Automatic Low-Stock Reorder', desc: 'System raises a purchase request automatically whenever any spare part drops below safe stock levels.' }
     ],
     technicalSpecs: [
-      { label: 'Classification Models', value: 'ABC Analysis (Value) + VED Analysis (Criticality)' },
-      { label: 'Barcode Protocols', value: 'GS1-128, QR Code, Code 39' },
-      { label: 'ERP Accounting Integration', value: 'Direct debit to Machine Cost Center General Ledger' },
-      { label: 'Safety Stock Algorithm', value: 'Dynamic lead time × average daily maintenance consumption' }
+      { label: 'Stock Classification', value: 'Cost-Based (ABC) + Machine Criticality (Vital, Essential, Desirable)' },
+      { label: 'Barcode & QR Support', value: '1D Barcodes, QR Codes & Mobile Camera Scanning' },
+      { label: 'ERP & Accounting Sync', value: 'Direct sync with G-Mark Purchasing, Warehouse Stock & Cost Ledgers' },
+      { label: 'Smart Reorder Rules', value: 'Automatic min-max stock alerts based on usage speed and supplier delivery time' }
     ]
   },
 
   'downtime-reduction-engine': {
     id: 'downtime-reduction-engine',
     name: 'Downtime Reduction Engine',
-    category: '4M OPERATIONS & CMMS',
+    category: 'INDUSTRIAL & IOT SUITE',
     categorySlug: '4m-operations-cmms',
     navigationOrigin: 'solutions',
     badge: 'Productivity Optimization',
     tagline: 'Pareto breakdown analysis, loss-tree categorization & machine stoppage alerts for maximum plant productivity',
-    description: 'Transform breakdown data into strategic operational uptime gains. Features Pareto 80/20 loss categorization, MTBF trend graphs, shift changeover loss tracking, and autonomous operator alerts that eliminate micro-stops.',
+    description: 'Turn machine stoppage data into higher daily output. Spot your top causes of downtime (80/20 analysis), track shift handover delays, and trigger instant supervisor alerts before short stops turn into long breakdowns.',
     metrics: [
-      { label: 'Overall OEE Gain', sub: 'Plant-Wide Productivity Lift', val: '+ 18%' },
-      { label: 'Pareto Clarity', sub: 'Identifies 80% Downtime Causes', val: 'Instant' },
-      { label: 'Micro-Stop Detection', sub: 'Sub-Minute Idling Analysis', val: 'Continuous' },
-      { label: 'Operator Response', sub: 'Escalation Alert Ladder', val: '< 3 Mins' }
+      { label: 'Higher plant-wide production output', sub: 'Plant-Wide Throughput', val: '+ 18%' },
+      { label: 'Identifies top 80/20 downtime causes', sub: 'Identifies 80/20 Downtime Causes', val: 'Instant' },
+      { label: 'Catches brief stops & slowdowns', sub: 'Sub-Minute Halt Alerts', val: 'Continuous' },
+      { label: 'Automatic supervisor escalation', sub: 'Escalation Alert Ladder', val: '< 3 Mins' }
     ],
     pillars: [
-      { title: 'Pareto 80/20 Breakdown Analysis', desc: 'Ranks machine failure modes by aggregate stoppage hours to focus engineering efforts on high-impact bottlenecks.', badge: 'Pareto 80/20' },
-      { title: 'Loss-Tree Taxonomy', desc: 'Standardizes stoppage classifications into Planned Maintenance, Changeover, Equipment Breakdown, and Starvation.', badge: 'Loss Tree' },
-      { title: 'Escalation Ladder Alerts', desc: 'Multi-tier notifications dispatching SMS/WhatsApp alerts to shift supervisors if an asset remains idle past tolerance.', badge: 'Escalations' },
-      { title: 'Shift Handover Analytics', desc: 'Highlights production losses occurring during operator shift transitions and meal breaks.', badge: 'Shift Audits' }
+      { title: 'Top Downtime Causes (80/20 Analysis)', desc: 'Automatically ranks machines and failure reasons by total hours lost so your team fixes the highest-impact issues first.', badge: '80/20 Analysis' },
+      { title: 'Clear Stop-Reason Categories', desc: 'Organizes every machine stoppage into clear categories—Planned Maintenance, Setup Changeover, Material Shortage, or Breakdown.', badge: 'Stop Categories' },
+      { title: 'Instant Supervisor Escalation Alerts', desc: 'Sends automated SMS or WhatsApp alerts to shift supervisors and plant managers if a stopped machine is not restarted on time.', badge: 'Instant Escalation' },
+      { title: 'Shift Handover & Break Delay Tracking', desc: 'Highlights production slowdowns and startup delays during operator shift changes and meal breaks so teams stay on schedule.', badge: 'Shift Tracking' }
     ],
     workflow: [
-      { step: '1', title: 'Telemetry Ingestion & Stop Detection', desc: 'Detect line halt via digital speed sensors or current telemetry drops.' },
-      { step: '2', title: 'Reason Code Prompt', desc: 'Operator or technician selects standardized stoppage category on touch terminal.' },
-      { step: '3', title: 'Real-Time Escalation Cascade', desc: 'If unresolved in 15 mins, system escalates to Maintenance Lead, then Plant Manager.' },
-      { step: '4', title: 'Continuous Improvement Kaizen', desc: 'Weekly Pareto review generates corrective action items to eliminate recurrent root causes.' }
+      { step: '1', title: 'Instant Stop Detection', desc: 'Detects a machine stoppage or speed drop automatically via sensor or operator screen.' },
+      { step: '2', title: 'One-Tap Stop Reason Selection', desc: 'Operator selects the exact stop reason on a simple tablet or mobile screen in seconds.' },
+      { step: '3', title: 'Timed Supervisor Alerts', desc: 'If a line stays stopped past set limits, alerts escalate automatically from supervisor to plant head.' },
+      { step: '4', title: 'Weekly Improvement Reviews', desc: 'Weekly Pareto charts highlight top recurring delays so teams fix root causes permanently.' }
     ],
     technicalSpecs: [
-      { label: 'Loss Taxonomy', value: 'Standardized TPM (Total Productive Maintenance) 16 Major Losses' },
-      { label: 'Alert Protocols', value: 'Configurable multi-tier escalation via SMS, WhatsApp, Siren relays' },
-      { label: 'Analytics Engine', value: 'Interactive Pareto charts, Cumulative downtime waterfalls' },
-      { label: 'Data Retention', value: '5-year historical granularity for long-term reliability trends' }
+      { label: 'Stoppage Categories', value: 'Standardized 6 Big Losses & Custom Machine Stop Reason Lists' },
+      { label: 'Operator Tablet Prompts', value: 'Configurable Stop Alerts (e.g., 30-Sec, 1-Min, or 5-Min Delay Thresholds)' },
+      { label: 'Supervisor Alert Ladder', value: 'Multi-Level SMS, WhatsApp & Display Board Escalation Rules' },
+      { label: 'Shift & Line Reports', value: 'Shift-by-Shift Efficiency, Changeover Time & Top Downtime Summaries' }
     ]
   },
 
@@ -469,70 +469,70 @@ export const MODULES_REGISTRY = {
   'sub-second-telemetry': {
     id: 'sub-second-telemetry',
     name: 'Sub-Second 50Hz Telemetry',
-    category: 'INDUSTRIAL IOT & G-NOVA',
+    category: 'INDUSTRIAL & IOT SUITE',
     categorySlug: 'industrial-iot-gnova',
     navigationOrigin: 'solutions',
-    badge: 'High-Frequency Ingestion',
+    badge: 'High-Frequency Monitoring',
     tagline: '50Hz continuous voltage, current, and vibration telemetry stream for high-speed diagnostic capture',
-    description: 'High-frequency telemetry engine engineered for mission-critical industrial drives and power grids. Captures 50 samples per second to identify sub-cycle transient voltage spikes, inrush currents, and mechanical chatter.',
+    description: 'High-speed sensor monitoring built for heavy industrial motors and power panels. Captures 50 live readings every second to spot sudden voltage spikes, startup power surges, and abnormal machine vibration before equipment gets damaged.',
     metrics: [
-      { label: 'Sampling Rate', sub: 'Continuous Data Capture', val: '50 Hz' },
-      { label: 'Waveform Resolution', sub: 'Transient Spike Capture', val: '20ms Window' },
-      { label: 'Data Compression', sub: 'Delta-of-Delta Timeseries', val: '92% Saved' },
-      { label: 'Uptime SLA', sub: 'Enterprise Telemetry Pipe', val: '99.99%' }
+      { label: '50 live sensor readings per second', sub: 'High-Speed Rate', val: '50 Hz' },
+      { label: 'Catches split-second power spikes', sub: 'Spike Detection', val: '20ms Window' },
+      { label: 'Smart data compression on cellular', sub: 'Bandwidth Saved', val: '92% Saved' },
+      { label: 'Zero missed readings with local buffer', sub: 'Reliability SLA', val: '99.99%' }
     ],
     pillars: [
-      { title: 'Sub-Cycle Transient Detection', desc: 'Identifies microsecond power quality anomalies that standard 1-minute SCADA polling completely misses.', badge: 'Transient Hunt' },
-      { title: 'Edge Pre-Processing & Compression', desc: 'Applies Gorilla delta-compression on edge gateway before transmission, preserving mobile cellular bandwidth.', badge: 'Edge Compress' },
-      { title: 'Inrush Current Profiling', desc: 'Logs start-up current spikes to diagnose pump impeller cavitation, motor bearing wear, or winding insulation fatigue.', badge: 'Inrush Profile' },
-      { title: 'Synchronized Phase Telemetry', desc: 'Simultaneous 3-phase R-Y-B current and voltage phase angle capture for true power factor calculation.', badge: '3-Phase Sync' }
+      { title: 'Split-Second Voltage Spike Detection', desc: 'Catches millisecond power drops and voltage surges that normal 1-minute meters completely miss.', badge: 'Spike Detection' },
+      { title: 'Smart Data Compression at the Machine', desc: 'Filters out repetitive idle readings at the gateway so you save up to 92% on mobile and cloud data costs.', badge: 'Smart Compression' },
+      { title: 'Motor Startup Surge Analysis', desc: 'Tracks motor startup current spikes to spot early bearing wear, loose belts, or mechanical friction before failure.', badge: 'Surge Analysis' },
+      { title: '3-Phase Power & Load Balance', desc: 'Monitors all 3 electrical phases together to detect phase imbalance, power factor drops, and energy waste.', badge: 'Phase Balance' }
     ],
     workflow: [
-      { step: '1', title: 'High-Speed ADC Sampling', desc: 'Microcontroller analog-to-digital converter samples current transformer coils at 50Hz.' },
-      { step: '2', title: 'Edge Delta Filtering', desc: 'Filter out steady-state noise while capturing harmonic distortions and voltage transients.' },
-      { step: '3', title: 'Batch Buffer Streaming', desc: 'Transmit encrypted binary telemetry bursts via persistent TCP socket to cloud.' },
-      { step: '4', title: 'Waveform Reconstruction', desc: 'Reconstruct high-definition electrical waveforms in client browser using WebGL rendering.' }
+      { step: '1', title: '50Hz Live Sensor Capture', desc: 'Reads voltage, current, and vibration sensors 50 times every second with zero lag.' },
+      { step: '2', title: 'Noise Filtering & Spike Check', desc: 'Filters out normal background noise and immediately flags unusual voltage or current spikes.' },
+      { step: '3', title: 'Safe Local Backup & Sync', desc: 'Saves readings safely on the local device and sends compressed batches to the cloud every second.' },
+      { step: '4', title: 'Clear Live Charts & Alerts', desc: 'Displays easy-to-read power and vibration graphs for engineers and triggers instant fault alerts.' }
     ],
     technicalSpecs: [
-      { label: 'Sampling Frequency', value: '50 Hz (1 sample every 20 milliseconds)' },
-      { label: 'Buffer Pipeline', value: 'Circular RAM buffer with automatic network drop retransmission' },
-      { label: 'Compression Algorithm', value: 'Gorilla floating-point delta-of-delta encoding' },
-      { label: 'Ingestion Pipeline', value: 'Kafka stream cluster routing into TimescaleDB hypertables' }
+      { label: 'Reading Speed', value: '50 Hz (50 Live Sensor Readings Per Second)' },
+      { label: 'Sensor Precision', value: 'High-Precision Industrial Power & Vibration Sensors (16-bit, 50Hz)' },
+      { label: 'Bandwidth Compression', value: 'Smart Delta Compression (Saves up to 92% Data Transfer)' },
+      { label: 'Offline Safety Buffer', value: 'Built-in Local Memory Backup (Zero Data Loss During Internet Drops)' }
     ]
   },
 
   'terrace-booster-automation': {
     id: 'terrace-booster-automation',
     name: 'Terrace Booster Automation',
-    category: 'INDUSTRIAL IOT & G-NOVA',
+    category: 'INDUSTRIAL & IOT SUITE',
     categorySlug: 'industrial-iot-gnova',
     navigationOrigin: 'solutions',
     badge: 'Hydro-Pneumatic Control',
     tagline: 'Automated pressure transmitter monitoring, multi-pump staging, and dry-run protection relays',
-    description: 'Autonomous hydro-pneumatic booster pump automation for commercial complexes and residential townships. Continuously maintains line pressure, rotates lead-lag pumps to equalize run hours, and triggers emergency dry-run shutdown within 200ms.',
+    description: 'Smart automated water pressure control for commercial buildings, factories, and residential complexes. Keeps tap and line pressure steady 24/7, rotates pumps automatically so none wear out early, and shuts down pumps in 0.2 seconds if tanks run dry.',
     metrics: [
-      { label: 'Pressure Stabilization', sub: 'Continuous Line Holding', val: '± 0.2 Bar' },
-      { label: 'Dry-Run Protection', sub: 'Zero-Suction Emergency Trip', val: '< 200ms' },
-      { label: 'Energy Savings', sub: 'VFD Smart Cascade Staging', val: '31%' },
-      { label: 'Pump Life Expansion', sub: 'Cyclic Lead-Lag Equalization', val: '+ 40%' }
+      { label: 'Steady water pressure on every floor', sub: 'Pressure Control', val: '± 0.2 Bar' },
+      { label: 'Instant dry-run pump safety cut-off', sub: 'Dry-Run Safety', val: '< 200ms' },
+      { label: 'Lower monthly electricity bills', sub: 'Energy Saved', val: '31%' },
+      { label: 'Longer pump motor lifespan', sub: 'Pump Lifespan', val: '+ 40%' }
     ],
     pillars: [
-      { title: 'Multi-Pump Lead/Lag Cascade', desc: 'Stages booster pumps progressively based on instantaneous flow demand and alternates lead pump daily.', badge: 'Cascade Staging' },
-      { title: 'Dry-Run Anti-Cavitation Guard', desc: 'Detects suction header vacuum loss or zero-current idling and isolates motors before seal burn.', badge: 'Dry-Run Cutoff' },
-      { title: 'VFD PID Pressure Regulation', desc: 'Closed-loop PID regulation maintaining constant terminal tap pressure regardless of concurrent consumer draw.', badge: 'PID Control' },
-      { title: 'Water Leak & Burst Alarm', desc: 'Detects continuous non-decaying pump runtime during zero-occupancy nighttime hours, flagging pipeline bursts.', badge: 'Burst Warning' }
+      { title: 'Automatic Multi-Pump Rotation & Staging', desc: 'Turns extra booster pumps on or off based on water demand and rotates the lead pump daily so all pumps share equal running hours.', badge: 'Pump Rotation' },
+      { title: 'Instant Dry-Run & Air-Lock Protection', desc: 'Detects empty water tanks or air-locked suction pipes and stops the motor in under 0.2 seconds before expensive seal or coil damage occurs.', badge: 'Dry-Run Cutoff' },
+      { title: 'Smart Variable-Speed Pressure Control', desc: 'Adjusts pump motor speed automatically (via VFD) to keep water pressure completely steady during both peak morning rush and quiet night hours.', badge: 'Variable Speed' },
+      { title: 'Nighttime Pipe Leak & Burst Alerts', desc: 'Spots continuous pump running during zero-usage late-night hours and alerts facility staff immediately to hidden leaks or pipe bursts.', badge: 'Leak & Burst Alert' }
     ],
     workflow: [
-      { step: '1', title: 'Header Pressure Sensing', desc: '4-20mA pressure transmitter reads delivery line pressure 10 times per second.' },
-      { step: '2', title: 'PID Error Calculation', desc: 'Controller calculates deviation from target setpoint (e.g., 3.5 bar).' },
-      { step: '3', title: 'Dynamic VFD & Relay Control', desc: 'Modulate VFD inverter frequency or engage lag pump via contactor relay.' },
-      { step: '4', title: 'Telemetry & Safety Sync', desc: 'Stream water delivery volume, kWh consumed, and pump running state to mobile app.' }
+      { step: '1', title: 'Live Line Pressure Sensing', desc: 'Industrial pressure sensors check main water line pressure 10 times every second.' },
+      { step: '2', title: 'Instant Target Pressure Check', desc: 'Controller compares live line pressure against your target pressure setting in real time.' },
+      { step: '3', title: 'Automatic Pump Speed & Staging', desc: 'Smoothly adjusts pump speed or brings standby pumps online to match building water usage.' },
+      { step: '4', title: 'Mobile Alerts & Run-Hour Logs', desc: 'Sends instant dry-run or leak alerts to mobile and logs daily pump run-hours and power use.' }
     ],
     technicalSpecs: [
-      { label: 'Control Loop', value: 'Proportional-Integral-Derivative (PID) closed-loop' },
-      { label: 'Transmitter Type', value: 'Piezo-resistive 4-20mA 0-10 Bar industrial transmitter' },
-      { label: 'Safety Interlocks', value: 'Dry-run low level float, Overload relay, Phase reversal trip' },
-      { label: 'Fail-Safe Mode', value: 'Automatic fallback to manual local DOL starter on communication loss' }
+      { label: 'Pressure Control', value: 'Automatic Closed-Loop Speed Control (PID) for Steady Water Pressure' },
+      { label: 'Pressure Sensor', value: 'Industrial Stainless-Steel Line Pressure Sensor (0–25 Bar)' },
+      { label: 'Built-In Protections', value: 'Dry-Run Shutoff, Over-Current, Phase Failure & Pipe Leak Detection' },
+      { label: 'Manual Backup Mode', value: 'Instant Local Hand / Auto Switch on Panel if Network or VFD Offline' }
     ]
   },
 
@@ -574,35 +574,35 @@ export const MODULES_REGISTRY = {
   'stp-water-automation': {
     id: 'stp-water-automation',
     name: 'STP & Water Automation',
-    category: 'INDUSTRIAL IOT & G-NOVA',
+    category: 'INDUSTRIAL & IOT SUITE',
     categorySlug: 'industrial-iot-gnova',
     navigationOrigin: 'solutions',
     badge: 'Environmental IoT',
     tagline: 'Sewage Treatment Plant automation with DO levels, pH sensing, level transmitters & cyclic blower scheduling',
-    description: 'Automates residential and industrial Sewage Treatment Plants (STP) and Effluent Treatment Plants (ETP). Monitors dissolved oxygen (DO), pH, turbidity, and tank levels while cyclically managing air blowers, filter feed pumps, and sludge re-circulation.',
+    description: 'Automated sewage and effluent water treatment control for factories, commercial complexes, and townships. Balances aeration blowers automatically, monitors tank levels and water quality 24/7, and maintains ready-to-audit Pollution Control Board logs.',
     metrics: [
-      { label: 'Blower Energy Saved', sub: 'DO-Controlled Air Injection', val: '34%' },
-      { label: 'Water Quality Compliance', sub: 'PCB Discharge Guidelines', val: '100%' },
-      { label: 'Overflow Prevention', sub: 'Multi-Tank Ultrasonic Level', val: 'Zero Spill' },
-      { label: 'Chemical Dosing Control', sub: 'Precise pH Neutralization', val: 'Auto Dose' }
+      { label: 'Lower aeration blower power bills', sub: 'Blower Power', val: '35%' },
+      { label: 'Live tank level & water quality checks', sub: 'Live Monitoring', val: '24/7' },
+      { label: 'CPCB & Pollution Board audit ready', sub: 'Audit Ready', val: '100%' },
+      { label: 'Tank overflows or dry-pump faults', sub: 'Zero Faults', val: 'Zero' }
     ],
     pillars: [
-      { title: 'Dissolved Oxygen (DO) Blower Logic', desc: 'Maintains optimal 2.0 - 3.0 mg/L DO in aeration tank by dynamically modulating air blower runtime.', badge: 'DO Optimization' },
-      { title: 'Multi-Tank Level Telemetry', desc: 'Ultrasonic transmitters monitor raw sewage, equalization, aeration, and treated water holding tanks.', badge: 'Tank Levels' },
-      { title: 'Automated Dual-Media Backwash', desc: 'Initiates automated sand filter and carbon filter backwash cycles based on differential pressure drop.', badge: 'Filter Backwash' },
-      { title: 'Pollution Board Compliance Logs', desc: 'Continuous logging of discharge pH, COD, BOD, and total flow volume for environmental audit submissions.', badge: 'PCB Logbook' }
+      { title: 'Smart Oxygen & Blower Energy Control', desc: 'Maintains ideal 2.0–3.0 mg/L dissolved oxygen in aeration tanks by automatically adjusting air blower speeds to save electricity.', badge: 'Blower Energy' },
+      { title: 'Multi-Tank Level & Overflow Protection', desc: 'Tracks live water levels across raw sewage, equalization, aeration, and treated water tanks to prevent overflows and dry-pump runs.', badge: 'Level & Overflow' },
+      { title: 'Automatic Filter Backwash Cleaning', desc: 'Cleans sand and carbon filtration beds automatically based on running hours or pressure buildup without manual valve operation.', badge: 'Filter Cleaning' },
+      { title: 'Pollution Board Compliance Reports', desc: 'Logs pH, TSS, COD, BOD, and daily flow rates automatically so your plant is always ready for Pollution Control Board inspections.', badge: 'Pollution Board' }
     ],
     workflow: [
-      { step: '1', title: 'Water Quality Telemetry Ingest', desc: 'Measure pH, DO, and turbidity in treatment chambers via RS-485 Modbus probes.' },
-      { step: '2', title: 'Level Transmitter Calculation', desc: 'Ultrasonic sensors calculate available storage capacity across equalization and treated tanks.' },
-      { step: '3', title: 'Cyclic Pump & Blower Actuation', desc: 'PLC schedules twin aeration blowers and filter feed pumps with automatic alternating.' },
-      { step: '4', title: 'Recycled Water Distribution', desc: 'Automatically dispatches treated effluent for landscape irrigation and flushing headers.' }
+      { step: '1', title: 'Live Tank & Quality Sensing', desc: 'Sensors continuously check tank water levels, pH balance, oxygen levels, and flow rates.' },
+      { step: '2', title: 'Automatic Pump & Blower Control', desc: 'Starts or stops transfer pumps, air blowers, and dosing units automatically based on live tank needs.' },
+      { step: '3', title: 'Self-Cleaning Filter Cycles', desc: 'Triggers automatic filter backwashing and chemical dosing on schedule with zero manual effort.' },
+      { step: '4', title: 'Daily Audit & Compliance Logs', desc: 'Generates tamper-proof daily water quality reports and sends instant mobile alerts if any reading drifts.' }
     ],
     technicalSpecs: [
-      { label: 'Sensors Integrated', value: 'Optical Dissolved Oxygen, Glass Electrode pH, Ultrasonic Level' },
-      { label: 'Actuator Controls', value: '415V 3-Phase Blower starters, Motorized pneumatic butterfly valves' },
-      { label: 'Environmental Standard', value: 'Central Pollution Control Board (CPCB) continuous monitoring norms' },
-      { label: 'Data Log Resolution', value: '1-minute averages stored for 3 years' }
+      { label: 'Water Quality Sensors', value: 'Dissolved Oxygen (DO), pH Level, Flow Meters & Ultrasonic Tank Level Sensors' },
+      { label: 'Pumps & Valve Controls', value: '3-Phase Air Blowers, Transfer Pumps, Dosing Pumps & Motorized Valves' },
+      { label: 'Compliance Standards', value: 'Central & State Pollution Control Board (CPCB / SPCB) Continuous Monitoring Norms' },
+      { label: 'Audit Data Retention', value: '1-Minute Water Quality Logs Stored Securely for 5+ Years' }
     ]
   },
 
@@ -613,31 +613,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'industrial-iot-gnova',
     navigationOrigin: 'solutions',
     badge: 'Predictive AI',
-    tagline: 'Fast Fourier Transform (FFT) spectrum analysis, bearing wear signatures & early motor seizure warnings',
-    description: 'Edge-AI vibration intelligence platform for high-value rotating machinery. Executes high-speed Fast Fourier Transform (FFT) spectrum analysis directly on motor bearing housings to identify unbalance, misalignment, looseness, and bearing raceway spalling weeks before failure.',
+    tagline: 'AI vibration analysis, early motor bearing wear detection & breakdown prevention',
+    description: 'Smart AI vibration monitoring for critical factory motors, pumps, and gearboxes. Analyzes live vibration patterns directly at the machine to detect rotor imbalance, shaft misalignment, loose mounts, and early bearing wear weeks before a breakdown happens.',
     metrics: [
-      { label: 'Early Warning Window', sub: 'Advance Bearing Fault Notice', val: '3-6 Weeks' },
-      { label: 'Catastrophic Failures', sub: 'Complete Seizure Elimination', val: '- 95%' },
-      { label: 'FFT Resolution', sub: 'High-Density Spectral Lines', val: '6400 Lines' },
-      { label: 'AI Model Accuracy', sub: 'ISO 10816 Vibration Severity', val: '99.2%' }
+      { label: 'Early Warning Window', sub: 'Early warning before motor failure', val: '3–6 Weeks' },
+      { label: 'Fewer Breakdowns', sub: 'Fewer sudden motor breakdowns', val: '-95%' },
+      { label: 'Vibration Detail', sub: 'Ultra-sharp vibration detail', val: '6400 Lines' },
+      { label: 'AI Accuracy', sub: 'AI fault detection accuracy', val: '99.2%' }
     ],
     pillars: [
-      { title: 'Fast Fourier Transform (FFT) Engine', desc: 'Converts raw time-domain vibration accelerations into frequency spectrum to isolate specific bearing defect frequencies.', badge: 'FFT Spectrum' },
-      { title: 'ISO 10816 Severity Classification', desc: 'Classifies vibration velocity (mm/s RMS) into Good, Acceptable, Unsatisfactory, and Dangerous zones.', badge: 'ISO 10816' },
-      { title: 'Bearing Defect Frequency Matching', desc: 'Algorithms match vibration peaks against known BPFO, BPFI, BSF, and FTF bearing geometry signatures.', badge: 'Bearing Match' },
-      { title: 'Predictive Remaining Useful Life (RUL)', desc: 'Machine learning trend analysis projects remaining operating hours before vibration reaches shutdown limit.', badge: 'RUL Prediction' }
+      { title: 'Real-Time Vibration Pattern Analysis (FFT)', desc: 'Converts raw motor vibration readings into clear frequency charts to separate harmless background noise from real mechanical faults.', badge: 'Frequency Spectrum' },
+      { title: 'International Machine Health Grading (ISO 10816)', desc: 'Automatically rates machine vibration severity into Good, Acceptable, Unsatisfactory, or Danger zones so any supervisor knows when to act.', badge: 'ISO 10816 Standard' },
+      { title: 'Pinpoint Bearing & Shaft Fault Detection', desc: 'Matches vibration spikes against exact bearing and shaft signatures to identify inner/outer bearing wear, unbalance, or loose bolts.', badge: 'Pinpoint Fault Match' },
+      { title: 'Remaining Machine Lifespan Forecast (RUL)', desc: 'Uses AI trend models to estimate how many safe operating hours a worn bearing has left before replacement is required.', badge: 'Lifespan Forecast' }
     ],
     workflow: [
-      { step: '1', title: 'Triaxial Sensor Sampling', desc: 'Piezoelectric accelerometers capture radial, axial, and tangential vibration signals.' },
-      { step: '2', title: 'Edge FFT Spectral Conversion', desc: 'On-device DSP computes 6,400-line Fast Fourier Transform spectral energy graph.' },
-      { step: '3', title: 'AI Signature Pattern Match', desc: 'Neural network compares peak harmonics with mechanical unbalance or bearing spall profiles.' },
-      { step: '4', title: 'Predictive Maintenance Work Order', desc: 'System automatically raises CMMS work order with recommended replacement bearing part number.' }
+      { step: '1', title: '3-Axis Vibration Sensor Reading', desc: 'Smart sensors mounted on motor housings capture vertical, horizontal, and axial vibration continuously.' },
+      { step: '2', title: 'Instant Frequency Conversion', desc: 'Built-in smart processor converts raw vibration waves into clear frequency charts right at the machine.' },
+      { step: '3', title: 'AI Fault Pattern Matching', desc: 'AI compares live vibration patterns against thousands of known bearing, gear, and alignment fault profiles.' },
+      { step: '4', title: 'Automatic Preventive Repair Order', desc: 'Creates a maintenance ticket weeks before breakdown and reserves the exact replacement bearing in stock.' }
     ],
     technicalSpecs: [
-      { label: 'Vibration Parameters', value: 'Acceleration (g pk), Velocity (mm/s RMS), Displacement (μm p-p)' },
-      { label: 'Frequency Bandwidth', value: '10 Hz to 10 kHz high-frequency envelope spectrum' },
-      { label: 'Sensor Interface', value: 'IEPE / ICP 100 mV/g industrial accelerometers' },
-      { label: 'Analytics Pipeline', value: 'Edge DSP Fast Fourier Transform + Cloud PyTorch anomaly models' }
+      { label: 'Measured Metrics', value: 'Acceleration (g), Velocity (mm/s RMS), Displacement (µm) & Bearing Temperature' },
+      { label: 'Frequency Range', value: '10 Hz to 10 kHz High-Frequency Bearing & Gear Monitoring' },
+      { label: 'Industrial Sensors', value: 'Standard Industrial Vibration Accelerometers (IEPE / ICP 100 mV/g)' },
+      { label: 'AI Analysis Pipeline', value: 'On-Device Frequency Analysis (FFT) + Cloud AI Wear & Lifespan Prediction' }
     ]
   },
 
@@ -721,31 +721,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'supply-chain-logistics',
     navigationOrigin: 'solutions',
     badge: 'Scanning Engine',
-    tagline: 'High-speed camera & laser barcode ingestion for rapid package receiving, picking, and sorting',
-    description: 'Industrial-speed camera and hardware laser scanning interface. Decodes 1D barcodes and 2D QR codes in under 100 milliseconds, validating consignment numbers against dispatch orders and preventing duplicate shipments.',
+    tagline: 'High-speed camera & laser barcode scanning for rapid package receiving, picking, and sorting',
+    description: 'Fast mobile camera and handheld barcode scanning for warehouses and dispatch teams. Reads any barcode or QR label in under 0.1 seconds, checks every item against customer orders, and stops duplicate or wrong dispatches automatically.',
     metrics: [
-      { label: 'Scan Speed', sub: 'Camera & Laser Decoders', val: '< 100ms' },
-      { label: 'Decode Accuracy', sub: 'Damaged & Low-Contrast Codes', val: '99.9%' },
-      { label: 'Hardware Support', sub: 'Zebra, Honeywell, Smartphone', val: 'Universal' },
-      { label: 'Duplicate Prevention', sub: 'Instant Audio Error Buzz', val: '100% Guard' }
+      { label: '< 100ms', sub: 'Instant camera & laser scan speed', val: '< 100ms' },
+      { label: '99.9%', sub: 'Reads smudged or curved labels', val: '99.9%' },
+      { label: 'Universal', sub: 'Works on phones & Zebra scanners', val: 'Universal' },
+      { label: '100% Guard', sub: 'Blocks duplicate or wrong scans', val: '100% Guard' }
     ],
     pillars: [
-      { title: 'Universal Symbology Support', desc: 'Reads Code 128, GS1-128, QR Code, Data Matrix, and EAN-13 barcodes across diverse packaging materials.', badge: 'All Symbologies' },
-      { title: 'Audio-Tactile Feedback', desc: 'Distinct high-pitch chimes for successful scans and loud buzzers with vibration for duplicates or invalid parcels.', badge: 'Audio Cues' },
-      { title: 'Continuous Batch Scanning', desc: 'Streamlines inventory sorting with continuous camera shutter scanning without manual button taps.', badge: 'Batch Scan' },
-      { title: 'Industrial Handheld Terminal Sync', desc: 'Native integration with enterprise Zebra, Honeywell, and Newland Android laser scanners.', badge: 'Hardware Terminal' }
+      { title: 'Reads All Barcode & QR Formats', desc: 'Scans standard retail barcodes, 2D QR codes, and industrial parcel tags instantly—even if labels are crinkled, scratched, or in low light.', badge: 'All Barcodes & QR' },
+      { title: 'Instant Sound & Vibration Alerts', desc: 'Clear chime on successful scans and an immediate warning buzz with vibration if a box is duplicated, wrong, or already dispatched.', badge: 'Audio Alerts' },
+      { title: 'Non-Stop Rapid Pallet Scanning', desc: 'Scan dozens of cartons back-to-back without tapping the screen each time, cutting truck loading and inward receiving time in half.', badge: 'Rapid Scanning' },
+      { title: 'Works on Both Mobiles & Industrial Scanners', desc: 'Run the scanner directly inside your mobile browser or pair with rugged Zebra, Honeywell, and Android pistol-grip laser scanners.', badge: 'Device Agnostic' }
     ],
     workflow: [
-      { step: '1', title: 'Workflow Mode Selection', desc: 'Select operation: Inward Receiving, Bin Putaway, Order Picking, or Dispatch Check.' },
-      { step: '2', title: 'Barcode Optical Ingestion', desc: 'Camera or hardware laser scans package label; decodes tracking identifier.' },
-      { step: '3', title: 'Real-Time Validation', desc: 'System verifies package belongs to active batch and confirms weight/contents.' },
-      { step: '4', title: 'Inventory State Committal', desc: 'Instant database committal updating parcel state from "In-Transit" to "Received".' }
+      { step: '1', title: 'Select Task Type', desc: 'Choose whether you are receiving inward stock, putting boxes away on racks, picking customer orders, or dispatching outbound trucks.' },
+      { step: '2', title: 'Instant Barcode or QR Scan', desc: 'Point a phone camera or pull the laser scanner trigger to instantly read the carton barcode or pallet QR code.' },
+      { step: '3', title: 'Live Order & Duplicate Check', desc: 'The system instantly verifies the item against the current invoice or delivery manifest and flags duplicates immediately.' },
+      { step: '4', title: 'Automatic Stock Status Update', desc: 'The parcel or pallet status updates immediately across your warehouse inventory and dispatch dashboard in real time.' }
     ],
     technicalSpecs: [
-      { label: 'Decoders', value: 'ZXing C++ WebAssembly engine + Native Android Intent Broadcasts' },
-      { label: 'Symbologies', value: '1D (Code 128, Code 39, EAN), 2D (QR Code, GS1 DataMatrix)' },
-      { label: 'Scanning Latency', value: '75 milliseconds on mid-tier mobile camera' },
-      { label: 'Offline Buffer', value: 'Local caching of up to 10,000 scanned packages without Wi-Fi' }
+      { label: 'Supported Codes', value: '1D Retail Barcodes (Code 128, EAN, UPC), 2D QR Codes, and GS1 Shipping Labels' },
+      { label: 'Compatible Devices', value: 'Smartphones (iOS & Android) and Rugged Handhelds (Zebra, Honeywell, Newland)' },
+      { label: 'Scan Speed', value: 'Under 0.1 seconds (75ms average response time on mobile cameras)' },
+      { label: 'Offline Warehouse Memory', value: 'Stores up to 10,000 scanned items locally and syncs automatically when Wi-Fi reconnects' }
     ]
   },
 
@@ -756,31 +756,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'supply-chain-logistics',
     navigationOrigin: 'solutions',
     badge: 'Logistics Optimization',
-    tagline: 'K-means geographical parcel clustering, traveling salesperson route optimization & vehicle dispatch',
-    description: 'Algorithmic route optimization engine. Groups hundreds of dispersed delivery waypoints into dense geographical clusters using machine learning algorithms, cutting delivery mileage by up to 30% and eliminating vehicle idling.',
+    tagline: 'Smart delivery route planning for dispatch teams to group nearby orders, shorten driving paths, and cut fuel costs',
+    description: 'Smart delivery route planning for dispatch teams. Automatically groups hundreds of nearby customer orders into efficient neighborhood routes—cutting fuel mileage by up to 30% and eliminating wasted truck trips.',
     metrics: [
-      { label: 'Mileage Saved', sub: 'Optimized Routing Algorithms', val: '28%' },
-      { label: 'Cluster Formation', sub: 'K-Means Geographic Partition', val: '< 5 Sec' },
-      { label: 'On-Time Delivery', sub: 'Traffic-Aware Scheduling', val: '96.5%' },
-      { label: 'CO2 Emission Cut', sub: 'Reduced Highway Miles', val: '- 22%' }
+      { label: '28%', sub: 'Lower daily fuel & mileage costs', val: '28%' },
+      { label: '< 5 Sec', sub: 'Builds multi-stop routes in seconds', val: '< 5 Sec' },
+      { label: '96.5%', sub: 'On-time customer deliveries', val: '96.5%' },
+      { label: '-22%', sub: 'Fewer delivery vehicles needed', val: '-22%' }
     ],
     pillars: [
-      { title: 'Geographical K-Means Clustering', desc: 'Partitions delivery destinations into geographical clusters matching individual truck or delivery Sakhi capacity.', badge: 'K-Means Engine' },
-      { title: 'Traveling Salesperson (TSP) Optimization', desc: 'Calculates the shortest mathematical traveling sequence across up to 50 drop points per route.', badge: 'TSP Sequencing' },
-      { title: 'Time-Window Delivery Constraints', desc: 'Prioritizes commercial deliveries requiring strict morning business hour receipt windows.', badge: 'Time Windows' },
-      { title: 'Live Traffic & Road Elevation Tuning', desc: 'Accounts for rural unpaved roads, bridge toll delays, and live highway traffic congestion.', badge: 'Road Quality' }
+      { title: 'Smart Neighborhood Order Grouping', desc: "Automatically groups scattered daily orders into tight area clusters matched to each vehicle's weight and box capacity.", badge: 'Area Clustering' },
+      { title: 'Shortest Multi-Stop Driving Sequence', desc: 'Orders up to 80 stops per route into the fastest road sequence so drivers never backtrack across town.', badge: 'Route Sequence' },
+      { title: 'Customer Time-Slot Scheduling', desc: 'Respects morning, afternoon, and urgent shop-opening time windows so priority buyers always get delivered on time.', badge: 'Time Windows' },
+      { title: 'Live Traffic & Heavy-Vehicle Road Rules', desc: 'Accounts for real-time road congestion, one-way streets, and truck weight limits to avoid unexpected delays.', badge: 'Traffic & Road Rules' }
     ],
     workflow: [
-      { step: '1', title: 'Address Geocoding', desc: 'Convert delivery addresses and pincodes into precise latitude/longitude coordinates.' },
-      { step: '2', title: 'Algorithmic Clustering', desc: 'Run clustering algorithm to group consignments by geography, weight, and volume.' },
-      { step: '3', title: 'Sequence Optimization', desc: 'Compute optimal stop-by-stop driving path with turn-by-turn navigation.' },
-      { step: '4', title: 'Driver App Push', desc: 'Push finalized sequence directly to driver or delivery Sakhi smartphone app.' }
+      { step: '1', title: 'Pin Customer Map Locations', desc: 'Converts customer addresses into exact GPS map pins and flags incomplete or unclear addresses.' },
+      { step: '2', title: 'Group Nearby Orders by Vehicle', desc: 'Clusters nearby stops together based on truck load capacity, box volume, and delivery zones.' },
+      { step: '3', title: 'Build Fastest Stop-by-Stop Route', desc: 'Arranges every stop in the shortest driving order with live traffic and time-window checks.' },
+      { step: '4', title: 'Send Turn-by-Turn Route to Driver App', desc: "Pushes the ready route and stop list directly to the driver's mobile app with one-tap navigation." }
     ],
     technicalSpecs: [
-      { label: 'Clustering Engine', value: 'K-Means + DBSCAN Density-Based Spatial Clustering' },
-      { label: 'Routing Solver', value: 'Google OR-Tools Vehicle Routing Problem (VRP) Engine' },
-      { label: 'Map Provider', value: 'OpenStreetMap vector tiles + Google Directions API' },
-      { label: 'Capacity Constraints', value: 'Weight (kg), Volume (m³), Maximum Stop Count, Max Shift Hours' }
+      { label: 'Area Grouping', value: 'Smart Neighborhood & Density-Based Delivery Clustering' },
+      { label: 'Route Optimizer', value: 'Multi-Vehicle, Multi-Stop Shortest Path Engine (Google OR-Tools)' },
+      { label: 'Live Map Providers', value: 'Google Maps, OpenStreetMap & Mappls Road Distance APIs' },
+      { label: 'Vehicle Load Limits', value: 'Custom Weight (kg), Box Count, Cold-Chain & Shift Hour Rules' }
     ]
   },
 
@@ -791,31 +791,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'supply-chain-logistics',
     navigationOrigin: 'solutions',
     badge: 'Rural Infrastructure',
-    tagline: 'Last-mile village pickup & drop collection hubs, local parcel custody transfer & inventory bins',
-    description: 'Establishes digital micro-fulfillment centers in rural village nodes (Gram Panchayats, FPO centers, village grocery stores). Provides local storage bins, custody verification, and self-service pickup options for rural communities.',
+    tagline: 'Turn village shops, FPOs, and Gram Panchayats into trusted parcel pickup & drop-off counters',
+    description: 'Turn local Gram Panchayats, FPO centers, and village shops into trusted parcel pickup & drop-off hubs. Organize local storage shelves, verify every parcel handover with QR scans, and give rural buyers convenient doorstep or counter pickup.',
     metrics: [
-      { label: 'Node Setup Time', sub: 'Instant Mobile Onboarding', val: '< 1 Day' },
-      { label: 'Parcel Dwell Time', sub: 'Average Village Node Hold', val: '< 18 Hrs' },
-      { label: 'Loss & Damage Rate', sub: 'Strict Custody Verification', val: '< 0.1%' },
-      { label: 'Village Connectivity', sub: 'Offline Resilient Ingest', val: '100%' }
+      { label: '< 1 Day', sub: 'Fast new village partner onboarding', val: '< 1 Day' },
+      { label: '< 18 Hrs', sub: 'Quick parcel pickup at village counter', val: '< 18 Hrs' },
+      { label: '< 0.1%', sub: 'Zero lost or misplaced parcels', val: '< 0.1%' },
+      { label: '100%', sub: 'Works smoothly even without internet', val: '100%' }
     ],
     pillars: [
-      { title: 'Micro-Hub Bin Management', desc: 'Simple numbering system (e.g. Shelf A, Bin 3) allowing village shopkeepers to store and retrieve parcels in seconds.', badge: 'Micro Bins' },
-      { title: 'Two-Way Custody Transfer', desc: 'Transfers package responsibility from line-haul truck driver to village node manager via mutual barcode scans.', badge: 'Custody Handshake' },
-      { title: 'Farmer Agricultural Produce Pickup', desc: 'Enables farmers to drop off packaged produce at village nodes for consolidated transport to city mandis.', badge: 'Reverse Logistics' },
-      { title: 'Automatic Recipient SMS Alerts', desc: 'Dispatches automated SMS notification in regional language when parcel arrives at village node.', badge: 'Vernacular SMS' }
+      { title: 'Simple Shelf & Rack Organization', desc: "Uses easy shelf and box labels (e.g., Shelf A, Bin 12) so village shopkeepers can find any customer's parcel in seconds.", badge: 'Shelf & Bin Storage' },
+      { title: 'Two-Way QR Handover Verification', desc: 'Logs digital responsibility cleanly between the delivery driver and village hub manager with instant QR scans.', badge: 'QR Handover' },
+      { title: 'Village Farm Produce Drop-Off', desc: 'Lets local farmers and SHGs drop off packed produce or goods at the village hub for consolidated city-bound trucks.', badge: 'Farmer Drop-Off' },
+      { title: 'Automatic Local-Language SMS Alerts', desc: "Sends instant SMS notifications in Marathi, Hindi, or regional languages the moment a buyer's parcel arrives at the village counter.", badge: 'Local SMS Alerts' }
     ],
     workflow: [
-      { step: '1', title: 'Node Inward Receiving', desc: 'Village node operator scans parcel barcode arriving from feeder transport van.' },
-      { step: '2', title: 'Bin Assignment', desc: 'System indicates designated holding bin (e.g., Bin B-4) for quick storage.' },
-      { step: '3', title: 'Arrival SMS Dispatch', desc: 'Customer receives Marathi/Hindi SMS with pickup PIN and village store location.' },
-      { step: '4', title: 'Customer Collection', desc: 'Customer presents PIN; operator retrieves package and completes delivery in app.' }
+      { step: '1', title: 'Village Hub Parcel Receiving', desc: 'Village agent scans incoming parcels from the delivery van to confirm safe arrival.' },
+      { step: '2', title: 'Shelf & Bin Placement', desc: 'Assigns each parcel to a numbered shelf or crate for quick, clutter-free storage.' },
+      { step: '3', title: 'Instant Buyer SMS & Pickup Code', desc: 'System automatically sends an SMS with hub address and 4-digit pickup OTP to the buyer.' },
+      { step: '4', title: 'Verified Counter Pickup', desc: 'Buyer shows their 4-digit OTP at the counter, collects the parcel, and closes the order.' }
     ],
     technicalSpecs: [
-      { label: 'Node Hardware', value: 'Runs on standard Android smartphone; optional Bluetooth thermal printer' },
-      { label: 'Capacity Range', value: '50 to 500 parcels per village node micro-fulfillment point' },
-      { label: 'Reverse Logistics', value: 'Integrated returns and agri-produce aggregation support' },
-      { label: 'Audit Mechanism', value: 'Daily closing inventory count with barcode scan reconciliation' }
+      { label: 'Approved Hub Partners', value: 'FPO Centers, Gram Panchayat Offices, Kirana Stores & Women SHGs' },
+      { label: 'Storage Capacity', value: 'Flexible 50 to 500 Parcel Shelf Capacity with Easy Mobile Tracking' },
+      { label: 'Easy Customer Returns', value: 'Supports Simple Return Drop-Offs & Empty Crate Exchange' },
+      { label: 'Offline Mobile Mode', value: 'Works Without Mobile Internet & Syncs Automatically Once Signal Returns' }
     ]
   },
 
@@ -826,31 +826,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'supply-chain-logistics',
     navigationOrigin: 'solutions',
     badge: 'Secure Handover',
-    tagline: 'Cryptographic 4-digit SMS OTP verification, geofenced proof-of-delivery & digital cash receipts',
-    description: 'Guarantees foolproof last-mile delivery security. The delivery agent cannot mark a package delivered without entering the confidential 4-digit SMS OTP provided directly to the recipient, completely eliminating fake delivery attempts.',
+    tagline: 'Ensure 100% genuine doorstep deliveries with private 4-digit buyer OTPs, GPS checks, and digital receipts',
+    description: 'Ensure 100% genuine doorstep deliveries. Delivery agents cannot mark an order as delivered without entering the private 4-digit SMS or WhatsApp OTP sent directly to the customer—completely stopping fake delivery claims.',
     metrics: [
-      { label: 'Fake Delivery Attempts', sub: 'OTP Security Enforcement', val: '0.0%' },
-      { label: 'Geofence Verification', sub: 'GPS Radius Check (< 50m)', val: 'Enforced' },
-      { label: 'Receipt Generation', sub: 'Instant SMS / WhatsApp Slip', val: 'Immediate' },
-      { label: 'Dispute Reduction', sub: 'Conclusive Proof of Delivery', val: '- 98%' }
+      { label: '0.0%', sub: 'Fake or unverified delivery claims', val: '0.0%' },
+      { label: 'Enforced', sub: 'GPS check within 50m of buyer', val: 'Enforced' },
+      { label: 'Immediate', sub: 'Instant SMS & WhatsApp receipt', val: 'Immediate' },
+      { label: '-98%', sub: 'Fewer delivery & payment disputes', val: '-98%' }
     ],
     pillars: [
-      { title: 'Cryptographic OTP Verification', desc: 'Time-bound one-time password generated by central server and delivered directly to buyer smartphone.', badge: 'SMS OTP' },
-      { title: 'Geofenced GPS Radius Enforcer', desc: 'Blocks delivery completion if courier smartphone GPS coordinates deviate more than 50 meters from delivery address.', badge: 'Geofence Guard' },
-      { title: 'Photo & Signature Proof (ePOD)', desc: 'Captures optional recipient signature and parcel placement photo as permanent digital audit proof.', badge: 'ePOD Capture' },
-      { title: 'Instant Digital Payment Receipt', desc: 'Immediately dispatches digital receipt via SMS and WhatsApp upon cash or UPI payment collection.', badge: 'Digital Receipt' }
+      { title: '4-Digit Customer OTP Verification', desc: "Generates a unique 4-digit code per order sent straight to the buyer's phone so only the real customer can confirm delivery.", badge: '4-Digit OTP' },
+      { title: 'GPS Doorstep Location Check', desc: "Checks the delivery agent's live GPS location and blocks delivery sign-off if they are more than 50 meters away from the customer's address.", badge: 'GPS Geofence' },
+      { title: 'Photo & Customer Signature Proof', desc: 'Lets agents capture a timestamped doorstep parcel photo and customer screen signature for permanent digital delivery records.', badge: 'Photo & Signature' },
+      { title: 'Instant SMS & WhatsApp Payment Receipt', desc: 'Sends an official digital receipt to the buyer via SMS and WhatsApp the moment Cash-on-Delivery or UPI payment is collected.', badge: 'Digital Receipts' }
     ],
     workflow: [
-      { step: '1', title: 'Delivery Proximity Arrival', desc: 'Agent arrives at customer doorstep; app verifies GPS location matches destination.' },
-      { step: '2', title: 'OTP Request', desc: 'Agent asks customer for confidential 4-digit OTP received on registered mobile number.' },
-      { step: '3', title: 'System Validation', desc: 'App validates OTP against central server; flags error immediately if incorrect.' },
-      { step: '4', title: 'Custody Handover & Settlement', desc: 'Order status switches to "Delivered"; digital payment confirmation issued.' }
+      { step: '1', title: 'GPS Arrival Check at Address', desc: "Agent taps Arrived at Doorstep; app confirms their live GPS location is right at the buyer's address." },
+      { step: '2', title: 'Buyer Shares 4-Digit OTP', desc: "Agent enters the private 4-digit code received on the buyer's registered mobile number." },
+      { step: '3', title: 'Instant Code & Photo Verification', desc: 'App validates the OTP in real time and captures optional parcel photo or customer signature.' },
+      { step: '4', title: 'Order Closed & Instant Receipt', desc: 'Marks the order delivered, records COD/UPI payment, and sends a digital receipt to the buyer.' }
     ],
     technicalSpecs: [
-      { label: 'OTP Algorithm', value: 'HMAC-based Time-One-Time-Password (TOTP) / Cryptographic 4-digit hash' },
-      { label: 'Geofence Radius', value: 'Configurable 25m - 100m threshold using high-accuracy GPS/GLONASS' },
-      { label: 'Carrier Integration', value: 'Direct SMS Gateway routing (Fast2SMS, Gupshup, Twilio)' },
-      { label: 'Fallback Protocol', value: 'Manager-authorized emergency override with mandatory ID proof photo' }
+      { label: 'OTP Security', value: 'Unique Time-Sensitive 4-Digit Order PIN (Encrypted)' },
+      { label: 'GPS Location Check', value: 'Configurable 25m–100m Delivery Radius with High-Accuracy GPS' },
+      { label: 'SMS & WhatsApp Alerts', value: 'Direct Telecom SMS & WhatsApp API Integration (MSG91, Gupshup, Twilio)' },
+      { label: 'Offline Backup Mode', value: 'Works Without Mobile Internet & Syncs Verified OTPs Once Back Online' }
     ]
   },
 
@@ -864,19 +864,19 @@ export const MODULES_REGISTRY = {
     categorySlug: 'field-force-telemetry',
     navigationOrigin: 'solutions',
     badge: 'Field Force CRM',
-    tagline: 'Complete field sales & service management: GPS tracking, beat planning, client visits & order booking',
-    description: 'Empowers field sales executives, service technicians, and agricultural extension officers. Combines live GPS telemetry trails, geo-fenced attendance, structured beat routes, and on-field digital order booking with instant ERP synchronization.',
+    tagline: 'Live GPS location tracking, selfie-verified attendance, client visit check-ins, and automated travel expense claims',
+    description: 'Live GPS location tracking, selfie & location-verified attendance, client meeting check-ins, and instant travel expense claims—giving managers complete visibility over every field sales and service rep.',
     metrics: [
-      { label: 'Field Productivity', sub: 'Daily Client Visits Completed', val: '+ 42%' },
-      { label: 'Order Booking Speed', sub: 'Direct ERP Catalog Ingest', val: 'Instant' },
-      { label: 'Expense Fraud Cut', sub: 'Verified Kilometers Traveled', val: '- 35%' },
-      { label: 'Battery Optimization', sub: 'Smart Geofence GPS Polling', val: '14+ Hrs' }
+      { label: '< 10 Sec', sub: 'Live GPS location & route updates', val: '< 10 Sec' },
+      { label: '100%', sub: 'GPS & selfie verified attendance', val: '100%' },
+      { label: '± 5m', sub: 'Exact client visit & travel distance', val: '± 5m' },
+      { label: '99.9%', sub: 'Tamper-proof visit & expense logs', val: '99.9%' }
     ],
     pillars: [
-      { title: 'Live GPS Travel Trails', desc: 'Records continuous breadcrumb trails showing travel routes, halts, client visit durations, and idle stops.', badge: 'GPS Trails' },
-      { title: 'Geo-Fenced Punch Attendance', desc: 'Field staff can only punch attendance when physically located within assigned office, depot, or field territory.', badge: 'Geo-Attendance' },
-      { title: 'On-Field Order Booking', desc: 'Browse live inventory stock, apply dealer pricing slabs, and book customer orders directly from customer premises.', badge: 'Order Booking' },
-      { title: 'Client Visit Verification', desc: 'Logs selfie check-ins, meeting notes, customer signature, and GPS coordinates for every sales call.', badge: 'Visit Verify' }
+      { title: 'Live Route & Map Tracking', desc: "See every field rep's current location, active client stops, and daily route replay on a live map.", badge: 'Live Map' },
+      { title: 'Location-Locked Attendance', desc: 'Reps mark attendance only when inside their assigned territory or office radius with a live selfie.', badge: 'Geo-Fenced' },
+      { title: 'Verified Client Visit Check-Ins', desc: 'Captures exact arrival/departure times, meeting notes, and storefront photos at every customer visit.', badge: 'Site Check-Ins' },
+      { title: 'Auto Travel & Expense Claims', desc: 'Calculates exact kilometers traveled by GPS and lets reps upload bill photos for fast manager approval.', badge: 'Expense Sync' }
     ],
     workflow: [
       { step: '1', title: 'Morning Geo-Attendance Punch', desc: 'Field executive punches in using facial selfie and verified GPS location.' },
@@ -2245,7 +2245,38 @@ export const MODULES_REGISTRY = {
 export function getModuleById(id) {
   if (!id) return null;
   const cleanId = String(id).toLowerCase().trim();
-  
+
+  if (cleanId === 'cmms' || cleanId === '4m-smart-cmms-suite') {
+    return MODULES_REGISTRY['cmms-suite'];
+  }
+  if (cleanId === 'machine-health' || cleanId === 'mtbf' || cleanId === 'mttr') {
+    return MODULES_REGISTRY['machine-health-mtbf'];
+  }
+  if (cleanId === 'preventive' || cleanId === 'pm' || cleanId === 'preventive-maintenance') {
+    return MODULES_REGISTRY['preventive-maintenance'];
+  }
+  if (cleanId === 'digital-sops-checklists' || cleanId === 'sops' || cleanId === 'checklists' || cleanId === 'digital-sops') {
+    return MODULES_REGISTRY['digital-sops-checklists'];
+  }
+  if (cleanId === 'spare-parts-inventory' || cleanId === 'spare-parts' || cleanId === 'spares') {
+    return MODULES_REGISTRY['spare-parts-inventory'];
+  }
+  if (cleanId === 'downtime-reduction-engine' || cleanId === 'downtime' || cleanId === 'downtime-reduction') {
+    return MODULES_REGISTRY['downtime-reduction-engine'];
+  }
+  if (cleanId === 'g-nova-iot' || cleanId === 'iot' || cleanId === 'industrial-iot' || cleanId === 'smart-factory-monitoring' || cleanId === 'smart-factory') {
+    return MODULES_REGISTRY['g-nova-iot-dashboard'];
+  }
+  if (cleanId === 'sub-second-telemetry' || cleanId === '50hz' || cleanId === 'sub-second') {
+    return MODULES_REGISTRY['sub-second-telemetry'];
+  }
+  if (cleanId === 'terrace-booster-automation' || cleanId === 'terrace-booster' || cleanId === 'booster') {
+    return MODULES_REGISTRY['terrace-booster-automation'];
+  }
+  if (cleanId === 'stp-water-automation' || cleanId === 'stp' || cleanId === 'stp-automation') {
+    return MODULES_REGISTRY['stp-water-automation'];
+  }
+
   // Direct match in registry
   if (MODULES_REGISTRY[cleanId]) {
     return MODULES_REGISTRY[cleanId];
@@ -2253,10 +2284,10 @@ export function getModuleById(id) {
 
   // Check aliases / normalized key
   const match = Object.values(MODULES_REGISTRY).find(m => {
-    return m.id === cleanId || 
-           m.id.replace(/-/g, '') === cleanId.replace(/-/g, '') ||
-           m.name.toLowerCase() === cleanId ||
-           m.name.toLowerCase().replace(/[^a-z0-9]/g, '') === cleanId.replace(/[^a-z0-9]/g, '');
+    return m.id === cleanId ||
+      m.id.replace(/-/g, '') === cleanId.replace(/-/g, '') ||
+      m.name.toLowerCase() === cleanId ||
+      m.name.toLowerCase().replace(/[^a-z0-9]/g, '') === cleanId.replace(/[^a-z0-9]/g, '');
   });
 
   return match || null;

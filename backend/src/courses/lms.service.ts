@@ -1796,4 +1796,188 @@ export class LmsService implements OnModuleInit {
       order: { completedAt: 'DESC' },
     });
   }
+
+  async getExportReportData(params: {
+    type?: string;
+    courseSlug?: string;
+    from?: string;
+    to?: string;
+  }) {
+    const type = (params.type || 'progress').toLowerCase();
+    const courseSlug = params.courseSlug && params.courseSlug !== 'all' ? params.courseSlug.trim().toLowerCase() : null;
+    const fromDate = params.from && params.from.trim() ? new Date(params.from) : null;
+    const toDate = params.to && params.to.trim() ? new Date(params.to) : null;
+    if (toDate && params.to && params.to.length <= 10) {
+      toDate.setHours(23, 59, 59, 999);
+    }
+
+    if (type === 'progress') {
+      let query = `
+        SELECT 
+          p.id as "progressId",
+          u.id as "userId",
+          u."fullName" as "studentName",
+          u.email as "studentEmail",
+          u.phone as "studentPhone",
+          c."courseName" as "courseTitle",
+          p."courseSlug",
+          p."progressPercent",
+          p."isCompleted",
+          p."watchTimeSec",
+          ROUND(p."watchTimeSec" / 60)::int as "watchTimeMins",
+          p."lastAccessedLessonTitle",
+          p."completedAt",
+          p."createdAt",
+          p."updatedAt" as "lastActiveAt"
+        FROM course_progress p
+        LEFT JOIN users u ON u.id::text = p."userId"
+        LEFT JOIN courses c ON LOWER(c.slug) = LOWER(p."courseSlug")
+        WHERE 1=1
+      `;
+      const queryParams: any[] = [];
+      let idx = 1;
+
+      if (courseSlug) {
+        query += ` AND LOWER(p."courseSlug") = $${idx++}`;
+        queryParams.push(courseSlug);
+      }
+      if (fromDate && !isNaN(fromDate.getTime())) {
+        query += ` AND p."updatedAt" >= $${idx++}`;
+        queryParams.push(fromDate.toISOString());
+      }
+      if (toDate && !isNaN(toDate.getTime())) {
+        query += ` AND p."updatedAt" <= $${idx++}`;
+        queryParams.push(toDate.toISOString());
+      }
+
+      query += ` ORDER BY p."updatedAt" DESC`;
+      const rows = await this.dataSource.query(query, queryParams);
+      return rows;
+    }
+
+    if (type === 'quizzes') {
+      let quizQuery = `
+        SELECT 
+          a.id as "attemptId",
+          u.id as "userId",
+          COALESCE(a."userName", u."fullName", 'Student') as "studentName",
+          COALESCE(a."userEmail", u.email, '—') as "studentEmail",
+          u.phone as "studentPhone",
+          c."courseName" as "courseTitle",
+          a."courseSlug",
+          'Quiz' as "assessmentType",
+          a.score as "score",
+          a."totalMarks" as "totalMarks",
+          a.percentage as "percentage",
+          CASE WHEN a.passed THEN 'PASSED' ELSE 'FAILED' END as "status",
+          a."createdAt" as "submittedAt"
+        FROM assessment_attempts a
+        LEFT JOIN users u ON u.id::text = a."userId"
+        LEFT JOIN courses c ON LOWER(c.slug) = LOWER(a."courseSlug")
+        WHERE 1=1
+      `;
+      const queryParams: any[] = [];
+      let idx = 1;
+
+      if (courseSlug) {
+        quizQuery += ` AND LOWER(a."courseSlug") = $${idx++}`;
+        queryParams.push(courseSlug);
+      }
+      if (fromDate && !isNaN(fromDate.getTime())) {
+        quizQuery += ` AND a."createdAt" >= $${idx++}`;
+        queryParams.push(fromDate.toISOString());
+      }
+      if (toDate && !isNaN(toDate.getTime())) {
+        quizQuery += ` AND a."createdAt" <= $${idx++}`;
+        queryParams.push(toDate.toISOString());
+      }
+
+      quizQuery += ` ORDER BY a."createdAt" DESC`;
+      const quizRows = await this.dataSource.query(quizQuery, queryParams);
+
+      let subQuery = `
+        SELECT 
+          s.id as "attemptId",
+          u.id as "userId",
+          u."fullName" as "studentName",
+          u.email as "studentEmail",
+          u.phone as "studentPhone",
+          c."courseName" as "courseTitle",
+          ca."courseSlug",
+          'Assignment' as "assessmentType",
+          s.score as "score",
+          ca."totalMarks" as "totalMarks",
+          CASE WHEN ca."totalMarks" > 0 AND s.score IS NOT NULL 
+            THEN ROUND((s.score::numeric / ca."totalMarks"::numeric) * 100)::int 
+            ELSE NULL END as "percentage",
+          UPPER(s.status) as "status",
+          s."submittedAt"
+        FROM assignment_submissions s
+        LEFT JOIN course_assignments ca ON ca.id = s."assignmentId"
+        LEFT JOIN users u ON u.id::text = s."userId"
+        LEFT JOIN courses c ON LOWER(c.slug) = LOWER(ca."courseSlug")
+        WHERE 1=1
+      `;
+      const subParams: any[] = [];
+      let sIdx = 1;
+      if (courseSlug) {
+        subQuery += ` AND LOWER(ca."courseSlug") = $${sIdx++}`;
+        subParams.push(courseSlug);
+      }
+      if (fromDate && !isNaN(fromDate.getTime())) {
+        subQuery += ` AND s."submittedAt" >= $${sIdx++}`;
+        subParams.push(fromDate.toISOString());
+      }
+      if (toDate && !isNaN(toDate.getTime())) {
+        subQuery += ` AND s."submittedAt" <= $${sIdx++}`;
+        subParams.push(toDate.toISOString());
+      }
+      subQuery += ` ORDER BY s."submittedAt" DESC`;
+      const subRows = await this.dataSource.query(subQuery, subParams).catch(() => []);
+
+      return [...quizRows, ...subRows];
+    }
+
+    if (type === 'certificates') {
+      let certQuery = `
+        SELECT 
+          cert.id as "certificateId",
+          cert."certificateCode" as "verificationCode",
+          cert."userId",
+          COALESCE(cert."userName", u."fullName", 'Student') as "studentName",
+          COALESCE(cert."userEmail", u.email, '—') as "studentEmail",
+          u.phone as "studentPhone",
+          cert."courseTitle",
+          cert."courseSlug",
+          cert."verificationStatus",
+          cert."projectTitle",
+          cert."completedAt" as "issuedAt",
+          cert."createdAt"
+        FROM course_certificates cert
+        LEFT JOIN users u ON u.id::text = cert."userId"
+        WHERE 1=1
+      `;
+      const queryParams: any[] = [];
+      let idx = 1;
+
+      if (courseSlug) {
+        certQuery += ` AND LOWER(cert."courseSlug") = $${idx++}`;
+        queryParams.push(courseSlug);
+      }
+      if (fromDate && !isNaN(fromDate.getTime())) {
+        certQuery += ` AND cert."completedAt" >= $${idx++}`;
+        queryParams.push(fromDate.toISOString());
+      }
+      if (toDate && !isNaN(toDate.getTime())) {
+        certQuery += ` AND cert."completedAt" <= $${idx++}`;
+        queryParams.push(toDate.toISOString());
+      }
+
+      certQuery += ` ORDER BY cert."completedAt" DESC`;
+      const certRows = await this.dataSource.query(certQuery, queryParams);
+      return certRows;
+    }
+
+    return [];
+  }
 }

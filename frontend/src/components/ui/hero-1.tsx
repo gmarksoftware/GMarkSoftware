@@ -10,17 +10,21 @@ import { MarqueeDemo } from "@/components/ui/demo"
 // Silky smooth, slow deceleration curve for luxurious enterprise feel
 const SMOOTH_SLOW_EASING = [0.16, 1, 0.3, 1] as const;
 
-// Floating Feature Badges on Left and Right orbital paths (matching reference screenshot)
+// Floating Feature Badges on Left and Right orbital paths
 const FLOATING_CARDS_LEFT = [
   {
     id: 'erp',
     title: 'ERP & Finance',
-    subtitle: 'Business Operations',
+    subtitle: 'Accounting, Billing & Inventory',
     top: '12%',
     left: 'clamp(0.25rem, 1.5vw, 3rem)',
-    iconBg: '#FEF2F2',
-    iconColor: '#EF3A3E',
+    badgeBg: 'bg-rose-50',
+    badgeText: 'text-[#F45D5D]',
+    badgeRing: 'ring-rose-200/80',
+    hoverBorder: 'hover:border-rose-300',
+    iconColor: '#F45D5D',
     iconType: 'chart',
+    animationClass: 'animate-float-slow',
     floatDelay: 0,
     floatDuration: 5.2,
     rotate: 0,
@@ -28,12 +32,16 @@ const FLOATING_CARDS_LEFT = [
   {
     id: 'cmms',
     title: 'Industrial Maintenance',
-    subtitle: 'Asset Management',
+    subtitle: 'Preventive Equipment Care',
     top: '41%',
     left: 'clamp(0.1rem, 0.6vw, 1.8rem)',
-    iconBg: '#FEF2F2',
-    iconColor: '#EF3A3E',
+    badgeBg: 'bg-amber-50',
+    badgeText: 'text-amber-600',
+    badgeRing: 'ring-amber-200/80',
+    hoverBorder: 'hover:border-amber-300',
+    iconColor: '#D97706',
     iconType: 'gear',
+    animationClass: 'animate-float-medium',
     floatDelay: 0.6,
     floatDuration: 5.8,
     rotate: 0,
@@ -41,12 +49,16 @@ const FLOATING_CARDS_LEFT = [
   {
     id: 'logistics',
     title: 'Field Logistics',
-    subtitle: 'Track & Manage',
+    subtitle: 'Live Fleet & Route Tracking',
     top: '70%',
     left: 'clamp(0.4rem, 1.8vw, 3.5rem)',
-    iconBg: '#FEF2F2',
-    iconColor: '#EF3A3E',
+    badgeBg: 'bg-indigo-50',
+    badgeText: 'text-indigo-600',
+    badgeRing: 'ring-indigo-200/80',
+    hoverBorder: 'hover:border-indigo-300',
+    iconColor: '#4F46E5',
     iconType: 'box',
+    animationClass: 'animate-float-delayed',
     floatDelay: 1.2,
     floatDuration: 5.0,
     rotate: 0,
@@ -56,13 +68,17 @@ const FLOATING_CARDS_LEFT = [
 const FLOATING_CARDS_RIGHT = [
   {
     id: 'telemetry',
-    title: 'IoT Telemetry',
-    subtitle: 'Live Monitoring',
+    title: 'Smart IoT Monitoring',
+    subtitle: 'Real-Time Sensor Insights',
     top: '12%',
     right: 'clamp(0.25rem, 1.5vw, 3rem)',
-    iconBg: '#E8F8F0',
-    iconColor: '#10B981',
+    badgeBg: 'bg-emerald-50',
+    badgeText: 'text-emerald-600',
+    badgeRing: 'ring-emerald-200/80',
+    hoverBorder: 'hover:border-emerald-300',
+    iconColor: '#059669',
     iconType: 'wifi',
+    animationClass: 'animate-float-slow',
     floatDelay: 0.3,
     floatDuration: 5.4,
     rotate: 0,
@@ -70,12 +86,16 @@ const FLOATING_CARDS_RIGHT = [
   {
     id: 'analytics',
     title: 'Analytics',
-    subtitle: 'Data Insights',
+    subtitle: 'Live KPIs & Custom Reports',
     top: '41%',
     right: 'clamp(0.1rem, 0.6vw, 1.8rem)',
-    iconBg: '#EEF2FF',
-    iconColor: '#4F46E5',
+    badgeBg: 'bg-sky-50',
+    badgeText: 'text-sky-600',
+    badgeRing: 'ring-sky-200/80',
+    hoverBorder: 'hover:border-sky-300',
+    iconColor: '#0284C7',
     iconType: 'analytics',
+    animationClass: 'animate-float-medium',
     floatDelay: 0.9,
     floatDuration: 6.0,
     rotate: 0,
@@ -83,12 +103,16 @@ const FLOATING_CARDS_RIGHT = [
   {
     id: 'operations',
     title: 'Operations',
-    subtitle: 'Unified Platform',
+    subtitle: 'End-to-End Workflow Control',
     top: '70%',
     right: 'clamp(0.4rem, 1.8vw, 3.5rem)',
-    iconBg: '#E8F8F0',
-    iconColor: '#10B981',
+    badgeBg: 'bg-teal-50',
+    badgeText: 'text-teal-600',
+    badgeRing: 'ring-teal-200/80',
+    hoverBorder: 'hover:border-teal-300',
+    iconColor: '#0D9488',
     iconType: 'users',
+    animationClass: 'animate-float-delayed',
     floatDelay: 1.5,
     floatDuration: 5.5,
     rotate: 0,
@@ -158,7 +182,7 @@ const HERO_APPS = [
 export function Hero({
   title = "All your enterprise",
   highlightText = "software on one platform.",
-  subtitle = "Simple, efficient, yet fully integrated. Run your entire operations with proprietary applications for ERP & Finance, 4M Industrial Maintenance, G-Nova IoT Telemetry, and Field Logistics.",
+  subtitle = "Custom ERP, IoT, and operations software built to automate and scale your business workflows.",
   ctaLabel = "Explore Solutions",
   ctaHref = "#value-proposition-section",
   onCtaClick,
@@ -218,30 +242,28 @@ export function Hero({
 
   const renderActionButtons = (isMobile: boolean = false) => (
     <div className={`flex ${isMobile ? 'flex-col gap-2.5 xs:gap-3 w-full max-w-[310px] xs:max-w-[325px]' : 'flex-row gap-3 sm:gap-3.5 w-full max-w-none'} items-center justify-center mx-auto`}>
-      {/* Primary Button: Coral Pink #FC787D */}
+      {/* Primary Button: G-Mark Reddish/Coral with Right-Arrow Glide */}
       {ctaLabel && (
         <a
           href={ctaHref}
           onClick={onCtaClick}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 xs:py-3.5 sm:px-7 sm:py-3 text-[14.5px] xs:text-[15px] font-bold text-white rounded-xl transition-all duration-200 cursor-pointer shadow-sm hover:shadow-lg hover:shadow-[#FC787D]/25 hover:bg-[#fa6b70] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] select-none text-center w-full sm:w-auto"
+          className="group inline-flex items-center justify-center gap-2 px-6 py-3 xs:py-3.5 sm:px-7 sm:py-3 text-[14.5px] xs:text-[15px] font-bold text-white rounded-xl transition-all duration-200 cursor-pointer shadow-lg shadow-[#F45D5D]/25 bg-[#F45D5D] hover:bg-[#E84E4E] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] select-none text-center w-full sm:w-auto"
           style={{
-            backgroundColor: '#FC787D',
             fontFamily: "'Plus Jakarta Sans', sans-serif"
           }}
         >
           <span>{ctaLabel}</span>
-          <ArrowRight className="w-4 h-4 ml-0.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+          <ArrowRight className="w-4 h-4 ml-0.5 transition-transform duration-200 group-hover:translate-x-1" />
         </a>
       )}
 
-      {/* Secondary Button */}
+      {/* Secondary Button: Crisp white pill with rose/coral hover */}
       {secondaryCtaLabel && (
         <button
           type="button"
           onClick={onSecondaryCtaClick || onCtaClick}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 xs:py-3.5 sm:px-7 sm:py-3 text-[14.5px] xs:text-[15px] font-semibold rounded-xl transition-all duration-200 cursor-pointer bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] select-none text-center w-full sm:w-auto shadow-2xs"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 xs:py-3.5 sm:px-7 sm:py-3 text-[14.5px] xs:text-[15px] font-semibold rounded-xl transition-all duration-200 cursor-pointer bg-white border border-slate-200 text-slate-700 hover:text-[#F45D5D] hover:border-rose-300 hover:bg-rose-50/40 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] select-none text-center w-full sm:w-auto shadow-2xs"
           style={{
-            color: '#FC787D',
             fontFamily: "'Plus Jakarta Sans', sans-serif"
           }}
         >
@@ -600,23 +622,27 @@ export function Hero({
       `}</style>
 
       <div
-        className="relative w-full overflow-hidden text-center pt-16 xs:pt-18 sm:pt-20 lg:pt-20 pb-2 xs:pb-3 sm:pb-4 lg:pb-6 bg-gradient-to-b from-[#FEF2F2] via-[#FFF1F1] to-white min-h-[100svh] lg:min-h-screen flex flex-col justify-between"
+        className="relative w-full overflow-hidden text-center pt-16 xs:pt-18 sm:pt-20 lg:pt-20 pb-2 xs:pb-3 sm:pb-4 lg:pb-6 min-h-[100svh] lg:min-h-screen flex flex-col justify-between"
         style={{
-          background: 'linear-gradient(to bottom, #FEF2F2 0%, #FEF5F5 25%, #FFF8F8 50%, #FFFAFA 70%, #FFFDFD 85%, #FFFFFF 95%, #FFFFFF 100%)'
+          background: '#ffffff'
         }}
       >
-        {/* LAYER 1: AMBIENT DRIFTING LAVENDER GRADIENT (EXTENDED JUST BELOW TECH LOGOS) */}
+        {/* LAYER 1: AMBIENT G-MARK REDDISH/CORAL & WARM AMBER MESH GLOWS */}
         <div
-          className="hero-bg-gradient-layer absolute inset-0 pointer-events-none select-none z-0"
+          className="hero-bg-gradient-layer absolute inset-0 pointer-events-none select-none z-0 overflow-hidden"
           style={{
-            background: 'linear-gradient(to bottom, rgba(254, 226, 226, 0.45) 0%, rgba(254, 242, 242, 0.3) 50%, rgba(255, 250, 250, 0.15) 80%, transparent 92%), radial-gradient(ellipse 85% 60% at 50% 0%, rgba(239, 58, 62, 0.12) 0%, transparent 85%)',
-            maskImage: 'linear-gradient(to bottom, black 0%, black 75%, transparent 92%)',
-            WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 75%, transparent 92%)',
+            background: 'radial-gradient(ellipse 65% 50% at 15% 5%, rgba(244, 93, 93, 0.08) 0%, transparent 65%), radial-gradient(ellipse 55% 45% at 85% 75%, rgba(245, 158, 11, 0.06) 0%, transparent 65%)',
+            maskImage: 'linear-gradient(to bottom, black 0%, black 80%, transparent 95%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 80%, transparent 95%)',
           }}
           aria-hidden="true"
-        />
+        >
+          {/* Luminous subtle ambient radial glows */}
+          <div className="absolute top-2 left-1/6 w-[28rem] h-[28rem] rounded-full bg-[#F45D5D]/8 blur-3xl pointer-events-none -translate-x-1/2" />
+          <div className="absolute bottom-10 right-1/8 w-[30rem] h-[28rem] rounded-full bg-[#F59E0B]/6 blur-3xl pointer-events-none translate-x-1/4" />
+        </div>
 
-        {/* LEFT WING: TOP-LEFT ABSTRACT WAVES, ORBITAL RINGS & RED ACCENT DOTS */}
+        {/* LEFT WING: TOP-LEFT ABSTRACT WAVES, ORBITAL RINGS & MULTI-COLOR ACCENT DOTS */}
         <div
           className="absolute left-0 top-0 bottom-0 w-[30vw] xs:w-[32vw] sm:w-[35vw] lg:w-[30vw] max-w-[380px] pointer-events-none select-none overflow-hidden z-[1] opacity-70 sm:opacity-90 lg:opacity-100 transition-opacity"
           style={{
@@ -632,83 +658,65 @@ export function Hero({
             xmlns="http://www.w3.org/2000/svg"
             preserveAspectRatio="xMinYMin meet"
           >
-            {/* Layer 2: Layered Top-Left Lavender Arcs (Concentric Waves) */}
+            {/* Layer 2: Concentric Circular Waves */}
             <g className="hero-waves-left">
               <circle
                 cx="0"
                 cy="0"
                 r="380"
-                fill="url(#blGrad1)"
-                stroke="rgba(239, 58, 62, 0.18)"
-                strokeWidth="1.15"
+                fill="none"
+                stroke="#E2E8F0"
+                strokeWidth="1.1"
               />
               <circle
                 cx="0"
                 cy="0"
                 r="250"
-                fill="url(#blGrad2)"
-                stroke="rgba(239, 58, 62, 0.18)"
-                strokeWidth="1.25"
+                fill="none"
+                stroke="#E2E8F0"
+                strokeWidth="1.15"
               />
               <circle
                 cx="0"
                 cy="0"
                 r="135"
-                fill="url(#blGrad3)"
-                stroke="rgba(239, 58, 62, 0.20)"
-                strokeWidth="1.25"
+                fill="none"
+                stroke="#E2E8F0"
+                strokeWidth="1.2"
               />
             </g>
 
-            {/* Layer 3: Orbital Paths (Left) - Gentle curves framing left cards */}
-            {/* Layer 3 & 4: Orbital Paths and Curve-Aligned Center Dots (Left) */}
+            {/* Layer 3: Orbital Paths and Curve-Aligned Center Dots (Left) */}
             <g className="hero-orbital-l1">
               <path
                 d="M 60 -10 C 145 100, 205 180, 205 240 C 205 300, 150 380, 80 490"
-                stroke="rgba(239, 58, 62, 0.22)"
-                strokeWidth="1.25"
+                stroke="#E2E8F0"
+                strokeWidth="1.2"
               />
-              {/* Clean solid center dots locked precisely onto the curve */}
-              <circle cx="135.0" cy="90.0" r="3.2" fill="#EF3A3E" />
-              <circle cx="184.3" cy="168.8" r="3.2" fill="#EF3A3E" />
-              <circle cx="205.0" cy="240.0" r="3.2" fill="#EF3A3E" />
-              <circle cx="186.9" cy="310.0" r="3.2" fill="#EF3A3E" />
-              <circle cx="146.4" cy="385.0" r="3.2" fill="#EF3A3E" />
-              <circle cx="102.4" cy="455.0" r="2.8" fill="#EF3A3E" opacity="0.7" />
+              {/* Solid center dots in matching Reddish/Coral, Amber, Emerald tones */}
+              <circle cx="135.0" cy="90.0" r="3.4" fill="#F45D5D" className="animate-pulse" style={{ animationDuration: '3s' }} />
+              <circle cx="184.3" cy="168.8" r="3.2" fill="#F59E0B" className="animate-pulse" style={{ animationDuration: '4s' }} />
+              <circle cx="205.0" cy="240.0" r="3.4" fill="#F45D5D" className="animate-pulse" style={{ animationDuration: '3.5s' }} />
+              <circle cx="186.9" cy="310.0" r="3.2" fill="#10B981" className="animate-pulse" style={{ animationDuration: '4.5s' }} />
+              <circle cx="146.4" cy="385.0" r="3.2" fill="#F45D5D" className="animate-pulse" style={{ animationDuration: '3.2s' }} />
+              <circle cx="102.4" cy="455.0" r="2.8" fill="#F59E0B" opacity="0.75" />
             </g>
             <path
               className="hero-orbital-l2"
               d="M 10 -10 C 75 90, 125 180, 125 240 C 125 300, 85 390, 15 490"
-              stroke="rgba(239, 58, 62, 0.16)"
-              strokeWidth="1.15"
+              stroke="#E2E8F0"
+              strokeWidth="1.0"
             />
             <path
               className="hero-orbital-l3"
               d="M -30 20 C 25 110, 65 190, 65 250 C 65 310, 35 390, -30 470"
-              stroke="rgba(239, 58, 62, 0.12)"
-              strokeWidth="1.0"
+              stroke="#E2E8F0"
+              strokeWidth="0.9"
             />
-
-            <defs>
-              <radialGradient id="blGrad1" cx="0" cy="0" r="380" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#FEE2E2" stopOpacity="0.3" />
-                <stop offset="65%" stopColor="#FEF2F2" stopOpacity="0.1" />
-                <stop offset="100%" stopColor="#FFF5F5" stopOpacity="0.0" />
-              </radialGradient>
-              <radialGradient id="blGrad2" cx="0" cy="0" r="250" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#FECACA" stopOpacity="0.4" />
-                <stop offset="70%" stopColor="#FEE2E2" stopOpacity="0.15" />
-                <stop offset="100%" stopColor="#FFF5F5" stopOpacity="0.0" />
-              </radialGradient>
-              <radialGradient id="blGrad3" cx="0" cy="0" r="135" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#FCA5A5" stopOpacity="0.45" />
-                <stop offset="100%" stopColor="#FEE2E2" stopOpacity="0.15" />
-              </radialGradient>
-            </defs>
           </svg>
         </div>
 
-        {/* RIGHT WING: TOP-RIGHT ABSTRACT WAVES, ORBITAL RINGS & RED ACCENT DOTS */}
+        {/* RIGHT WING: TOP-RIGHT ABSTRACT WAVES, ORBITAL RINGS & MULTI-COLOR ACCENT DOTS */}
         <div
           className="absolute right-0 top-0 bottom-0 w-[30vw] xs:w-[32vw] sm:w-[35vw] lg:w-[30vw] max-w-[380px] pointer-events-none select-none overflow-hidden z-[1] opacity-70 sm:opacity-90 lg:opacity-100 transition-opacity"
           style={{
@@ -724,79 +732,61 @@ export function Hero({
             xmlns="http://www.w3.org/2000/svg"
             preserveAspectRatio="xMaxYMin meet"
           >
-            {/* Layer 2: Layered Top-Right Lavender Arcs (Concentric Waves) */}
+            {/* Layer 2: Concentric Circular Waves */}
             <g className="hero-waves-right">
               <circle
                 cx="340"
                 cy="0"
                 r="380"
-                fill="url(#trGrad1)"
-                stroke="rgba(239, 58, 62, 0.18)"
-                strokeWidth="1.15"
+                fill="none"
+                stroke="#E2E8F0"
+                strokeWidth="1.1"
               />
               <circle
                 cx="340"
                 cy="0"
                 r="250"
-                fill="url(#trGrad2)"
-                stroke="rgba(239, 58, 62, 0.18)"
-                strokeWidth="1.25"
+                fill="none"
+                stroke="#E2E8F0"
+                strokeWidth="1.15"
               />
               <circle
                 cx="340"
                 cy="0"
                 r="135"
-                fill="url(#trGrad3)"
-                stroke="rgba(239, 58, 62, 0.20)"
-                strokeWidth="1.25"
+                fill="none"
+                stroke="#E2E8F0"
+                strokeWidth="1.2"
               />
             </g>
 
-            {/* Layer 3: Orbital Paths (Right) - Curved network lines passing beside cards */}
-            {/* Layer 3 & 4: Orbital Paths and Curve-Aligned Center Dots (Right) */}
+            {/* Layer 3: Orbital Paths and Curve-Aligned Center Dots (Right) */}
             <g className="hero-orbital-r1">
               <path
                 d="M 280 -10 C 195 100, 135 180, 135 240 C 135 300, 190 380, 260 490"
-                stroke="rgba(239, 58, 62, 0.22)"
-                strokeWidth="1.25"
+                stroke="#E2E8F0"
+                strokeWidth="1.2"
               />
-              {/* Clean solid center dots locked precisely onto the curve */}
-              <circle cx="205.0" cy="90.0" r="3.2" fill="#EF3A3E" />
-              <circle cx="155.7" cy="168.8" r="3.2" fill="#EF3A3E" />
-              <circle cx="135.0" cy="240.0" r="3.2" fill="#EF3A3E" />
-              <circle cx="153.1" cy="310.0" r="3.2" fill="#EF3A3E" />
-              <circle cx="193.6" cy="385.0" r="3.2" fill="#EF3A3E" />
-              <circle cx="237.6" cy="455.0" r="2.8" fill="#EF3A3E" opacity="0.7" />
+              {/* Solid center dots in matching Reddish/Coral, Amber, Emerald tones */}
+              <circle cx="205.0" cy="90.0" r="3.4" fill="#10B981" className="animate-pulse" style={{ animationDuration: '3.2s' }} />
+              <circle cx="155.7" cy="168.8" r="3.2" fill="#F45D5D" className="animate-pulse" style={{ animationDuration: '4.2s' }} />
+              <circle cx="135.0" cy="240.0" r="3.4" fill="#F59E0B" className="animate-pulse" style={{ animationDuration: '3s' }} />
+              <circle cx="153.1" cy="310.0" r="3.2" fill="#F45D5D" className="animate-pulse" style={{ animationDuration: '3.8s' }} />
+              <circle cx="193.6" cy="385.0" r="3.2" fill="#10B981" className="animate-pulse" style={{ animationDuration: '4.5s' }} />
+              <circle cx="237.6" cy="455.0" r="2.8" fill="#F45D5D" opacity="0.75" />
             </g>
             <path
               className="hero-orbital-r2"
               d="M 330 -10 C 265 90, 215 180, 215 240 C 215 300, 255 390, 325 490"
-              stroke="rgba(239, 58, 62, 0.16)"
-              strokeWidth="1.15"
+              stroke="#E2E8F0"
+              strokeWidth="1.0"
             />
             <path
               className="hero-orbital-r3"
               d="M 370 20 C 315 110, 275 190, 275 250 C 275 310, 305 390, 370 470"
-              stroke="rgba(239, 58, 62, 0.12)"
-              strokeWidth="1.0"
+              stroke="#E2E8F0"
+              strokeWidth="0.9"
             />
-
-            <defs>
-              <radialGradient id="trGrad1" cx="340" cy="0" r="380" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#FEE2E2" stopOpacity="0.3" />
-                <stop offset="65%" stopColor="#FEF2F2" stopOpacity="0.1" />
-                <stop offset="100%" stopColor="#FFF5F5" stopOpacity="0.0" />
-              </radialGradient>
-              <radialGradient id="trGrad2" cx="340" cy="0" r="250" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#FECACA" stopOpacity="0.4" />
-                <stop offset="70%" stopColor="#FEE2E2" stopOpacity="0.15" />
-                <stop offset="100%" stopColor="#FFF5F5" stopOpacity="0.0" />
-              </radialGradient>
-              <radialGradient id="trGrad3" cx="340" cy="0" r="135" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#FCA5A5" stopOpacity="0.45" />
-                <stop offset="100%" stopColor="#FEE2E2" stopOpacity="0.15" />
-              </radialGradient>
-            </defs>
           </svg>
         </div>
 
@@ -807,51 +797,18 @@ export function Hero({
           {FLOATING_CARDS_LEFT.map((card) => (
             <div
               key={card.id}
-              className="hidden lg:inline-flex w-fit absolute z-20 scale-[0.66] lg:scale-[0.70] xl:scale-[0.85] 2xl:scale-[0.96]"
+              className={`hidden lg:inline-flex w-fit absolute z-20 scale-[0.66] lg:scale-[0.70] xl:scale-[0.85] 2xl:scale-[0.96] ${card.animationClass}`}
               style={{
                 top: card.top,
                 left: card.left,
                 transformOrigin: 'left center',
               }}
             >
-              <motion.div
-                initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 18, scale: 0.94 }}
-                animate={
-                  prefersReduced
-                    ? { opacity: 1 }
-                    : {
-                      opacity: 1,
-                      scale: 1,
-                      y: [0, -7, 0],
-                    }
-                }
-                whileHover={
-                  prefersReduced
-                    ? undefined
-                    : {
-                      y: -4,
-                      scale: 1.03,
-                      boxShadow: "0 20px 30px -10px rgba(239, 58, 62, 0.16)",
-                      transition: { duration: 0.25, ease: "easeOut" },
-                    }
-                }
-                transition={{
-                  opacity: { duration: 0.8, delay: 0.15 },
-                  scale: { duration: 0.8, delay: 0.15 },
-                  y: prefersReduced
-                    ? undefined
-                    : {
-                      repeat: Infinity,
-                      duration: card.floatDuration,
-                      ease: "easeInOut",
-                      delay: card.floatDelay,
-                    },
-                }}
-                className="group inline-flex w-fit items-center gap-3 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-lg shadow-slate-900/5 border border-slate-100 hover:border-[#EF3A3E]/35 hover:bg-white transition-colors duration-300 pointer-events-auto cursor-pointer select-none"
+              <div
+                className={`group inline-flex w-fit items-center gap-3 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-lg shadow-slate-900/5 border border-slate-100 ${card.hoverBorder} hover:bg-white hover:-translate-y-1.5 hover:scale-[1.03] hover:shadow-xl transition-all duration-300 pointer-events-auto cursor-pointer select-none`}
               >
                 <div
-                  className="w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-full flex items-center justify-center shrink-0 shadow-2xs transition-transform duration-300 group-hover:scale-105"
-                  style={{ backgroundColor: card.iconBg }}
+                  className={`w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-full flex items-center justify-center shrink-0 shadow-2xs ring-1 ${card.badgeRing} ${card.badgeBg} ${card.badgeText} transition-transform duration-300 group-hover:scale-105`}
                 >
                   {renderCardIcon(card.iconType, card.iconColor)}
                 </div>
@@ -863,7 +820,7 @@ export function Hero({
                     {card.subtitle}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </div>
           ))}
 
@@ -871,51 +828,18 @@ export function Hero({
           {FLOATING_CARDS_RIGHT.map((card) => (
             <div
               key={card.id}
-              className="hidden lg:inline-flex w-fit absolute z-20 scale-[0.66] lg:scale-[0.70] xl:scale-[0.85] 2xl:scale-[0.96]"
+              className={`hidden lg:inline-flex w-fit absolute z-20 scale-[0.66] lg:scale-[0.70] xl:scale-[0.85] 2xl:scale-[0.96] ${card.animationClass}`}
               style={{
                 top: card.top,
                 right: card.right,
                 transformOrigin: 'right center',
               }}
             >
-              <motion.div
-                initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 18, scale: 0.94 }}
-                animate={
-                  prefersReduced
-                    ? { opacity: 1 }
-                    : {
-                      opacity: 1,
-                      scale: 1,
-                      y: [0, 7, 0],
-                    }
-                }
-                whileHover={
-                  prefersReduced
-                    ? undefined
-                    : {
-                      y: -4,
-                      scale: 1.03,
-                      boxShadow: "0 20px 30px -10px rgba(239, 58, 62, 0.16)",
-                      transition: { duration: 0.25, ease: "easeOut" },
-                    }
-                }
-                transition={{
-                  opacity: { duration: 0.8, delay: 0.2 },
-                  scale: { duration: 0.8, delay: 0.2 },
-                  y: prefersReduced
-                    ? undefined
-                    : {
-                      repeat: Infinity,
-                      duration: card.floatDuration,
-                      ease: "easeInOut",
-                      delay: card.floatDelay,
-                    },
-                }}
-                className="group inline-flex w-fit items-center gap-3 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-lg shadow-slate-900/5 border border-slate-100 hover:border-[#EF3A3E]/35 hover:bg-white transition-colors duration-300 pointer-events-auto cursor-pointer select-none"
+              <div
+                className={`group inline-flex w-fit items-center gap-3 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-lg shadow-slate-900/5 border border-slate-100 ${card.hoverBorder} hover:bg-white hover:-translate-y-1.5 hover:scale-[1.03] hover:shadow-xl transition-all duration-300 pointer-events-auto cursor-pointer select-none`}
               >
                 <div
-                  className="w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-full flex items-center justify-center shrink-0 shadow-2xs transition-transform duration-300 group-hover:scale-105"
-                  style={{ backgroundColor: card.iconBg }}
+                  className={`w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-full flex items-center justify-center shrink-0 shadow-2xs ring-1 ${card.badgeRing} ${card.badgeBg} ${card.badgeText} transition-transform duration-300 group-hover:scale-105`}
                 >
                   {renderCardIcon(card.iconType, card.iconColor)}
                 </div>
@@ -927,14 +851,14 @@ export function Hero({
                     {card.subtitle}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </div>
           ))}
 
           {/* CENTERED HERO HEADLINE, SUBTITLE & ACTION BUTTONS */}
           <div className="relative z-10 w-full max-w-2xl lg:max-w-[760px] xl:max-w-[860px] 2xl:max-w-[940px] mx-auto px-3 sm:px-4 flex flex-col items-center justify-center my-auto pt-1 pb-2 sm:py-2">
 
-            {/* Headline: Clean Heading matching Reference Image 1 */}
+            {/* Headline with animated hand-drawn SVG underline in signature G-Mark Reddish/Coral */}
             <h1
               className="text-center font-extrabold tracking-tight select-none w-full max-w-[340px] xs:max-w-[360px] sm:max-w-none mx-auto"
               style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
@@ -942,11 +866,30 @@ export function Hero({
               <span className="block text-slate-900 text-[31px] xs:text-[34px] sm:text-[38px] md:text-[44px] lg:text-[48px] xl:text-[54px] 2xl:text-[60px] leading-[1.14] sm:leading-[1.12]">
                 {title || "All your enterprise"}
               </span>
-              <span
-                className="block text-[31px] xs:text-[34px] sm:text-[38px] md:text-[44px] lg:text-[48px] xl:text-[54px] 2xl:text-[60px] leading-[1.14] sm:leading-[1.12] mt-1.5 sm:mt-2 font-extrabold text-balance"
-                style={{ color: '#FC787D' }}
-              >
-                {typeof highlightText === 'string' ? highlightText.trim() : highlightText}
+              <span className="relative inline-block mt-1.5 sm:mt-2">
+                <span
+                  className="block text-[31px] xs:text-[34px] sm:text-[38px] md:text-[44px] lg:text-[48px] xl:text-[54px] 2xl:text-[60px] leading-[1.14] sm:leading-[1.12] font-extrabold text-balance text-[#F45D5D]"
+                >
+                  {typeof highlightText === 'string' ? highlightText.trim() : highlightText}
+                </span>
+                {/* Hand-drawn curved SVG brush underline with signature G-Mark Reddish/Coral stroke */}
+                <svg
+                  className="absolute -bottom-2 sm:-bottom-3 left-0 w-full h-3 sm:h-4 overflow-visible pointer-events-none"
+                  viewBox="0 0 320 18"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M 4 12 C 70 3, 190 2, 316 10 C 240 14, 120 16, 40 15"
+                    stroke="#F45D5D"
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="animate-svg-draw opacity-90"
+                  />
+                </svg>
               </span>
             </h1>
 
@@ -973,7 +916,7 @@ export function Hero({
         </div>
 
         {/* MOBILE ACTION BUTTONS: Positioned down at the red line, just over the technologies marquee */}
-        
+
 
         {/* ENTERPRISE GRADE TECH LOGOS (FULL SCREEN WIDTH) */}
         {showMarquee && (
@@ -983,7 +926,7 @@ export function Hero({
             transition={{ duration: 0.45, delay: 0.15, ease: SMOOTH_SLOW_EASING }}
             className="relative z-20 w-full max-w-full overflow-hidden pt-1 pb-2 xs:pb-3 sm:pb-5 lg:pb-8 px-0 shrink-0"
           >
-            <MarqueeDemo title="Enterprise Grade • Built With Resilient Technologies" />
+            <MarqueeDemo title="BUILT WITH MODERN, SCALABLE TECHNOLOGIES" />
           </motion.div>
         )}
 

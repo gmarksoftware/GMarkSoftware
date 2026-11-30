@@ -23,6 +23,7 @@ import {
   UpdateVideoTaskDto,
 } from '../dto';
 import { TasksService } from './tasks.service';
+import { AuditService } from '../audit/audit.service';
 
 const IS_UUID = (str: string): boolean =>
   typeof str === 'string' &&
@@ -34,6 +35,7 @@ export class TasksAdminController {
   constructor(
     private readonly tasksService: TasksService,
     private readonly s3Service: S3Service,
+    private readonly auditService: AuditService,
   ) {}
 
   @Get()
@@ -85,12 +87,36 @@ export class TasksAdminController {
     if (!IS_UUID(submissionId)) {
       throw new BadRequestException(`Invalid submission ID format: ${submissionId}`);
     }
-    return this.tasksService.reviewSubmissionAdmin(submissionId, dto, req.user);
+    const res = await this.tasksService.reviewSubmissionAdmin(submissionId, dto, req.user);
+    await this.auditService.logAction({
+      actorId: req.user?.id || req.user?.sub,
+      actorEmail: req.user?.email,
+      actorRole: req.user?.role,
+      action: 'TASK_SUBMISSION_GRADE',
+      entityType: 'SUBMISSION',
+      entityId: submissionId,
+      details: `Reviewed task submission: status=${dto.status}, marks=${dto.marksObtained ?? 'N/A'}`,
+      metadata: { submissionId, status: dto.status, marksObtained: dto.marksObtained, maxMarks: dto.maxMarks, feedback: dto.feedback },
+      ip: req.ip || req.connection?.remoteAddress,
+    });
+    return res;
   }
 
   @Post()
   async createTask(@Body() dto: CreateVideoTaskDto, @Req() req: any) {
-    return this.tasksService.createTask(dto, req.user);
+    const res = await this.tasksService.createTask(dto, req.user);
+    await this.auditService.logAction({
+      actorId: req.user?.id || req.user?.sub,
+      actorEmail: req.user?.email,
+      actorRole: req.user?.role,
+      action: 'TASK_CREATE',
+      entityType: 'TASK',
+      entityId: (res as any)?.id || null,
+      details: `Created video task: ${dto.title}`,
+      metadata: { title: dto.title, videoId: dto.videoId, courseSlug: dto.courseSlug },
+      ip: req.ip || req.connection?.remoteAddress,
+    });
+    return res;
   }
 
   // Parameterized routes with strict UUID validation

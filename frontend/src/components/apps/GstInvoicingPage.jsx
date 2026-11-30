@@ -1,24 +1,23 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  ArrowLeft, 
-  ArrowRight, 
-  Check, 
-  Receipt, 
-  Scale, 
-  BadgePercent, 
-  ShieldCheck, 
-  FileText, 
-  Truck, 
-  Building2, 
-  Sparkles, 
-  QrCode, 
-  Lock, 
-  CheckCircle2, 
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Receipt,
+  Scale,
+  BadgePercent,
+  ShieldCheck,
+  FileText,
+  Truck,
+  Building2,
+  Sparkles,
+  QrCode,
+  Lock,
+  CheckCircle2,
   MapPin,
   FileCheck
 } from 'lucide-react';
-import ErpModuleNavRibbon from './ErpModuleNavRibbon';
 
 export default function GstInvoicingPage({ app, onBack, onOpenExpertModal, onSelectApp }) {
   const metricPills = [
@@ -85,26 +84,26 @@ export default function GstInvoicingPage({ app, onBack, onOpenExpertModal, onSel
   ];
 
   return (
-    <div style={{ backgroundColor: '#F8FAFC', minHeight: '100vh', overflowX: 'hidden', fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}>
+    <div style={{ backgroundColor: '#F8FAFC', minHeight: '100vh', overflowX: 'clip', fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}>
       {/* ========================================================================= */}
       {/* 1. HERO HEADER */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#FFFFFF', 
-          textAlign: 'center', 
-          paddingTop: 'clamp(1.5rem, 3vw, 2.5rem)', 
-          paddingBottom: 'clamp(2.5rem, 4vw, 4rem)', 
-          paddingLeft: '1.5rem', 
-          paddingRight: '1.5rem', 
+      <section
+        style={{
+          backgroundColor: '#FFFFFF',
+          textAlign: 'center',
+          paddingTop: 'clamp(1.5rem, 3vw, 2.5rem)',
+          paddingBottom: 'clamp(2.5rem, 4vw, 4rem)',
+          paddingLeft: '1.5rem',
+          paddingRight: '1.5rem',
           position: 'relative',
           overflow: 'hidden',
           borderBottom: '1px solid #F1F5F9'
         }}
       >
         {/* Ambient top radial gradient glow */}
-        <div 
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[360px] bg-gradient-to-b from-red-100/40 via-rose-50/20 to-transparent rounded-full blur-3xl pointer-events-none -z-0" 
+        <div
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[360px] bg-gradient-to-b from-red-100/40 via-rose-50/20 to-transparent rounded-full blur-3xl pointer-events-none -z-0"
           aria-hidden="true"
         />
 
@@ -117,9 +116,9 @@ export default function GstInvoicingPage({ app, onBack, onOpenExpertModal, onSel
         />
 
         <div style={{ maxWidth: '880px', margin: '0 auto', position: 'relative', zIndex: 10 }}>
-          <h1 
+          <h1
             className="text-balance text-slate-900 font-extrabold tracking-tight"
-            style={{ 
+            style={{
               fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
               fontSize: 'clamp(2rem, 4.5vw, 3.87rem)',
               lineHeight: '1.15',
@@ -136,11 +135,11 @@ export default function GstInvoicingPage({ app, onBack, onOpenExpertModal, onSel
             <span> Engine</span>
           </h1>
 
-          <p 
+          <p
             className="text-balance text-slate-600 font-normal"
-            style={{ 
-              fontSize: 'clamp(0.95rem, 1.6vw, 1.125rem)', 
-              lineHeight: '1.65', 
+            style={{
+              fontSize: 'clamp(0.95rem, 1.6vw, 1.125rem)',
+              lineHeight: '1.65',
               maxWidth: '760px',
               margin: '1.25rem auto 2.25rem'
             }}
@@ -185,7 +184,7 @@ export default function GstInvoicingPage({ app, onBack, onOpenExpertModal, onSel
             {metricPills.map((pill, idx) => {
               const IconC = pill.icon;
               return (
-                <div 
+                <div
                   key={idx}
                   style={{
                     backgroundColor: '#FFFFFF',
@@ -223,7 +222,7 @@ export default function GstInvoicingPage({ app, onBack, onOpenExpertModal, onSel
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#F8FAFC', padding: '3.5rem 0 4.5rem', borderBottom: '1px solid #E2E8F0' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
             <span style={{ fontSize: '0.75rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               AUTOMATED STATUTORY COMPUTATION
@@ -237,9 +236,9 @@ export default function GstInvoicingPage({ app, onBack, onOpenExpertModal, onSel
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '1.5rem' }}>
-            
+
             {/* Intra-State Card */}
-            <div 
+            <div
               style={{
                 backgroundColor: '#FFFFFF',
                 border: '1px solid #E2E8F0',
@@ -284,7 +283,7 @@ export default function GstInvoicingPage({ app, onBack, onOpenExpertModal, onSel
             </div>
 
             {/* Inter-State Card */}
-            <div 
+            <div
               style={{
                 backgroundColor: '#FFFFFF',
                 border: '1px solid #E2E8F0',
@@ -334,7 +333,7 @@ export default function GstInvoicingPage({ app, onBack, onOpenExpertModal, onSel
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#FFFFFF', padding: '4rem 0 4.5rem' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
             <span style={{ fontSize: '0.75rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               LOGISTICS COMPLIANCE &amp; GATE PASS
@@ -346,7 +345,7 @@ export default function GstInvoicingPage({ app, onBack, onOpenExpertModal, onSel
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '1rem' }}>
             {eWaySteps.map((step) => (
-              <div 
+              <div
                 key={step.step}
                 style={{
                   backgroundColor: '#FFFFFF',

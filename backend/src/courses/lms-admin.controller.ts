@@ -14,6 +14,7 @@ import {
 import { AdminGuard } from '../site/admin.guard';
 import { LmsService } from './lms.service';
 import { CoursesService } from './courses.service';
+import { AuditService } from '../audit/audit.service';
 
 @UseGuards(AdminGuard)
 @Controller('admin')
@@ -21,7 +22,8 @@ export class LmsAdminController {
   constructor(
     private readonly lmsService: LmsService,
     private readonly coursesService: CoursesService,
-  ) {}
+    private readonly auditService: AuditService,
+  ) { }
 
   // ==========================================
   // LMS Analytics & Reports
@@ -39,6 +41,16 @@ export class LmsAdminController {
   @Get('lms/reports/courses')
   async getCourseReports() {
     return this.lmsService.getAdminCourseReports();
+  }
+
+  @Get('lms/reports/export')
+  async exportReports(
+    @Query('type') type?: string,
+    @Query('courseSlug') courseSlug?: string,
+    @Query('from') from?: string,
+    @Query('to') to?: string,
+  ) {
+    return this.lmsService.getExportReportData({ type, courseSlug, from, to });
   }
 
   // ==========================================
@@ -137,8 +149,21 @@ export class LmsAdminController {
   async gradeSubmission(
     @Param('id') id: string,
     @Body() body: { score: number; status: string; feedback?: string },
+    @Req() req: any,
   ) {
-    return this.lmsService.gradeSubmission(id, body);
+    const res = await this.lmsService.gradeSubmission(id, body);
+    await this.auditService.logAction({
+      actorId: req.user?.id || req.user?.sub,
+      actorEmail: req.user?.email,
+      actorRole: req.user?.role,
+      action: 'TASK_SUBMISSION_GRADE',
+      entityType: 'SUBMISSION',
+      entityId: id,
+      details: `Graded assignment submission: status=${body.status}, score=${body.score}`,
+      metadata: { submissionId: id, score: body.score, status: body.status, feedback: body.feedback },
+      ip: req.ip || req.connection?.remoteAddress,
+    });
+    return res;
   }
 
   // ==========================================

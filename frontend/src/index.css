@@ -1,8 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Geist:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 @theme {
   /* Crisp Light-Mode Enterprise LMS & Portal Tokens */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --color-brand-forest: #2563EB;
   --color-brand-deep: #1D4ED8;
   --color-brand-darker: #0F172A;
@@ -29,7 +31,7 @@
   --theme-coral-hover: #E86368;
   --theme-coral-light: #FFF1F2;
   --theme-coral-border: #FED7D9;
-  
+
   --sky-400: #38bdf8;
   --sky-500: #0ea5e9;
   /* Color Palette - Enterprise White & Deep Blue */
@@ -59,34 +61,35 @@
   --bg-tertiary: #F1F5F9;
   --bg-card: #FFFFFF;
   --bg-card-subtle: #FAFCFE;
-  
+
   --text-primary: #0F172A;
   --text-secondary: #475569;
   --text-muted: #64748B;
   --text-light: #94A3B8;
-  
+
   --brand-blue: #0B3A70;
   --brand-blue-hover: #082950;
   --brand-blue-light: #EBF3FC;
   --brand-blue-border: #D0E2F7;
   --brand-blue-accent: #2563EB;
-  
+
   --accent-green: #15803D;
   --accent-green-light: #F0FDF4;
   --accent-green-border: #BBF7D0;
-  
+
   --border-light: #E2E8F0;
   --border-subtle: #EDF2F7;
   --border-active: #93C5FD;
-  
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  --font-geist: 'Geist', 'Plus Jakarta Sans', sans-serif;
-  
+  --font-geist: 'Inter', 'Plus Jakarta Sans', sans-serif;
+
   --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
   --shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 12px 32px -4px rgba(11, 58, 112, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
-  --shadow-hover: 0 20px 40px -8px rgba(11, 58, 112, 0.12), 0 6px 16px -3px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 32px -4px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
+  --shadow-hover: 0 20px 44px -8px rgba(15, 23, 42, 0.12), 0 6px 16px -3px rgba(15, 23, 42, 0.04);
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -94,9 +97,100 @@
   --radius-xl: 24px;
 }
 
+@keyframes floatSlow {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(0.8deg);
+  }
+
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+@keyframes floatMedium {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-11px) rotate(-0.6deg);
+  }
+
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+@keyframes floatDelayed {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-7px) rotate(0.5deg);
+  }
+
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+@keyframes svgStrokeDraw {
+  from {
+    stroke-dashoffset: 300;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-svg-draw {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: svgStrokeDraw 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.2s ease-in-out infinite alternate;
+}
+
+.animate-float-medium {
+  animation: floatMedium 5.8s ease-in-out infinite alternate;
+}
+
+.animate-float-delayed {
+  animation: floatDelayed 5.0s ease-in-out infinite alternate;
+}
+
 @layer base {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     box-sizing: border-box;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+  }
+
+  p,
+  li,
+  blockquote {
+    font-family: var(--font-sans);
+    line-height: 1.65;
   }
 }
 
@@ -110,13 +204,16 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   line-height: 1.5;
-  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-y: auto;
   max-width: 100%;
 }
 
 body {
+  margin: 0;
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   max-width: 100%;
   width: 100%;
   background-color: var(--bg-primary);
@@ -131,18 +228,36 @@ body {
   min-height: 100vh;
   position: relative;
   background-color: #ffffff;
+  overflow-x: clip;
 }
 
 .font-geist {
   font-family: var(--font-geist);
 }
 
-/* Hero & Fade Animations */
+/* Mega Menu Card Stagger Entrance */
+@keyframes megaCardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-mega-card {
+  animation: megaCardEntrance 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @keyframes fade-in {
   0% {
     opacity: 0;
     transform: translateY(20px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -154,6 +269,7 @@ body {
     opacity: 0;
     transform: translateY(40px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -170,10 +286,13 @@ body {
 
 /* Animated Downward Arrow Line for Mobile Hero */
 @keyframes arrowLineGuide {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
     opacity: 0.65;
   }
+
   50% {
     transform: translateY(5px);
     opacity: 1;
@@ -186,6 +305,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .animate-arrow-line,
   .animate-double-chevron {
     animation: none !important;
@@ -199,6 +319,7 @@ body {
   0% {
     transform: translate3d(0%, 0, 0);
   }
+
   100% {
     transform: translate3d(-50%, 0, 0);
   }
@@ -208,6 +329,7 @@ body {
   0% {
     transform: translate3d(-50%, 0, 0);
   }
+
   100% {
     transform: translate3d(0%, 0, 0);
   }
@@ -238,7 +360,7 @@ body {
 /* Technical Blueprint Grid Pattern */
 .bg-tech-grid {
   background-size: 32px 32px;
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
 }
@@ -268,9 +390,11 @@ body {
     margin-bottom: 0.75rem !important;
     color: #0F172A !important;
   }
+
   .hero-underline-mobile {
     bottom: -0.25rem !important;
   }
+
   .data-vision-headline-mobile {
     font-size: clamp(1.25rem, 4.8vw, 1.75rem) !important;
     font-weight: 700 !important;
@@ -395,6 +519,7 @@ body {
   0% {
     stroke-dashoffset: 60;
   }
+
   100% {
     stroke-dashoffset: 0;
   }
@@ -405,10 +530,12 @@ body {
     transform: scale(0.95);
     opacity: 0.8;
   }
+
   50% {
     transform: scale(1.15);
     opacity: 0.3;
   }
+
   100% {
     transform: scale(0.95);
     opacity: 0.8;
@@ -416,9 +543,12 @@ body {
 }
 
 @keyframes floatSlow {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-6px);
   }
@@ -437,13 +567,16 @@ body {
   width: 8px;
   height: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: #F8FAFC;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #CBD5E1;
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #94A3B8;
 }

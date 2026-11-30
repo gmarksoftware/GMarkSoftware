@@ -84,7 +84,7 @@ export const Logos = {
 
 export function MarqueeDemo({ 
   className = "",
-  title = "Enterprise Grade • Built With Resilient Technologies"
+  title = "BUILT WITH MODERN, SCALABLE TECHNOLOGIES"
 }: { 
   className?: string;
   title?: string;

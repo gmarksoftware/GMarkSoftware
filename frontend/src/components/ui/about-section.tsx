@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import type { Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { TimelineContent } from "@/components/ui/timeline-animation";
 import { VerticalCutReveal } from "@/components/ui/vertical-cut-reveal";
 import { ArrowRight } from "lucide-react";
@@ -44,12 +44,14 @@ export function AboutSection3({ onCollaborateClick }: { onCollaborateClick?: () 
   };
 
   return (
-    <section 
-      className="relative w-full pt-2 sm:pt-4 pb-12 sm:pb-16 px-3 sm:px-6 md:px-10 overflow-hidden" 
+    <motion.section
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.45 }}
+      className="relative w-full pt-2 sm:pt-4 pb-12 sm:pb-16 px-3 sm:px-6 md:px-10 overflow-hidden bg-white"
       style={{
-        background: 'linear-gradient(135deg, #FDFBFE 0%, #F6EFF9 22%, #EEF6FF 48%, #F5EEFC 74%, #FFFFFF 100%)',
-        backgroundSize: '200% 200%',
-        animation: 'aboutGradientShift 24s ease infinite',
+        background: 'linear-gradient(135deg, rgba(255, 241, 242, 0.4) 0%, #FFFFFF 45%, rgba(248, 250, 252, 0.6) 100%)',
         fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
       }}
       ref={heroRef}
@@ -57,12 +59,12 @@ export function AboutSection3({ onCollaborateClick }: { onCollaborateClick?: () 
       {/* ========================================================================= */}
       {/* 1. MODERN TECHNOLOGY BACKGROUND: GRADIENT BLOBS, DOT MATRIX & ABSTRACT WAVES */}
       {/* ========================================================================= */}
-      <div 
+      <div
         className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0"
         aria-hidden="true"
       >
         {/* Subtle Technology Dot Matrix Grid */}
-        <div 
+        <div
           className="absolute inset-0"
           style={{
             backgroundImage: 'radial-gradient(rgba(252, 120, 125, 0.13) 1.25px, transparent 1.25px)',
@@ -127,15 +129,15 @@ export function AboutSection3({ onCollaborateClick }: { onCollaborateClick?: () 
         />
 
         {/* Subtle Decorative Geometric Circles (Modern Tech accents) */}
-        <div 
+        <div
           className="about-floating-wave absolute top-12 right-[8%] w-32 h-32 rounded-full border border-red-200/40 pointer-events-none hidden md:block"
           style={{ animation: 'aboutWaveMotion1 14s ease-in-out infinite' }}
         />
-        <div 
+        <div
           className="about-floating-wave absolute top-16 right-[9.5%] w-24 h-24 rounded-full border border-sky-200/35 pointer-events-none hidden md:block"
           style={{ animation: 'aboutWaveMotion2 16s ease-in-out infinite' }}
         />
-        <div 
+        <div
           className="about-floating-wave absolute bottom-24 left-[5%] w-28 h-28 rounded-full border border-indigo-200/35 pointer-events-none hidden md:block"
           style={{ animation: 'aboutWaveMotion1 15s ease-in-out infinite' }}
         />
@@ -200,7 +202,7 @@ export function AboutSection3({ onCollaborateClick }: { onCollaborateClick?: () 
         <div className="relative max-w-5xl xl:max-w-[1040px] mx-auto">
           {/* Header Bar: WHO WE ARE badge + Social Media Icons */}
           <div className="flex justify-end items-center gap-3 w-full mb-3 sm:mb-3.5 px-1 z-20">
-            
+
 
             <div className="flex items-center gap-2 sm:gap-2.5">
               <TimelineContent
@@ -215,7 +217,7 @@ export function AboutSection3({ onCollaborateClick }: { onCollaborateClick?: () 
                 className="w-8 h-8 sm:w-8.5 sm:h-8.5 border border-slate-200/90 bg-white/95 rounded-full flex items-center justify-center cursor-pointer hover:bg-[#1877F2]/10 hover:border-[#1877F2]/40 hover:scale-105 transition-all shadow-xs backdrop-blur-sm"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24">
-                  <path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                  <path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
                 </svg>
               </TimelineContent>
               <TimelineContent
@@ -239,7 +241,7 @@ export function AboutSection3({ onCollaborateClick }: { onCollaborateClick?: () 
                       <stop offset="100%" stopColor="#bc1888" />
                     </linearGradient>
                   </defs>
-                  <path fill="url(#ig-official-color)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  <path fill="url(#ig-official-color)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                 </svg>
               </TimelineContent>
               <TimelineContent
@@ -254,7 +256,7 @@ export function AboutSection3({ onCollaborateClick }: { onCollaborateClick?: () 
                 className="w-8 h-8 sm:w-8.5 sm:h-8.5 border border-slate-200/90 bg-white/95 rounded-full flex items-center justify-center cursor-pointer hover:bg-[#0A66C2]/10 hover:border-[#0A66C2]/40 hover:scale-105 transition-all shadow-xs backdrop-blur-sm"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24">
-                  <path fill="#0A66C2" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                  <path fill="#0A66C2" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
                 </svg>
               </TimelineContent>
               <TimelineContent
@@ -269,7 +271,7 @@ export function AboutSection3({ onCollaborateClick }: { onCollaborateClick?: () 
                 className="w-8 h-8 sm:w-8.5 sm:h-8.5 border border-slate-200/90 bg-white/95 rounded-full flex items-center justify-center cursor-pointer hover:bg-[#FF0000]/10 hover:border-[#FF0000]/40 hover:scale-105 transition-all shadow-xs backdrop-blur-sm"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24">
-                  <path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                  <path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
                 </svg>
               </TimelineContent>
             </div>
@@ -286,7 +288,7 @@ export function AboutSection3({ onCollaborateClick }: { onCollaborateClick?: () 
             className="relative w-full group"
           >
             {/* Outer Elegant Gradient Border Wrapper with Soft Glow */}
-            <div 
+            <div
               className="about-image-wrapper relative w-full p-[1.75px] sm:p-[2px] transition-all duration-500 ease-out"
               style={{
                 background: 'linear-gradient(135deg, rgba(233, 213, 255, 0.95) 0%, rgba(192, 132, 252, 0.85) 22%, rgba(165, 180, 252, 0.8) 45%, rgba(125, 211, 252, 0.9) 70%, rgba(244, 114, 182, 0.65) 88%, rgba(233, 213, 255, 0.95) 100%)',
@@ -306,7 +308,7 @@ export function AboutSection3({ onCollaborateClick }: { onCollaborateClick?: () 
                 />
 
                 {/* Ambient glass sheen edge for seamless blending */}
-                <div 
+                <div
                   className="absolute inset-0 pointer-events-none rounded-[inherit]"
                   style={{
                     boxShadow: 'inset 0 0 0 1px rgba(255, 255, 255, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.45)'
@@ -316,80 +318,86 @@ export function AboutSection3({ onCollaborateClick }: { onCollaborateClick?: () 
             </div>
           </TimelineContent>
 
-          {/* Stats Bar */}
-          <div className="flex flex-wrap lg:flex-nowrap justify-between items-center gap-y-3 gap-x-6 mt-3 sm:mt-3.5 px-1 text-sm">
+          {/* Top 4 Proof Stats Strip: Title Case, Even Spacing, Desktop Vertical Dividers */}
+          <div className="w-full mt-4 sm:mt-5 mb-8 sm:mb-10 pb-5 border-b border-slate-200/70">
             <TimelineContent
               as="div"
               animationNum={5}
               timelineRef={heroRef}
               customVariants={revealVariants}
-              className="flex flex-wrap gap-2.5 sm:gap-4 items-center"
+              className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x lg:divide-slate-200/80 items-center justify-between"
             >
-              <div className="flex items-center gap-1.5 sm:gap-2 sm:text-base text-xs font-sans">
-                <span className="font-extrabold" style={{ color: '#FC787D' }}>99.98%</span>
-                <span className="text-slate-600 font-medium">platform availability</span>
-                <span className="text-slate-300 hidden sm:inline">|</span>
+              {/* Stat 1 */}
+              <div className="group/stat flex items-center justify-center lg:justify-start gap-2 px-3 py-1.5 rounded-xl transition-all duration-200 hover:bg-rose-50/60 cursor-default">
+                <span className="font-extrabold text-base sm:text-lg text-[#E11D48] tabular-nums transition-transform duration-200 group-hover/stat:scale-105">
+                  99.98%
+                </span>
+                <span className="text-slate-600 font-medium text-xs sm:text-sm whitespace-nowrap">
+                  System Uptime
+                </span>
               </div>
-              <div className="flex items-center gap-1.5 sm:gap-2 sm:text-base text-xs font-sans">
-                <span className="font-extrabold" style={{ color: '#FC787D' }}>50Hz</span>
-                <span className="text-slate-600 font-medium">telemetry acquisition</span>
+
+              {/* Stat 2 */}
+              <div className="group/stat flex items-center justify-center lg:justify-start gap-2 px-3 lg:pl-6 py-1.5 rounded-xl transition-all duration-200 hover:bg-rose-50/60 cursor-default">
+                <span className="font-extrabold text-base sm:text-lg text-[#E11D48] tabular-nums transition-transform duration-200 group-hover/stat:scale-105">
+                  50Hz
+                </span>
+                <span className="text-slate-600 font-medium text-xs sm:text-sm whitespace-nowrap">
+                  Live Sensor Speed
+                </span>
+              </div>
+
+              {/* Stat 3 */}
+              <div className="group/stat flex items-center justify-center lg:justify-start gap-2 px-3 lg:pl-6 py-1.5 rounded-xl transition-all duration-200 hover:bg-rose-50/60 cursor-default">
+                <span className="font-extrabold text-base sm:text-lg text-[#E11D48] tabular-nums transition-transform duration-200 group-hover/stat:scale-105">
+                  100+
+                </span>
+                <span className="text-slate-600 font-medium text-xs sm:text-sm whitespace-nowrap">
+                  Active Installations
+                </span>
+              </div>
+
+              {/* Stat 4 */}
+              <div className="group/stat flex items-center justify-center lg:justify-start gap-2 px-3 lg:pl-6 py-1.5 rounded-xl transition-all duration-200 hover:bg-rose-50/60 cursor-default">
+                <span className="font-extrabold text-base sm:text-lg text-[#E11D48] tabular-nums transition-transform duration-200 group-hover/stat:scale-105">
+                  42%
+                </span>
+                <span className="text-slate-600 font-medium text-xs sm:text-sm whitespace-nowrap">
+                  Less Machine Downtime
+                </span>
               </div>
             </TimelineContent>
-
-            <div className="flex items-center gap-3 sm:gap-5 ml-auto text-right">
-              <TimelineContent
-                as="div"
-                animationNum={6}
-                timelineRef={heroRef}
-                customVariants={revealVariants}
-                className="flex items-center gap-1.5 leading-none"
-              >
-                <span className="font-extrabold text-base sm:text-lg lg:text-xl" style={{ color: '#FC787D' }}>100+</span>
-                <span className="text-slate-900 font-bold uppercase tracking-tight text-xs sm:text-sm">DEPLOYMENTS</span>
-                <span className="text-slate-300 inline">|</span>
-              </TimelineContent>
-              <TimelineContent
-                as="div"
-                animationNum={7}
-                timelineRef={heroRef}
-                customVariants={revealVariants}
-                className="flex items-center gap-1.5 sm:text-sm text-xs text-slate-600 font-medium"
-              >
-                <span className="font-extrabold" style={{ color: '#FC787D' }}>42%</span>
-                <span>downtime reduction</span>
-              </TimelineContent>
-            </div>
           </div>
         </div>
 
-        {/* Main Content */}
-        <div className="grid md:grid-cols-3 gap-8 mt-6 max-w-5xl xl:max-w-[1040px] mx-auto">
-          <div className="md:col-span-2">
-            <h1 
-              className="text-slate-900 mb-8 font-extrabold tracking-tight"
+        {/* Main Content: 12-Column Balanced Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center max-w-5xl xl:max-w-[1040px] mx-auto">
+          {/* Left Content Column (lg:col-span-7) */}
+          <div className="lg:col-span-7 flex flex-col justify-center text-left">
+            <h1
+              className="text-slate-900 font-bold tracking-tight text-3xl sm:text-4xl lg:text-[42px] leading-[1.15]"
               style={{
                 fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-                fontSize: 'clamp(2.35rem, 4.2vw, 3.5rem)',
-                lineHeight: '1.16',
-                letterSpacing: '-0.025em',
                 color: '#1E293B'
               }}
             >
-              <VerticalCutReveal
-                splitBy="words"
-                staggerDuration={0.04}
-                staggerFrom="first"
-                reverse={true}
-                transition={{
-                  type: "spring",
-                  stiffness: 280,
-                  damping: 24,
-                  delay: 0.05,
-                }}
-              >
-                Engineering Intelligent Systems
-              </VerticalCutReveal>{' '}
-              <span style={{ color: '#FC787D' }}>
+              <span className="block text-slate-900">
+                <VerticalCutReveal
+                  splitBy="words"
+                  staggerDuration={0.04}
+                  staggerFrom="first"
+                  reverse={true}
+                  transition={{
+                    type: "spring",
+                    stiffness: 280,
+                    damping: 24,
+                    delay: 0.05,
+                  }}
+                >
+                  Smart Software Built
+                </VerticalCutReveal>
+              </span>
+              <span className="block text-[#E11D48] mt-1 sm:mt-1.5">
                 <VerticalCutReveal
                   splitBy="words"
                   staggerDuration={0.04}
@@ -402,103 +410,76 @@ export function AboutSection3({ onCollaborateClick }: { onCollaborateClick?: () 
                     delay: 0.18,
                   }}
                 >
-                  for the Real World.
+                  for Real-World Operations.
                 </VerticalCutReveal>
               </span>
             </h1>
 
+            {/* Side-by-Side Paragraphs Grid (Starting on the exact same baseline) */}
             <TimelineContent
               as="div"
               animationNum={9}
               timelineRef={heroRef}
               customVariants={revealVariants}
-              className="grid md:grid-cols-2 gap-8 text-slate-600"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start mt-6 text-slate-600 text-sm sm:text-[15px] leading-relaxed"
             >
-              <TimelineContent
-                as="div"
-                animationNum={10}
-                timelineRef={heroRef}
-                customVariants={revealVariants}
-                className="sm:text-base text-xs"
-              >
-                <p className="leading-relaxed text-slate-600 text-justify">
-                  <strong className="text-slate-900 font-semibold">G Mark Software Private Limited</strong> is a premier enterprise IT and industrial software provider, specializing in digital platforms, 4M CMMS, smart agriculture e-commerce, and industrial IoT telemetry networks.
+              <div className="flex flex-col">
+                <p className="leading-relaxed text-slate-600">
+                  <strong className="text-slate-900 font-semibold">G Mark Software Private Limited</strong> builds practical business and industrial software—covering enterprise ERP, preventive maintenance, rural agri-commerce, and live sensor monitoring.
                 </p>
-              </TimelineContent>
-              <TimelineContent
-                as="div"
-                animationNum={11}
-                timelineRef={heroRef}
-                customVariants={revealVariants}
-                className="sm:text-base text-xs"
-              >
-                <p className="leading-relaxed text-slate-600 text-justify">
-                  We engineer high-availability platforms designed for mission-critical resilience, rapid deployment cycles, and real-time streaming analytics to optimize industrial and agricultural operations.
+              </div>
+              <div className="flex flex-col">
+                <p className="leading-relaxed text-slate-600">
+                  We create reliable, easy-to-use platforms that deploy quickly and give you real-time visibility across factories, farms, and field teams.
                 </p>
-              </TimelineContent>
+              </div>
             </TimelineContent>
           </div>
 
-          <div className="md:col-span-1 flex flex-col justify-between h-full">
-            <div className="flex flex-col items-center text-center">
-              <TimelineContent
-                as="div"
-                animationNum={12}
-                timelineRef={heroRef}
-                customVariants={revealVariants}
-                className="mb-1.5"
-              >
+          {/* Right Brand & CTA Card (lg:col-span-5) */}
+          <div className="lg:col-span-5 w-full">
+            <TimelineContent
+              as="div"
+              animationNum={12}
+              timelineRef={heroRef}
+              customVariants={revealVariants}
+              className="bg-white/95 backdrop-blur-sm border border-rose-100/90 rounded-2xl p-6 sm:p-7 shadow-lg shadow-rose-950/5 flex flex-col items-center text-center transition-all duration-300 hover:shadow-xl hover:border-rose-200"
+            >
+              {/* Top: Logo & Subtitle */}
+              <div className="flex flex-col items-center text-center">
                 <img
                   src={logoBlack}
                   alt="G Mark Software Pvt. Ltd"
                   className="h-6 sm:h-7.5 w-auto object-contain mx-auto"
                   style={{ maxHeight: '28px' }}
                 />
-              </TimelineContent>
-              <TimelineContent
-                as="div"
-                animationNum={13}
-                timelineRef={heroRef}
-                customVariants={revealVariants}
-                className="text-slate-500 text-sm sm:text-base font-medium"
-              >
-                Enterprise IT &amp; Industrial IoT Solutions
-              </TimelineContent>
-            </div>
+                <span className="text-xs sm:text-sm text-slate-500 font-medium mt-2">
+                  Enterprise ERP &amp; Smart IoT Software
+                </span>
+              </div>
 
-            <div className="flex flex-col items-center text-center mt-8 sm:mt-auto pt-6 sm:pt-8">
-              <TimelineContent
-                as="div"
-                animationNum={14}
-                timelineRef={heroRef}
-                customVariants={revealVariants}
-                className="mb-6 w-full"
-              >
-                <p className="text-slate-900 font-bold text-lg sm:text-xl md:text-2xl leading-snug">
-                  Ready to engineer intelligent systems for your enterprise?
+              {/* Subtle Horizontal Divider */}
+              <div className="w-full border-t border-slate-100 my-5" />
+
+              {/* Bottom: Prompt & Full-width Pill CTA */}
+              <div className="w-full flex flex-col items-center">
+                <p className="text-slate-900 font-bold text-base sm:text-lg leading-snug mb-4 max-w-[280px]">
+                  Ready to streamline your business operations?
                 </p>
-              </TimelineContent>
 
-              <TimelineContent
-                as="button"
-                animationNum={15}
-                timelineRef={heroRef}
-                customVariants={revealVariants}
-                onClick={onCollaborateClick}
-                className="inline-flex items-center justify-center gap-2 text-white font-bold transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md active:scale-[0.98] select-none text-center min-w-[240px] sm:min-w-[280px] px-8 py-3.5 rounded-lg mx-auto"
-                style={{
-                  backgroundColor: '#FC787D',
-                  fontFamily: "'Plus Jakarta Sans', sans-serif",
-                  fontSize: '15px',
-                  boxShadow: '0 2px 6px rgba(252, 120, 125, 0.25)'
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#E86368')}
-                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#FC787D')}
-              >
-                <span>LET'S COLLABORATE</span>
-                <ArrowRight className="w-4 h-4 ml-0.5 inline-block" />
-              </TimelineContent>
-            </div>
+                <button
+                  type="button"
+                  onClick={onCollaborateClick}
+                  className="group inline-flex items-center justify-center gap-2 text-white font-semibold text-sm sm:text-base px-7 py-3 rounded-full shadow-md shadow-rose-600/20 hover:shadow-lg hover:shadow-rose-600/30 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 cursor-pointer bg-[#E11D48] hover:bg-[#BE123C] w-full sm:w-auto min-w-[220px]"
+                  style={{
+                    fontFamily: "'Plus Jakarta Sans', sans-serif"
+                  }}
+                >
+                  <span>LET'S COLLABORATE</span>
+                  <ArrowRight className="w-4 h-4 ml-0.5 inline-block transition-transform duration-200 group-hover:translate-x-1" />
+                </button>
+              </div>
+            </TimelineContent>
           </div>
         </div>
       </div>
@@ -588,7 +569,7 @@ export function AboutSection3({ onCollaborateClick }: { onCollaborateClick?: () 
           }
         }
       `}</style>
-    </section>
+    </motion.section>
   );
 }
 

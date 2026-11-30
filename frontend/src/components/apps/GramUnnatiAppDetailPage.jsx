@@ -1,28 +1,28 @@
 import React, { useState } from 'react';
-import { 
-  ArrowLeft, 
-  ArrowRight, 
-  CheckCircle2, 
-  Sprout, 
-  ShoppingBag, 
-  Store, 
-  ShieldCheck, 
-  Truck, 
-  Users, 
-  Tag, 
-  Bell, 
-  HelpCircle, 
-  Image as ImageIcon, 
-  TrendingUp, 
-  Award, 
-  Layers, 
-  HeartHandshake, 
-  Globe2, 
-  Sparkles, 
-  FileCheck2, 
-  Package, 
-  Percent, 
-  Smartphone, 
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Sprout,
+  ShoppingBag,
+  Store,
+  ShieldCheck,
+  Truck,
+  Users,
+  Tag,
+  Bell,
+  HelpCircle,
+  Image as ImageIcon,
+  TrendingUp,
+  Award,
+  Layers,
+  HeartHandshake,
+  Globe2,
+  Sparkles,
+  FileCheck2,
+  Package,
+  Percent,
+  Smartphone,
   LayoutDashboard,
   Check,
   ChevronRight,
@@ -40,7 +40,7 @@ function MobileDeviceMockup({ imageSrc, alt, caption, badge, badgeColor = '#1580
   return (
     <div className="flex flex-col items-center justify-center w-full my-2">
       {badge && (
-        <span 
+        <span
           style={{
             fontSize: '0.72rem',
             fontWeight: '700',
@@ -57,7 +57,7 @@ function MobileDeviceMockup({ imageSrc, alt, caption, badge, badgeColor = '#1580
           {badge}
         </span>
       )}
-      <div 
+      <div
         style={{
           width: '100%',
           maxWidth: '280px',
@@ -70,7 +70,7 @@ function MobileDeviceMockup({ imageSrc, alt, caption, badge, badgeColor = '#1580
         }}
       >
         {/* Dynamic Island / Speaker Notch */}
-        <div 
+        <div
           style={{
             width: '76px',
             height: '14px',
@@ -82,7 +82,7 @@ function MobileDeviceMockup({ imageSrc, alt, caption, badge, badgeColor = '#1580
           }}
         />
         {/* Inner Screen Container */}
-        <div 
+        <div
           style={{
             borderRadius: '24px',
             overflow: 'hidden',
@@ -91,8 +91,8 @@ function MobileDeviceMockup({ imageSrc, alt, caption, badge, badgeColor = '#1580
             border: '1px solid #334155'
           }}
         >
-          <img 
-            src={imageSrc} 
+          <img
+            src={imageSrc}
             alt={alt}
             style={{
               width: '100%',
@@ -104,7 +104,7 @@ function MobileDeviceMockup({ imageSrc, alt, caption, badge, badgeColor = '#1580
           />
         </div>
         {/* Bottom Home Indicator Bar */}
-        <div 
+        <div
           style={{
             width: '84px',
             height: '4px',
@@ -370,28 +370,28 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
   const StakeholderIcon = currentStakeholder.icon;
 
   return (
-    <div style={{ backgroundColor: '#F8FAFC', minHeight: '100vh', overflowX: 'hidden', fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)" }}>
-      
+    <div style={{ backgroundColor: '#F8FAFC', minHeight: '100vh', overflowX: 'clip', fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)" }}>
+
       {/* ========================================================================= */}
       {/* 2. HERO SECTION */}
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#FFFFFF', paddingTop: 'clamp(1.25rem, 2.5vw, 2rem)', paddingBottom: 'clamp(2.5rem, 4vw, 3.5rem)', position: 'relative', overflow: 'hidden' }}>
         {/* Ambient Top Glow */}
-        <div 
+        <div
           className="pointer-events-none absolute inset-x-0 top-0 h-96 z-0"
           style={{
             background: 'radial-gradient(ellipse 80% 50% at 50% -10%, rgba(252, 120, 125, 0.08) 0%, rgba(255, 255, 255, 0) 70%)'
           }}
         />
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem', textAlign: 'center', position: 'relative', zIndex: 1 }}>
-          
+
 
 
           {/* Headline matching modern bold font style with plum highlight */}
           <div className="relative inline-block">
-            <h1 
+            <h1
               className="text-balance text-slate-900"
-              style={{ 
+              style={{
                 fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
                 fontSize: 'clamp(1.75rem, 4.5vw, 3.87rem)',
                 lineHeight: '1.15',
@@ -455,7 +455,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
               </svg>
 
               {/* App Logo Square Card */}
-              <div 
+              <div
                 style={{
                   width: '92px',
                   height: '92px',
@@ -471,9 +471,9 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
                   overflow: 'hidden'
                 }}
               >
-                <img 
-                  src={getAssetUrl("/gramunnati-clean.png")} 
-                  alt="GramUnnati Logo" 
+                <img
+                  src={getAssetUrl("/gramunnati-clean.png")}
+                  alt="GramUnnati Logo"
                   style={{
                     width: '100%',
                     height: '100%',
@@ -486,11 +486,11 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
             </div>
           </div>
 
-          <p 
+          <p
             className="text-balance text-gray-600 font-normal"
-            style={{ 
-              fontSize: 'clamp(0.92rem, 1.58vw, 1.1rem)', 
-              lineHeight: '1.65', 
+            style={{
+              fontSize: 'clamp(0.92rem, 1.58vw, 1.1rem)',
+              lineHeight: '1.65',
               maxWidth: '780px',
               margin: '1.25rem auto 2.25rem',
               position: 'relative',
@@ -545,7 +545,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
               { val: '150+', label: 'Agro Categories', sub: 'Seeds, bio-nutrients & craft goods' },
               { val: '0%', label: 'Distress Migration', sub: 'Dignified village livelihood creation' }
             ].map((stat, i) => (
-              <div 
+              <div
                 key={i}
                 style={{
                   backgroundColor: '#FFFFFF',
@@ -570,7 +570,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
           </div>
 
           {/* Farmer Onboarding App Spotlight: Your Farming Companion */}
-          <div 
+          <div
             style={{
               marginTop: '3.5rem',
               backgroundColor: '#FFFFFF',
@@ -584,7 +584,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               {/* Smartphone Mockup */}
               <div className="lg:col-span-5 flex justify-center">
-                <MobileDeviceMockup 
+                <MobileDeviceMockup
                   imageSrc={getAssetUrl('/gramunnati-farmer-onboarding.png')}
                   alt="GramUnnati Mobile App - Farmer Welcome and Onboarding Screen"
                   caption="Mobile Onboarding: Your Digital Farming Companion"
@@ -599,15 +599,15 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
                 <span style={{ fontSize: '0.78rem', color: '#15803D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '6px' }}>
                   FARMER ONBOARDING EXPERIENCE
                 </span>
-                <h3 
-                  style={{ 
-                    fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)", 
-                    fontSize: 'clamp(1.35rem, 2.5vw, 1.85rem)', 
-                    fontWeight: 800, 
-                    color: '#0F172A', 
+                <h3
+                  style={{
+                    fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
+                    fontSize: 'clamp(1.35rem, 2.5vw, 1.85rem)',
+                    fontWeight: 800,
+                    color: '#0F172A',
                     letterSpacing: '-0.025em',
                     lineHeight: '1.25',
-                    marginBottom: '1rem' 
+                    marginBottom: '1rem'
                   }}
                 >
                   Your Digital Farming Companion: Essential Inputs at Your Doorstep
@@ -654,11 +654,11 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
       {/* ========================================================================= */}
       {/* 3. EXECUTIVE SUMMARY & RURAL VISION (EXTENDED FULL-BLEED TO RIGHT VIEWPORT) */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#FFFFFF', 
-          borderTop: '1px solid #CBD5E1', 
-          borderBottom: '1px solid #CBD5E1', 
+      <section
+        style={{
+          backgroundColor: '#FFFFFF',
+          borderTop: '1px solid #CBD5E1',
+          borderBottom: '1px solid #CBD5E1',
           padding: '4.5rem 0 5rem',
           maxWidth: 'min(100%, calc(50vw + 560px))',
           marginRight: 0,
@@ -671,43 +671,43 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
           overflow: 'hidden'
         }}
       >
-        <div 
-          style={{ 
-            maxWidth: '1120px', 
-            margin: '0 auto', 
+        <div
+          style={{
+            maxWidth: '1120px',
+            margin: '0 auto',
             paddingLeft: '1.5rem',
-            paddingRight: 'max(1.5rem, calc((100vw - 1120px) / 2 + 1.5rem))' 
+            paddingRight: 'max(1.5rem, calc((100vw - 1120px) / 2 + 1.5rem))'
           }}
         >
           <div style={{ marginBottom: '2.5rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#15803D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               EXECUTIVE OVERVIEW & PROBLEM STATEMENT
             </span>
-            <h2 style={{ 
-              fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)", 
-              fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)', 
-              fontWeight: 800, 
-              color: '#0F172A', 
-              letterSpacing: '-0.025em', 
-              display: 'block', 
-              marginTop: '4px' 
+            <h2 style={{
+              fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
+              fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)',
+              fontWeight: 800,
+              color: '#0F172A',
+              letterSpacing: '-0.025em',
+              display: 'block',
+              marginTop: '4px'
             }}>
               Bridging the Rural Economy with Modern Digital Commerce
-              <span style={{ 
-                display: 'block', 
-                height: '4px', 
-                backgroundColor: '#D97706', 
-                borderRadius: '2px', 
-                width: '60px', 
-                marginTop: '6px' 
+              <span style={{
+                display: 'block',
+                height: '4px',
+                backgroundColor: '#D97706',
+                borderRadius: '2px',
+                width: '60px',
+                marginTop: '6px'
               }} />
             </h2>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '2rem', marginBottom: '3.5rem' }}>
-            
+
             {/* The Problem Card */}
-            <div 
+            <div
               style={{
                 backgroundColor: '#FFF7ED',
                 border: '1px solid #FFEDD5',
@@ -743,7 +743,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
             </div>
 
             {/* The Solution Card */}
-            <div 
+            <div
               style={{
                 backgroundColor: '#F0FDF4',
                 border: '1px solid #DCFCE7',
@@ -781,7 +781,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
           </div>
 
           {/* Rural Vision & 7 Core Values */}
-          <div 
+          <div
             style={{
               backgroundColor: '#F8FAFC',
               borderRadius: '22px',
@@ -802,7 +802,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '1rem' }}>
               {CORE_VALUES.map((val, idx) => (
-                <div 
+                <div
                   key={idx}
                   style={{
                     backgroundColor: '#FFFFFF',
@@ -832,7 +832,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#F8FAFC', padding: '4.5rem 0 5rem', borderBottom: '1px solid #CBD5E1' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               STAKEHOLDER GOALS & VALUE CREATION
@@ -882,7 +882,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
           </div>
 
           {/* Active Stakeholder Card */}
-          <div 
+          <div
             style={{
               backgroundColor: '#FFFFFF',
               borderRadius: '24px',
@@ -892,7 +892,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.75rem', flexWrap: 'wrap' }}>
-              <div 
+              <div
                 style={{
                   width: '52px',
                   height: '52px',
@@ -918,7 +918,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '2rem', marginBottom: '2rem' }}>
-              
+
               {/* Challenges */}
               <div style={{ backgroundColor: '#F8FAFC', padding: '1.5rem', borderRadius: '16px', border: '1px solid #E2E8F0' }}>
                 <div style={{ fontSize: '0.88rem', fontWeight: '700', color: '#DC2626', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -972,7 +972,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
           </div>
 
           {/* Easy Registration & Account Access Showcase */}
-          <div 
+          <div
             style={{
               marginTop: '2.5rem',
               backgroundColor: '#FFFFFF',
@@ -988,15 +988,15 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
                 <span style={{ fontSize: '0.78rem', color: '#15803D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '6px' }}>
                   STREAMLINED ACCOUNT ACCESS
                 </span>
-                <h3 
-                  style={{ 
-                    fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)", 
-                    fontSize: 'clamp(1.35rem, 2.5vw, 1.85rem)', 
-                    fontWeight: 800, 
-                    color: '#0F172A', 
+                <h3
+                  style={{
+                    fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
+                    fontSize: 'clamp(1.35rem, 2.5vw, 1.85rem)',
+                    fontWeight: 800,
+                    color: '#0F172A',
                     letterSpacing: '-0.025em',
                     lineHeight: '1.25',
-                    marginBottom: '1rem' 
+                    marginBottom: '1rem'
                   }}
                 >
                   Start Your Farming Journey: Fast & Hassle-Free Mobile Sign-Up
@@ -1037,7 +1037,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
 
               {/* Smartphone Mockup */}
               <div className="lg:col-span-5 flex justify-center order-1 lg:order-2">
-                <MobileDeviceMockup 
+                <MobileDeviceMockup
                   imageSrc={getAssetUrl('/gramunnati-farmer-registration.png')}
                   alt="GramUnnati Mobile App - Start Your Farming Journey Registration Screen"
                   caption="Mobile Registration: Start your farming journey"
@@ -1057,7 +1057,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#FFFFFF', padding: '4.5rem 0 5rem', borderBottom: '1px solid #CBD5E1' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               END-TO-END APPLICATION ECOSYSTEM
@@ -1071,7 +1071,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
           </div>
 
           {/* 1. Buyer Mobile Application Showcase */}
-          <div 
+          <div
             style={{
               backgroundColor: '#F8FAFC',
               border: '1.5px solid #E2E8F0',
@@ -1084,7 +1084,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               {/* Smartphone Mockup */}
               <div className="lg:col-span-5 flex justify-center">
-                <MobileDeviceMockup 
+                <MobileDeviceMockup
                   imageSrc={getAssetUrl('/gramunnati-buyer-marketplace.png')}
                   alt="GramUnnati Buyer Mobile App - Product Discovery and Marketplace Screen"
                   caption="Buyer Marketplace: Product Discovery, Prices & Cart"
@@ -1105,15 +1105,15 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
                   </span>
                 </div>
 
-                <h3 
-                  style={{ 
-                    fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)", 
-                    fontSize: 'clamp(1.35rem, 2.5vw, 1.85rem)', 
-                    fontWeight: 800, 
-                    color: '#0F172A', 
+                <h3
+                  style={{
+                    fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
+                    fontSize: 'clamp(1.35rem, 2.5vw, 1.85rem)',
+                    fontWeight: 800,
+                    color: '#0F172A',
                     letterSpacing: '-0.025em',
                     lineHeight: '1.25',
-                    marginBottom: '1rem' 
+                    marginBottom: '1rem'
                   }}
                 >
                   Agricultural Shopping, Instant Search & One-Tap Cart Checkout
@@ -1157,7 +1157,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
           </div>
 
           {/* 2. Seller Mobile Application Showcase */}
-          <div 
+          <div
             style={{
               backgroundColor: '#F8FAFC',
               border: '1.5px solid #E2E8F0',
@@ -1179,15 +1179,15 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
                   </span>
                 </div>
 
-                <h3 
-                  style={{ 
-                    fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)", 
-                    fontSize: 'clamp(1.35rem, 2.5vw, 1.85rem)', 
-                    fontWeight: 800, 
-                    color: '#0F172A', 
+                <h3
+                  style={{
+                    fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
+                    fontSize: 'clamp(1.35rem, 2.5vw, 1.85rem)',
+                    fontWeight: 800,
+                    color: '#0F172A',
                     letterSpacing: '-0.025em',
                     lineHeight: '1.25',
-                    marginBottom: '1rem' 
+                    marginBottom: '1rem'
                   }}
                 >
                   Revenue Analytics, Store Overview & Merchant Operations
@@ -1230,7 +1230,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
 
               {/* Smartphone Mockup */}
               <div className="lg:col-span-5 flex justify-center order-1 lg:order-2">
-                <MobileDeviceMockup 
+                <MobileDeviceMockup
                   imageSrc={getAssetUrl('/gramunnati-seller-dashboard.png')}
                   alt="GramUnnati Seller Mobile App - Revenue and Store Overview Dashboard Screen"
                   caption="Seller Dashboard: Revenue Analytics & Store Overview"
@@ -1243,7 +1243,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
           </div>
 
           {/* 3. Central Admin Dashboard */}
-          <div 
+          <div
             style={{
               backgroundColor: '#F8FAFC',
               border: '1.5px solid #E2E8F0',
@@ -1300,7 +1300,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#F8FAFC', padding: '4.5rem 0 5rem', borderBottom: '1px solid #CBD5E1' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               PLATFORM SPECIFICATIONS & CORE CAPABILITIES
@@ -1318,7 +1318,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
             {CORE_MODULES.map((mod) => {
               const IconComp = mod.icon;
               return (
-                <div 
+                <div
                   key={mod.id}
                   style={{
                     backgroundColor: '#FFFFFF',
@@ -1368,7 +1368,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#FFFFFF', padding: '4.5rem 0 5rem', borderBottom: '1px solid #CBD5E1' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#15803D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               TRANSFORMATION BENCHMARKS
@@ -1381,7 +1381,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
             </p>
           </div>
 
-          <div 
+          <div
             style={{
               backgroundColor: '#FFFFFF',
               border: '1px solid #CBD5E1',
@@ -1409,9 +1409,9 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
                     { dim: 'Women SHG Participation', old: 'Isolated artisan sales with zero formal branding', neu: 'Dedicated SHG micro-enterprise store listings', imp: '15,000+ women self-reliant' },
                     { dim: 'Dispute Redressal', old: 'No formal recourse for damaged or spoiled goods', neu: 'Integrated complaint ticketing with < 24h SLA', imp: '99.4% resolution rate' }
                   ].map((row, idx) => (
-                    <tr 
+                    <tr
                       key={idx}
-                      style={{ 
+                      style={{
                         borderBottom: idx < 5 ? '1px solid #E2E8F0' : 'none',
                         backgroundColor: idx % 2 === 0 ? '#FFFFFF' : '#F8FAFC'
                       }}
@@ -1435,7 +1435,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#F8FAFC', padding: '4rem 0 4.5rem', borderBottom: '1px solid #CBD5E1' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               INTEGRATED PLATFORM ARCHITECTURE
@@ -1447,7 +1447,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {CONNECTED_APPS.map((app, idx) => (
-              <div 
+              <div
                 key={idx}
                 onClick={() => handleAppClick(app.id)}
                 style={{
@@ -1465,7 +1465,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
                 }}
                 className="hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group"
               >
-                <div 
+                <div
                   style={{
                     width: '56px',
                     height: '44px',
@@ -1475,44 +1475,44 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
                     flexShrink: 0
                   }}
                 >
-                  <img 
-                    src={app.image} 
-                    alt={app.name} 
-                    style={{ 
-                      maxWidth: '100%', 
-                      maxHeight: '100%', 
+                  <img
+                    src={app.image}
+                    alt={app.name}
+                    style={{
+                      maxWidth: '100%',
+                      maxHeight: '100%',
                       width: 'auto',
                       height: 'auto',
                       objectFit: 'contain',
                       display: 'block'
-                    }} 
+                    }}
                   />
                 </div>
                 <div style={{ minWidth: 0, flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                  <h4 style={{ 
-                    fontSize: '0.98rem', 
-                    fontWeight: '700', 
-                    color: '#0F172A', 
-                    margin: '0 0 3px', 
+                  <h4 style={{
+                    fontSize: '0.98rem',
+                    fontWeight: '700',
+                    color: '#0F172A',
+                    margin: '0 0 3px',
                     letterSpacing: '-0.01em',
-                    lineHeight: '1.25' 
+                    lineHeight: '1.25'
                   }}>
                     {app.name}
                   </h4>
-                  <p style={{ 
-                    fontSize: '0.76rem', 
-                    color: '#C2410C', 
-                    fontWeight: '600', 
-                    margin: 0, 
+                  <p style={{
+                    fontSize: '0.76rem',
+                    color: '#C2410C',
+                    fontWeight: '600',
+                    margin: 0,
                     lineHeight: '1.35',
                     letterSpacing: '0.01em'
                   }}>
                     {app.tag}
                   </p>
                 </div>
-                <ChevronRight 
-                  size={18} 
-                  className="text-slate-300 group-hover:text-slate-600 group-hover:translate-x-0.5 transition-all flex-shrink-0" 
+                <ChevronRight
+                  size={18}
+                  className="text-slate-300 group-hover:text-slate-600 group-hover:translate-x-0.5 transition-all flex-shrink-0"
                 />
               </div>
             ))}
@@ -1526,20 +1526,20 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#FFFFFF', padding: '5rem 0 5.5rem', textAlign: 'center' }}>
         <div style={{ maxWidth: '840px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '0.35rem 0.9rem', borderRadius: '20px', backgroundColor: '#DCFCE7', color: '#15803D', fontSize: '0.78rem', fontWeight: '700', letterSpacing: '0.04em', marginBottom: '1.25rem' }}>
             <Sprout size={14} />
             <span>DEPLOY GRAMUNNATI IN YOUR REGION</span>
           </div>
 
-          <h2 style={{ 
-            fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)", 
-            fontSize: 'clamp(1.5rem, 3.7vw, 2.64rem)', 
-            fontWeight: 800, 
-            color: '#0F172A', 
-            letterSpacing: '-0.025em', 
+          <h2 style={{
+            fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
+            fontSize: 'clamp(1.5rem, 3.7vw, 2.64rem)',
+            fontWeight: 800,
+            color: '#0F172A',
+            letterSpacing: '-0.025em',
             lineHeight: 1.15,
-            marginBottom: '1rem' 
+            marginBottom: '1rem'
           }}>
             <span>Empower Farmers, Rural Enterprises & </span>
             <span className="relative inline-block whitespace-nowrap">

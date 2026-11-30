@@ -1,257 +1,292 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  ArrowLeft, 
-  ArrowRight, 
-  Check, 
-  CheckCircle2, 
-  Wallet, 
-  Scale, 
-  Receipt, 
-  FileText, 
-  Building2, 
-  Sparkles, 
-  ShieldCheck, 
-  BarChart3, 
-  Database, 
-  CheckCheck, 
-  ChevronDown, 
-  FileSpreadsheet,
-  Layers,
-  ArrowUpDown
+import { motion } from 'framer-motion';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Scale,
+  Receipt,
+  ShieldCheck,
+  Zap
 } from 'lucide-react';
-import ErpModuleNavRibbon from './ErpModuleNavRibbon';
 
 export default function DoubleEntryAccountingPage({ app, onBack, onOpenExpertModal, onSelectApp }) {
-  const [activeVoucherTab, setActiveVoucherTab] = useState(0);
-
   const metricPills = [
-    { label: '< 15ms Query Speed', sub: 'PostgreSQL Ledger Index', icon: Database },
-    { label: '100% Debit/Credit Match', sub: 'Zero-Tolerance Engine', icon: Scale },
-    { label: '4 Statutory Vouchers', sub: 'Receipt, Payment, Journal, Contra', icon: Receipt },
-    { label: 'Full Audit Integrity', sub: 'Immutable Ledger Hashes', icon: ShieldCheck }
+    {
+      label: 'Instant Entry Speed',
+      sub: 'Real-time ledger updates under 15ms',
+      icon: Zap,
+      color: '#2563EB',
+      bg: 'bg-blue-50',
+      border: 'border-blue-200/80'
+    },
+    {
+      label: '100% Balanced Books',
+      sub: 'Automatic debit & credit accuracy',
+      icon: Scale,
+      color: '#059669',
+      bg: 'bg-emerald-50',
+      border: 'border-emerald-200/80'
+    },
+    {
+      label: '4 Core Vouchers',
+      sub: 'Receipt, Payment, Journal & Contra',
+      icon: Receipt,
+      color: '#D97706',
+      bg: 'bg-amber-50',
+      border: 'border-amber-200/80'
+    },
+    {
+      label: 'Tamper-Proof Audit',
+      sub: 'Complete history of every entry',
+      icon: ShieldCheck,
+      color: '#7C3AED',
+      bg: 'bg-violet-50',
+      border: 'border-violet-200/80'
+    }
   ];
 
   const vouchers = [
     {
       id: 'receipt',
       title: 'Receipt Voucher',
-      badge: 'Cash Inflow',
-      desc: 'Records incoming payments from customers, trade debtors, or miscellaneous non-operating revenue sources.',
-      debitCreditRule: 'Debit: Bank or Cash Account  →  Credit: Customer / Debtor Ledger Account',
+      badge: 'Money Received',
+      themeColor: '#10B981',
+      badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      topStrip: 'border-t-2 border-t-emerald-500',
+      hoverBorder: 'hover:border-emerald-300',
+      hoverGlow: 'hover:shadow-[0_12px_28px_-6px_rgba(16,185,129,0.18)]',
+      desc: 'Records incoming payments from customers, advance deposits, and other business income.',
+      accountImpact: 'Adds money to Cash or Bank • Reduces Customer Pending Balance',
+      impactBg: 'bg-emerald-50/80 border-emerald-200/70 text-emerald-900',
+      impactLabelColor: 'text-emerald-700',
+      checkColor: '#10B981',
       capabilities: [
-        'Automatic bill-by-bill invoice adjustment and settlement matching',
-        'Customer advance payment ledger holding with unadjusted balance alerts',
-        'Multi-mode collection tracking (RTGS/NEFT, UPI, Cheque clearance, Cash)',
-        'Automated receipt voucher numbering sequence with branch prefix'
-      ],
-      sampleEntry: {
-        particulars: 'Received from Gramin FPO Producer Ltd against Inv #INV-2026-089',
-        debit: 'State Bank of India (Current A/c): ₹1,85,400',
-        credit: 'Gramin FPO Producer Ltd (Customer Ledger): ₹1,85,400'
-      }
+        'Automatic bill-by-bill invoice matching & settlement',
+        'Customer advance tracking with automatic bill adjustment',
+        'Multi-mode tracking (UPI, NEFT/RTGS, Cheque clearance, Cash)',
+        'Auto-numbered receipt vouchers per branch'
+      ]
     },
     {
       id: 'payment',
       title: 'Payment Voucher',
-      badge: 'Cash Outflow',
-      desc: 'Records outgoing disbursements to suppliers, vendor invoices, operational expenses, and company payroll.',
-      debitCreditRule: 'Debit: Supplier / Expense Ledger Account  →  Credit: Bank or Cash Account',
+      badge: 'Money Paid Out',
+      themeColor: '#E11D48',
+      badgeBg: 'bg-rose-50 text-[#E11D48] border-rose-200',
+      topStrip: 'border-t-2 border-t-[#E11D48]',
+      hoverBorder: 'hover:border-rose-300',
+      hoverGlow: 'hover:shadow-[0_12px_28px_-6px_rgba(225,29,72,0.18)]',
+      desc: 'Records outgoing payments to suppliers, vendor bills, daily expenses, and staff payroll.',
+      accountImpact: 'Records Supplier or Expense Cost • Deducts from Bank or Cash',
+      impactBg: 'bg-rose-50/80 border-rose-200/70 text-rose-900',
+      impactLabelColor: 'text-[#E11D48]',
+      checkColor: '#E11D48',
       capabilities: [
-        'Strict due-date verification against verified Goods Receipt Note (GRN) invoices',
-        'TDS (Tax Deducted at Source) calculation and deduction posting',
-        'Multi-signatory approval threshold for high-value financial payouts',
-        'Direct bank reconciliation ledger export with UTR confirmation'
-      ],
-      sampleEntry: {
-        particulars: 'Disbursed to AgroSpares Hub against Purchase Inv #PI-4412',
-        debit: 'AgroSpares Hub (Vendor Payable): ₹82,600',
-        credit: 'HDFC Bank (Operating A/c): ₹82,600'
-      }
+        'Three-way check against verified Goods Receipt Notes (GRN)',
+        'Automatic TDS tax deduction & challan tracking',
+        'Multi-level manager approval for high-value payouts',
+        'Direct bank reconciliation export with UTR reference'
+      ]
     },
     {
       id: 'journal',
       title: 'Journal Voucher',
-      badge: 'Book Adjustments',
-      desc: 'Enforces non-cash statutory accounting entries, depreciation allocations, provisions, and inter-ledger account transfers.',
-      debitCreditRule: 'Debit: Target Expense / Asset Ledger A/c  →  Credit: Source Provision / Equity A/c',
+      badge: 'Adjustments & Accruals',
+      themeColor: '#3B82F6',
+      badgeBg: 'bg-blue-50 text-blue-700 border-blue-200',
+      topStrip: 'border-t-2 border-t-blue-500',
+      hoverBorder: 'hover:border-blue-300',
+      hoverGlow: 'hover:shadow-[0_12px_28px_-6px_rgba(59,130,246,0.18)]',
+      desc: 'Handles non-cash adjustments, asset depreciation, provisions, and internal account transfers.',
+      accountImpact: 'Debits Expense or Asset Account • Credits Provision or Party Account',
+      impactBg: 'bg-blue-50/80 border-blue-200/70 text-blue-900',
+      impactLabelColor: 'text-blue-700',
+      checkColor: '#3B82F6',
       capabilities: [
-        'Strict double-entry balancing verification: Total Debits must equal Total Credits before lock',
-        'Month-end and year-end depreciation schedule amortization',
-        'Bad debt provisioning and inter-departmental cost allocations',
-        'Tax credit reversal and GST input tax credit (ITC) adjustments'
-      ],
-      sampleEntry: {
-        particulars: 'Machinery Depreciation Allocation (March Period)',
-        debit: 'Depreciation Expense A/c: ₹24,000',
-        credit: 'Accumulated Depreciation - Plant & Machinery: ₹24,000'
-      }
+        'Strict double-entry check: Total Debits always equal Total Credits',
+        'Month-end and year-end closing & accrued expense entries',
+        'Bad-debt write-offs and non-cash asset depreciation',
+        'Tax credit reversal and GST Input Tax Credit (ITC) adjustments'
+      ]
     },
     {
       id: 'contra',
       title: 'Contra Voucher',
-      badge: 'Internal Transfers',
-      desc: 'Documents internal monetary fund movements between corporate bank accounts, branch registers, and petty cash lockers.',
-      debitCreditRule: 'Debit: Receiving Bank or Cash Register  →  Credit: Disbursing Bank or Cash Register',
+      badge: 'Internal Bank & Cash',
+      themeColor: '#F59E0B',
+      badgeBg: 'bg-amber-50 text-amber-700 border-amber-200',
+      topStrip: 'border-t-2 border-t-amber-500',
+      hoverBorder: 'hover:border-amber-300',
+      hoverGlow: 'hover:shadow-[0_12px_28px_-6px_rgba(245,158,11,0.18)]',
+      desc: 'Records internal money transfers between company bank accounts, branch cash, and petty cash.',
+      accountImpact: 'Debits Receiving Bank or Cash • Credits Sending Bank or Cash',
+      impactBg: 'bg-amber-50/80 border-amber-200/70 text-amber-900',
+      impactLabelColor: 'text-amber-700',
+      checkColor: '#F59E0B',
       capabilities: [
-        'Zero statutory tax liability impact — internal capital transfers only',
-        'Bank-to-cash ATM withdrawals and daily cash-in-transit deposit logging',
-        'Petty cash fund replenishment against verified expense vouchers',
-        'Automated counter-entry generation across participating branch accounts'
-      ],
-      sampleEntry: {
-        particulars: 'Cash Withdrawal from SBI Current for Factory Petty Cash Float',
-        debit: 'Factory Petty Cash Locker: ₹25,000',
-        credit: 'SBI Current Account: ₹25,000'
-      }
+        'Zero tax impact — purely internal fund movement',
+        'Bank-to-cash ATM withdrawals and daily cash deposits',
+        'Petty cash replenishment against verified expense bills',
+        'Automatic matching across participating branch accounts'
+      ]
     }
   ];
 
   const ledgerHierarchy = [
     {
       type: 'Assets Master',
+      dotColor: '#2563EB',
+      borderLeft: 'border-l-4 border-l-blue-500',
+      topStrip: 'border-t-2 border-t-blue-500',
+      hoverBorder: 'hover:border-blue-300',
       groups: ['Current Assets (Cash, Bank, Debtors)', 'Fixed Assets (Machinery, Vehicles)', 'Inventories & Warehouse Bins']
     },
     {
       type: 'Liabilities Master',
+      dotColor: '#D97706',
+      borderLeft: 'border-l-4 border-l-amber-500',
+      topStrip: 'border-t-2 border-t-amber-500',
+      hoverBorder: 'hover:border-amber-300',
       groups: ['Current Liabilities (Creditors, Payables)', 'Statutory Tax Dues (GST, TDS)', 'Capital & Long-Term Loans']
     },
     {
       type: 'Income Master',
+      dotColor: '#059669',
+      borderLeft: 'border-l-4 border-l-emerald-500',
+      topStrip: 'border-t-2 border-t-emerald-500',
+      hoverBorder: 'hover:border-emerald-300',
       groups: ['Direct Sales & Commercial Revenue', 'Consulting & Professional Services', 'Miscellaneous Non-Operating Gains']
     },
     {
       type: 'Expense Master',
+      dotColor: '#E11D48',
+      borderLeft: 'border-l-4 border-l-rose-500',
+      topStrip: 'border-t-2 border-t-rose-500',
+      hoverBorder: 'hover:border-rose-300',
       groups: ['Cost of Goods Sold (Procurement)', 'Factory Direct Wages & Power', 'Administrative & Fleet Logistics']
     }
   ];
 
   return (
-    <div style={{ backgroundColor: '#F8FAFC', minHeight: '100vh', overflowX: 'hidden', fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}>
+    <div style={{ backgroundColor: '#F8FAFC', minHeight: '100vh', overflowX: 'clip', fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}>
       {/* ========================================================================= */}
       {/* 1. HERO HEADER */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#FFFFFF', 
-          textAlign: 'center', 
-          paddingTop: 'clamp(1.5rem, 3vw, 2.5rem)', 
-          paddingBottom: 'clamp(2.5rem, 4vw, 4rem)', 
-          paddingLeft: '1.5rem', 
-          paddingRight: '1.5rem', 
+      <section
+        style={{
+          backgroundColor: '#FFFFFF',
+          textAlign: 'center',
+          paddingTop: 'clamp(2rem, 3.5vw, 3rem)',
+          paddingBottom: 'clamp(2.5rem, 4vw, 4rem)',
+          paddingLeft: '1.5rem',
+          paddingRight: '1.5rem',
           position: 'relative',
           overflow: 'hidden',
           borderBottom: '1px solid #F1F5F9'
         }}
       >
-        {/* Ambient top radial gradient glow */}
-        <div 
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[360px] bg-gradient-to-b from-red-100/40 via-rose-50/20 to-transparent rounded-full blur-3xl pointer-events-none -z-0" 
+        {/* Subtle Ambient Radial Glow */}
+        <div
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-[850px] h-[380px] bg-gradient-to-b from-rose-100/35 via-amber-50/15 to-transparent rounded-full blur-3xl pointer-events-none -z-0"
           aria-hidden="true"
         />
 
         <div
-          className="absolute inset-0 opacity-40 pointer-events-none"
+          className="absolute inset-0 opacity-30 pointer-events-none"
           style={{
             backgroundImage: 'linear-gradient(to right, #f1f5f9 1px, transparent 1px), linear-gradient(to bottom, #f1f5f9 1px, transparent 1px)',
             backgroundSize: '4rem 4rem'
           }}
         />
 
-        <div style={{ maxWidth: '880px', margin: '0 auto', position: 'relative', zIndex: 10 }}>
-          <h1 
-            className="text-balance text-slate-900 font-extrabold tracking-tight"
-            style={{ 
-              fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-              fontSize: 'clamp(2rem, 4.5vw, 3.87rem)',
-              lineHeight: '1.15',
-              letterSpacing: '-0.025em',
-              paddingTop: '0.25rem',
-              paddingBottom: '0.75rem'
-            }}
-          >
-            <span>Double-Entry </span>
-            <span className="text-[#FC787D]">
-              Accounting
-            </span>
-            <br className="hidden sm:inline" />
-            <span> &amp; Financial Ledgers</span>
-          </h1>
-
-          <p 
-            className="text-balance text-slate-600 font-normal"
-            style={{ 
-              fontSize: 'clamp(0.95rem, 1.6vw, 1.125rem)', 
-              lineHeight: '1.65', 
-              maxWidth: '760px',
-              margin: '1.25rem auto 2.25rem'
-            }}
-          >
-            Compliant double-entry financial core with receipt, payment, journal, and contra vouchers. Automated Debit/Credit validation, bill-by-bill reconciliation, real-time Chart of Accounts, and immutable transaction audit trails.
-          </p>
-
-          {/* Action Buttons */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '0.85rem', marginBottom: '3.75rem', flexWrap: 'wrap' }}>
-            <button
-              onClick={onOpenExpertModal}
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="max-w-[920px] mx-auto">
+            <h1
+              className="text-balance text-slate-900 font-extrabold tracking-tight"
               style={{
-                padding: '0.75rem 1.75rem',
-                borderRadius: '6px',
-                fontSize: '0.9rem',
-                fontWeight: '600',
-                backgroundColor: '#FC787D',
-                color: '#FFFFFF',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 4px 16px rgba(252, 120, 125, 0.25)'
+                fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+                fontSize: 'clamp(2.1rem, 4.6vw, 3.85rem)',
+                lineHeight: '1.14',
+                letterSpacing: '-0.025em',
+                paddingTop: '0.25rem',
+                paddingBottom: '0.75rem'
               }}
-              className="hover:bg-[#E86368] active:scale-[0.98] transition-all"
             >
-              <span>Request Accounting Module Demo</span>
-              <ArrowRight size={16} />
-            </button>
+              <span>Double-Entry </span>
+              <span className="relative inline-block text-[#E11D48]">
+                Accounting
+                {/* Hand-drawn curved SVG brush underline */}
+                <svg
+                  className="absolute -bottom-2 sm:-bottom-2.5 left-0 w-full h-2.5 sm:h-3 text-[#E11D48] pointer-events-none select-none overflow-visible"
+                  viewBox="0 0 200 12"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M 3 8.5 C 45 2.5, 95 10.5, 145 4.5 C 165 2, 185 6, 197 3.5"
+                    stroke="currentColor"
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="animate-svg-draw opacity-90"
+                  />
+                </svg>
+              </span>
+              <br className="hidden sm:inline" />
+              <span> &amp; Financial Ledgers</span>
+            </h1>
+
+            <p
+              className="text-balance text-slate-600 font-normal"
+              style={{
+                fontSize: 'clamp(0.95rem, 1.5vw, 1.1rem)',
+                lineHeight: '1.68',
+                maxWidth: '780px',
+                margin: '1.25rem auto 2.25rem'
+              }}
+            >
+              Complete business accounting with receipt, payment, journal, and contra vouchers. Automatic debit-credit balancing, bill-by-bill payment tracking, live Chart of Accounts, and tamper-proof audit trails.
+            </p>
+
+            {/* Action Button: G-Mark Crimson with Arrow Glide */}
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '0.85rem', marginBottom: '3.25rem', flexWrap: 'wrap' }}>
+              <button
+                onClick={onOpenExpertModal}
+                className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm sm:text-[15px] font-bold text-white rounded-xl transition-all duration-200 cursor-pointer shadow-lg shadow-rose-600/25 bg-[#E11D48] hover:bg-[#BE123C] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] select-none"
+                style={{
+                  fontFamily: "'Plus Jakarta Sans', sans-serif"
+                }}
+              >
+                <span>Request Accounting Module Demo</span>
+                <ArrowRight className="w-4 h-4 ml-0.5 transition-transform duration-200 group-hover:translate-x-1" />
+              </button>
+            </div>
           </div>
 
-          {/* Metric Highlights Ribbon */}
+          {/* 4 Hero Metric Cards */}
           <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
-              gap: '0.85rem',
-              maxWidth: '840px',
-              margin: '0 auto',
-              paddingTop: '0.5rem'
-            }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto pt-2"
           >
             {metricPills.map((pill, idx) => {
               const IconC = pill.icon;
               return (
-                <div 
+                <div
                   key={idx}
-                  style={{
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #E2E8F0',
-                    borderRadius: '16px',
-                    padding: '0.95rem 0.85rem',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.75rem',
-                    justifyContent: 'center',
-                    boxShadow: '0 4px 14px rgba(0, 0, 0, 0.03)',
-                    transition: 'transform 0.2s ease'
-                  }}
+                  className="bg-white border border-slate-200/90 rounded-2xl p-4 flex items-center gap-3.5 shadow-xs hover:-translate-y-1 hover:shadow-md transition-all duration-200 cursor-default group"
                 >
-                  <div style={{ width: '34px', height: '34px', borderRadius: '8px', backgroundColor: '#FFF1F2', color: '#FC787D', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <IconC size={16} />
+                  <div
+                    className={`w-10 h-10 rounded-full ${pill.bg} ${pill.border} border flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105`}
+                  >
+                    <IconC size={18} style={{ color: pill.color }} />
                   </div>
-                  <div style={{ textAlign: 'left' }}>
-                    <div style={{ fontSize: '0.85rem', fontWeight: '600', color: '#0F172A', lineHeight: 1.15 }}>
+                  <div className="text-left min-w-0 flex-1">
+                    <div className="text-[15px] font-bold text-slate-900 leading-snug">
                       {pill.label}
                     </div>
-                    <div style={{ fontSize: '0.72rem', color: '#64748B', marginTop: '2px' }}>
+                    <div className="text-xs text-slate-500 mt-1 leading-snug">
                       {pill.sub}
                     </div>
                   </div>
@@ -263,62 +298,66 @@ export default function DoubleEntryAccountingPage({ app, onBack, onOpenExpertMod
       </section>
 
       {/* ========================================================================= */}
-      {/* 2. THE 4 STATUTORY ACCOUNTING VOUCHERS */}
+      {/* 2. THE 4 ESSENTIAL ACCOUNTING VOUCHERS */}
       {/* ========================================================================= */}
-      <section style={{ backgroundColor: '#F8FAFC', padding: '3.5rem 0 4.5rem', borderBottom: '1px solid #E2E8F0' }}>
-        <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
-          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            <span style={{ fontSize: '0.75rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-              VOUCHER DISPATCH &amp; TRANSACTION INTEGRITY
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+        style={{ backgroundColor: '#F8FAFC', padding: '4rem 0 5rem', borderBottom: '1px solid #E2E8F0' }}
+      >
+        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1.5rem' }}>
+
+          <div style={{ textAlign: 'center', marginBottom: '2.75rem' }}>
+            <span className="text-xs font-extrabold uppercase tracking-widest text-[#E11D48] bg-rose-50 border border-rose-200/80 px-3.5 py-1 rounded-full inline-block mb-3 shadow-2xs">
+              EVERYDAY VOUCHER MANAGEMENT
             </span>
-            <h2 style={{ fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize: 'clamp(1.4rem, 3.5vw, 2.2rem)', fontWeight: 700, color: '#0F172A', marginTop: '4px', letterSpacing: '-0.02em' }}>
-              Statutory Double-Entry Voucher Engine
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mt-1">
+              4 Essential Accounting Vouchers
             </h2>
-            <p style={{ color: '#64748B', fontSize: '0.94rem', maxWidth: '680px', margin: '0.5rem auto 0', lineHeight: '1.6' }}>
-              Every monetary transaction within G Mark ERP is backed by an immutable statutory voucher adhering strictly to double-entry debit and credit rules.
+            <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto mt-2.5 leading-relaxed font-normal">
+              Every financial transaction is recorded through a structured voucher that automatically keeps your debits and credits balanced.
             </p>
           </div>
 
           {/* 4 Voucher Cards Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: '1.25rem' }}>
-            {vouchers.map((v, idx) => (
-              <div 
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {vouchers.map((v) => (
+              <div
                 key={v.id}
-                style={{
-                  backgroundColor: '#FFFFFF',
-                  border: '1px solid #E2E8F0',
-                  borderRadius: '16px',
-                  padding: '1.4rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '0.85rem',
-                  boxShadow: '0 4px 14px rgba(0,0,0,0.03)'
-                }}
+                className={`bg-white rounded-2xl border border-slate-200/90 ${v.topStrip} ${v.hoverBorder} ${v.hoverGlow} p-5 flex flex-col justify-between shadow-xs hover:-translate-y-1 transition-all duration-200`}
               >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <h3 style={{ fontSize: '1.05rem', fontWeight: '700', color: '#0F172A', margin: 0 }}>
-                    {v.title}
-                  </h3>
-                  <span style={{ fontSize: '0.72rem', padding: '2px 8px', borderRadius: '100px', backgroundColor: '#FFF1F2', color: '#FC787D', fontWeight: '600', border: '1px solid #FED7D9' }}>
-                    {v.badge}
-                  </span>
+                <div>
+                  {/* Card Header & Badge */}
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <h3 className="text-base sm:text-[17px] font-bold text-slate-900 leading-tight">
+                      {v.title}
+                    </h3>
+                    <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${v.badgeBg} shrink-0`}>
+                      {v.badge}
+                    </span>
+                  </div>
+
+                  {/* Summary */}
+                  <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed mb-4">
+                    {v.desc}
+                  </p>
+
+                  {/* HOW IT UPDATES ACCOUNTS Box */}
+                  <div className={`rounded-xl border p-3 mb-4 text-xs font-medium leading-relaxed ${v.impactBg}`}>
+                    <span className={`block text-[10.5px] uppercase tracking-wider font-extrabold mb-1 ${v.impactLabelColor}`}>
+                      HOW IT UPDATES ACCOUNTS
+                    </span>
+                    <span>{v.accountImpact}</span>
+                  </div>
                 </div>
 
-                <p style={{ fontSize: '0.84rem', color: '#475569', margin: 0, lineHeight: '1.55' }}>
-                  {v.desc}
-                </p>
-
-                {/* Debit / Credit Rule Box */}
-                <div style={{ backgroundColor: '#FFF1F2', border: '1px dashed #FED7D9', borderRadius: '10px', padding: '0.75rem', fontSize: '0.75rem', color: '#0F172A', fontWeight: '500', lineHeight: '1.4' }}>
-                  <span style={{ display: 'block', fontSize: '0.68rem', color: '#FC787D', textTransform: 'uppercase', marginBottom: '2px', fontWeight: '700' }}>Posting Rule</span>
-                  {v.debitCreditRule}
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginTop: '0.25rem' }}>
+                {/* 4 Checklist Items */}
+                <div className="space-y-2 pt-2 border-t border-slate-100">
                   {v.capabilities.map((cap, cIdx) => (
-                    <div key={cIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', fontSize: '0.78rem', color: '#475569', lineHeight: '1.45' }}>
-                      <Check size={14} style={{ color: '#FC787D', flexShrink: 0, marginTop: '2px' }} />
+                    <div key={cIdx} className="flex items-start gap-2 text-xs text-slate-700 leading-snug">
+                      <Check size={14} style={{ color: v.checkColor }} className="shrink-0 mt-0.5" />
                       <span>{cap}</span>
                     </div>
                   ))}
@@ -328,45 +367,48 @@ export default function DoubleEntryAccountingPage({ app, onBack, onOpenExpertMod
           </div>
 
         </div>
-      </section>
+      </motion.section>
 
       {/* ========================================================================= */}
-      {/* 3. CHART OF ACCOUNTS & GENERAL LEDGER STRUCTURE */}
+      {/* 3. CHART OF ACCOUNTS & ACCOUNT GROUPS */}
       {/* ========================================================================= */}
-      <section style={{ backgroundColor: '#FFFFFF', padding: '4rem 0 4.5rem' }}>
-        <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
-          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            <span style={{ fontSize: '0.75rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-              GENERAL LEDGER ARCHITECTURE
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+        style={{ backgroundColor: '#FFFFFF', padding: '4.5rem 0 5rem' }}
+      >
+        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1.5rem' }}>
+
+          <div style={{ textAlign: 'center', marginBottom: '2.75rem' }}>
+            <span className="text-xs font-extrabold uppercase tracking-widest text-[#059669] bg-emerald-50 border border-emerald-200/80 px-3.5 py-1 rounded-full inline-block mb-3 shadow-2xs">
+              ORGANIZED ACCOUNT STRUCTURE
             </span>
-            <h2 style={{ fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize: 'clamp(1.4rem, 3.5vw, 2.1rem)', fontWeight: 700, color: '#0F172A', marginTop: '4px', letterSpacing: '-0.02em' }}>
-              Chart of Accounts &amp; Multi-Level Taxonomy
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mt-1">
+              Chart of Accounts &amp; Account Groups
             </h2>
-            <p style={{ color: '#64748B', fontSize: '0.92rem', maxWidth: '680px', margin: '0.5rem auto 0', lineHeight: '1.6' }}>
-              Standardized accounting groups ensuring clean trial balances, balance sheet audits, and automated tax filing schedules.
+            <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto mt-2.5 leading-relaxed font-normal">
+              Organized account categories for clean trial balances, effortless audits, and ready-to-file tax reports.
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '1rem' }}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {ledgerHierarchy.map((lh, idx) => (
-              <div 
+              <div
                 key={idx}
-                style={{
-                  backgroundColor: '#FFFFFF',
-                  border: '1px solid #E2E8F0',
-                  borderRadius: '16px',
-                  padding: '1.25rem',
-                  boxShadow: '0 4px 14px rgba(0,0,0,0.02)'
-                }}
+                className={`bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs ${lh.topStrip} ${lh.borderLeft} ${lh.hoverBorder} hover:-translate-y-1 hover:shadow-md transition-all duration-200`}
               >
-                <h4 style={{ fontSize: '0.95rem', fontWeight: '700', color: '#0F172A', margin: '0 0 0.65rem' }}>
-                  {lh.type}
+                <h4 className="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+                  <span>{lh.type}</span>
                 </h4>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                <div className="space-y-2.5">
                   {lh.groups.map((grp, gIdx) => (
-                    <div key={gIdx} style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', color: '#475569' }}>
-                      <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#FC787D' }} />
+                    <div key={gIdx} className="flex items-start gap-2.5 text-xs sm:text-[13px] text-slate-700 leading-snug">
+                      <span
+                        className="w-1.5 h-1.5 rounded-full shrink-0 mt-1.5"
+                        style={{ backgroundColor: lh.dotColor }}
+                      />
                       <span>{grp}</span>
                     </div>
                   ))}
@@ -376,71 +418,53 @@ export default function DoubleEntryAccountingPage({ app, onBack, onOpenExpertMod
           </div>
 
         </div>
-      </section>
+      </motion.section>
 
       {/* ========================================================================= */}
-      {/* 4. BOTTOM CTA */}
+      {/* 4. BOTTOM DARK CTA */}
       {/* ========================================================================= */}
-      <section style={{ maxWidth: '1240px', margin: '0 auto 4rem', padding: '0 1.5rem' }}>
-        <div style={{
-          backgroundColor: '#0F172A',
-          borderRadius: '2rem',
-          padding: '3.5rem 2rem',
-          color: '#FFFFFF',
-          textAlign: 'center',
-          boxShadow: '0 20px 40px -15px rgba(15, 23, 42, 0.25)'
-        }}>
-          <h3 style={{ fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize: '1.85rem', fontWeight: 800, color: '#FFFFFF', marginBottom: '0.75rem', letterSpacing: '-0.02em' }}>
-            Integrate Double-Entry Precision into Your Ledger
-          </h3>
-          <p style={{ fontSize: '0.98rem', color: 'rgba(255,255,255,0.85)', lineHeight: '1.6', marginBottom: '1.75rem', maxWidth: '620px', margin: '0 auto 1.75rem' }}>
-            Experience error-free vouchers, automated reconciliations, and instant trial balance verification.
-          </p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
-            <button
-              onClick={onOpenExpertModal}
-              style={{
-                padding: '0.75rem 1.75rem',
-                borderRadius: '6px',
-                fontSize: '0.9rem',
-                fontWeight: '600',
-                backgroundColor: '#FC787D',
-                color: '#FFFFFF',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                boxShadow: '0 4px 16px rgba(252, 120, 125, 0.35)'
-              }}
-              className="hover:bg-[#E86368] active:scale-[0.98] transition-all"
-            >
-              <span>Schedule Accounting Consultation</span>
-              <ArrowRight size={14} />
-            </button>
-            <button
-              onClick={onBack}
-              style={{
-                padding: '0.75rem 1.5rem',
-                borderRadius: '6px',
-                fontSize: '0.9rem',
-                fontWeight: '500',
-                backgroundColor: 'transparent',
-                color: '#FFFFFF',
-                border: '1px solid rgba(255,255,255,0.3)',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px'
-              }}
-              className="hover:bg-white/10 active:scale-[0.98] transition-all"
-            >
-              <ArrowLeft size={14} />
-              <span>Back to Solutions</span>
-            </button>
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+        style={{ maxWidth: '1240px', margin: '0 auto 4rem', padding: '0 1.5rem' }}
+      >
+        <div
+          className="rounded-3xl p-8 sm:p-14 text-center text-white relative overflow-hidden shadow-2xl bg-slate-900"
+          style={{
+            boxShadow: '0 20px 40px -15px rgba(15, 23, 42, 0.25)'
+          }}
+        >
+          {/* Decorative ambient radial glows */}
+          <div
+            className="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-rose-500/10 blur-3xl pointer-events-none"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"
+            aria-hidden="true"
+          />
+
+          <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
+            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight mb-3">
+              Bring Automated Accuracy to Your Business Accounting
+            </h3>
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal mb-8 max-w-xl">
+              Enjoy error-free vouchers, effortless bank matching, and instant trial balance reports.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full max-w-md mx-auto">
+              <button
+                onClick={onOpenExpertModal}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl text-sm sm:text-base font-bold text-white bg-[#E11D48] hover:bg-[#BE123C] hover:shadow-lg shadow-rose-600/30 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+              >
+                <span>Schedule Accounting Consultation</span>
+                <ArrowRight size={15} />
+              </button>
+            </div>
           </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }

@@ -199,8 +199,8 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
   };
 
   return (
-    <div style={{ backgroundColor: '#F8FAFC', minHeight: '100vh', overflowX: 'hidden', fontFamily: 'var(--font-sans)' }}>
-      
+    <div style={{ backgroundColor: '#F8FAFC', minHeight: '100vh', overflowX: 'clip', fontFamily: 'var(--font-sans)' }}>
+
       {/* ========================================================================= */}
       {/* 1. TOP NAVIGATION / HEADER */}
 
@@ -208,7 +208,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       {/* ========================================================================= */}
       {/* 2. HERO SECTION WITH Plus Jakarta Sans HEADING & FLOATING SYNKROBOARD LOGO BADGE */}
       {/* ========================================================================= */}
-      <section 
+      <section
         style={{
           backgroundColor: '#FFFFFF',
           backgroundImage: 'radial-gradient(ellipse 80% 50% at 50% -10%, rgba(252, 120, 125, 0.08) 0%, rgba(255, 255, 255, 0) 70%)',
@@ -218,14 +218,14 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ textAlign: 'center', maxWidth: '880px', margin: '0 auto 3rem' }}>
-            
+
             {/* Headline with Plus Jakarta Sans and floating logo card with hand-drawn arrow */}
             <div className="relative inline-block w-full">
-              
+
               {/* Floating SynkroBoard Logo Square Card with Curved Arrow */}
-              <div 
+              <div
                 className="hidden md:flex items-center gap-2 absolute -top-10 right-2 lg:-right-6 z-20 pointer-events-none select-none"
               >
                 {/* Hand-drawn Curved Arrow pointing to the headline */}
@@ -253,7 +253,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
                 </svg>
 
                 {/* SynkroBoard Logo Square Card */}
-                <div 
+                <div
                   style={{
                     width: '68px',
                     height: '68px',
@@ -269,9 +269,9 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
                     overflow: 'hidden'
                   }}
                 >
-                  <img 
-                    src={getAssetUrl("/SynkroBoard.png")} 
-                    alt="SynkroBoard Logo" 
+                  <img
+                    src={getAssetUrl("/SynkroBoard.png")}
+                    alt="SynkroBoard Logo"
                     style={{
                       width: '100%',
                       height: '100%',
@@ -283,11 +283,11 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
               </div>
 
               {/* Main Headline */}
-              <h1 
-                style={{ 
+              <h1
+                style={{
                   fontFamily: 'var(--font-sans)',
-                  fontSize: 'clamp(2rem, 4vw, 3.25rem)', 
-                  fontWeight: 800, 
+                  fontSize: 'clamp(2rem, 4vw, 3.25rem)',
+                  fontWeight: 800,
                   color: '#0F172A',
                   letterSpacing: '-0.025em',
                   lineHeight: '1.15',
@@ -349,7 +349,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
           </div>
 
           {/* Metric Badges */}
-          <div 
+          <div
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
@@ -359,7 +359,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
             {metricPills.map((m, idx) => {
               const IconComp = m.icon;
               return (
-                <div 
+                <div
                   key={idx}
                   style={{
                     backgroundColor: '#FFFFFF',
@@ -390,44 +390,44 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       {/* ========================================================================= */}
       {/* 3. PROBLEM & SOLUTION STATEMENT */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#F8FAFC', 
-          borderBottom: '1px solid #CBD5E1', 
-          padding: '4rem 0 4.5rem' 
+      <section
+        style={{
+          backgroundColor: '#F8FAFC',
+          borderBottom: '1px solid #CBD5E1',
+          padding: '4rem 0 4.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ marginBottom: '2.5rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '400', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               EXECUTIVE CONTEXT
             </span>
-            <h2 style={{ 
+            <h2 style={{
               fontFamily: 'var(--font-sans)',
-              fontSize: 'clamp(1.5rem, 3.5vw, 2.25rem)', 
-              fontWeight: 800, 
+              fontSize: 'clamp(1.5rem, 3.5vw, 2.25rem)',
+              fontWeight: 800,
               color: '#0F172A',
               letterSpacing: '-0.025em',
               display: 'block',
               marginTop: '4px'
             }}>
               Unifying Strategy with Daily Operational Execution
-              <span style={{ 
-                display: 'block', 
-                height: '4px', 
-                backgroundColor: '#D97706', 
-                borderRadius: '2px', 
-                width: '60px', 
-                marginTop: '6px' 
+              <span style={{
+                display: 'block',
+                height: '4px',
+                backgroundColor: '#D97706',
+                borderRadius: '2px',
+                width: '60px',
+                marginTop: '6px'
               }} />
             </h2>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.5rem' }}>
-            
+
             {/* Problem Card */}
-            <div 
+            <div
               style={{
                 backgroundColor: '#FFFFFF',
                 border: '1px solid #CBD5E1',
@@ -450,7 +450,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
             </div>
 
             {/* Solution Card */}
-            <div 
+            <div
               style={{
                 backgroundColor: '#FFFFFF',
                 border: '1px solid #CBD5E1',
@@ -480,19 +480,19 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       {/* ========================================================================= */}
       {/* 4. VISUAL ODOO-STYLE SHOWCASE 1: "LEVEL UP YOUR QUALITY OF WORK" (syn1.jpeg) */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#F8FAFC', 
-          borderBottom: '1px solid #CBD5E1', 
-          padding: '4.5rem 0 5.5rem' 
+      <section
+        style={{
+          backgroundColor: '#F8FAFC',
+          borderBottom: '1px solid #CBD5E1',
+          padding: '4.5rem 0 5.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           {/* Odoo Style Heading with Floating Sticky Note */}
           <div style={{ textAlign: 'center', marginBottom: '3.5rem', position: 'relative' }}>
             <div className="inline-block relative">
-              
+
               {/* Floating Executive Quote Sticky Note (Top-Right matching reference) */}
               <div className="hidden sm:flex absolute -top-12 sm:-top-14 -right-4 md:-right-24 z-20 items-start">
                 <div className="relative">
@@ -502,9 +502,9 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
                       💬
                     </div>
                   </div>
-                  
+
                   {/* Yellow folded note backing */}
-                  <div 
+                  <div
                     style={{
                       backgroundColor: '#F59E0B',
                       borderRadius: '16px',
@@ -513,7 +513,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
                       transform: 'rotate(2.5deg)'
                     }}
                   >
-                    <div 
+                    <div
                       style={{
                         backgroundColor: '#FFFFFF',
                         borderRadius: '12px',
@@ -541,10 +541,10 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
               </div>
 
               {/* Main Headline */}
-              <h2 style={{ 
+              <h2 style={{
                 fontFamily: 'var(--font-sans)',
-                fontSize: 'clamp(1.5rem, 3.5vw, 2.82rem)', 
-                fontWeight: 800, 
+                fontSize: 'clamp(1.5rem, 3.5vw, 2.82rem)',
+                fontWeight: 800,
                 color: '#0F172A',
                 letterSpacing: '-0.025em',
                 lineHeight: 1.2,
@@ -557,13 +557,13 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
               }}>
                 {/* "Level up" with coral/salmon highlighter brush background */}
                 <span className="relative inline-block px-3 py-0.5 my-1">
-                  <span 
+                  <span
                     className="absolute inset-0 rounded-md"
-                    style={{ 
-                      backgroundColor: '#FC787D', 
+                    style={{
+                      backgroundColor: '#FC787D',
                       transform: 'skewX(-4deg) rotate(-1.5deg)',
                       opacity: 0.95
-                    }} 
+                    }}
                   />
                   <span className="relative z-10 text-white font-bold">
                     Level up
@@ -600,9 +600,9 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
 
           {/* Elevated Showcase Frame with Elevated Window and Playback Scrubber */}
           <div className="relative w-full max-w-5xl mx-auto">
-            
+
             {/* Main Application Window Card */}
-            <div 
+            <div
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '24px',
@@ -625,7 +625,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
                   <div style={{ width: '11px', height: '11px', borderRadius: '50%', backgroundColor: '#F59E0B' }} />
                   <div style={{ width: '11px', height: '11px', borderRadius: '50%', backgroundColor: '#10B981' }} />
                 </div>
-                
+
                 <div style={{
                   fontSize: '0.78rem',
                   fontWeight: '600',
@@ -649,8 +649,8 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
 
               {/* Real Dashboard Image */}
               <div style={{ padding: '0.85rem', backgroundColor: '#F1F5F9' }}>
-                <img 
-                  src={getAssetUrl("/syn1.jpeg")} 
+                <img
+                  src={getAssetUrl("/syn1.jpeg")}
                   alt="SynkroBoard System Overview Dashboard"
                   style={{
                     width: '100%',
@@ -672,21 +672,21 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       {/* ========================================================================= */}
       {/* 5. VISUAL ODOO-STYLE SHOWCASE 2: "NO SCATTERED TASKS! JUST AUTOMATION" WITH OVERLAPPING CARD & CURVED ARROW (syn2.jpeg) */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#FFFFFF', 
-          borderBottom: '1px solid #CBD5E1', 
-          padding: '4.5rem 0 5.5rem' 
+      <section
+        style={{
+          backgroundColor: '#FFFFFF',
+          borderBottom: '1px solid #CBD5E1',
+          padding: '4.5rem 0 5.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           {/* Odoo Style Handwritten Dual-Line Heading with Cross and Check Badges (Exact Reference 2) */}
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            
+
             {/* Line 1: No scattered spreadsheets! */}
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }}>
-              <span 
+              <span
                 style={{
                   width: '26px',
                   height: '26px',
@@ -704,10 +704,10 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
               >
                 ✕
               </span>
-              <h2 style={{ 
+              <h2 style={{
                 fontFamily: 'var(--font-sans)',
-                fontSize: 'clamp(1.25rem, 3.34vw, 2.55rem)', 
-                fontWeight: 800, 
+                fontSize: 'clamp(1.25rem, 3.34vw, 2.55rem)',
+                fontWeight: 800,
                 color: '#0F172A',
                 letterSpacing: '-0.025em',
                 lineHeight: 1.1,
@@ -726,10 +726,10 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
 
             {/* Line 2: Just live automation & boards */}
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }}>
-              <h2 style={{ 
+              <h2 style={{
                 fontFamily: 'var(--font-sans)',
-                fontSize: 'clamp(1.25rem, 3.34vw, 2.55rem)', 
-                fontWeight: 800, 
+                fontSize: 'clamp(1.25rem, 3.34vw, 2.55rem)',
+                fontWeight: 800,
                 color: '#0F172A',
                 letterSpacing: '-0.025em',
                 lineHeight: 1.1,
@@ -737,7 +737,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
               }}>
                 Just synchronized automation
               </h2>
-              <span 
+              <span
                 style={{
                   width: '26px',
                   height: '26px',
@@ -765,36 +765,36 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
 
           {/* Overlapping Dual-Card Layout with Hand-Drawn Curved Arrow (Exact Odoo Reference 2) */}
           <div className="relative w-full max-w-5xl mx-auto mt-8">
-            
+
             {/* Prominent Curved Hand-Drawn Arrow in Berry Plum (#FC787D) pointing from floating card to main board */}
             <div className="hidden lg:block absolute top-6 right-64 z-30 pointer-events-none">
-              <svg 
-                width="90" 
-                height="80" 
-                viewBox="0 0 90 80" 
-                fill="none" 
+              <svg
+                width="90"
+                height="80"
+                viewBox="0 0 90 80"
+                fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                <path 
-                  d="M 75,5 C 25,10 15,55 35,70" 
-                  stroke="#FC787D" 
-                  strokeWidth="3.5" 
-                  strokeLinecap="round" 
+                <path
+                  d="M 75,5 C 25,10 15,55 35,70"
+                  stroke="#FC787D"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
                   fill="none"
                 />
-                <path 
-                  d="M 23,60 L 35,70 L 40,55" 
-                  stroke="#FC787D" 
-                  strokeWidth="3.5" 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round" 
+                <path
+                  d="M 23,60 L 35,70 L 40,55"
+                  stroke="#FC787D"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                   fill="none"
                 />
               </svg>
             </div>
 
             {/* Floating Overlapping Task Inspector Card (Top-Right) */}
-            <div 
+            <div
               className="hidden sm:block absolute -top-8 -right-4 lg:-right-6 z-20"
               style={{
                 width: '270px',
@@ -815,11 +815,11 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
                   Task #104
                 </span>
               </div>
-              
+
               <h4 style={{ fontSize: '0.95rem', fontWeight: '700', color: '#FFFFFF', margin: '0 0 6px' }}>
                 Synkro Board Architecture
               </h4>
-              
+
               <p style={{ fontSize: '0.75rem', color: '#94A3B8', margin: '0 0 10px' }}>
                 Assigned: <strong style={{ color: '#E2E8F0' }}>Super Admin</strong> • 1 Member
               </p>
@@ -835,7 +835,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
             </div>
 
             {/* Main Application Window Card displaying syn2.jpeg */}
-            <div 
+            <div
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '24px',
@@ -858,7 +858,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
                   <div style={{ width: '11px', height: '11px', borderRadius: '50%', backgroundColor: '#F59E0B' }} />
                   <div style={{ width: '11px', height: '11px', borderRadius: '50%', backgroundColor: '#10B981' }} />
                 </div>
-                
+
                 <div style={{
                   fontSize: '0.78rem',
                   fontWeight: '600',
@@ -882,8 +882,8 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
 
               {/* Real Project Boards Screenshot */}
               <div style={{ padding: '0.85rem', backgroundColor: '#F1F5F9' }}>
-                <img 
-                  src={getAssetUrl("/syn2.jpeg")} 
+                <img
+                  src={getAssetUrl("/syn2.jpeg")}
                   alt="SynkroBoard Project Boards System"
                   style={{
                     width: '100%',
@@ -905,36 +905,36 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       {/* ========================================================================= */}
       {/* 6. MULTI-VIEW VISUALIZATION ENGINE (INTERACTIVE TABS) */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#F8FAFC', 
-          borderBottom: '1px solid #CBD5E1', 
-          padding: '4rem 0 4.5rem' 
+      <section
+        style={{
+          backgroundColor: '#F8FAFC',
+          borderBottom: '1px solid #CBD5E1',
+          padding: '4rem 0 4.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ marginBottom: '2.5rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '400', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               VERSATILE PROJECT VISUALIZATION
             </span>
-            <h2 style={{ 
+            <h2 style={{
               fontFamily: 'var(--font-sans)',
-              fontSize: 'clamp(1.5rem, 3.5vw, 2.25rem)', 
-              fontWeight: 800, 
+              fontSize: 'clamp(1.5rem, 3.5vw, 2.25rem)',
+              fontWeight: 800,
               color: '#0F172A',
               letterSpacing: '-0.025em',
               display: 'block',
               marginTop: '4px'
             }}>
               5 Dynamic Project Views Tailored to Every Workflow
-              <span style={{ 
-                display: 'block', 
-                height: '4px', 
-                backgroundColor: '#D97706', 
-                borderRadius: '2px', 
-                width: '60px', 
-                marginTop: '6px' 
+              <span style={{
+                display: 'block',
+                height: '4px',
+                backgroundColor: '#D97706',
+                borderRadius: '2px',
+                width: '60px',
+                marginTop: '6px'
               }} />
             </h2>
             <p style={{ fontSize: '0.95rem', color: '#64748B', marginTop: '0.5rem' }}>
@@ -943,7 +943,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
           </div>
 
           {/* View Tabs */}
-          <div 
+          <div
             style={{
               display: 'flex',
               gap: '0.5rem',
@@ -981,7 +981,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
           {(() => {
             const currentView = visualizationViews[activeVisualizationTab];
             return (
-              <div 
+              <div
                 style={{
                   backgroundColor: '#FFFFFF',
                   border: '1px solid #CBD5E1',
@@ -991,13 +991,13 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
-                  <span 
-                    style={{ 
-                      fontSize: '0.75rem', 
-                      fontWeight: '700', 
-                      color: currentView.color, 
-                      backgroundColor: currentView.bgColor, 
-                      padding: '4px 12px', 
+                  <span
+                    style={{
+                      fontSize: '0.75rem',
+                      fontWeight: '700',
+                      color: currentView.color,
+                      backgroundColor: currentView.bgColor,
+                      padding: '4px 12px',
                       borderRadius: '100px',
                       letterSpacing: '0.05em'
                     }}
@@ -1040,36 +1040,36 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       {/* ========================================================================= */}
       {/* 7. COMPLETE 13 SYSTEM MODULES MATRIX (FULL TABLE) */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#F8FAFC', 
-          borderBottom: '1px solid #E2E8F0', 
-          padding: '4rem 0 4.5rem' 
+      <section
+        style={{
+          backgroundColor: '#F8FAFC',
+          borderBottom: '1px solid #E2E8F0',
+          padding: '4rem 0 4.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ marginBottom: '2.5rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               SYSTEM CAPABILITIES
             </span>
-            <h2 style={{ 
+            <h2 style={{
               fontFamily: 'var(--font-sans)',
-              fontSize: 'clamp(1.5rem, 3.5vw, 2.25rem)', 
-              fontWeight: 800, 
+              fontSize: 'clamp(1.5rem, 3.5vw, 2.25rem)',
+              fontWeight: 800,
               color: '#0F172A',
               letterSpacing: '-0.025em',
               display: 'block',
               marginTop: '4px'
             }}>
               13 Core Functional Modules Matrix
-              <span style={{ 
-                display: 'block', 
-                height: '4px', 
-                backgroundColor: '#D97706', 
-                borderRadius: '2px', 
-                width: '60px', 
-                marginTop: '6px' 
+              <span style={{
+                display: 'block',
+                height: '4px',
+                backgroundColor: '#D97706',
+                borderRadius: '2px',
+                width: '60px',
+                marginTop: '6px'
               }} />
             </h2>
             <p style={{ fontSize: '0.95rem', color: '#64748B', marginTop: '0.5rem' }}>
@@ -1077,7 +1077,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
             </p>
           </div>
 
-          <div 
+          <div
             style={{
               backgroundColor: '#FFFFFF',
               border: '1px solid #CBD5E1',
@@ -1097,9 +1097,9 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
                 </thead>
                 <tbody>
                   {systemModules.map((row, idx) => (
-                    <tr 
-                      key={idx} 
-                      style={{ 
+                    <tr
+                      key={idx}
+                      style={{
                         borderBottom: idx < systemModules.length - 1 ? '1px solid #E2E8F0' : 'none',
                         backgroundColor: idx % 2 === 0 ? '#FFFFFF' : '#FBFDFF'
                       }}
@@ -1128,36 +1128,36 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       {/* ========================================================================= */}
       {/* 8. STAKEHOLDER PERSONAS & ORGANIZATIONAL GOALS */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#F8FAFC', 
-          borderBottom: '1px solid #E2E8F0', 
-          padding: '4rem 0 4.5rem' 
+      <section
+        style={{
+          backgroundColor: '#F8FAFC',
+          borderBottom: '1px solid #E2E8F0',
+          padding: '4rem 0 4.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ marginBottom: '2.5rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               ORGANIZATIONAL GOALS & ROLES
             </span>
-            <h2 style={{ 
+            <h2 style={{
               fontFamily: 'var(--font-sans)',
-              fontSize: 'clamp(1.5rem, 3.5vw, 2.25rem)', 
-              fontWeight: 800, 
+              fontSize: 'clamp(1.5rem, 3.5vw, 2.25rem)',
+              fontWeight: 800,
               color: '#0F172A',
               letterSpacing: '-0.025em',
               display: 'block',
               marginTop: '4px'
             }}>
               Tailored Value for Every Stakeholder
-              <span style={{ 
-                display: 'block', 
-                height: '4px', 
-                backgroundColor: '#D97706', 
-                borderRadius: '2px', 
-                width: '60px', 
-                marginTop: '6px' 
+              <span style={{
+                display: 'block',
+                height: '4px',
+                backgroundColor: '#D97706',
+                borderRadius: '2px',
+                width: '60px',
+                marginTop: '6px'
               }} />
             </h2>
           </div>
@@ -1166,7 +1166,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
             {stakeholderRoles.map((role, idx) => {
               const RoleIcon = role.icon;
               return (
-                <div 
+                <div
                   key={idx}
                   style={{
                     backgroundColor: '#FFFFFF',
@@ -1183,13 +1183,13 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
                     <div style={{ width: '42px', height: '42px', borderRadius: '12px', backgroundColor: role.bgColor, color: role.color, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <RoleIcon size={22} />
                     </div>
-                    <span 
-                      style={{ 
-                        fontSize: '0.72rem', 
-                        fontWeight: '700', 
-                        color: role.color, 
-                        backgroundColor: role.bgColor, 
-                        padding: '4px 10px', 
+                    <span
+                      style={{
+                        fontSize: '0.72rem',
+                        fontWeight: '700',
+                        color: role.color,
+                        backgroundColor: role.bgColor,
+                        padding: '4px 10px',
                         borderRadius: '100px',
                         letterSpacing: '0.05em'
                       }}
@@ -1226,43 +1226,43 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       {/* ========================================================================= */}
       {/* 9. 3-TIER ENTERPRISE PLATFORM ECOSYSTEM */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#F8FAFC', 
-          borderBottom: '1px solid #E2E8F0', 
-          padding: '4rem 0 4.5rem' 
+      <section
+        style={{
+          backgroundColor: '#F8FAFC',
+          borderBottom: '1px solid #E2E8F0',
+          padding: '4rem 0 4.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ marginBottom: '2.5rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               ENTERPRISE ARCHITECTURE
             </span>
-            <h2 style={{ 
+            <h2 style={{
               fontFamily: 'var(--font-sans)',
-              fontSize: 'clamp(1.5rem, 3.5vw, 2.25rem)', 
-              fontWeight: 800, 
+              fontSize: 'clamp(1.5rem, 3.5vw, 2.25rem)',
+              fontWeight: 800,
               color: '#0F172A',
               letterSpacing: '-0.025em',
               display: 'block',
               marginTop: '4px'
             }}>
               3-Tier SynkroBoard Platform Ecosystem
-              <span style={{ 
-                display: 'block', 
-                height: '4px', 
-                backgroundColor: '#D97706', 
-                borderRadius: '2px', 
-                width: '60px', 
-                marginTop: '6px' 
+              <span style={{
+                display: 'block',
+                height: '4px',
+                backgroundColor: '#D97706',
+                borderRadius: '2px',
+                width: '60px',
+                marginTop: '6px'
               }} />
             </h2>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
-            
-            <div 
+
+            <div
               style={{
                 backgroundColor: '#FFFFFF',
                 border: '1px solid #CBD5E1',
@@ -1282,7 +1282,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
               </p>
             </div>
 
-            <div 
+            <div
               style={{
                 backgroundColor: '#FFFFFF',
                 border: '1px solid #CBD5E1',
@@ -1302,7 +1302,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
               </p>
             </div>
 
-            <div 
+            <div
               style={{
                 backgroundColor: '#FFFFFF',
                 border: '1px solid #CBD5E1',
@@ -1330,43 +1330,43 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       {/* ========================================================================= */}
       {/* 10. CORE VALUES & CULTURE */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#F8FAFC', 
-          borderBottom: '1px solid #E2E8F0', 
-          padding: '4rem 0 4.5rem' 
+      <section
+        style={{
+          backgroundColor: '#F8FAFC',
+          borderBottom: '1px solid #E2E8F0',
+          padding: '4rem 0 4.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ marginBottom: '2.5rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               OUR VALUES & VISION
             </span>
-            <h2 style={{ 
+            <h2 style={{
               fontFamily: 'var(--font-sans)',
-              fontSize: 'clamp(1.5rem, 3.5vw, 2.25rem)', 
-              fontWeight: 800, 
+              fontSize: 'clamp(1.5rem, 3.5vw, 2.25rem)',
+              fontWeight: 800,
               color: '#0F172A',
               letterSpacing: '-0.025em',
               display: 'block',
               marginTop: '4px'
             }}>
               Engineered for Human-Centric Productivity
-              <span style={{ 
-                display: 'block', 
-                height: '4px', 
-                backgroundColor: '#D97706', 
-                borderRadius: '2px', 
-                width: '60px', 
-                marginTop: '6px' 
+              <span style={{
+                display: 'block',
+                height: '4px',
+                backgroundColor: '#D97706',
+                borderRadius: '2px',
+                width: '60px',
+                marginTop: '6px'
               }} />
             </h2>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.25rem' }}>
             {coreValues.map((val, idx) => (
-              <div 
+              <div
                 key={idx}
                 style={{
                   backgroundColor: '#FFFFFF',
@@ -1395,15 +1395,15 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       {/* ========================================================================= */}
       {/* 11. CONNECTED MARKG ECOSYSTEM */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#F8FAFC', 
-          borderBottom: '1px solid #E2E8F0', 
-          padding: '4rem 0 4.5rem' 
+      <section
+        style={{
+          backgroundColor: '#F8FAFC',
+          borderBottom: '1px solid #E2E8F0',
+          padding: '4rem 0 4.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ marginBottom: '2.5rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               INTEGRATED PLATFORM ARCHITECTURE
@@ -1415,7 +1415,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {CONNECTED_APPS.map((app, idx) => (
-              <div 
+              <div
                 key={idx}
                 onClick={() => handleAppClick(app.id)}
                 style={{
@@ -1433,7 +1433,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
                 }}
                 className="hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group"
               >
-                <div 
+                <div
                   style={{
                     width: '56px',
                     height: '44px',
@@ -1443,44 +1443,44 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
                     flexShrink: 0
                   }}
                 >
-                  <img 
-                    src={app.image} 
-                    alt={app.name} 
-                    style={{ 
-                      maxWidth: '100%', 
-                      maxHeight: '100%', 
+                  <img
+                    src={app.image}
+                    alt={app.name}
+                    style={{
+                      maxWidth: '100%',
+                      maxHeight: '100%',
                       width: 'auto',
                       height: 'auto',
                       objectFit: 'contain',
                       display: 'block'
-                    }} 
+                    }}
                   />
                 </div>
                 <div style={{ minWidth: 0, flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                  <h4 style={{ 
-                    fontSize: '0.98rem', 
-                    fontWeight: '700', 
-                    color: '#0F172A', 
-                    margin: '0 0 3px', 
+                  <h4 style={{
+                    fontSize: '0.98rem',
+                    fontWeight: '700',
+                    color: '#0F172A',
+                    margin: '0 0 3px',
                     letterSpacing: '-0.01em',
-                    lineHeight: '1.25' 
+                    lineHeight: '1.25'
                   }}>
                     {app.name}
                   </h4>
-                  <p style={{ 
-                    fontSize: '0.76rem', 
-                    color: '#C2410C', 
-                    fontWeight: '600', 
-                    margin: 0, 
+                  <p style={{
+                    fontSize: '0.76rem',
+                    color: '#C2410C',
+                    fontWeight: '600',
+                    margin: 0,
                     lineHeight: '1.35',
                     letterSpacing: '0.01em'
                   }}>
                     {app.tag}
                   </p>
                 </div>
-                <ChevronRight 
-                  size={18} 
-                  className="text-slate-300 group-hover:text-slate-600 group-hover:translate-x-0.5 transition-all flex-shrink-0" 
+                <ChevronRight
+                  size={18}
+                  className="text-slate-300 group-hover:text-slate-600 group-hover:translate-x-0.5 transition-all flex-shrink-0"
                 />
               </div>
             ))}
@@ -1492,21 +1492,21 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       {/* ========================================================================= */}
       {/* 12. BOTTOM CTA BANNER */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#FFFFFF', 
+      <section
+        style={{
+          backgroundColor: '#FFFFFF',
           borderTop: '1px solid #CBD5E1',
-          padding: '5rem 0' 
+          padding: '5rem 0'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem', textAlign: 'center' }}>
-          
-          <span 
-            style={{ 
-              fontSize: '0.78rem', 
-              color: '#FC787D', 
-              fontWeight: '400', 
-              letterSpacing: '0.12em', 
+
+          <span
+            style={{
+              fontSize: '0.78rem',
+              color: '#FC787D',
+              fontWeight: '400',
+              letterSpacing: '0.12em',
               textTransform: 'uppercase',
               display: 'inline-block',
               marginBottom: '0.5rem'
@@ -1515,24 +1515,24 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
             TRANSFORM TEAM PRODUCTIVITY
           </span>
 
-          <h2 
-            style={{ 
+          <h2
+            style={{
               fontFamily: 'var(--font-sans)',
-              fontSize: 'clamp(1.75rem, 3.17vw, 2.5rem)', 
-              fontWeight: 800, 
-              color: '#0F172A', 
+              fontSize: 'clamp(1.75rem, 3.17vw, 2.5rem)',
+              fontWeight: 800,
+              color: '#0F172A',
               letterSpacing: '-0.025em',
-              margin: '0 0 1rem' 
+              margin: '0 0 1rem'
             }}
           >
             Ready to Empower Your Teams with SynkroBoard?
           </h2>
 
-          <p 
-            style={{ 
-              fontSize: '1.1rem', 
-              color: '#64748B', 
-              maxWidth: '680px', 
+          <p
+            style={{
+              fontSize: '1.1rem',
+              color: '#64748B',
+              maxWidth: '680px',
               margin: '0 auto 2rem',
               lineHeight: '1.6'
             }}

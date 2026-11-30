@@ -1,30 +1,57 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  ArrowLeft, 
-  ArrowRight, 
-  Check, 
-  Layers, 
-  Warehouse, 
-  Boxes, 
-  AlertTriangle, 
-  RefreshCw, 
-  QrCode, 
-  ShieldCheck, 
-  Clock, 
-  MapPin, 
-  Sparkles, 
-  CheckCircle2, 
-  SlidersHorizontal,
-  ChevronRight,
-  TrendingDown,
+import {
+  ArrowRight,
+  Warehouse,
+  Boxes,
+  RefreshCw,
+  ShieldCheck,
+  Clock,
+  Sparkles,
   Building,
-  PackageCheck
+  PackageCheck,
+  CheckCircle2,
+  ChevronRight,
+  ChevronDown
 } from 'lucide-react';
-import ErpModuleNavRibbon from './ErpModuleNavRibbon';
 
 export default function MultiWarehouseInventoryPage({ app, onBack, onOpenExpertModal, onSelectApp }) {
   const [selectedWarehouse, setSelectedWarehouse] = useState('pune-hub');
+
+  const metricPills = [
+    {
+      label: 'Zero Overselling',
+      sub: 'Prevents negative stock automatically',
+      icon: ShieldCheck,
+      color: '#059669',
+      bg: 'bg-emerald-50',
+      border: 'border-emerald-200/80'
+    },
+    {
+      label: '3-Stage Stock View',
+      sub: 'In-Hand, Reserved & Ready to Sell',
+      icon: Boxes,
+      color: '#E11D48',
+      bg: 'bg-rose-50',
+      border: 'border-rose-200/80'
+    },
+    {
+      label: 'Live Transfer Tracking',
+      sub: 'Real-time visibility of stock in transit',
+      icon: RefreshCw,
+      color: '#D97706',
+      bg: 'bg-amber-50',
+      border: 'border-amber-200/80'
+    },
+    {
+      label: 'Batch & Expiry Control',
+      sub: 'First-in, first-out & expiry alerts',
+      icon: Clock,
+      color: '#2563EB',
+      bg: 'bg-blue-50',
+      border: 'border-blue-200/80'
+    }
+  ];
 
   const warehouses = [
     {
@@ -95,28 +122,98 @@ export default function MultiWarehouseInventoryPage({ app, onBack, onOpenExpertM
 
   const inventoryPillars = [
     {
-      title: 'Three-State Real-Time Allocation',
-      desc: 'Differentiates physical on-hand quantity, sales-reserved allocations, and Available-to-Promise (ATP) inventory. Prevents double-booking across concurrent sales desks.',
+      title: 'Real-Time Stock Allocation',
+      desc: 'Separates total physical stock from reserved orders so your sales team always sees the exact quantity ready to sell.',
       icon: Boxes,
-      badge: 'Stock Integrity'
+      badge: 'Stock Integrity',
+      color: '#2563EB',
+      topBorder: 'border-t-2 border-t-blue-500',
+      badgeBg: 'bg-blue-50 text-blue-700 border-blue-200',
+      iconBg: 'bg-blue-50 text-blue-600 border-blue-200'
     },
     {
-      title: 'Zero-Negative Stock Prevention',
-      desc: 'System-level validation rejects dispatch note creation or warehouse bin releases if physical ATP is zero or negative. Eliminates phantom inventory reconciliation.',
+      title: 'Zero Overselling Protection',
+      desc: 'Automatically blocks order dispatches if available stock reaches zero, eliminating backorder mistakes and manual errors.',
       icon: ShieldCheck,
-      badge: 'Zero Discrepancy'
+      badge: 'Zero Discrepancy',
+      color: '#059669',
+      topBorder: 'border-t-2 border-t-emerald-500',
+      badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      iconBg: 'bg-emerald-50 text-emerald-600 border-emerald-200'
     },
     {
-      title: 'Inter-Warehouse Transfers (STO)',
-      desc: 'End-to-end stock transfer orders with transit-loss tracking, dispatch vehicle taggings, and automated transit ledger accounts between origin and receiving depots.',
+      title: 'Warehouse-to-Warehouse Transfers',
+      desc: 'Move stock smoothly between hubs with request approvals, transit tracking, and automatic stock updates on arrival.',
       icon: RefreshCw,
-      badge: 'Hub-and-Spoke'
+      badge: 'Hub-and-Spoke',
+      color: '#D97706',
+      topBorder: 'border-t-2 border-t-amber-500',
+      badgeBg: 'bg-amber-50 text-amber-700 border-amber-200',
+      iconBg: 'bg-amber-50 text-amber-600 border-amber-200'
     },
     {
-      title: 'Batch & FIFO / FEFO Enforcement',
-      desc: 'Strict batch lot tracing with automatic first-expiry-first-out sequencing. Protects perishable agri-inputs and high-value materials from shelf expiration.',
+      title: 'Batch & Expiry Tracking (FIFO)',
+      desc: 'Tracks lot numbers, manufacturing dates, and expiry alerts so older stock is always dispatched first with zero wastage.',
       icon: Clock,
-      badge: 'Expiry Compliance'
+      badge: 'Expiry Compliance',
+      color: '#E11D48',
+      topBorder: 'border-t-2 border-t-rose-500',
+      badgeBg: 'bg-rose-50 text-rose-700 border-rose-200',
+      iconBg: 'bg-rose-50 text-rose-600 border-rose-200'
+    }
+  ];
+
+  const stepColorStyles = [
+    {
+      borderTop: 'border-t-blue-500',
+      badge: 'bg-blue-50 text-blue-600 border-blue-200 ring-4 ring-blue-50/60',
+      eyebrow: 'text-blue-600',
+      label: 'STEP 01'
+    },
+    {
+      borderTop: 'border-t-emerald-500',
+      badge: 'bg-emerald-50 text-emerald-600 border-emerald-200 ring-4 ring-emerald-50/60',
+      eyebrow: 'text-emerald-600',
+      label: 'STEP 02'
+    },
+    {
+      borderTop: 'border-t-amber-500',
+      badge: 'bg-amber-50 text-amber-600 border-amber-200 ring-4 ring-amber-50/60',
+      eyebrow: 'text-amber-600',
+      label: 'STEP 03'
+    },
+    {
+      borderTop: 'border-t-rose-500',
+      badge: 'bg-rose-50 text-[#E11D48] border-rose-200 ring-4 ring-rose-50/60',
+      eyebrow: 'text-[#E11D48]',
+      label: 'STEP 04'
+    }
+  ];
+
+  const transferSteps = [
+    {
+      step: '01',
+      title: 'Stock Request',
+      desc: 'Branch team raises a stock request when inventory runs low or reorder alerts trigger.',
+      badgeBg: 'bg-blue-50 text-blue-600 border-blue-200'
+    },
+    {
+      step: '02',
+      title: 'Pick & Dispatch Challan',
+      desc: 'Main warehouse packs the items and generates a transfer challan with batch details.',
+      badgeBg: 'bg-amber-50 text-amber-600 border-amber-200'
+    },
+    {
+      step: '03',
+      title: 'In-Transit Tracking',
+      desc: 'Goods move into a live In-Transit state so both branches see exact stock on the road.',
+      badgeBg: 'bg-purple-50 text-purple-600 border-purple-200'
+    },
+    {
+      step: '04',
+      title: 'Destination Stock Receipt',
+      desc: 'Receiving branch verifies quantities and adds the stock directly into available inventory.',
+      badgeBg: 'bg-emerald-50 text-emerald-600 border-emerald-200'
     }
   ];
 
@@ -124,115 +221,134 @@ export default function MultiWarehouseInventoryPage({ app, onBack, onOpenExpertM
   const currentItems = warehouseInventoryData[selectedWarehouse] || [];
 
   return (
-    <div style={{ backgroundColor: '#F8FAFC', minHeight: '100vh', overflowX: 'hidden', fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}>
+    <div
+      className="min-h-screen overflow-x-clip"
+      style={{
+        backgroundColor: '#F8FAFC',
+        minHeight: '100vh',
+        overflowX: 'clip',
+        fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+      }}
+    >
       {/* ========================================================================= */}
       {/* 1. HERO HEADER */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#FFFFFF', 
-          textAlign: 'center', 
-          paddingTop: 'clamp(1.5rem, 3vw, 2.5rem)', 
-          paddingBottom: 'clamp(2.5rem, 4vw, 4rem)', 
-          paddingLeft: '1.5rem', 
+      <section
+        style={{
+          backgroundColor: '#FFFFFF',
+          textAlign: 'center',
+          paddingTop: 'clamp(2rem, 3.5vw, 3rem)',
+          paddingBottom: 'clamp(2.5rem, 4vw, 4rem)',
+          paddingLeft: '1.5rem',
           paddingRight: '1.5rem',
-          borderRadius: '0 0 1.5rem 1.5rem',
-          boxShadow: '0 4px 20px -2px rgba(0,0,0,0.03)',
           position: 'relative',
-          overflow: 'hidden'
+          overflow: 'hidden',
+          borderBottom: '1px solid #F1F5F9'
         }}
       >
-        {/* Ambient top radial gradient glow */}
-        <div 
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[360px] bg-gradient-to-b from-red-100/40 via-rose-50/20 to-transparent rounded-full blur-3xl pointer-events-none -z-0" 
+        {/* Subtle Ambient Radial Glow */}
+        <div
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-[850px] h-[380px] bg-gradient-to-b from-rose-100/35 via-amber-50/15 to-transparent rounded-full blur-3xl pointer-events-none -z-0"
           aria-hidden="true"
         />
 
-        <div style={{ maxWidth: '1000px', margin: '0 auto', position: 'relative', zIndex: 10 }}>
-          
+        <div
+          className="absolute inset-0 opacity-30 pointer-events-none"
+          style={{
+            backgroundImage: 'linear-gradient(to right, #f1f5f9 1px, transparent 1px), linear-gradient(to bottom, #f1f5f9 1px, transparent 1px)',
+            backgroundSize: '4rem 4rem'
+          }}
+        />
 
-          {/* Heading */}
-          <h1 
-            className="text-balance text-slate-900 font-extrabold tracking-tight"
-            style={{ 
-              fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-              fontSize: 'clamp(2rem, 4.5vw, 3.87rem)',
-              lineHeight: '1.15',
-              letterSpacing: '-0.025em',
-              paddingTop: '0.25rem',
-              paddingBottom: '0.75rem'
-            }}
-          >
-            <span>Multi-Warehouse </span>
-            <span className="text-[#FC787D]">
-              Inventory
-            </span>
-          </h1>
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="max-w-[920px] mx-auto">
+            <h1
+              className="text-balance text-slate-900 font-extrabold tracking-tight"
+              style={{
+                fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+                fontSize: 'clamp(2.1rem, 4.6vw, 3.85rem)',
+                lineHeight: '1.14',
+                letterSpacing: '-0.025em',
+                paddingTop: '0.25rem',
+                paddingBottom: '0.75rem'
+              }}
+            >
+              <span>Multi-Warehouse </span>
+              <span className="relative inline-block text-[#E11D48]">
+                Inventory
+                {/* Hand-drawn curved SVG brush underline */}
+                <svg
+                  className="absolute -bottom-2 sm:-bottom-2.5 left-0 w-full h-2.5 sm:h-3 text-[#E11D48] pointer-events-none select-none overflow-visible"
+                  viewBox="0 0 200 12"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M 3 8.5 C 45 2.5, 95 10.5, 145 4.5 C 165 2, 185 6, 197 3.5"
+                    stroke="currentColor"
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="animate-svg-draw opacity-90"
+                  />
+                </svg>
+              </span>
+            </h1>
 
-          <p style={{
-            fontSize: 'clamp(0.95rem, 1.6vw, 1.125rem)',
-            color: '#4B5563',
-            maxWidth: '820px',
-            margin: '0 auto 2.5rem',
-            lineHeight: 1.65
-          }}>
-            Real-time stock valuation across mother hubs, regional depots, and field collection points. Eliminates stockouts with 
-            strict Available-to-Promise (ATP) reservations, batch-level FIFO tracking, and automated stock replenishment.
-          </p>
+            <p
+              className="text-balance text-slate-600 font-normal"
+              style={{
+                fontSize: 'clamp(0.95rem, 1.5vw, 1.1rem)',
+                lineHeight: '1.68',
+                maxWidth: '820px',
+                margin: '1.25rem auto 2.25rem'
+              }}
+            >
+              Track live stock across main warehouses, regional depots, and local hubs in real time. Prevent stockouts with smart order reservations, batch expiry tracking, and automatic reorder alerts.
+            </p>
 
-          {/* Quick Stats Grid */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-            gap: '1rem',
-            maxWidth: '920px',
-            margin: '0 auto 2.5rem'
-          }}>
-            <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '1rem', boxShadow: '0 4px 14px rgba(0,0,0,0.03)' }}>
-              <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase' }}>Negative Stock Risk</div>
-              <div style={{ fontSize: '1.4rem', fontWeight: 700, color: '#16A34A', marginTop: '0.25rem' }}>0% Strictly Enforced</div>
-              <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Hard system dispatch lock</div>
-            </div>
-            <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '1rem', boxShadow: '0 4px 14px rgba(0,0,0,0.03)' }}>
-              <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase' }}>Stock Allocation</div>
-              <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#FC787D', marginTop: '0.25rem' }}>3-State Model</div>
-              <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>On-Hand · Reserved · ATP</div>
-            </div>
-            <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '1rem', boxShadow: '0 4px 14px rgba(0,0,0,0.03)' }}>
-              <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase' }}>Transit Accounting</div>
-              <div style={{ fontSize: '1.4rem', fontWeight: 700, color: '#D97706', marginTop: '0.25rem' }}>Live STO Tracking</div>
-              <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>In-transit reconciliation</div>
-            </div>
-            <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '1rem', boxShadow: '0 4px 14px rgba(0,0,0,0.03)' }}>
-              <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase' }}>Expiry Management</div>
-              <div style={{ fontSize: '1.4rem', fontWeight: 700, color: '#0F172A', marginTop: '0.25rem' }}>FIFO / FEFO</div>
-              <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Automated batch rotation</div>
+            {/* Action Button: G-Mark Crimson with Arrow Glide */}
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '0.85rem', marginBottom: '3.25rem', flexWrap: 'wrap' }}>
+              <button
+                onClick={onOpenExpertModal}
+                className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm sm:text-[15px] font-bold text-white rounded-xl transition-all duration-200 cursor-pointer shadow-lg shadow-rose-600/25 bg-[#E11D48] hover:bg-[#BE123C] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] select-none"
+                style={{
+                  fontFamily: "'Plus Jakarta Sans', sans-serif"
+                }}
+              >
+                <span>Request Inventory Module Demo</span>
+                <ArrowRight className="w-4 h-4 ml-0.5 transition-transform duration-200 group-hover:translate-x-1" />
+              </button>
             </div>
           </div>
 
-          {/* Action Button */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
-            <button
-              onClick={onOpenExpertModal}
-              style={{
-                backgroundColor: '#FC787D',
-                color: '#FFFFFF',
-                padding: '0.75rem 1.75rem',
-                borderRadius: '6px',
-                fontWeight: 600,
-                fontSize: '0.9rem',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 4px 16px rgba(252, 120, 125, 0.25)'
-              }}
-              className="hover:bg-[#E86368] active:scale-[0.98] transition-all"
-            >
-              <span>Schedule Inventory Architecture Review</span>
-              <ArrowRight size={16} />
-            </button>
+          {/* 4 Hero Metric Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto pt-2">
+            {metricPills.map((pill, idx) => {
+              const IconC = pill.icon;
+              return (
+                <div
+                  key={idx}
+                  className="bg-white border border-slate-200/90 rounded-2xl p-4 flex items-center gap-3.5 shadow-xs hover:-translate-y-1 hover:shadow-md transition-all duration-200 cursor-default group"
+                >
+                  <div
+                    className={`w-10 h-10 rounded-full ${pill.bg} ${pill.border} border flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105`}
+                  >
+                    <IconC size={18} style={{ color: pill.color }} />
+                  </div>
+                  <div className="text-left min-w-0 flex-1">
+                    <div className="text-[15px] font-bold text-slate-900 leading-snug">
+                      {pill.label}
+                    </div>
+                    <div className="text-xs text-slate-500 mt-1 leading-snug">
+                      {pill.sub}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -240,28 +356,27 @@ export default function MultiWarehouseInventoryPage({ app, onBack, onOpenExpertM
       {/* ========================================================================= */}
       {/* 2. INTERACTIVE LIVE WAREHOUSE SIMULATOR */}
       {/* ========================================================================= */}
-      <section className="max-w-[1240px] -mt-6 sm:-mt-10 mb-10 sm:mb-14 mx-auto px-3 sm:px-6 relative z-10">
-        <div className="bg-white rounded-2xl sm:rounded-[2rem] p-4 sm:p-6 lg:p-10 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.06)] border border-slate-200">
-          
-          {/* Section Header */}
-          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 mb-5 sm:mb-8">
-            <div>
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#FC787D] bg-[#FFF1F2] border border-[#FED7D9] px-3 py-1 rounded-full mb-2 w-fit">
-                <Warehouse size={14} />
-                <span>Live Multi-Node Stock Explorer</span>
-              </div>
-              <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold text-slate-900 leading-tight mb-1" style={{ fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", letterSpacing: '-0.02em' }}>
-                Warehouse Network &amp; Available-to-Promise (ATP)
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
-                Select a facility below to view live bin-level stock balances, active reservations, and safety threshold alerts.
-              </p>
-            </div>
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+        className="max-w-[1240px] -mt-6 sm:-mt-10 mb-10 sm:mb-16 mx-auto px-4 sm:px-6 relative z-10"
+      >
+        <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 lg:p-10 shadow-xl shadow-slate-900/5 border border-slate-200/90">
 
-            <div className="inline-flex items-center gap-2 bg-slate-50 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-slate-700 w-fit shrink-0">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="font-medium">Central Real-Time Sync Active</span>
+          {/* Section Header */}
+          <div className="mb-6 sm:mb-8">
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#E11D48] bg-rose-50 border border-rose-200 px-3 py-1 rounded-full mb-2 w-fit">
+              <Warehouse size={14} className="text-[#E11D48]" />
+              <span>Live Multi-Node Stock Explorer</span>
             </div>
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 leading-tight mb-1 tracking-tight">
+              Live Multi-Warehouse Stock Dashboard
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed max-w-2xl">
+              Select a facility below to inspect live stock levels, active reservations, and low-stock alerts.
+            </p>
           </div>
 
           {/* Warehouse Selector: Mobile Swipeable Carousel (<sm) */}
@@ -272,9 +387,8 @@ export default function MultiWarehouseInventoryPage({ app, onBack, onOpenExpertM
                 {warehouses.map((wh) => (
                   <span
                     key={wh.id}
-                    className={`h-1.5 rounded-full transition-all duration-200 ${
-                      selectedWarehouse === wh.id ? 'w-4 bg-slate-900' : 'w-1.5 bg-slate-200'
-                    }`}
+                    className={`h-1.5 rounded-full transition-all duration-200 ${selectedWarehouse === wh.id ? 'w-4 bg-[#E11D48]' : 'w-1.5 bg-slate-200'
+                      }`}
                   />
                 ))}
               </div>
@@ -288,36 +402,33 @@ export default function MultiWarehouseInventoryPage({ app, onBack, onOpenExpertM
                     key={wh.id}
                     type="button"
                     onClick={() => setSelectedWarehouse(wh.id)}
-                    className={`w-[260px] shrink-0 snap-center rounded-2xl p-4 text-left transition-all duration-200 cursor-pointer select-none ${
-                      isSelected
-                        ? 'bg-slate-900 text-white shadow-xl ring-2 ring-slate-900/10 scale-[1.01]'
-                        : 'bg-slate-50 text-slate-800 border border-slate-200 hover:border-slate-300'
-                    }`}
+                    className={`w-[260px] shrink-0 snap-center rounded-2xl p-4 text-left transition-all duration-200 cursor-pointer select-none ${isSelected
+                      ? 'bg-gradient-to-br from-rose-50/75 via-white to-white border-2 border-[#E11D48] border-t-4 shadow-lg shadow-rose-600/10 -translate-y-0.5'
+                      : 'bg-white text-slate-800 border border-slate-200/80 hover:border-rose-300 hover:bg-rose-50/20 hover:shadow-xs'
+                      }`}
                   >
                     <div className="flex justify-between items-center mb-2">
-                      <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-md border ${
-                        isSelected 
-                          ? 'bg-white/20 text-white border-white/20' 
-                          : 'bg-slate-200/80 text-slate-700 border-slate-300/80'
-                      }`}>
+                      <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-md border ${isSelected
+                        ? 'bg-rose-100/90 text-[#E11D48] border-rose-200 font-semibold'
+                        : 'bg-slate-100 text-slate-700 border-slate-200/80'
+                        }`}>
                         {wh.status}
                       </span>
-                      <Building size={16} className={isSelected ? 'text-white/80' : 'text-slate-400'} />
+                      <Building size={16} className={isSelected ? 'text-[#E11D48]' : 'text-slate-400'} />
                     </div>
 
-                    <div className="font-bold text-sm leading-tight mb-1">
+                    <div className={`font-bold text-sm leading-tight mb-1 ${isSelected ? 'text-slate-950 font-bold' : 'text-slate-900'}`}>
                       {wh.name}
                     </div>
 
-                    <div className={`text-xs mb-3 truncate ${isSelected ? 'text-slate-300' : 'text-slate-500'}`}>
+                    <div className="text-xs mb-3 text-slate-500">
                       {wh.location}
                     </div>
 
-                    <div className={`flex justify-between items-center text-xs pt-2.5 border-t ${
-                      isSelected ? 'border-white/15 text-slate-200' : 'border-slate-200 text-slate-600'
-                    }`}>
-                      <span>Capacity: <b className={isSelected ? 'text-white' : 'text-slate-900'}>{wh.capacity}</b></span>
-                      <span>Util: <b className={isSelected ? 'text-white' : 'text-slate-900'}>{wh.utilization}</b></span>
+                    <div className={`flex justify-between items-center text-xs pt-2.5 border-t ${isSelected ? 'border-rose-100 text-slate-600' : 'border-slate-200/80 text-slate-600'
+                      }`}>
+                      <span>Capacity: <b className="text-slate-900">{wh.capacity}</b></span>
+                      <span>Util: <b className={isSelected ? 'text-[#E11D48] font-bold' : 'text-slate-900'}>{wh.utilization}</b></span>
                     </div>
                   </button>
                 );
@@ -334,46 +445,30 @@ export default function MultiWarehouseInventoryPage({ app, onBack, onOpenExpertM
                   key={wh.id}
                   type="button"
                   onClick={() => setSelectedWarehouse(wh.id)}
-                  style={{
-                    backgroundColor: isSelected ? '#0F172A' : '#F9FAFB',
-                    color: isSelected ? '#FFFFFF' : '#1F2937',
-                    border: isSelected ? '1px solid #0F172A' : '1px solid #E5E7EB',
-                    borderRadius: '1rem',
-                    padding: '1.25rem',
-                    textAlign: 'left',
-                    cursor: 'pointer',
-                    transition: 'all 0.2s ease',
-                    boxShadow: isSelected ? '0 8px 20px -4px rgba(15, 23, 42, 0.2)' : 'none'
-                  }}
-                  className="hover:-translate-y-0.5 transition-transform"
+                  className={`rounded-2xl p-4 sm:p-5 text-left cursor-pointer transition-all duration-200 select-none ${isSelected
+                    ? 'bg-gradient-to-br from-rose-50/75 via-white to-white border-2 border-[#E11D48] border-t-4 shadow-lg shadow-rose-600/10 -translate-y-0.5'
+                    : 'bg-white text-slate-800 border border-slate-200/80 hover:border-rose-300 hover:bg-rose-50/20 hover:-translate-y-0.5 hover:shadow-md'
+                    }`}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                    <span style={{
-                      fontSize: '0.7rem',
-                      fontWeight: 700,
-                      textTransform: 'uppercase',
-                      padding: '0.2rem 0.5rem',
-                      borderRadius: '0.375rem',
-                      backgroundColor: isSelected ? 'rgba(255,255,255,0.2)' : '#E5E7EB',
-                      color: isSelected ? '#FFFFFF' : '#4B5563'
-                    }}>
+                  <div className="flex justify-between items-center mb-2.5">
+                    <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-md border ${isSelected
+                      ? 'bg-rose-100/90 text-[#E11D48] border-rose-200 font-semibold'
+                      : 'bg-slate-100 text-slate-700 border-slate-200/80'
+                      }`}>
                       {wh.status}
                     </span>
-                    <Building size={16} opacity={isSelected ? 0.9 : 0.4} />
+                    <Building size={16} className={isSelected ? 'text-[#E11D48]' : 'text-slate-400'} />
                   </div>
-                  <div style={{ fontWeight: 700, fontSize: '1rem', marginBottom: '0.25rem' }}>{wh.name}</div>
-                  <div style={{ fontSize: '0.75rem', color: isSelected ? '#BFDBFE' : '#6B7280', marginBottom: '0.75rem' }}>
+                  <div className={`font-bold text-sm sm:text-base leading-snug mb-1 ${isSelected ? 'text-slate-950 font-bold' : 'text-slate-900'}`}>
+                    {wh.name}
+                  </div>
+                  <div className="text-xs mb-3 text-slate-500">
                     {wh.location}
                   </div>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    fontSize: '0.75rem',
-                    paddingTop: '0.5rem',
-                    borderTop: isSelected ? '1px solid rgba(255,255,255,0.15)' : '1px solid #E5E7EB'
-                  }}>
-                    <span>Capacity: <b>{wh.capacity}</b></span>
-                    <span>Util: <b>{wh.utilization}</b></span>
+                  <div className={`flex justify-between items-center text-xs pt-2.5 border-t ${isSelected ? 'border-rose-100 text-slate-600' : 'border-slate-200/80 text-slate-600'
+                    }`}>
+                    <span>Capacity: <b className="text-slate-900">{wh.capacity}</b></span>
+                    <span>Util: <b className={isSelected ? 'text-[#E11D48] font-bold' : 'text-slate-900'}>{wh.utilization}</b></span>
                   </div>
                 </button>
               );
@@ -381,10 +476,10 @@ export default function MultiWarehouseInventoryPage({ app, onBack, onOpenExpertM
           </div>
 
           {/* Current Facility Details Header */}
-          <div className="bg-slate-100/90 rounded-2xl p-4 sm:p-5 mb-5 sm:mb-6 border border-slate-200/80">
+          <div className="rounded-2xl p-4 sm:p-5 mb-5 sm:mb-6 border-l-4 border-l-[#E11D48] bg-rose-50/30 border border-rose-100">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
               <div>
-                <div className="text-[10.5px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <div className="text-[10.5px] sm:text-xs font-bold text-[#E11D48] uppercase tracking-wider">
                   Selected Location
                 </div>
                 <div className="text-sm sm:text-lg font-bold text-slate-900 leading-snug">
@@ -392,19 +487,19 @@ export default function MultiWarehouseInventoryPage({ app, onBack, onOpenExpertM
                 </div>
               </div>
 
-              {/* Responsive Stats: 3-column micro grid on mobile, inline on desktop */}
-              <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:gap-5 text-xs sm:text-sm pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200">
-                <div className="bg-white/90 sm:bg-transparent p-2 sm:p-0 rounded-xl sm:rounded-none border sm:border-0 border-slate-200/60 text-center sm:text-left">
+              {/* Stats Bar */}
+              <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:gap-5 text-xs sm:text-sm pt-2 sm:pt-0 border-t sm:border-t-0 border-rose-200/60">
+                <div className="bg-white/90 sm:bg-transparent p-2 sm:p-0 rounded-xl sm:rounded-none border sm:border-0 border-rose-100 text-center sm:text-left">
                   <span className="text-slate-500 block text-[10px] sm:text-xs sm:inline">Active SKUs: </span>
                   <strong className="text-slate-900 font-bold">{currentWH.activeSKUs}</strong>
                 </div>
-                <div className="bg-white/90 sm:bg-transparent p-2 sm:p-0 rounded-xl sm:rounded-none border sm:border-0 border-slate-200/60 text-center sm:text-left">
+                <div className="bg-white/90 sm:bg-transparent p-2 sm:p-0 rounded-xl sm:rounded-none border sm:border-0 border-rose-100 text-center sm:text-left">
                   <span className="text-slate-500 block text-[10px] sm:text-xs sm:inline">Capacity: </span>
                   <strong className="text-slate-900 font-bold">{currentWH.capacity}</strong>
                 </div>
-                <div className="bg-white/90 sm:bg-transparent p-2 sm:p-0 rounded-xl sm:rounded-none border sm:border-0 border-slate-200/60 text-center sm:text-left">
+                <div className="bg-white/90 sm:bg-transparent p-2 sm:p-0 rounded-xl sm:rounded-none border sm:border-0 border-rose-100 text-center sm:text-left">
                   <span className="text-slate-500 block text-[10px] sm:text-xs sm:inline">Utilization: </span>
-                  <strong className="text-[#0B3A70] font-bold">{currentWH.utilization}</strong>
+                  <strong className="text-[#E11D48] font-bold">{currentWH.utilization}</strong>
                 </div>
               </div>
             </div>
@@ -412,52 +507,43 @@ export default function MultiWarehouseInventoryPage({ app, onBack, onOpenExpertM
 
           {/* SKU Inventory Table: Desktop & Tablet View (>=md) */}
           <div className="hidden md:block overflow-x-auto rounded-xl border border-slate-200 shadow-2xs">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem', textAlign: 'left' }}>
+            <table className="w-full border-collapse text-sm">
               <thead>
-                <tr style={{ backgroundColor: '#F9FAFB', borderBottom: '1px solid #E5E7EB', color: '#4B5563', fontWeight: 600, fontSize: '0.75rem', textTransform: 'uppercase' }}>
-                  <th style={{ padding: '0.85rem 1rem' }}>SKU Code &amp; Description</th>
-                  <th style={{ padding: '0.85rem 1rem' }}>Category</th>
-                  <th style={{ padding: '0.85rem 1rem', textAlign: 'right' }}>Physical On-Hand</th>
-                  <th style={{ padding: '0.85rem 1rem', textAlign: 'right' }}>SO Reserved</th>
-                  <th style={{ padding: '0.85rem 1rem', textAlign: 'right', color: '#1E3A8A' }}>Available-to-Promise</th>
-                  <th style={{ padding: '0.85rem 1rem' }}>UOM</th>
-                  <th style={{ padding: '0.85rem 1rem' }}>Status</th>
+                <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold text-xs uppercase tracking-wider">
+                  <th className="py-3 px-4 text-left">SKU Code &amp; Description</th>
+                  <th className="py-3 px-4 text-center">Category</th>
+                  <th className="py-3 px-4 text-center">TOTAL IN STOCK</th>
+                  <th className="py-3 px-4 text-center">RESERVED FOR ORDERS</th>
+                  <th className="py-3 px-4 text-center text-emerald-700">READY TO SELL</th>
+                  <th className="py-3 px-4 text-center">UOM</th>
+                  <th className="py-3 px-4 text-center">Status</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-slate-100">
                 {currentItems.map((item, idx) => (
-                  <tr key={idx} style={{ borderBottom: idx < currentItems.length - 1 ? '1px solid #F3F4F6' : 'none' }}>
-                    <td style={{ padding: '1rem', fontWeight: 600, color: '#111827' }}>
+                  <tr key={idx} className="hover:bg-slate-50/60 transition-colors">
+                    <td className="py-3.5 px-4 text-left font-semibold text-slate-900">
                       <div>{item.name}</div>
-                      <div style={{ fontSize: '0.75rem', color: '#6B7280', fontFamily: 'monospace' }}>{item.sku}</div>
+                      <div className="text-xs text-slate-500 font-mono mt-0.5">{item.sku}</div>
                     </td>
-                    <td style={{ padding: '1rem', color: '#4B5563' }}>{item.category}</td>
-                    <td style={{ padding: '1rem', textAlign: 'right', fontWeight: 600, color: '#111827' }}>
+                    <td className="py-3.5 px-4 text-center text-slate-600">{item.category}</td>
+                    <td className="py-3.5 px-4 text-center font-bold text-slate-900">
                       {item.onHand.toLocaleString()}
                     </td>
-                    <td style={{ padding: '1rem', textAlign: 'right', color: '#D97706', fontWeight: 600 }}>
+                    <td className="py-3.5 px-4 text-center text-amber-600 font-semibold">
                       -{item.reserved.toLocaleString()}
                     </td>
-                    <td style={{ padding: '1rem', textAlign: 'right', fontWeight: 700, color: '#1E3A8A', fontSize: '0.95rem' }}>
+                    <td className="py-3.5 px-4 text-center font-bold text-emerald-600 text-[15px]">
                       {item.atp.toLocaleString()}
                     </td>
-                    <td style={{ padding: '1rem', color: '#6B7280', fontSize: '0.8rem' }}>{item.uom}</td>
-                    <td style={{ padding: '1rem' }}>
-                      <span style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.25rem',
-                        fontSize: '0.7rem',
-                        fontWeight: 700,
-                        padding: '0.25rem 0.5rem',
-                        borderRadius: '0.375rem',
-                        backgroundColor: 
-                          item.status === 'Healthy' ? '#ECFDF5' :
-                          item.status === 'Reorder Alert' ? '#FFFBEB' : '#FFF1F2',
-                        color:
-                          item.status === 'Healthy' ? '#065F46' :
-                          item.status === 'Reorder Alert' ? '#92400E' : '#991B1B'
-                      }}>
+                    <td className="py-3.5 px-4 text-center text-slate-500 text-xs">{item.uom}</td>
+                    <td className="py-3.5 px-4 text-center">
+                      <span className={`inline-flex items-center justify-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${item.status === 'Healthy'
+                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                        : item.status === 'Reorder Alert'
+                          ? 'bg-amber-50 text-amber-700 border-amber-200'
+                          : 'bg-rose-50 text-rose-700 border-rose-200'
+                        }`}>
                         {item.status}
                       </span>
                     </td>
@@ -470,8 +556,8 @@ export default function MultiWarehouseInventoryPage({ app, onBack, onOpenExpertM
           {/* SKU Inventory Cards: Mobile-Optimized Stackable View (<md) */}
           <div className="block md:hidden space-y-3">
             {currentItems.map((item, idx) => (
-              <div 
-                key={idx} 
+              <div
+                key={idx}
                 className="rounded-2xl p-4 bg-white border border-slate-200/90 shadow-2xs hover:shadow-xs transition-shadow"
               >
                 {/* Top: SKU Title, SKU Code, Status */}
@@ -490,22 +576,21 @@ export default function MultiWarehouseInventoryPage({ app, onBack, onOpenExpertM
                     </div>
                   </div>
 
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border shrink-0 ${
-                    item.status === 'Healthy' 
-                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
-                      : item.status === 'Reorder Alert' 
-                      ? 'bg-amber-50 text-amber-700 border-amber-200' 
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border shrink-0 ${item.status === 'Healthy'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : item.status === 'Reorder Alert'
+                      ? 'bg-amber-50 text-amber-700 border-amber-200'
                       : 'bg-rose-50 text-rose-700 border-rose-200'
-                  }`}>
+                    }`}>
                     {item.status}
                   </span>
                 </div>
 
-                {/* 3 Metrics: Physical On-Hand | SO Reserved | Available-To-Promise */}
+                {/* 3 Metrics: TOTAL IN STOCK | RESERVED FOR ORDERS | READY TO SELL */}
                 <div className="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-slate-50/90 border border-slate-100 text-center mb-2.5">
                   <div>
                     <span className="text-[9.5px] uppercase tracking-wider text-slate-400 font-bold block mb-0.5">
-                      On-Hand
+                      TOTAL IN STOCK
                     </span>
                     <span className="text-xs sm:text-sm font-bold text-slate-900">
                       {item.onHand.toLocaleString()}
@@ -514,18 +599,18 @@ export default function MultiWarehouseInventoryPage({ app, onBack, onOpenExpertM
 
                   <div>
                     <span className="text-[9.5px] uppercase tracking-wider text-slate-400 font-bold block mb-0.5">
-                      Reserved
+                      RESERVED
                     </span>
                     <span className="text-xs sm:text-sm font-bold text-amber-600">
                       -{item.reserved.toLocaleString()}
                     </span>
                   </div>
 
-                  <div className="bg-white rounded-lg p-1 border border-blue-100 shadow-2xs">
-                    <span className="text-[9.5px] uppercase tracking-wider text-[#0B3A70] font-bold block mb-0.5">
-                      ATP
+                  <div className="bg-white rounded-lg p-1 border border-emerald-100 shadow-2xs">
+                    <span className="text-[9.5px] uppercase tracking-wider text-emerald-700 font-bold block mb-0.5">
+                      READY TO SELL
                     </span>
-                    <span className="text-xs sm:text-sm font-extrabold text-[#0B3A70]">
+                    <span className="text-xs sm:text-sm font-extrabold text-emerald-600">
                       {item.atp.toLocaleString()}
                     </span>
                   </div>
@@ -540,82 +625,58 @@ export default function MultiWarehouseInventoryPage({ app, onBack, onOpenExpertM
             ))}
           </div>
 
-          {/* Three-State Formula Callout */}
-          <div className="mt-4 p-3.5 sm:p-4 rounded-xl bg-blue-50/90 border border-blue-200/70 text-xs sm:text-[13px] text-blue-900 flex items-start sm:items-center gap-3">
-            <ShieldCheck size={20} className="shrink-0 text-blue-700 mt-0.5 sm:mt-0" />
-            <div className="leading-relaxed">
-              <strong>Three-State Formula Applied:</strong> Available-to-Promise (ATP) = Physical On-Hand - Reserved Customer Allocations. If an order exceeds ATP, the system automatically triggers an Inter-Warehouse Transfer (STO) from the nearest high-stock depot or blocks dispatch.
+          {/* User-Friendly Real-Time Order Protection Callout */}
+          <div className="mt-5 p-4 rounded-xl bg-emerald-50/80 border border-emerald-200/80 text-xs sm:text-sm text-emerald-950 flex items-start sm:items-center gap-3">
+            <CheckCircle2 size={20} className="shrink-0 text-emerald-600 mt-0.5 sm:mt-0" />
+            <div className="leading-relaxed font-medium">
+              <strong className="text-emerald-900 font-bold">Real-Time Order Protection:</strong> Whenever a sales order is booked, stock is instantly reserved so two teams can never accidentally sell the same batch twice.
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ========================================================================= */}
       {/* 3. FOUR CORE INVENTORY PILLARS */}
       {/* ========================================================================= */}
-      <section style={{ maxWidth: '1240px', margin: '0 auto 4rem', padding: '0 1.5rem' }}>
-        <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-          <h2 style={{ fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize: '2rem', fontWeight: 800, color: '#111827', margin: '0 0 0.5rem', letterSpacing: '-0.02em' }}>
-            Built for High-Throughput Warehouse Operations
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+        className="max-w-[1240px] mx-auto mb-16 px-4 sm:px-6"
+      >
+        <div className="text-center mb-10">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-2.5 tracking-tight">
+            Built for Fast, Accurate Warehouse Operations
           </h2>
-          <p style={{ color: '#6B7280', fontSize: '1rem', maxWidth: '680px', margin: '0 auto' }}>
-            Enterprise multi-location inventory controls engineered to eliminate shrinkage, prevent over-committing, and speed up order turnaround.
+          <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+            Smart multi-warehouse controls designed to stop stock losses, prevent overselling, and speed up order dispatch.
           </p>
         </div>
 
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: '1.5rem'
-        }}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {inventoryPillars.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
-              <div 
+              <div
                 key={idx}
-                style={{
-                  backgroundColor: '#FFFFFF',
-                  borderRadius: '1.5rem',
-                  padding: '2rem',
-                  border: '1px solid #E5E7EB',
-                  boxShadow: '0 4px 6px -1px rgba(0,0,0,0.02)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between'
-                }}
+                className={`bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs hover:-translate-y-1 hover:shadow-md transition-all duration-200 flex flex-col justify-between ${pillar.topBorder}`}
               >
                 <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-                    <div style={{
-                      width: '48px',
-                      height: '48px',
-                      borderRadius: '0.75rem',
-                      backgroundColor: '#FFF1F2',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#FC787D'
-                    }}>
-                      <Icon size={24} />
+                  <div className="flex justify-between items-center mb-4">
+                    <div className={`w-11 h-11 rounded-xl flex items-center justify-center border ${pillar.iconBg}`}>
+                      <Icon size={20} />
                     </div>
-                    <span style={{
-                      fontSize: '0.7rem',
-                      fontWeight: 700,
-                      textTransform: 'uppercase',
-                      padding: '0.25rem 0.6rem',
-                      borderRadius: '9999px',
-                      backgroundColor: '#F3F4F6',
-                      color: '#374151'
-                    }}>
+                    <span className={`text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full border ${pillar.badgeBg}`}>
                       {pillar.badge}
                     </span>
                   </div>
 
-                  <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#111827', marginBottom: '0.75rem' }}>
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2 leading-snug">
                     {pillar.title}
                   </h3>
 
-                  <p style={{ color: '#6B7280', fontSize: '0.9rem', lineHeight: 1.6, margin: 0 }}>
+                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                     {pillar.desc}
                   </p>
                 </div>
@@ -623,132 +684,122 @@ export default function MultiWarehouseInventoryPage({ app, onBack, onOpenExpertM
             );
           })}
         </div>
-      </section>
+      </motion.section>
 
       {/* ========================================================================= */}
-      {/* 4. HUB-AND-SPOKE DISPATCH & STO PIPELINE */}
+      {/* 4. 4-STEP INTER-WAREHOUSE STOCK TRANSFER */}
       {/* ========================================================================= */}
-      <section style={{ maxWidth: '1240px', margin: '0 auto 4rem', padding: '0 1.5rem' }}>
-        <div style={{
-          backgroundColor: '#FFFFFF',
-          borderRadius: '2rem',
-          padding: '2.5rem',
-          border: '1px solid #E5E7EB',
-          boxShadow: '0 10px 25px -5px rgba(0,0,0,0.05)'
-        }}>
-          <div style={{ maxWidth: '800px', marginBottom: '2rem' }}>
-            <span style={{
-              fontSize: '0.75rem',
-              fontWeight: 700,
-              textTransform: 'uppercase',
-              color: '#FC787D',
-              letterSpacing: '0.05em'
-            }}>
-              Logistics &amp; Transfer Discipline
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+        className="max-w-[1240px] mx-auto mb-16 px-4 sm:px-6"
+      >
+        <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-sm">
+          <div className="max-w-2xl mb-8">
+            <span className="text-xs font-bold uppercase text-[#E11D48] tracking-wider block mb-1">
+              SIMPLE INTER-WAREHOUSE FLOW
             </span>
-            <h2 style={{ fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize: '1.75rem', fontWeight: 700, color: '#111827', margin: '0.5rem 0 0.75rem', letterSpacing: '-0.02em' }}>
-              Inter-Warehouse Transfer (STO) Workflow
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2 tracking-tight">
+              4-Step Inter-Warehouse Stock Transfer
             </h2>
-            <p style={{ color: '#6B7280', fontSize: '0.95rem', margin: 0, lineHeight: 1.6 }}>
-              Move materials seamlessly between mother warehouses and local distribution hubs with dual-verification transit logs.
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Transfer stock safely between main warehouses and regional hubs with live tracking at every step.
             </p>
           </div>
 
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '1.25rem'
-          }}>
-            <div style={{ backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB', borderRadius: '1rem', padding: '1.5rem' }}>
-              <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#FC787D', marginBottom: '0.5rem' }}>01</div>
-              <div style={{ fontWeight: 700, fontSize: '1rem', color: '#111827', marginBottom: '0.5rem' }}>Indent Request</div>
-              <p style={{ fontSize: '0.85rem', color: '#6B7280', lineHeight: 1.5, margin: 0 }}>
-                Regional branch raises replenishment indent based on min-max buffer triggers or customer SO backlog.
-              </p>
-            </div>
+          <div className="relative">
+            {/* Continuous Horizontal Chain Track behind cards on Desktop */}
+            <div
+              className="hidden lg:block absolute top-12 left-[10%] right-[10%] h-[3px] bg-gradient-to-r from-blue-200 via-emerald-200 to-rose-200 rounded-full z-0 animate-pulse pointer-events-none"
+              aria-hidden="true"
+            />
 
-            <div style={{ backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB', borderRadius: '1rem', padding: '1.5rem' }}>
-              <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#FC787D', marginBottom: '0.5rem' }}>02</div>
-              <div style={{ fontWeight: 700, fontSize: '1rem', color: '#111827', marginBottom: '0.5rem' }}>Pick &amp; Dispatch Challan</div>
-              <p style={{ fontSize: '0.85rem', color: '#6B7280', lineHeight: 1.5, margin: 0 }}>
-                Origin mother hub generates Delivery Challan with batch serials and deducts physical inventory to "In-Transit".
-              </p>
-            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 relative z-10">
+              {transferSteps.map((step, idx) => {
+                const color = stepColorStyles[idx] || stepColorStyles[0];
+                return (
+                  <motion.div
+                    key={idx}
+                    initial={{ opacity: 0, y: 20, scale: 0.97 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, delay: idx * 0.14, ease: 'easeOut' }}
+                    className={`group bg-white rounded-2xl p-6 border border-slate-200/80 border-t-4 ${color.borderTop} shadow-xs hover:shadow-lg hover:-translate-y-1.5 hover:border-slate-300 transition-all duration-200 flex flex-col justify-between relative`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-4">
+                        <span className={`inline-flex items-center justify-center font-extrabold text-base px-3 py-1 rounded-xl border ${color.badge} group-hover:scale-110 transition-transform duration-200`}>
+                          {step.step}
+                        </span>
+                        <span className={`text-[11px] font-bold tracking-wider uppercase ${color.eyebrow}`}>
+                          {color.label}
+                        </span>
+                      </div>
+                      <h3 className="font-bold text-slate-900 text-base mb-2 leading-snug group-hover:text-slate-950 transition-colors duration-200">
+                        {step.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        {step.desc}
+                      </p>
+                    </div>
 
-            <div style={{ backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB', borderRadius: '1rem', padding: '1.5rem' }}>
-              <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#FC787D', marginBottom: '0.5rem' }}>03</div>
-              <div style={{ fontWeight: 700, fontSize: '1rem', color: '#111827', marginBottom: '0.5rem' }}>Transit Ledger</div>
-              <p style={{ fontSize: '0.85rem', color: '#6B7280', lineHeight: 1.5, margin: 0 }}>
-                Value is tracked under the In-Transit asset ledger to maintain real-time company balance sheet integrity.
-              </p>
-            </div>
+                    {/* Desktop Floating Chain Connector Badge between cards */}
+                    {idx < 3 && (
+                      <div
+                        className="hidden lg:flex w-8 h-8 rounded-full bg-white border-2 border-slate-200 shadow-sm items-center justify-center text-[#E11D48] z-20 absolute top-12 -translate-y-1/2 -right-4 group-hover:scale-110 group-hover:border-rose-400 group-hover:bg-rose-50 transition-all duration-200 pointer-events-none"
+                        aria-hidden="true"
+                      >
+                        <ChevronRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                      </div>
+                    )}
 
-            <div style={{ backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB', borderRadius: '1rem', padding: '1.5rem' }}>
-              <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#FC787D', marginBottom: '0.5rem' }}>04</div>
-              <div style={{ fontWeight: 700, fontSize: '1rem', color: '#111827', marginBottom: '0.5rem' }}>Destination GRN Inward</div>
-              <p style={{ fontSize: '0.85rem', color: '#6B7280', lineHeight: 1.5, margin: 0 }}>
-                Destination depot receives consignment, performs QC check, records any transit shortfall, and updates local ATP.
-              </p>
+                    {/* Mobile/Tablet Downward Step Connector */}
+                    {idx < 3 && (
+                      <div
+                        className="lg:hidden absolute -bottom-3.5 left-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-white border-2 border-slate-200 shadow-xs flex items-center justify-center text-[#E11D48] z-20 pointer-events-none"
+                        aria-hidden="true"
+                      >
+                        <ChevronDown className="w-3.5 h-3.5" />
+                      </div>
+                    )}
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ========================================================================= */}
-      {/* 5. BOTTOM CTA BANNER */}
+      {/* 5. BOTTOM DARK CTA BANNER */}
       {/* ========================================================================= */}
-      <section style={{ maxWidth: '1240px', margin: '0 auto 4rem', padding: '0 1.5rem' }}>
-        <div style={{
-          backgroundColor: '#0F172A',
-          borderRadius: '2rem',
-          padding: '3rem 2rem',
-          color: '#FFFFFF',
-          textAlign: 'center',
-          boxShadow: '0 20px 40px -15px rgba(15, 23, 42, 0.25)'
-        }}>
-          <h2 style={{ fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize: '2rem', fontWeight: 800, marginBottom: '1rem', letterSpacing: '-0.02em' }}>
-            Ready to Connect Your Warehouse Network?
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+        className="max-w-[1240px] mx-auto mb-16 px-4 sm:px-6"
+      >
+        <div className="bg-slate-900 rounded-3xl p-8 sm:p-12 text-white text-center shadow-xl shadow-slate-900/20">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-3 tracking-tight">
+            Upgrade Your Warehouse &amp; Stock Control
           </h2>
-          <p style={{ color: '#94A3B8', fontSize: '1.05rem', maxWidth: '650px', margin: '0 auto 2rem', lineHeight: 1.6 }}>
-            Our enterprise supply chain consultants can help integrate your bin structures, barcode scanning, and multi-hub logistics into G Mark ERP.
+          <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+            Our supply chain team can help integrate live stock tracking, barcode scanning, and multi-hub transfers into G-Mark ERP.
           </p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+          <div className="flex justify-center">
             <button
               onClick={onOpenExpertModal}
-              style={{
-                backgroundColor: '#FC787D',
-                color: '#FFFFFF',
-                fontWeight: 600,
-                padding: '0.85rem 2rem',
-                borderRadius: '6px',
-                border: 'none',
-                cursor: 'pointer',
-                fontSize: '0.95rem',
-                boxShadow: '0 4px 16px rgba(252, 120, 125, 0.35)'
-              }}
-              className="hover:bg-[#E86368] active:scale-[0.98] transition-all"
+              className="group inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-bold text-white rounded-xl shadow-lg shadow-rose-600/25 bg-[#E11D48] hover:bg-[#BE123C] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 cursor-pointer select-none"
             >
-              Consult an ERP Architect
-            </button>
-            <button
-              onClick={onBack}
-              style={{
-                backgroundColor: 'transparent',
-                color: '#FFFFFF',
-                fontWeight: 500,
-                padding: '0.85rem 1.75rem',
-                borderRadius: '6px',
-                border: '1px solid rgba(255,255,255,0.3)',
-                cursor: 'pointer',
-                fontSize: '0.95rem'
-              }}
-              className="hover:bg-white/10 active:scale-[0.98] transition-all"
-            >
-              Explore Other ERP Modules
+              <span>Contact Our ERP Architect</span>
+              <ArrowRight className="w-4 h-4 ml-0.5 transition-transform duration-200 group-hover:translate-x-1" />
             </button>
           </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }

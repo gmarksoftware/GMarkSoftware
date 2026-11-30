@@ -280,6 +280,66 @@ export default function AdminUserActivityDashboard({ user, api, onBack, isSubAdm
     );
   }
 
+  const exportUserActivityCsv = () => {
+    if (!data) return;
+    const profileData = data.profile || user || {};
+    const courses = data.courses || [];
+    const rows = courses.map((c) => ({
+      'Student Name': profileData.fullName || '—',
+      'Student Email': profileData.email || '—',
+      'Student Phone': profileData.phone || '—',
+      'Course Name': c.courseTitle || c.title || c.slug,
+      'Course Slug': c.slug,
+      'Progress %': c.progressPercent ?? 0,
+      'Completed': c.isCompleted ? 'YES' : 'NO',
+      'Watch Time (Mins)': Math.round((c.watchTimeSec || 0) / 60),
+      'Completed Videos': `${c.completedVideosCount || 0}/${c.totalVideosCount || 0}`,
+      'Last Accessed': c.lastWatchedAt ? new Date(c.lastWatchedAt).toLocaleString('en-IN') : '—',
+    }));
+
+    if (!rows.length) {
+      rows.push({
+        'Student Name': profileData.fullName || '—',
+        'Student Email': profileData.email || '—',
+        'Student Phone': profileData.phone || '—',
+        'Course Name': 'No enrolled courses',
+        'Course Slug': '—',
+        'Progress %': 0,
+        'Completed': 'NO',
+        'Watch Time (Mins)': 0,
+        'Completed Videos': '0/0',
+        'Last Accessed': '—',
+      });
+    }
+
+    const headers = Object.keys(rows[0]);
+    const csvContent = '\uFEFF' + [
+      headers.join(','),
+      ...rows.map((row) =>
+        headers
+          .map((fieldName) => {
+            const val = row[fieldName] ?? '';
+            const str = typeof val === 'object' ? JSON.stringify(val) : String(val);
+            return `"${str.replace(/"/g, '""')}"`;
+          })
+          .join(','),
+      ),
+    ].join('\r\n');
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.setAttribute('href', url);
+    link.setAttribute(
+      'download',
+      `user_activity_${(profileData.email || 'student').split('@')[0]}_${new Date().toISOString().split('T')[0]}.csv`,
+    );
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       {/* ── TOP BAR: BACK & BREADCRUMB ── */}
@@ -305,6 +365,15 @@ export default function AdminUserActivityDashboard({ user, api, onBack, isSubAdm
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={exportUserActivityCsv}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-[#0F172A] hover:bg-slate-100 text-xs font-bold transition cursor-pointer shadow-2xs"
+            title="Export User Progress & Activity to CSV"
+          >
+            <Icon name="download" className="text-xs" />
+            <span>Export CSV</span>
+          </button>
           <button
             type="button"
             onClick={fetchUserDetails}

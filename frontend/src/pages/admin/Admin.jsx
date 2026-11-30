@@ -9,6 +9,7 @@ import { useLanguage } from '../../i18n/LanguageContext.jsx';
 import CourseAssessmentModal from '../../components/CourseAssessmentModal.jsx';
 import ManageCourseNotesModal from '../../components/ManageCourseNotesModal.jsx';
 import LmsReportsPanel from './LmsReportsPanel.jsx';
+import AuditLogsPanel from './AuditLogsPanel.jsx';
 import SinglePageEditCourse from './SinglePageEditCourse.jsx';
 import AdminReviewsPanel from './AdminReviewsPanel.jsx';
 import AdminQueriesPanel from './AdminQueriesPanel.jsx';
@@ -239,6 +240,7 @@ function AdminContent({ onLogout }) {
       ['users', 'Learner Activity', 'group'],
       ['lms-reports', 'LMS Reports', 'analytics'],
       ['manage-admins', 'Sub-Admin Management', 'admin_panel_settings'],
+      ['audit-logs', 'Audit Logs', 'history'],
       ['queries', 'Contact / Inquiries', 'help_outline'],
     ];
   }, [isSubAdmin]);
@@ -248,6 +250,7 @@ function AdminContent({ onLogout }) {
     const raw = (pathname || '').replace(/^\/admin\/?/, '').split('/')[0]?.toLowerCase();
     if (!raw) return 'dashboard';
     if (raw === 'sub-admins' || raw === 'manage-admins') return isSubAdmin ? 'dashboard' : 'manage-admins';
+    if (raw === 'audit-logs') return isSubAdmin ? 'dashboard' : 'audit-logs';
     if (navItems?.some(([id]) => id === raw)) return raw;
     return 'dashboard';
   };
@@ -381,6 +384,7 @@ function AdminContent({ onLogout }) {
               />
             )}
             {section === 'lms-reports' && !isSubAdmin && <LmsReportsPanel api={api} />}
+            {section === 'audit-logs' && isSuperAdmin && <AuditLogsPanel api={api} />}
             {section === 'courses' && (
               <CoursesPanel
                 api={api}
@@ -566,6 +570,7 @@ function Dashboard({ stats = {}, api, setSection, isSubAdmin }) {
     ['Assessments / Quizzes', 'Manage Quizzes', 'quiz', 'assessments', 'bg-indigo-50 text-indigo-600 border-indigo-100'],
     ['LMS Reports', 'View Analytics', 'analytics', 'lms-reports', 'bg-sky-50 text-sky-600 border-sky-100'],
     ['Sub-Admin Management', 'Manage Team', 'admin_panel_settings', 'manage-admins', 'bg-slate-100 text-slate-700 border-slate-200'],
+    ['Audit Logs', 'Activity Trail', 'history', 'audit-logs', 'bg-amber-50 text-amber-700 border-amber-200'],
   ];
 
   const capsList = [
@@ -580,7 +585,7 @@ function Dashboard({ stats = {}, api, setSection, isSubAdmin }) {
       <h1 className="text-3xl font-extrabold text-[#0F172A] mb-6">Admin Overview</h1>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {cards.map(([name, value, icon, target, iconCls]) => {
-          const isActionCard = target === 'assessments' || target === 'lms-reports' || target === 'manage-admins';
+          const isActionCard = target === 'assessments' || target === 'lms-reports' || target === 'manage-admins' || target === 'audit-logs';
           return (
             <button key={name} onClick={() => setSection(target)} className="bg-white rounded-2xl border border-slate-200 p-5 text-left hover:shadow-md hover:border-blue-300 transition cursor-pointer flex flex-col justify-between shadow-sm">
               <div className="flex justify-between items-center"><span className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${iconCls}`}><Icon name={icon} /></span><Icon name="arrow_forward" className="text-slate-400" /></div>

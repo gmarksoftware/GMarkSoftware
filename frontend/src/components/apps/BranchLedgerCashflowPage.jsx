@@ -1,351 +1,368 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  ArrowLeft, 
-  ArrowRight, 
-  Check, 
-  TrendingUp, 
-  Building2, 
-  Wallet, 
-  FileSpreadsheet, 
-  Scale, 
-  ShieldCheck, 
-  CreditCard, 
-  Clock, 
-  Receipt, 
-  ArrowUpRight, 
-  ArrowDownRight, 
-  PieChart, 
-  Sparkles, 
-  CheckCircle2,
-  Calendar,
-  Layers
+import {
+  ArrowRight,
+  TrendingUp,
+  Building2,
+  Wallet,
+  FileSpreadsheet,
+  Scale,
+  Clock,
+  ArrowUpRight,
+  ArrowDownRight,
+  PieChart,
+  Layers,
+  RefreshCw,
+  MousePointerClick
 } from 'lucide-react';
-import ErpModuleNavRibbon from './ErpModuleNavRibbon';
 import { getAssetUrl } from '../../utils/asset';
 
 export default function BranchLedgerCashflowPage({ app, onBack, onOpenExpertModal, onSelectApp }) {
   const [selectedBranch, setSelectedBranch] = useState('all');
 
   const branches = [
-    { id: 'all', name: 'Consolidated Enterprise (All Branches)', code: 'GRP-HQ', cashBalance: '₹ 84,25,000', receivables: '₹ 1,42,80,000', payables: '₹ 96,40,000', netOperating: '+ ₹ 46,40,000' },
+    { id: 'all', name: 'Consolidated Group (All 5 Branches)', code: 'GRP-HQ', cashBalance: '₹ 84,25,000', receivables: '₹ 1,42,80,000', payables: '₹ 96,40,000', netOperating: '+ ₹ 46,40,000' },
     { id: 'pune', name: 'Pune Corporate Head Office', code: 'BR-PUN-01', cashBalance: '₹ 42,10,000', receivables: '₹ 68,50,000', payables: '₹ 41,20,000', netOperating: '+ ₹ 27,30,000' },
     { id: 'nashik', name: 'Nashik Regional Branch', code: 'BR-NSK-02', cashBalance: '₹ 18,75,000', receivables: '₹ 34,90,000', payables: '₹ 25,10,000', netOperating: '+ ₹ 9,80,000' },
-    { id: 'nagpur', name: 'Nagpur Distribution Branch', code: 'BR-NGP-03', cashBalance: '₹ 14,30,000', receivables: '₹ 26,40,000', payables: '₹ 19,80,000', netOperating: '+ ₹ 6,60,000' },
+    { id: 'nagpur', name: 'Nagpur Distribution Depot', code: 'BR-NGP-03', cashBalance: '₹ 14,30,000', receivables: '₹ 26,40,000', payables: '₹ 19,80,000', netOperating: '+ ₹ 6,60,000' },
     { id: 'aurangabad', name: 'Chhatrapati Sambhajinagar Node', code: 'BR-CSN-04', cashBalance: '₹ 9,10,000', receivables: '₹ 13,00,000', payables: '₹ 10,30,000', netOperating: '+ ₹ 2,70,000' }
+  ];
+
+  const metricPills = [
+    {
+      label: 'Instant Roll-Up',
+      sub: 'Live multi-branch consolidation',
+      icon: Layers,
+      color: '#059669',
+      bg: 'bg-emerald-50',
+      border: 'border-emerald-200/80'
+    },
+    {
+      label: 'Auto Branch Sync',
+      sub: 'Automatic inter-branch transfers',
+      icon: Building2,
+      color: '#E11D48',
+      bg: 'bg-rose-50',
+      border: 'border-rose-200/80'
+    },
+    {
+      label: 'Daily Bank Match',
+      sub: 'Fast bank statement reconciliation',
+      icon: Wallet,
+      color: '#D97706',
+      bg: 'bg-amber-50',
+      border: 'border-amber-200/80'
+    },
+    {
+      label: 'Live Profit & Loss',
+      sub: 'Instant profit, loss & balance reports',
+      icon: PieChart,
+      color: '#2563EB',
+      bg: 'bg-blue-50',
+      border: 'border-blue-200/80'
+    }
   ];
 
   const agingBuckets = [
     { period: '0 - 30 Days (Current)', receivables: '₹ 82,40,000', payables: '₹ 58,10,000', risk: 'Healthy' },
     { period: '31 - 60 Days', receivables: '₹ 38,10,000', payables: '₹ 24,90,000', risk: 'Standard Follow-up' },
     { period: '61 - 90 Days', receivables: '₹ 14,80,000', payables: '₹ 9,80,000', risk: 'Escalation Notice' },
-    { period: '90+ Days (Overdue)', receivables: '₹ 7,50,000', payables: '₹ 3,60,000', risk: 'Legal / Recovery Block' }
+    { period: '90+ Days (Overdue)', receivables: '₹ 7,50,000', payables: '₹ 3,60,000', risk: 'Recovery Action' }
   ];
 
   const ledgerFeatures = [
     {
-      title: 'Real-Time Consolidation & Elimination',
-      desc: 'Automatic elimination of inter-branch contra transfers to present a true, uninflated Consolidated Balance Sheet and Profit & Loss statement to statutory auditors.',
+      title: 'Automatic Branch Consolidation',
+      desc: 'Combines accounts from all branches automatically to generate unified Balance Sheets and Profit & Loss reports.',
       icon: Scale,
-      tag: 'Statutory Roll-up'
+      tag: 'Statutory Roll-up',
+      color: '#2563EB',
+      topBorder: 'border-t-2 border-t-blue-500',
+      badgeBg: 'bg-blue-50 text-blue-700 border-blue-200',
+      iconBg: 'bg-blue-50 text-blue-600 border-blue-200'
     },
     {
-      title: 'Automated Bank Reconciliation (BRS)',
-      desc: 'Daily import and algorithmic matching of bank statements against recorded cashbook entries, highlighting unpresented cheques and direct ECS debits.',
+      title: 'Smart Bank Reconciliation',
+      desc: 'Matches uploaded bank statements against your recorded vouchers and flags pending entries automatically.',
       icon: Wallet,
-      tag: 'Zero Discrepancy'
+      tag: 'Zero Discrepancy',
+      color: '#059669',
+      topBorder: 'border-t-2 border-t-emerald-500',
+      badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      iconBg: 'bg-emerald-50 text-emerald-600 border-emerald-200'
     },
     {
-      title: 'Receivables & Payables Aging Engine',
-      desc: 'Dynamic aging analysis with configurable credit limits and payment term enforcement that automatically freezes new dispatch orders for defaulting ledgers.',
+      title: 'Payment Due & Aging Alerts',
+      desc: 'Tracks overdue customer collections and upcoming supplier payments across 30, 60, and 90-day windows.',
       icon: Clock,
-      tag: 'Working Capital'
+      tag: 'Working Capital',
+      color: '#D97706',
+      topBorder: 'border-t-2 border-t-amber-500',
+      badgeBg: 'bg-amber-50 text-amber-700 border-amber-200',
+      iconBg: 'bg-amber-50 text-amber-600 border-amber-200'
     },
     {
-      title: 'Cashflow Liquidity Projections',
-      desc: 'Predictive 30-day liquidity forecasting by combining committed purchase order outflows, expected customer invoice collections, and statutory tax deadlines.',
+      title: '90-Day Cashflow Forecast',
+      desc: 'Projects upcoming cash inflows and outflows by combining expected collections, bills due, and payroll.',
       icon: TrendingUp,
-      tag: 'Cash Runway'
+      tag: 'Cash Runway',
+      color: '#E11D48',
+      topBorder: 'border-t-2 border-t-rose-500',
+      badgeBg: 'bg-rose-50 text-rose-700 border-rose-200',
+      iconBg: 'bg-rose-50 text-rose-600 border-rose-200'
     }
   ];
 
   const currentBranchData = branches.find(b => b.id === selectedBranch) || branches[0];
 
   return (
-    <div style={{ backgroundColor: '#F8FAFC', minHeight: '100vh', overflowX: 'hidden', fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}>
+    <div
+      style={{
+        backgroundColor: '#F8FAFC',
+        minHeight: '100vh',
+        overflowX: 'clip',
+        fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+      }}
+    >
       {/* ========================================================================= */}
       {/* 1. HERO HEADER */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#FFFFFF', 
-          textAlign: 'center', 
-          paddingTop: 'clamp(1.5rem, 3vw, 2.5rem)', 
-          paddingBottom: 'clamp(2.5rem, 4vw, 4rem)', 
-          paddingLeft: '1.5rem', 
+      <section
+        style={{
+          backgroundColor: '#FFFFFF',
+          textAlign: 'center',
+          paddingTop: 'clamp(2rem, 3.5vw, 3rem)',
+          paddingBottom: 'clamp(2.5rem, 4vw, 4rem)',
+          paddingLeft: '1.5rem',
           paddingRight: '1.5rem',
-          borderRadius: '0 0 1.5rem 1.5rem',
-          boxShadow: '0 4px 20px -2px rgba(0,0,0,0.03)',
           position: 'relative',
-          overflow: 'hidden'
+          overflow: 'hidden',
+          borderBottom: '1px solid #F1F5F9'
         }}
       >
-        {/* Ambient top radial gradient glow */}
-        <div 
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[360px] bg-gradient-to-b from-red-100/40 via-rose-50/20 to-transparent rounded-full blur-3xl pointer-events-none -z-0" 
+        {/* Subtle Ambient Radial Glow */}
+        <div
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-[850px] h-[380px] bg-gradient-to-b from-rose-100/35 via-amber-50/15 to-transparent rounded-full blur-3xl pointer-events-none -z-0"
           aria-hidden="true"
         />
 
-        <div style={{ maxWidth: '1000px', margin: '0 auto', position: 'relative', zIndex: 10 }}>
-          
+        <div
+          className="absolute inset-0 opacity-30 pointer-events-none"
+          style={{
+            backgroundImage: 'linear-gradient(to right, #f1f5f9 1px, transparent 1px), linear-gradient(to bottom, #f1f5f9 1px, transparent 1px)',
+            backgroundSize: '4rem 4rem'
+          }}
+        />
 
-          {/* Heading */}
-          <h1 
-            className="text-balance text-slate-900 font-extrabold tracking-tight"
-            style={{ 
-              fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-              fontSize: 'clamp(2rem, 4.5vw, 3.87rem)',
-              lineHeight: '1.15',
-              letterSpacing: '-0.025em',
-              paddingTop: '0.25rem',
-              paddingBottom: '0.75rem'
-            }}
-          >
-            <span>Branch Ledger &amp; </span>
-            <span className="text-[#FC787D]">
-              Cashflow
-            </span>
-          </h1>
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="max-w-[920px] mx-auto">
+            <h1
+              className="text-balance text-slate-900 font-extrabold tracking-tight"
+              style={{
+                fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+                fontSize: 'clamp(2.1rem, 4.6vw, 3.85rem)',
+                lineHeight: '1.14',
+                letterSpacing: '-0.025em',
+                paddingTop: '0.25rem',
+                paddingBottom: '0.75rem'
+              }}
+            >
+              <span>Branch Ledger &amp; </span>
+              <span className="relative inline-block text-[#E11D48]">
+                Cashflow
+                {/* Hand-drawn curved SVG brush underline */}
+                <svg
+                  className="absolute -bottom-2 sm:-bottom-2.5 left-0 w-full h-2.5 sm:h-3 text-[#E11D48] pointer-events-none select-none overflow-visible"
+                  viewBox="0 0 200 12"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M 3 8.5 C 45 2.5, 95 10.5, 145 4.5 C 165 2, 185 6, 197 3.5"
+                    stroke="currentColor"
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="animate-svg-draw opacity-90"
+                  />
+                </svg>
+              </span>
+            </h1>
 
-          <p style={{
-            fontSize: 'clamp(0.95rem, 1.6vw, 1.125rem)',
-            color: '#4B5563',
-            maxWidth: '820px',
-            margin: '0 auto 2.5rem',
-            lineHeight: 1.65
-          }}>
-            Multi-branch distributed ledger accounting with instantaneous financial consolidation, daily bank reconciliation (BRS), 
-            and real-time Profit &amp; Loss reporting across your entire corporate hierarchy.
-          </p>
+            <p
+              className="text-balance text-slate-600 font-normal"
+              style={{
+                fontSize: 'clamp(0.95rem, 1.5vw, 1.1rem)',
+                lineHeight: '1.68',
+                maxWidth: '820px',
+                margin: '1.25rem auto 2.25rem'
+              }}
+            >
+              Track branch-by-branch accounts, combine company-wide financial reports automatically, match daily bank statements, and view live Profit &amp; Loss across every location.
+            </p>
 
-          {/* Metric Bar */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-            gap: '1rem',
-            maxWidth: '920px',
-            margin: '0 auto 2.5rem'
-          }}>
-            <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '1rem', boxShadow: '0 4px 14px rgba(0,0,0,0.03)' }}>
-              <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase' }}>Consolidation Lag</div>
-              <div style={{ fontSize: '1.4rem', fontWeight: 700, color: '#16A34A', marginTop: '0.25rem' }}>0 Seconds</div>
-              <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Real-time GL posting</div>
-            </div>
-            <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '1rem', boxShadow: '0 4px 14px rgba(0,0,0,0.03)' }}>
-              <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase' }}>Inter-Branch Transfers</div>
-              <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#FC787D', marginTop: '0.25rem' }}>Auto-Contra</div>
-              <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Zero double-counting</div>
-            </div>
-            <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '1rem', boxShadow: '0 4px 14px rgba(0,0,0,0.03)' }}>
-              <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase' }}>Bank Reconciliations</div>
-              <div style={{ fontSize: '1.4rem', fontWeight: 700, color: '#D97706', marginTop: '0.25rem' }}>Daily BRS</div>
-              <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Cheque &amp; ECS verification</div>
-            </div>
-            <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '1rem', boxShadow: '0 4px 14px rgba(0,0,0,0.03)' }}>
-              <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase' }}>Statutory Reporting</div>
-              <div style={{ fontSize: '1.4rem', fontWeight: 700, color: '#0F172A', marginTop: '0.25rem' }}>P&amp;L &amp; Bal Sheet</div>
-              <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Schedule III Compliant</div>
+            {/* Action Button: G-Mark Crimson with Arrow Glide */}
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '0.85rem', marginBottom: '3.25rem', flexWrap: 'wrap' }}>
+              <button
+                onClick={onOpenExpertModal}
+                className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm sm:text-[15px] font-bold text-white rounded-xl transition-all duration-200 cursor-pointer shadow-lg shadow-rose-600/25 bg-[#E11D48] hover:bg-[#BE123C] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] select-none"
+                style={{
+                  fontFamily: "'Plus Jakarta Sans', sans-serif"
+                }}
+              >
+                <span>Request Finance &amp; Cashflow Demo</span>
+                <ArrowRight className="w-4 h-4 ml-0.5 transition-transform duration-200 group-hover:translate-x-1" />
+              </button>
             </div>
           </div>
 
-          {/* Action Button */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
-            <button
-              onClick={onOpenExpertModal}
-              style={{
-                backgroundColor: '#FC787D',
-                color: '#FFFFFF',
-                padding: '0.75rem 1.75rem',
-                borderRadius: '6px',
-                fontWeight: 600,
-                fontSize: '0.9rem',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 4px 16px rgba(252, 120, 125, 0.25)'
-              }}
-              className="hover:bg-[#E86368] active:scale-[0.98] transition-all"
-            >
-              <span>Schedule Financial System Demo</span>
-              <ArrowRight size={16} />
-            </button>
+          {/* 4 Hero Metric Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto pt-2">
+            {metricPills.map((pill, idx) => {
+              const IconC = pill.icon;
+              return (
+                <div
+                  key={idx}
+                  className="bg-white border border-slate-200/90 rounded-2xl p-4 flex items-center gap-3.5 shadow-xs hover:-translate-y-1 hover:shadow-md transition-all duration-200 cursor-default group"
+                >
+                  <div
+                    className={`w-10 h-10 rounded-full ${pill.bg} ${pill.border} border flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105`}
+                  >
+                    <IconC size={18} style={{ color: pill.color }} />
+                  </div>
+                  <div className="text-left min-w-0 flex-1">
+                    <div className="text-[15px] font-bold text-slate-900 leading-snug">
+                      {pill.label}
+                    </div>
+                    <div className="text-xs text-slate-500 mt-1 leading-snug">
+                      {pill.sub}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 2. LIVE PROFIT & LOSS REPORT SHOWCASE (SCREENSHOT EMBED) */}
+      {/* 2. LIVE PROFIT & LOSS STATEMENT OVERVIEW (SCREENSHOT EMBED) */}
       {/* ========================================================================= */}
-      <section style={{ maxWidth: '1240px', margin: '-2.5rem auto 3.5rem', padding: '0 1.5rem', position: 'relative', zIndex: 10 }}>
-        <div style={{
-          backgroundColor: '#FFFFFF',
-          borderRadius: '2rem',
-          padding: '2.5rem',
-          boxShadow: '0 20px 40px -15px rgba(0,0,0,0.06)',
-          border: '1px solid #E5E7EB'
-        }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.75rem' }}>
-            <div>
-              <div style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                fontSize: '0.76rem',
-                fontWeight: 700,
-                color: '#FC787D',
-                backgroundColor: '#FFF1F2',
-                border: '1px solid #FED7D9',
-                padding: '0.35rem 0.85rem',
-                borderRadius: '9999px',
-                marginBottom: '0.5rem'
-              }}>
-                <FileSpreadsheet size={14} />
-                Live Financial Intelligence
-              </div>
-              <h2 style={{ fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize: '1.75rem', fontWeight: 700, color: '#111827', margin: 0, letterSpacing: '-0.02em' }}>
-                Profit &amp; Loss Statement &amp; Ledger Architecture
-              </h2>
-              <p style={{ color: '#6B7280', fontSize: '0.95rem', marginTop: '0.25rem', margin: 0 }}>
-                Real-time computation of Trading Accounts, Gross Margins, Indirect Overhead Allocations, and Net Operating Profit.
-              </p>
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+        className="max-w-[1240px] -mt-6 sm:-mt-10 mb-10 sm:mb-16 mx-auto px-4 sm:px-6 relative z-10"
+      >
+        <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 lg:p-10 shadow-xl shadow-slate-900/5 border border-slate-200/90">
+          <div className="mb-6 sm:mb-8">
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#E11D48] bg-rose-50 border border-rose-200 px-3 py-1 rounded-full mb-2 w-fit">
+              <FileSpreadsheet size={14} className="text-[#E11D48]" />
+              <span>Live Financial Intelligence</span>
             </div>
-
-            <div style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              backgroundColor: '#ECFDF5',
-              border: '1px solid #A7F3D0',
-              borderRadius: '9999px',
-              padding: '0.4rem 0.85rem',
-              fontSize: '0.75rem',
-              fontWeight: 700,
-              color: '#065F46'
-            }}>
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#10B981' }}></span>
-              Live System Screenshot
-            </div>
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 leading-tight mb-1 tracking-tight">
+              Live Profit &amp; Loss Statement Overview
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed max-w-2xl">
+              Automatic calculation of trading income, gross profit margins, operating expenses, and net profit in real time.
+            </p>
           </div>
 
           {/* Screenshot Display Container */}
-          <div style={{
-            backgroundColor: '#F8FAFC',
-            borderRadius: '1.25rem',
-            border: '1px solid #E2E8F0',
-            padding: '1rem',
-            boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.02)',
-            marginBottom: '1.5rem'
-          }}>
-            <img 
+          <div className="bg-slate-50 rounded-2xl border border-slate-200/90 p-2 sm:p-3 mb-6 shadow-inner">
+            <img
               src={getAssetUrl('/Screenshot 2026-10-13 105644.png')}
               alt="G Mark ERP Profit & Loss Statement and Trading Account"
-              style={{
-                width: '100%',
-                height: 'auto',
-                display: 'block',
-                borderRadius: '0.75rem',
-                border: '1px solid #CBD5E1'
-              }}
+              className="w-full h-auto block rounded-xl border border-slate-200 shadow-xs"
               loading="lazy"
             />
           </div>
 
-          {/* Annotation Cards */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: '1rem'
-          }}>
-            <div style={{ backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB', borderRadius: '0.75rem', padding: '1rem' }}>
-              <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#111827', marginBottom: '0.25rem' }}>Trading Account Precision</div>
-              <p style={{ fontSize: '0.8rem', color: '#6B7280', margin: 0, lineHeight: 1.5 }}>
-                Directly cross-references Opening Stock, Purchase Accounts, and Direct Labor with Sales Revenue and Closing Inventory to isolate Gross Margin.
-              </p>
+          {/* 3 Annotation Cards with Color-Coded Top Borders */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="rounded-2xl p-6 bg-white border border-slate-200/80 border-t-2 border-t-emerald-500 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between">
+              <div>
+                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/80 flex items-center justify-center mb-3.5">
+                  <TrendingUp size={20} />
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 tracking-normal mb-2 leading-snug">
+                  Gross Profit Tracking
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Automatically calculates direct sales, purchase costs, and profit margins for every branch.
+                </p>
+              </div>
             </div>
-            <div style={{ backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB', borderRadius: '0.75rem', padding: '1rem' }}>
-              <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#111827', marginBottom: '0.25rem' }}>Overhead Ledger Partitioning</div>
-              <p style={{ fontSize: '0.8rem', color: '#6B7280', margin: 0, lineHeight: 1.5 }}>
-                Separates Administrative, Logistics, Sales Commission, and Financial Borrowing costs into granular debit head classifications.
-              </p>
+
+            <div className="rounded-2xl p-6 bg-white border border-slate-200/80 border-t-2 border-t-blue-500 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between">
+              <div>
+                <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 border border-blue-200/80 flex items-center justify-center mb-3.5">
+                  <PieChart size={20} />
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 tracking-normal mb-2 leading-snug">
+                  Expense &amp; Overhead Tracking
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Separates rent, utilities, payroll, and admin costs to show true net operating profit.
+                </p>
+              </div>
             </div>
-            <div style={{ backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB', borderRadius: '0.75rem', padding: '1rem' }}>
-              <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#111827', marginBottom: '0.25rem' }}>Auditor Drill-Down Drill-Through</div>
-              <p style={{ fontSize: '0.8rem', color: '#6B7280', margin: 0, lineHeight: 1.5 }}>
-                Clicking any ledger sum reveals all underlying Journal, Payment, or Receipt vouchers with timestamped audit footprints.
-              </p>
+
+            <div className="rounded-2xl p-6 bg-white border border-slate-200/80 border-t-2 border-t-amber-500 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between">
+              <div>
+                <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 border border-amber-200/80 flex items-center justify-center mb-3.5">
+                  <MousePointerClick size={20} />
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 tracking-normal mb-2 leading-snug">
+                  Click-to-Voucher Drill-Down
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Click any financial figure to inspect the exact underlying bills, receipts, and vouchers.
+                </p>
+              </div>
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ========================================================================= */}
       {/* 3. MULTI-BRANCH LEDGER SELECTOR & CASHFLOW COCKPIT */}
       {/* ========================================================================= */}
-      <section style={{ maxWidth: '1240px', margin: '0 auto 4rem', padding: '0 1.5rem' }}>
-        <div style={{
-          backgroundColor: '#FFFFFF',
-          borderRadius: '2rem',
-          padding: '2.5rem',
-          border: '1px solid #E5E7EB',
-          boxShadow: '0 4px 6px -1px rgba(0,0,0,0.02)'
-        }}>
-          <div style={{ maxWidth: '800px', marginBottom: '2rem' }}>
-            <span style={{
-              fontSize: '0.75rem',
-              fontWeight: 700,
-              textTransform: 'uppercase',
-              color: '#FC787D',
-              letterSpacing: '0.05em'
-            }}>
-              Corporate Balance Sheet & Ledger Network
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+        className="max-w-[1240px] mx-auto mb-16 px-4 sm:px-6"
+      >
+        <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-sm">
+          <div className="max-w-2xl mb-6 sm:mb-8">
+            <span className="text-xs font-bold uppercase text-[#E11D48] tracking-wider block mb-1">
+              Corporate Balance Sheet &amp; Ledger Network
             </span>
-            <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: '1.875rem', fontWeight: 800, color: '#111827', margin: '0.5rem 0 0.75rem', letterSpacing: '-0.025em' }}>
-              Branch Financial Breakdown & Working Capital
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2 tracking-tight">
+              Branch Financial Breakdown &amp; Working Capital
             </h2>
-            <p style={{ color: '#6B7280', fontSize: '0.95rem', margin: 0, lineHeight: 1.6 }}>
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
               Select a branch below to inspect autonomous cash balance, outstanding debtors (AR), supplier liabilities (AP), and operational surplus.
             </p>
           </div>
 
           {/* Branch Pill Selector */}
-          <div style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '0.75rem',
-            marginBottom: '2rem',
-            paddingBottom: '1.5rem',
-            borderBottom: '1px solid #E5E7EB'
-          }}>
+          <div className="flex flex-wrap gap-2.5 pb-6 mb-8 border-b border-slate-200/80">
             {branches.map(branch => {
               const isSelected = selectedBranch === branch.id;
               return (
                 <button
                   key={branch.id}
                   onClick={() => setSelectedBranch(branch.id)}
-                  style={{
-                    backgroundColor: isSelected ? '#FC787D' : '#F9FAFB',
-                    color: isSelected ? '#FFFFFF' : '#374151',
-                    border: isSelected ? '1px solid #FC787D' : '1px solid #E5E7EB',
-                    borderRadius: '6px',
-                    padding: '0.65rem 1.25rem',
-                    fontSize: '0.85rem',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    transition: 'all 0.2s ease',
-                    boxShadow: isSelected ? '0 4px 12px rgba(252, 120, 125, 0.25)' : 'none'
-                  }}
+                  className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer select-none ${isSelected
+                    ? 'bg-gradient-to-br from-rose-50/75 via-white to-white border-2 border-[#E11D48] text-[#E11D48] shadow-md shadow-rose-600/10 -translate-y-0.5'
+                    : 'bg-slate-50 text-slate-700 border border-slate-200/80 hover:border-rose-300 hover:bg-rose-50/30'
+                    }`}
                 >
                   {branch.name}
                 </button>
@@ -353,99 +370,82 @@ export default function BranchLedgerCashflowPage({ app, onBack, onOpenExpertModa
             })}
           </div>
 
-          {/* Selected Branch Financial Snapshot */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '1.25rem',
-            marginBottom: '2.5rem'
-          }}>
-            <div style={{ backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB', borderRadius: '1rem', padding: '1.5rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#6B7280', textTransform: 'uppercase' }}>Cash & Bank Balance</span>
-                <Wallet size={18} style={{ color: '#FC787D' }} />
+          {/* Selected Branch Financial Snapshot (4 KPI Cards with Hover Lift) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+            <div className="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-5 hover:bg-white hover:-translate-y-1 hover:shadow-md transition-all duration-200">
+              <div className="flex justify-between items-center mb-2">
+                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">CASH &amp; BANK BALANCE</span>
+                <Wallet size={18} className="text-[#E11D48]" />
               </div>
-              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#111827' }}>{currentBranchData.cashBalance}</div>
-              <div style={{ fontSize: '0.75rem', color: '#10B981', marginTop: '0.25rem', fontWeight: 600 }}>Reconciled to Date</div>
+              <div className="text-2xl font-extrabold text-slate-900 leading-snug">{currentBranchData.cashBalance}</div>
+              <div className="text-xs text-emerald-600 font-semibold mt-1">Reconciled to Date</div>
             </div>
 
-            <div style={{ backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB', borderRadius: '1rem', padding: '1.5rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#6B7280', textTransform: 'uppercase' }}>Accounts Receivable (AR)</span>
-                <ArrowDownRight size={18} style={{ color: '#059669' }} />
+            <div className="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-5 hover:bg-white hover:-translate-y-1 hover:shadow-md transition-all duration-200">
+              <div className="flex justify-between items-center mb-2">
+                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">ACCOUNTS RECEIVABLE</span>
+                <ArrowDownRight size={18} className="text-[#059669]" />
               </div>
-              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#059669' }}>{currentBranchData.receivables}</div>
-              <div style={{ fontSize: '0.75rem', color: '#6B7280', marginTop: '0.25rem' }}>Customer Invoices Pending</div>
+              <div className="text-2xl font-extrabold text-[#059669] leading-snug">{currentBranchData.receivables}</div>
+              <div className="text-xs text-slate-500 mt-1">Customer Invoices Pending</div>
             </div>
 
-            <div style={{ backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB', borderRadius: '1rem', padding: '1.5rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#6B7280', textTransform: 'uppercase' }}>Accounts Payable (AP)</span>
-                <ArrowUpRight size={18} style={{ color: '#DC2626' }} />
+            <div className="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-5 hover:bg-white hover:-translate-y-1 hover:shadow-md transition-all duration-200">
+              <div className="flex justify-between items-center mb-2">
+                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">ACCOUNTS PAYABLE</span>
+                <ArrowUpRight size={18} className="text-[#DC2626]" />
               </div>
-              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#DC2626' }}>{currentBranchData.payables}</div>
-              <div style={{ fontSize: '0.75rem', color: '#6B7280', marginTop: '0.25rem' }}>Vendor Invoices Due</div>
+              <div className="text-2xl font-extrabold text-[#DC2626] leading-snug">{currentBranchData.payables}</div>
+              <div className="text-xs text-slate-500 mt-1">Vendor Invoices Due</div>
             </div>
 
-            <div style={{ backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB', borderRadius: '1rem', padding: '1.5rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#6B7280', textTransform: 'uppercase' }}>Net Operating Surplus</span>
-                <TrendingUp size={18} style={{ color: '#D97706' }} />
+            <div className="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-5 hover:bg-white hover:-translate-y-1 hover:shadow-md transition-all duration-200">
+              <div className="flex justify-between items-center mb-2">
+                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">NET WORKING CAPITAL</span>
+                <TrendingUp size={18} className="text-[#D97706]" />
               </div>
-              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#D97706' }}>{currentBranchData.netOperating}</div>
-              <div style={{ fontSize: '0.75rem', color: '#6B7280', marginTop: '0.25rem' }}>Positive Operating Cushion</div>
+              <div className="text-2xl font-extrabold text-[#D97706] leading-snug">{currentBranchData.netOperating}</div>
+              <div className="text-xs text-slate-500 mt-1">Positive Operating Cushion</div>
             </div>
           </div>
 
-          {/* Receivables & Payables Aging Table */}
+          {/* Receivables & Payables Aging Table (Centered Data Cells & Headers) */}
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-              <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#111827', margin: 0 }}>
-                Receivables & Payables Aging Schedule
+            <div className="flex justify-between items-center mb-3">
+              <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                Receivables &amp; Payables Aging Schedule
               </h3>
-              <span style={{ fontSize: '0.75rem', color: '#6B7280', fontWeight: 600 }}>Statutory Credit Monitoring</span>
+              <span className="text-xs text-slate-500 font-semibold">Statutory Credit Monitoring</span>
             </div>
 
-            <div style={{ overflowX: 'auto', borderRadius: '0.75rem', border: '1px solid #E5E7EB' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem', textAlign: 'left' }}>
+            <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-2xs">
+              <table className="w-full border-collapse text-sm">
                 <thead>
-                  <tr style={{ backgroundColor: '#F9FAFB', borderBottom: '1px solid #E5E7EB', color: '#4B5563', fontWeight: 600, fontSize: '0.75rem', textTransform: 'uppercase' }}>
-                    <th style={{ padding: '0.85rem 1.25rem' }}>Aging Bucket</th>
-                    <th style={{ padding: '0.85rem 1.25rem', textAlign: 'right' }}>Receivables (Debtors)</th>
-                    <th style={{ padding: '0.85rem 1.25rem', textAlign: 'right' }}>Payables (Creditors)</th>
-                    <th style={{ padding: '0.85rem 1.25rem' }}>Risk & Dispatch Status</th>
+                  <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold text-xs uppercase tracking-wider">
+                    <th className="py-3 px-4 text-left">Aging Bucket</th>
+                    <th className="py-3 px-4 text-center">Customer Receivables</th>
+                    <th className="py-3 px-4 text-center">Supplier Payables</th>
+                    <th className="py-3 px-4 text-center">Payment Health</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="divide-y divide-slate-100">
                   {agingBuckets.map((bucket, idx) => (
-                    <tr key={idx} style={{ borderBottom: idx < agingBuckets.length - 1 ? '1px solid #F3F4F6' : 'none' }}>
-                      <td style={{ padding: '1rem 1.25rem', fontWeight: 600, color: '#111827' }}>
+                    <tr key={idx} className="hover:bg-slate-50/60 transition-colors">
+                      <td className="py-3.5 px-4 text-left font-semibold text-slate-900">
                         {bucket.period}
                       </td>
-                      <td style={{ padding: '1rem 1.25rem', textAlign: 'right', fontWeight: 700, color: '#059669' }}>
+                      <td className="py-3.5 px-4 text-center font-bold text-emerald-600">
                         {bucket.receivables}
                       </td>
-                      <td style={{ padding: '1rem 1.25rem', textAlign: 'right', fontWeight: 700, color: '#DC2626' }}>
+                      <td className="py-3.5 px-4 text-center font-bold text-rose-600">
                         {bucket.payables}
                       </td>
-                      <td style={{ padding: '1rem 1.25rem' }}>
-                        <span style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '0.25rem',
-                          fontSize: '0.72rem',
-                          fontWeight: 700,
-                          padding: '0.25rem 0.6rem',
-                          borderRadius: '0.375rem',
-                          backgroundColor: 
-                            idx === 0 ? '#ECFDF5' :
-                            idx === 1 ? '#EFF6FF' :
-                            idx === 2 ? '#FFFBEB' : '#FFF1F2',
-                          color:
-                            idx === 0 ? '#065F46' :
-                            idx === 1 ? '#1E40AF' :
-                            idx === 2 ? '#92400E' : '#991B1B'
-                        }}>
+                      <td className="py-3.5 px-4 text-center">
+                        <span className={`inline-flex items-center justify-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${idx === 0 ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
+                          idx === 1 ? 'bg-blue-50 text-blue-700 border-blue-200' :
+                            idx === 2 ? 'bg-amber-50 text-amber-700 border-amber-200' :
+                              'bg-rose-50 text-rose-700 border-rose-200'
+                          }`}>
                           {bucket.risk}
                         </span>
                       </td>
@@ -456,75 +456,50 @@ export default function BranchLedgerCashflowPage({ app, onBack, onOpenExpertModa
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ========================================================================= */}
       {/* 4. FOUR PILLARS OF BRANCH FINANCIAL CONTROL */}
       {/* ========================================================================= */}
-      <section style={{ maxWidth: '1240px', margin: '0 auto 4rem', padding: '0 1.5rem' }}>
-        <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-          <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: '2rem', fontWeight: 800, color: '#111827', margin: '0 0 0.5rem', letterSpacing: '-0.025em' }}>
-            Multi-Tier Financial Governance
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+        className="max-w-[1240px] mx-auto mb-16 px-4 sm:px-6"
+      >
+        <div className="text-center mb-10">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-2.5 tracking-tight">
+            Complete Multi-Branch Financial Control
           </h2>
-          <p style={{ color: '#6B7280', fontSize: '1rem', maxWidth: '680px', margin: '0 auto' }}>
-            Empower branch accountants with local billing independence while giving corporate CFOs instant centralized visibility.
+          <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+            Let local branches manage daily billing independently while giving management instant company-wide visibility.
           </p>
         </div>
 
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: '1.5rem'
-        }}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {ledgerFeatures.map((feat, idx) => {
             const Icon = feat.icon;
             return (
-              <div 
+              <div
                 key={idx}
-                style={{
-                  backgroundColor: '#FFFFFF',
-                  borderRadius: '1.5rem',
-                  padding: '2rem',
-                  border: '1px solid #E5E7EB',
-                  boxShadow: '0 4px 6px -1px rgba(0,0,0,0.02)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between'
-                }}
+                className={`bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs hover:-translate-y-1 hover:shadow-md transition-all duration-200 flex flex-col justify-between ${feat.topBorder}`}
               >
                 <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-                    <div style={{
-                      width: '48px',
-                      height: '48px',
-                      borderRadius: '0.75rem',
-                      backgroundColor: '#FFF1F2',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#FC787D'
-                    }}>
-                      <Icon size={24} />
+                  <div className="flex justify-between items-center mb-4">
+                    <div className={`w-11 h-11 rounded-xl flex items-center justify-center border ${feat.iconBg}`}>
+                      <Icon size={20} />
                     </div>
-                    <span style={{
-                      fontSize: '0.7rem',
-                      fontWeight: 700,
-                      textTransform: 'uppercase',
-                      padding: '0.25rem 0.6rem',
-                      borderRadius: '9999px',
-                      backgroundColor: '#FFF1F2',
-                      color: '#FC787D',
-                      border: '1px solid #FED7D9'
-                    }}>
+                    <span className={`text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full border ${feat.badgeBg}`}>
                       {feat.tag}
                     </span>
                   </div>
 
-                  <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#111827', marginBottom: '0.75rem' }}>
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2 leading-snug">
                     {feat.title}
                   </h3>
 
-                  <p style={{ color: '#6B7280', fontSize: '0.9rem', lineHeight: 1.6, margin: 0 }}>
+                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                     {feat.desc}
                   </p>
                 </div>
@@ -532,63 +507,36 @@ export default function BranchLedgerCashflowPage({ app, onBack, onOpenExpertModa
             );
           })}
         </div>
-      </section>
+      </motion.section>
 
       {/* ========================================================================= */}
-      {/* 5. BOTTOM CTA BANNER */}
+      {/* 5. BOTTOM DARK CTA BANNER */}
       {/* ========================================================================= */}
-      <section style={{ maxWidth: '1240px', margin: '0 auto 4rem', padding: '0 1.5rem' }}>
-        <div style={{
-          backgroundColor: '#0F172A',
-          borderRadius: '2rem',
-          padding: '3rem 2rem',
-          color: '#FFFFFF',
-          textAlign: 'center',
-          boxShadow: '0 20px 40px -15px rgba(15, 23, 42, 0.25)'
-        }}>
-          <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: '2rem', fontWeight: 800, marginBottom: '1rem', letterSpacing: '-0.025em' }}>
-            Consolidate Your Branch Accounts Without Lag
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
+        className="max-w-[1240px] mx-auto mb-16 px-4 sm:px-6"
+      >
+        <div className="bg-slate-900 rounded-3xl p-8 sm:p-12 text-white text-center shadow-xl shadow-slate-900/20">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-3 tracking-tight">
+            Gain Complete Visibility Over Every Branch's Cashflow
           </h2>
-          <p style={{ color: '#94A3B8', fontSize: '1.05rem', maxWidth: '650px', margin: '0 auto 2rem', lineHeight: 1.6 }}>
-            Connect with our chartered enterprise ERP specialists to set up your chart of accounts, inter-branch contra rules, and automated P&L dashboards.
+          <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+            Connect with our finance team to set up multi-branch accounts, automated bank matching, and live Profit &amp; Loss dashboards.
           </p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+          <div className="flex justify-center">
             <button
               onClick={onOpenExpertModal}
-              style={{
-                backgroundColor: '#FC787D',
-                color: '#FFFFFF',
-                fontWeight: 600,
-                padding: '0.85rem 2rem',
-                borderRadius: '6px',
-                border: 'none',
-                cursor: 'pointer',
-                fontSize: '0.95rem',
-                boxShadow: '0 4px 16px rgba(252, 120, 125, 0.35)'
-              }}
-              className="hover:bg-[#E86368] transition-colors"
+              className="group inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-bold text-white rounded-xl shadow-lg shadow-rose-600/25 bg-[#E11D48] hover:bg-[#BE123C] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 cursor-pointer select-none"
             >
-              Consult an ERP Architect
-            </button>
-            <button
-              onClick={onBack}
-              style={{
-                backgroundColor: 'transparent',
-                color: '#FFFFFF',
-                fontWeight: 500,
-                padding: '0.85rem 1.75rem',
-                borderRadius: '6px',
-                border: '1px solid rgba(255,255,255,0.3)',
-                cursor: 'pointer',
-                fontSize: '0.95rem'
-              }}
-              className="hover:bg-white/10 transition-colors"
-            >
-              Explore Other ERP Modules
+              <span>Contact Our ERP Architect</span>
+              <ArrowRight className="w-4 h-4 ml-0.5 transition-transform duration-200 group-hover:translate-x-1" />
             </button>
           </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }

@@ -524,6 +524,21 @@ export class CourseCertificateEntity {
   @UpdateDateColumn() updatedAt: Date;
 }
 
+@Entity('audit_logs')
+export class AuditLogEntity {
+  @PrimaryGeneratedColumn('uuid') id: string;
+  @Index() @Column({ type: 'varchar' }) actorId: string;
+  @Index() @Column({ type: 'varchar', nullable: true }) actorEmail: string | null;
+  @Column({ type: 'varchar', default: 'admin' }) actorRole: string; // 'super_admin' | 'admin'
+  @Index() @Column({ type: 'varchar' }) action: string; // 'COURSE_CREATE', 'COURSE_UPDATE', 'COURSE_DELETE', 'SUB_ADMIN_CREATE', 'SUB_ADMIN_STATUS_UPDATE', 'SUB_ADMIN_DELETE', 'SUB_ADMIN_ASSIGN_VIDEOS', 'SITE_SETTINGS_UPDATE', 'TASK_SUBMISSION_GRADE', 'CERTIFICATE_ISSUE', 'CERTIFICATE_REVOKE', etc.
+  @Index() @Column({ type: 'varchar' }) entityType: string; // 'COURSE', 'SUB_ADMIN', 'SETTINGS', 'SUBMISSION', 'CERTIFICATE', 'USER', 'PLAYLIST', 'LIVE_CLASS', etc.
+  @Index() @Column({ type: 'varchar', nullable: true }) entityId: string | null;
+  @Column({ type: 'text', nullable: true }) details: string | null;
+  @Column({ type: 'jsonb', nullable: true, default: () => "'{}'" }) metadata: Record<string, any> | null;
+  @Column({ type: 'varchar', nullable: true }) ip: string | null;
+  @CreateDateColumn() createdAt: Date;
+}
+
 export const ALL_ENTITIES = [
   ContactMessage, Volunteer, EventEntity, WorkshopRegistration,
   DonationPledge, NewsletterSubscriber, NewsletterBroadcast, GalleryItem, SiteSetting, User,
@@ -535,6 +550,7 @@ export const ALL_ENTITIES = [
   UserLoginLog, UserVideoWatchLog,
   AdminVideoAssignment,
   CourseCertificateEntity,
+  AuditLogEntity,
 ];
 
 

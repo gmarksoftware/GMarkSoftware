@@ -5,7 +5,7 @@ import { useAuth } from '../../lib/AuthContext.jsx';
 import gmarkLogo from '@/assets/G Mark.png';
 
 /** One page for everybody: visitors and the admin sign in here. The admin is sent on to /admin automatically. */
-export default function Auth({ initialView = 'login' }) {
+export default function Auth({ initialView = 'login', isAdminOnly = false }) {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, loading, login, register, loginWithGoogle } = useAuth();
@@ -13,7 +13,7 @@ export default function Auth({ initialView = 'login' }) {
   const redirectParam = searchParams.get('redirect');
   const from = location.state?.from || redirectParam; // set when a protected page (e.g. /admin) or course redirect sent the visitor here
 
-  const [view, setView] = useState(initialView);
+  const [view, setView] = useState(isAdminOnly ? 'login' : initialView);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
@@ -242,11 +242,8 @@ export default function Auth({ initialView = 'login' }) {
   };
 
   const destination = (u) => {
+    if (isAdminOnly) return from && from.startsWith('/admin') ? from : '/admin';
     if (u?.role === 'admin' || u?.role === 'super_admin') return from && from.startsWith('/admin') ? from : '/admin';
-    // If the user was specifically redirected from a content page (e.g. /courses/xyz), return there; otherwise default to Home page ('/')
-    if (from && !from.startsWith('/admin') && from !== '/login' && from !== '/register' && from !== '/dashboard') {
-      return from;
-    }
     return '/';
   };
 
@@ -259,7 +256,7 @@ export default function Auth({ initialView = 'login' }) {
     setBusy(true);
     try {
       let u;
-      if (view === 'register') {
+      if (view === 'register' && !isAdminOnly) {
         if (!PASSWORD_REGEX.test(password)) {
           throw new Error('Password must be at least 8 characters and contain at least 1 uppercase letter (A-Z), 1 lowercase letter (a-z), 1 number (0-9), and 1 special character.');
         }
@@ -289,6 +286,7 @@ export default function Auth({ initialView = 'login' }) {
   }
 
   function switchView() {
+    if (isAdminOnly) return;
     const next = view === 'login' ? 'register' : 'login';
     setView(next);
     setError('');
@@ -296,7 +294,7 @@ export default function Auth({ initialView = 'login' }) {
   }
 
   function selectView(target) {
-    if (view === target) return;
+    if (isAdminOnly || view === target) return;
     setView(target);
     setError('');
     navigate(`/${target}`, { replace: true, state: location.state });
@@ -388,77 +386,83 @@ export default function Auth({ initialView = 'login' }) {
       <div className="w-full lg:w-[48%] flex flex-col justify-center items-center p-6 sm:p-10 md:p-14 bg-[#F8FAFC]">
         <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-7 sm:p-9 shadow-xl">
           {/* Pill Toggle between Sign In & Create Account */}
-          <div className="bg-slate-100 p-1 rounded-xl grid grid-cols-2 gap-1 mb-6 border border-slate-200/70">
-            <button
-              type="button"
-              onClick={() => selectView('login')}
-              className={`py-2.5 px-4 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                view === 'login'
-                  ? 'bg-white text-[#0F172A] shadow-sm'
-                  : 'text-[#475569] hover:text-[#0F172A]'
-              }`}
-            >
-              Sign In
-            </button>
-            <button
-              type="button"
-              onClick={() => selectView('register')}
-              className={`py-2.5 px-4 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                view === 'register'
-                  ? 'bg-white text-[#0F172A] shadow-sm'
-                  : 'text-[#475569] hover:text-[#0F172A]'
-              }`}
-            >
-              Create Account
-            </button>
-          </div>
+          {!isAdminOnly && (
+            <div className="bg-slate-100 p-1 rounded-xl grid grid-cols-2 gap-1 mb-6 border border-slate-200/70">
+              <button
+                type="button"
+                onClick={() => selectView('login')}
+                className={`py-2.5 px-4 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                  view === 'login'
+                    ? 'bg-white text-[#0F172A] shadow-sm'
+                    : 'text-[#475569] hover:text-[#0F172A]'
+                }`}
+              >
+                Sign In
+              </button>
+              <button
+                type="button"
+                onClick={() => selectView('register')}
+                className={`py-2.5 px-4 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                  view === 'register'
+                    ? 'bg-white text-[#0F172A] shadow-sm'
+                    : 'text-[#475569] hover:text-[#0F172A]'
+                }`}
+              >
+                Create Account
+              </button>
+            </div>
+          )}
 
           <div className="text-center mb-6">
             <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] mb-1.5 tracking-tight">
-              {view === 'login' ? 'Welcome back' : 'Create your account'}
+              {isAdminOnly ? 'Administrator Sign In' : view === 'login' ? 'Welcome back' : 'Create your account'}
             </h1>
             <p className="text-[#475569] text-xs sm:text-sm">
-              {view === 'login'
-                ? 'Sign in to your G-Mark Software account to continue.'
-                : 'Register to access free training courses and workspace tools.'}
+              {isAdminOnly
+                ? 'Sign in with administrative credentials to access G-Mark controls.'
+                : view === 'login'
+                  ? 'Sign in to your G-Mark Software account to continue.'
+                  : 'Register to access free training courses and workspace tools.'}
             </p>
           </div>
 
           {/* Google Account Authentication Button */}
-          <div className="mb-5">
-            <button
-              type="button"
-              disabled={busy || googleBusy}
-              onClick={handleGoogleSignInClick}
-              className="w-full bg-white hover:bg-slate-50 border border-slate-300 hover:border-slate-400 text-[#0F172A] rounded-xl py-3 px-4 font-bold text-sm flex items-center justify-center gap-3 shadow-2xs transition-all duration-200 active:scale-[0.99] disabled:opacity-60 cursor-pointer"
-            >
-              {googleBusy ? (
-                <Icon name="sync" className="animate-spin text-[#2563EB] text-xl" />
-              ) : (
-                <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
-                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                  <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
-                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
-                </svg>
-              )}
-              <span>
-                {googleBusy
-                  ? 'Connecting to Google...'
-                  : view === 'register'
-                    ? 'Register with Google Account'
-                    : 'Sign in with Google Account'}
-              </span>
-            </button>
+          {!isAdminOnly && (
+            <div className="mb-5">
+              <button
+                type="button"
+                disabled={busy || googleBusy}
+                onClick={handleGoogleSignInClick}
+                className="w-full bg-white hover:bg-slate-50 border border-slate-300 hover:border-slate-400 text-[#0F172A] rounded-xl py-3 px-4 font-bold text-sm flex items-center justify-center gap-3 shadow-2xs transition-all duration-200 active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+              >
+                {googleBusy ? (
+                  <Icon name="sync" className="animate-spin text-[#2563EB] text-xl" />
+                ) : (
+                  <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+                  </svg>
+                )}
+                <span>
+                  {googleBusy
+                    ? 'Connecting to Google...'
+                    : view === 'register'
+                      ? 'Register with Google Account'
+                      : 'Sign in with Google Account'}
+                </span>
+              </button>
 
-            <div className="relative flex items-center justify-center my-5">
-              <div className="border-t border-slate-200 w-full" />
-              <span className="bg-white px-3 text-[11px] font-bold text-slate-400 uppercase tracking-widest shrink-0">
-                OR WITH EMAIL
-              </span>
-              <div className="border-t border-slate-200 w-full" />
+              <div className="relative flex items-center justify-center my-5">
+                <div className="border-t border-slate-200 w-full" />
+                <span className="bg-white px-3 text-[11px] font-bold text-slate-400 uppercase tracking-widest shrink-0">
+                  OR WITH EMAIL
+                </span>
+                <div className="border-t border-slate-200 w-full" />
+              </div>
             </div>
-          </div>
+          )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
 
@@ -600,12 +604,14 @@ export default function Auth({ initialView = 'login' }) {
 
           {/* Footer Links */}
           <div className="mt-6 text-center space-y-3">
-            <p className="text-xs sm:text-sm text-[#475569]">
-              {view === 'login' ? "Don't have an account? " : "Already have an account? "}
-              <button type="button" onClick={switchView} className="font-bold text-[#2563EB] hover:text-[#1D4ED8] hover:underline cursor-pointer">
-                {view === 'login' ? 'Create Account' : 'Sign In'}
-              </button>
-            </p>
+            {!isAdminOnly && (
+              <p className="text-xs sm:text-sm text-[#475569]">
+                {view === 'login' ? "Don't have an account? " : "Already have an account? "}
+                <button type="button" onClick={switchView} className="font-bold text-[#2563EB] hover:text-[#1D4ED8] hover:underline cursor-pointer">
+                  {view === 'login' ? 'Create Account' : 'Sign In'}
+                </button>
+              </p>
+            )}
             <Link to="/" className="text-xs font-semibold text-slate-500 hover:text-[#2563EB] transition-colors flex items-center justify-center gap-1 mx-auto w-fit">
               <Icon name="arrow_back" className="text-[14px]" /> Back to website
             </Link>

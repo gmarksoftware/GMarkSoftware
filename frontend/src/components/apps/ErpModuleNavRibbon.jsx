@@ -1,10 +1,10 @@
 import React from 'react';
-import { 
-  Layers, 
-  Wallet, 
-  Receipt, 
-  ShoppingCart, 
-  Package, 
+import {
+  Layers,
+  Wallet,
+  Receipt,
+  ShoppingCart,
+  Package,
   BarChart3,
   ChevronRight
 } from 'lucide-react';
@@ -31,41 +31,36 @@ export default function ErpModuleNavRibbon({ currentModuleId, onSelectApp }) {
   };
 
   return (
-    <div className="w-full bg-white border-b border-slate-200/90 py-3 px-4 sm:px-6">
-      <div className="max-w-[1160px] mx-auto">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-[0.72rem] font-semibold text-slate-500 uppercase tracking-wider">
-            Core ERP & Finance Suite Modules
+    <div className="w-full bg-slate-50/80 backdrop-blur-md border-b border-slate-200/90 py-2.5 px-4 sm:px-6">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <span className="text-[11px] font-bold tracking-wider uppercase text-slate-500 pr-3 mr-1 border-r border-slate-200 shrink-0">
+            Core ERP &amp; Finance
           </span>
-          <span className="text-[0.72rem] text-slate-400 hidden sm:inline">
-            6 Specialized Modules
-          </span>
-        </div>
-        
-        {/* Horizontal scrollable on mobile, flex grid on desktop */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-          {ERP_MODULES.map((mod) => {
-            const isActive = currentModuleId === mod.id || (currentModuleId === 'erp' && mod.id === 'erp-core');
-            const IconComp = iconMap[mod.id] || Layers;
 
-            return (
-              <button
-                key={mod.id}
-                type="button"
-                onClick={() => handleModuleClick(mod)}
-                className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-all shrink-0 cursor-pointer border ${
-                  isActive
-                    ? 'bg-[#FC787D] text-white border-[#FC787D] shadow-sm font-semibold'
-                    : 'bg-white text-slate-700 border-slate-200 hover:bg-[#FFF1F2] hover:text-[#FC787D] hover:border-[#FED7D9]'
-                }`}
-                title={mod.name}
-              >
-                <IconComp size={13} className={isActive ? 'text-white' : 'text-slate-500'} />
-                <span>{mod.name}</span>
-                {isActive && <span className="w-1.5 h-1.5 rounded-full bg-white/70" />}
-              </button>
-            );
-          })}
+          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+            {ERP_MODULES.map((mod) => {
+              const isActive = currentModuleId === mod.id || (currentModuleId === 'erp' && mod.id === 'erp-core');
+              const IconComp = iconMap[mod.id] || Layers;
+
+              return (
+                <button
+                  key={mod.id}
+                  type="button"
+                  onClick={() => handleModuleClick(mod)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all duration-200 cursor-pointer ${isActive
+                      ? 'bg-[#E11D48] text-white font-semibold border border-[#E11D48] shadow-sm shadow-rose-600/20'
+                      : 'bg-white text-slate-600 border border-slate-200/80 hover:border-rose-200 hover:bg-rose-50/50 hover:text-[#E11D48]'
+                    }`}
+                  title={mod.name}
+                >
+                  <IconComp size={13} className={isActive ? 'text-white' : 'text-slate-400'} />
+                  <span>{mod.name}</span>
+                  {isActive && <span className="w-1.5 h-1.5 rounded-full bg-white/70" />}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>

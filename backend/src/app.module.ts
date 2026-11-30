@@ -10,6 +10,7 @@ import { SiteModule } from './site/site.module';
 import { S3Service } from './common/s3.service';
 import { CommonModule } from './common/common.module';
 import { TasksModule } from './tasks/tasks.module';
+import { AuditModule } from './audit/audit.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { TasksModule } from './tasks/tasks.module';
       ],
     }),
     CommonModule,
+    AuditModule,
     // Global default: 120 requests / minute / IP. Form endpoints have a stricter limit.
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 120 }]),
     TypeOrmModule.forRootAsync({

@@ -12,18 +12,29 @@ import { getModuleById } from './data/modulesRegistry';
 import { useAuth } from './lib/AuthContext.jsx';
 import Icon from './components/Icon.jsx';
 import Auth from './pages/auth/Auth.jsx';
-import UserDashboard from './pages/UserDashboard.jsx';
-import Courses from './pages/Courses.jsx';
-import CourseDetail from './pages/CourseDetail.jsx';
-import CourseExcelViewer from './pages/CourseExcelViewer.jsx';
-import CertificateVerification from './pages/CertificateVerification.jsx';
 import Admin from './pages/admin/Admin.jsx';
+
+let initialReloadChecked = false;
+const isInitialPageReload = () => {
+  if (initialReloadChecked) return false;
+  initialReloadChecked = true;
+  if (typeof performance === 'undefined') return false;
+  const navEntries = performance.getEntriesByType ? performance.getEntriesByType('navigation') : [];
+  return (
+    (navEntries.length > 0 && navEntries[0].type === 'reload') ||
+    performance.navigation?.type === 1
+  );
+};
 
 function PublicWebsite() {
   const location = useLocation();
 
   // Read route from URL path or hash with base path awareness
   const getRouteInfo = useCallback(() => {
+    if (isInitialPageReload()) {
+      return { page: 'home', app: null };
+    }
+
     const rawBase = (import.meta.env.BASE_URL || '/').replace(/^\/+|\/+$/g, '');
     let path = window.location.pathname.toLowerCase().replace(/^\/+|\/+$/g, '');
 
@@ -108,7 +119,7 @@ function PublicWebsite() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 w-full overflow-x-hidden" style={{ fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}>
+    <div className="min-h-screen bg-white text-slate-900 w-full overflow-x-clip" style={{ fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}>
       {/* Fixed 1440px Desktop Viewport Container */}
       <div className="w-full max-w-[1440px] mx-auto min-h-screen relative flex flex-col bg-white">
         {/* Sticky Enterprise Navigation Bar */}
@@ -121,14 +132,6 @@ function PublicWebsite() {
 
         {/* Main View Router */}
         <main style={{ minHeight: '100vh' }}>
-          {currentPage === 'home' && (
-            <HomePage
-              onOpenExpertModal={() => setIsExpertModalOpen(true)}
-              onNavigate={handleNavigate}
-              onSelectApp={handleSelectApp}
-            />
-          )}
-
           {currentPage === 'app-detail' && (
             <AppDetailPage
               app={selectedApp}
@@ -149,6 +152,15 @@ function PublicWebsite() {
           {currentPage === 'help' && (
             <HelpPage
               onOpenExpertModal={() => setIsExpertModalOpen(true)}
+            />
+          )}
+
+          {/* Default to HomePage for 'home' or any unrecognized route */}
+          {currentPage !== 'app-detail' && currentPage !== 'about' && currentPage !== 'help' && (
+            <HomePage
+              onOpenExpertModal={() => setIsExpertModalOpen(true)}
+              onNavigate={handleNavigate}
+              onSelectApp={handleSelectApp}
             />
           )}
         </main>
@@ -178,8 +190,6 @@ function PortalShell({ children }) {
 }
 
 function AdminRoute() {
-  const location = useLocation();
-  const navigate = useNavigate();
   const { user, loading, logout } = useAuth();
 
   if (loading) {
@@ -192,7 +202,14 @@ function AdminRoute() {
     );
   }
 
-  if (!user) return <Navigate to="/login" state={{ from: location.pathname }} replace />;
+  // If unauthenticated, render the administrative login portal directly at /admin
+  if (!user) {
+    return (
+      <PortalShell>
+        <Auth initialView="login" isAdminOnly={true} />
+      </PortalShell>
+    );
+  }
 
   if (user.role !== 'admin' && user.role !== 'super_admin') {
     return (
@@ -201,16 +218,13 @@ function AdminRoute() {
           <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-xl">
             <h1 className="text-3xl font-extrabold text-[#0F172A] mb-3">Admin Access Only</h1>
             <p className="text-[#475569] mb-6 text-sm">
-              You are signed in as <strong className="text-[#0F172A]">{user.email}</strong>, which is a registered learner account, not an administrator account.
+              You are signed in as <strong className="text-[#0F172A]">{user.email}</strong>, which does not have administrative privileges.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
-              <Link to="/dashboard" className="px-6 py-3 rounded-full bg-gradient-to-r from-[#2563EB] to-[#4F46E5] text-white font-bold shadow-md shadow-blue-600/25 hover:from-[#1D4ED8] hover:to-[#4338CA] transition">
-                Go to My Learner Dashboard →
-              </Link>
               <Link to="/" className="px-6 py-3 rounded-full border border-slate-200 bg-white text-[#0F172A] font-bold hover:bg-slate-50 transition">
                 Back to Website
               </Link>
-              <button onClick={() => { logout(); navigate('/login'); }} className="px-6 py-3 rounded-full border border-red-200 bg-red-50 text-red-600 font-bold hover:bg-red-100 transition cursor-pointer">
+              <button onClick={() => logout()} className="px-6 py-3 rounded-full border border-red-200 bg-red-50 text-red-600 font-bold hover:bg-red-100 transition cursor-pointer">
                 Switch Account
               </button>
             </div>
@@ -220,7 +234,7 @@ function AdminRoute() {
     );
   }
 
-  return <Admin onLogout={() => { logout(); navigate('/login'); }} />;
+  return <Admin onLogout={() => logout()} />;
 }
 
 function MetaPixelTracker() {
@@ -237,10 +251,58 @@ function MetaPixelTracker() {
     }
     if (currentUrl === lastTrackedUrlRef.current) return;
     lastTrackedUrlRef.current = currentUrl;
-    if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
-      window.fbq('track', 'PageView');
+    try {
+      if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
+        window.fbq('track', 'PageView');
+      }
+    } catch {
+      // Ignore tracker errors
     }
   }, [location.pathname, location.search, location.hash]);
+
+  return null;
+}
+
+function RefreshToHomeHandler() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+
+    const navEntries = typeof performance !== 'undefined' && performance.getEntriesByType
+      ? performance.getEntriesByType('navigation')
+      : [];
+    const isPageReload =
+      (navEntries.length > 0 && navEntries[0].type === 'reload') ||
+      (typeof performance !== 'undefined' && performance.navigation?.type === 1);
+
+    if (isPageReload) {
+      window.scrollTo(0, 0);
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      } catch {
+        // Fallback already executed
+      }
+
+      const currentPath = window.location.pathname;
+      const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '') || '';
+      const normalizedPath = base ? currentPath.replace(base, '') : currentPath;
+
+      if ((normalizedPath !== '/' && normalizedPath !== '') || window.location.hash) {
+        navigate('/', { replace: true });
+      }
+    }
+  }, []); // Run strictly once on initial browser load/refresh
+
+  // Also ensure normal route changes (location.pathname) still scroll cleanly to the top
+  useEffect(() => {
+    if (!location.hash) {
+      window.scrollTo(0, 0);
+    }
+  }, [location.pathname]);
 
   return null;
 }
@@ -248,22 +310,27 @@ function MetaPixelTracker() {
 export default function App() {
   return (
     <>
+      <RefreshToHomeHandler />
       <MetaPixelTracker />
       <Routes>
-        <Route path="/auth" element={<PortalShell><Auth initialView="login" /></PortalShell>} />
-        <Route path="/login" element={<PortalShell><Auth initialView="login" /></PortalShell>} />
-        <Route path="/register" element={<PortalShell><Auth initialView="register" /></PortalShell>} />
-        <Route path="/dashboard" element={<PortalShell><UserDashboard /></PortalShell>} />
-        <Route path="/profile" element={<PortalShell><UserDashboard /></PortalShell>} />
-        <Route path="/my-learning" element={<PortalShell><UserDashboard /></PortalShell>} />
-        <Route path="/courses" element={<PortalShell><Courses /></PortalShell>} />
-        <Route path="/courses/:slug" element={<PortalShell><CourseDetail /></PortalShell>} />
-        <Route path="/playlists/:id" element={<PortalShell><CourseDetail /></PortalShell>} />
-        <Route path="/courses/:slug/excel" element={<PortalShell><CourseExcelViewer /></PortalShell>} />
-        <Route path="/certificates/:code" element={<PortalShell><CertificateVerification /></PortalShell>} />
-        <Route path="/verify-certificate" element={<PortalShell><CertificateVerification /></PortalShell>} />
-        <Route path="/verify-certificate/:code" element={<PortalShell><CertificateVerification /></PortalShell>} />
+        {/* Internal Admin Routes */}
         <Route path="/admin/*" element={<AdminRoute />} />
+
+        {/* Redirect public LMS and Auth routes cleanly to Home */}
+        <Route path="/auth" element={<Navigate to="/" replace />} />
+        <Route path="/login" element={<Navigate to="/" replace />} />
+        <Route path="/register" element={<Navigate to="/" replace />} />
+        <Route path="/dashboard" element={<Navigate to="/" replace />} />
+        <Route path="/profile" element={<Navigate to="/" replace />} />
+        <Route path="/my-learning" element={<Navigate to="/" replace />} />
+        <Route path="/courses" element={<Navigate to="/" replace />} />
+        <Route path="/courses/*" element={<Navigate to="/" replace />} />
+        <Route path="/playlists/*" element={<Navigate to="/" replace />} />
+        <Route path="/certificates/*" element={<Navigate to="/" replace />} />
+        <Route path="/verify-certificate" element={<Navigate to="/" replace />} />
+        <Route path="/verify-certificate/*" element={<Navigate to="/" replace />} />
+
+        {/* Corporate Showcase Public Website */}
         <Route path="*" element={<PublicWebsite />} />
       </Routes>
     </>

@@ -21,6 +21,7 @@ import { AdminUserDetailsService } from './admin-user-details.service';
 import { MailService } from './mail.service';
 import { SettingsService } from './settings.service';
 import { S3Service } from '../common/s3.service';
+import { AuditService } from '../audit/audit.service';
 
 export const UPLOAD_DIR = join(process.cwd(), 'uploads');
 const EXT: Record<string, string> = {
@@ -56,6 +57,7 @@ export class AdminController {
     private s3Service: S3Service,
     private userDetailsService: AdminUserDetailsService,
     private adminScopeService: AdminScopeService,
+    private auditService: AuditService,
   ) {
     this.lists = {
       contact: contacts,
@@ -144,11 +146,48 @@ export class AdminController {
     return { ok: true };
   }
 
+  // ---------- Audit Logs (Super Admin Only) ----------
+  @UseGuards(SuperAdminGuard)
+  @Get('audit-logs')
+  async getAuditLogs(
+    @Query('page') page?: string,
+    @Query('limit') limit?: string,
+    @Query('action') action?: string,
+    @Query('entityType') entityType?: string,
+    @Query('actorEmail') actorEmail?: string,
+    @Query('search') search?: string,
+    @Query('from') from?: string,
+    @Query('to') to?: string,
+  ) {
+    return this.auditService.getAuditLogs({
+      page: page ? parseInt(page, 10) : 1,
+      limit: limit ? parseInt(limit, 10) : 25,
+      action,
+      entityType,
+      actorEmail,
+      search,
+      from,
+      to,
+    });
+  }
+
   // ---------- Settings ----------
   @UseGuards(SuperAdminGuard)
   @Put('settings/:key')
-  setSetting(@Param('key') key: string, @Body() dto: SettingDto) {
-    return this.settings.set(key, dto.value);
+  async setSetting(@Param('key') key: string, @Body() dto: SettingDto, @Req() req: any) {
+    const res = await this.settings.set(key, dto.value);
+    await this.auditService.logAction({
+      actorId: req.user?.id || req.user?.sub,
+      actorEmail: req.user?.email,
+      actorRole: req.user?.role,
+      action: 'SITE_SETTINGS_UPDATE',
+      entityType: 'SETTINGS',
+      entityId: key,
+      details: `Updated site setting key: ${key}`,
+      metadata: { key, updatedFields: Object.keys(dto.value || {}) },
+      ip: req.ip || req.connection?.remoteAddress,
+    });
+    return res;
   }
 
   // ---------- Events ----------
@@ -610,13 +649,26 @@ export class AdminController {
   async updateUserRole(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() body: UpdateUserRoleDto,
+    @Req() req: any,
   ) {
     const role = body.role;
     await this.users.update(id, { role });
-    return this.users.findOne({
+    const user = await this.users.findOne({
       where: { id },
       select: ['id', 'fullName', 'email', 'role', 'isActive', 'createdAt', 'updatedAt'],
     });
+    await this.auditService.logAction({
+      actorId: req.user?.id || req.user?.sub,
+      actorEmail: req.user?.email,
+      actorRole: req.user?.role,
+      action: 'USER_ROLE_UPDATE',
+      entityType: 'USER',
+      entityId: id,
+      details: `Updated role of user ${user?.email || id} to ${role}`,
+      metadata: { targetUserId: id, targetUserEmail: user?.email, newRole: role },
+      ip: req.ip || req.connection?.remoteAddress,
+    });
+    return user;
   }
 
   @UseGuards(SuperAdminGuard)
@@ -854,6 +906,18 @@ export class AdminController {
     const savedAssignments = await this.assignmentsRepo.find({ where: { adminId: user.id } });
     const assignedPlaylistIds = this.extractAssignedPlaylistIds(savedAssignments);
 
+    await this.auditService.logAction({
+      actorId: req.user?.id || req.user?.sub,
+      actorEmail: req.user?.email,
+      actorRole: req.user?.role,
+      action: 'SUB_ADMIN_CREATE',
+      entityType: 'SUB_ADMIN',
+      entityId: user.id,
+      details: `Created sub-admin account for ${user.fullName} (${user.email})`,
+      metadata: { subAdminId: user.id, email: user.email, assignedVideosCount: savedAssignments.length },
+      ip: req.ip || req.connection?.remoteAddress,
+    });
+
     return {
       id: user.id,
       fullName: user.fullName,
@@ -898,6 +962,19 @@ export class AdminController {
     }
 
     const savedAssignments = await this.assignmentsRepo.find({ where: { adminId: id } });
+
+    await this.auditService.logAction({
+      actorId: req.user?.id || req.user?.sub,
+      actorEmail: req.user?.email,
+      actorRole: req.user?.role,
+      action: 'SUB_ADMIN_UPDATE',
+      entityType: 'SUB_ADMIN',
+      entityId: id,
+      details: `Updated sub-admin account ${user.fullName} (${user.email})`,
+      metadata: { subAdminId: id, email: user.email, updatedFields: Object.keys(dto) },
+      ip: req.ip || req.connection?.remoteAddress,
+    });
+
     return {
       id: user.id,
       fullName: user.fullName,
@@ -929,6 +1006,19 @@ export class AdminController {
     );
 
     const savedAssignments = await this.assignmentsRepo.find({ where: { adminId: id } });
+
+    await this.auditService.logAction({
+      actorId: req.user?.id || req.user?.sub,
+      actorEmail: req.user?.email,
+      actorRole: req.user?.role,
+      action: 'SUB_ADMIN_ASSIGN_VIDEOS',
+      entityType: 'SUB_ADMIN',
+      entityId: id,
+      details: `Reassigned content for sub-admin ${user.fullName} (${savedAssignments.length} items)`,
+      metadata: { subAdminId: id, email: user.email, count: savedAssignments.length },
+      ip: req.ip || req.connection?.remoteAddress,
+    });
+
     return {
       assignments: savedAssignments,
       assignedPlaylistIds: this.extractAssignedPlaylistIds(savedAssignments),
@@ -950,6 +1040,18 @@ export class AdminController {
 
     user.isActive = dto.isActive;
     await this.users.save(user);
+
+    await this.auditService.logAction({
+      actorId: req.user?.id || req.user?.sub,
+      actorEmail: req.user?.email,
+      actorRole: req.user?.role,
+      action: 'SUB_ADMIN_STATUS_UPDATE',
+      entityType: 'SUB_ADMIN',
+      entityId: id,
+      details: `Changed sub-admin status for ${user.fullName} (${user.email}) to isActive=${dto.isActive}`,
+      metadata: { subAdminId: id, email: user.email, isActive: dto.isActive },
+      ip: req.ip || req.connection?.remoteAddress,
+    });
 
     return { ok: true, id: user.id, isActive: user.isActive };
   }
@@ -973,11 +1075,34 @@ export class AdminController {
     if (permanent === 'true') {
       await this.assignmentsRepo.delete({ adminId: id });
       await this.users.delete(id);
+      await this.auditService.logAction({
+        actorId: req.user?.id || req.user?.sub,
+        actorEmail: req.user?.email,
+        actorRole: req.user?.role,
+        action: 'SUB_ADMIN_DELETE',
+        entityType: 'SUB_ADMIN',
+        entityId: id,
+        details: `Permanently deleted sub-admin ${user.fullName} (${user.email})`,
+        metadata: { subAdminId: id, email: user.email, permanent: true },
+        ip: req.ip || req.connection?.remoteAddress,
+      });
       return { ok: true, message: `Sub-Admin ${user.fullName} permanently deleted.` };
     }
 
     user.isActive = false;
     await this.users.save(user);
+
+    await this.auditService.logAction({
+      actorId: req.user?.id || req.user?.sub,
+      actorEmail: req.user?.email,
+      actorRole: req.user?.role,
+      action: 'SUB_ADMIN_DELETE',
+      entityType: 'SUB_ADMIN',
+      entityId: id,
+      details: `Suspended sub-admin ${user.fullName} (${user.email})`,
+      metadata: { subAdminId: id, email: user.email, permanent: false },
+      ip: req.ip || req.connection?.remoteAddress,
+    });
 
     return { ok: true, message: `Sub-Admin ${user.fullName} suspended successfully.`, isActive: false };
   }

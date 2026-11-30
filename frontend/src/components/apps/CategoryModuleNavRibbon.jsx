@@ -8,82 +8,34 @@ export default function CategoryModuleNavRibbon({ currentModule, onSelectApp }) 
   if (!siblingModules || siblingModules.length <= 1) return null;
 
   return (
-    <div 
-      className="sticky-subnav-ribbon sticky top-[54px] sm:top-[58px] lg:top-[64px] z-35 w-full bg-white border-b border-slate-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.03)]"
-      style={{
-        padding: '0.65rem 1rem'
-      }}
+    <div
+      className="sticky-subnav-ribbon sticky top-[54px] sm:top-[58px] lg:top-[64px] z-35 w-full bg-slate-50/80 backdrop-blur-md border-b border-slate-200/90 py-2.5 shadow-[0_1px_3px_rgba(0,0,0,0.03)]"
+      style={{ fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}
     >
-      <div 
-        style={{
-          maxWidth: '1240px',
-          margin: '0 auto',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.5rem',
-          overflowX: 'auto',
-          WebkitOverflowScrolling: 'touch',
-          scrollbarWidth: 'none',
-          msOverflowStyle: 'none'
-        }}
-        className="no-scrollbar"
-      >
-        <span 
-          style={{
-            fontSize: '0.72rem',
-            fontWeight: 700,
-            color: '#475569',
-            textTransform: 'uppercase',
-            letterSpacing: '0.05em',
-            paddingRight: '0.65rem',
-            borderRight: '1px solid #E2E8F0',
-            whiteSpace: 'nowrap',
-            flexShrink: 0
-          }}
-        >
-          {currentModule.category}
-        </span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <span className="text-[11px] font-bold tracking-wider uppercase text-slate-500 pr-3 mr-1 border-r border-slate-200 shrink-0">
+            {currentModule.category}
+          </span>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexShrink: 0 }}>
-          {siblingModules.map((mod) => {
-            const isActive = mod.id === currentModule.id;
-            return (
-              <button
-                key={mod.id}
-                type="button"
-                onClick={() => onSelectApp && onSelectApp(mod)}
-                style={{
-                  fontSize: '0.78rem',
-                  fontWeight: isActive ? 700 : 500,
-                  color: isActive ? '#FFFFFF' : '#475569',
-                  backgroundColor: isActive ? '#FC787D' : '#FFFFFF',
-                  padding: '0.32rem 0.8rem',
-                  borderRadius: '6px',
-                  border: isActive ? '1px solid #FC787D' : '1px solid #E2E8F0',
-                  cursor: 'pointer',
-                  whiteSpace: 'nowrap',
-                  transition: 'all 0.2s ease',
-                  flexShrink: 0
-                }}
-                onMouseEnter={(e) => {
-                  if (!isActive) {
-                    e.currentTarget.style.backgroundColor = '#FFF1F2';
-                    e.currentTarget.style.color = '#FC787D';
-                    e.currentTarget.style.borderColor = '#FED7D9';
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  if (!isActive) {
-                    e.currentTarget.style.backgroundColor = '#FFFFFF';
-                    e.currentTarget.style.color = '#475569';
-                    e.currentTarget.style.borderColor = '#E2E8F0';
-                  }
-                }}
-              >
-                {mod.name}
-              </button>
-            );
-          })}
+          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+            {siblingModules.map((mod) => {
+              const isActive = mod.id === currentModule.id;
+              return (
+                <button
+                  key={mod.id}
+                  type="button"
+                  onClick={() => onSelectApp && onSelectApp(mod)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all duration-200 cursor-pointer ${isActive
+                      ? 'bg-[#E11D48] text-white font-semibold border border-[#E11D48] shadow-sm shadow-rose-600/20'
+                      : 'bg-white text-slate-600 border border-slate-200/80 hover:border-rose-200 hover:bg-rose-50/50 hover:text-[#E11D48]'
+                    }`}
+                >
+                  <span>{mod.name}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>

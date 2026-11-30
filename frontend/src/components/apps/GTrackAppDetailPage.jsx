@@ -1,24 +1,25 @@
 import React, { useState } from 'react';
-import { 
-  ArrowLeft, 
-  ArrowRight, 
-  CheckCircle2, 
-  MapPin, 
-  Clock, 
-  ShoppingBag, 
-  Route, 
-  BarChart3, 
-  Users, 
-  ShieldCheck, 
-  Smartphone, 
-  LayoutDashboard, 
-  Server, 
-  Sparkles, 
-  Check, 
-  Navigation, 
-  FileText, 
-  Zap, 
-  Globe, 
+import { motion } from 'framer-motion';
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  MapPin,
+  Clock,
+  ShoppingBag,
+  Route,
+  BarChart3,
+  Users,
+  ShieldCheck,
+  Smartphone,
+  LayoutDashboard,
+  Server,
+  Sparkles,
+  Check,
+  Navigation,
+  FileText,
+  Zap,
+  Globe,
   HelpCircle,
   TrendingUp,
   Award,
@@ -185,6 +186,20 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
         'Client coverage gap analysis highlighting unvisited or dormant customer accounts',
         'CSV/Excel one-click export for seamless third-party BI data pipeline feeding'
       ]
+    },
+    {
+      id: 'targets',
+      title: 'Team Targets & Daily Scorecards',
+      category: 'Performance Management',
+      icon: TrendingUp,
+      badge: 'Scorecards',
+      summary: 'Tracks daily visit targets, new leads added, and order conversions per rep with automated manager summaries.',
+      features: [
+        'Daily and monthly target tracking for client visits and sales value',
+        'Automated rep leaderboard with real-time conversion percentages',
+        'Instant manager notification when daily visit quotas are achieved',
+        'Daily end-of-day activity scorecard sent to WhatsApp and email'
+      ]
     }
   ];
 
@@ -219,8 +234,8 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
   const StakeholderIcon = currentStakeholder.icon;
 
   return (
-    <div style={{ backgroundColor: '#F8FAFC', minHeight: '100vh', overflowX: 'hidden', fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)" }}>
-      
+    <div style={{ backgroundColor: '#F8FAFC', minHeight: '100vh', overflowX: 'clip', fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)" }}>
+
 
 
       {/* ========================================================================= */}
@@ -228,21 +243,21 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#FFFFFF', paddingTop: 'clamp(1.25rem, 2.5vw, 2rem)', paddingBottom: 'clamp(2.5rem, 4vw, 3.5rem)', position: 'relative', overflow: 'hidden' }}>
         {/* Ambient Top Glow */}
-        <div 
+        <div
           className="pointer-events-none absolute inset-x-0 top-0 h-96 z-0"
           style={{
             background: 'radial-gradient(ellipse 80% 50% at 50% -10%, rgba(252, 120, 125, 0.08) 0%, rgba(255, 255, 255, 0) 70%)'
           }}
         />
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem', textAlign: 'center', position: 'relative', zIndex: 1 }}>
-          
+
 
 
           {/* Headline matching modern bold font style with plum highlight */}
           <div className="relative inline-block">
-            <h1 
+            <h1
               className="text-balance text-slate-900"
-              style={{ 
+              style={{
                 fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
                 fontSize: 'clamp(1.75rem, 4.5vw, 3.87rem)',
                 lineHeight: '1.15',
@@ -306,7 +321,7 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
               </svg>
 
               {/* App Logo Square Card */}
-              <div 
+              <div
                 style={{
                   width: '92px',
                   height: '92px',
@@ -322,9 +337,9 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
                   overflow: 'hidden'
                 }}
               >
-                <img 
-                  src={getAssetUrl("/G Track logo.png")} 
-                  alt="G Track Logo" 
+                <img
+                  src={getAssetUrl("/G Track logo.png")}
+                  alt="G Track Logo"
                   style={{
                     width: '100%',
                     height: '100%',
@@ -337,84 +352,49 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
             </div>
           </div>
 
-          <p 
+          <p
             className="text-balance text-gray-600 font-normal"
-            style={{ 
-              fontSize: 'clamp(0.92rem, 1.58vw, 1.1rem)', 
-              lineHeight: '1.65', 
-              maxWidth: '780px',
+            style={{
+              fontSize: 'clamp(0.92rem, 1.58vw, 1.1rem)',
+              lineHeight: '1.65',
+              maxWidth: '820px',
               margin: '1.25rem auto 2.25rem',
               position: 'relative',
               zIndex: 1,
               fontWeight: 400
             }}
           >
-            All-in-one employee location tracking, geo-attendance, and field operations platform. Connect field teams with central management through live GPS telemetry, digital order booking, and automated route compliance.
+            Live GPS location tracking, selfie & location-verified attendance, client meeting check-ins, and instant travel expense claims—giving managers complete visibility over every field sales and service rep.
           </p>
 
-          {/* Action Button styled in #FC787D with matching enterprise radius */}
+          {/* Action Button styled in signature G-Mark crimson/coral */}
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '3.75rem', position: 'relative', zIndex: 1 }}>
             <button
               onClick={onOpenExpertModal}
-              style={{
-                padding: '0.85rem 2.15rem',
-                borderRadius: '6px',
-                fontSize: '0.95rem',
-                fontWeight: '600',
-                backgroundColor: '#FC787D',
-                color: '#FFFFFF',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 4px 14px rgba(252, 120, 125, 0.25)',
-                transition: 'all 0.2s ease'
-              }}
-              className="hover:bg-[#E86368] hover:shadow-lg transition-all"
+              className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#E11D48] hover:bg-[#BE123C] text-white font-semibold text-sm shadow-lg shadow-rose-600/25 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-200 cursor-pointer"
             >
-              <span>Request Platform Demo</span>
-              <ArrowRight size={16} />
+              <span>Request Live Demo</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
           </div>
 
           {/* 4 Impact Metric Highlights Ribbon */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
-              gap: '1rem',
-              maxWidth: '960px',
-              margin: '0 auto',
-              position: 'relative',
-              zIndex: 1
-            }}
-          >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto relative z-10 text-left">
             {[
-              { val: '< 5 sec', label: 'Live GPS Latency', sub: 'Sub-second real-time tracking' },
-              { val: '100%', label: 'Paperless Operations', sub: 'Automated visit & order logging' },
-              { val: '+40%', label: 'Daily Visit Growth', sub: 'Optimized beat navigation' },
-              { val: '99.4%', label: 'Geo-Fenced Accuracy', sub: 'Tamper-proof site check-ins' }
+              { val: '< 10 Sec', label: 'Live GPS location & route updates', borderTop: 'border-t-rose-500', color: 'text-[#E11D48]' },
+              { val: '100%', label: 'GPS & selfie verified attendance', borderTop: 'border-t-emerald-500', color: 'text-emerald-600' },
+              { val: '± 5m', label: 'Exact client visit & travel distance', borderTop: 'border-t-blue-500', color: 'text-blue-600' },
+              { val: '99.9%', label: 'Tamper-proof visit & expense logs', borderTop: 'border-t-amber-500', color: 'text-amber-600' }
             ].map((stat, i) => (
-              <div 
+              <div
                 key={i}
-                style={{
-                  backgroundColor: '#FFFFFF',
-                  borderRadius: '16px',
-                  border: '1px solid #CBD5E1',
-                  padding: '1.25rem 1rem',
-                  boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)',
-                  textAlign: 'center'
-                }}
+                className={`bg-white border border-slate-200/90 ${stat.borderTop} border-t-2 rounded-2xl p-5 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-200`}
               >
-                <div style={{ fontSize: '1.75rem', fontWeight: '800', color: '#0F172A', lineHeight: 1 }}>
+                <div className={`text-2xl sm:text-3xl font-extrabold ${stat.color} tracking-tight mb-1`}>
                   {stat.val}
                 </div>
-                <div style={{ fontSize: '0.85rem', fontWeight: '600', color: '#334155', marginTop: '6px' }}>
+                <div className="text-xs sm:text-sm font-medium text-slate-600 leading-snug">
                   {stat.label}
-                </div>
-                <div style={{ fontSize: '0.72rem', color: '#64748B', marginTop: '2px' }}>
-                  {stat.sub}
                 </div>
               </div>
             ))}
@@ -426,11 +406,11 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
       {/* ========================================================================= */}
       {/* 3. EXECUTIVE SUMMARY & FIELD VISION (EXTENDED FULL-BLEED TO RIGHT VIEWPORT) */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#FFFFFF', 
-          borderTop: '1px solid #CBD5E1', 
-          borderBottom: '1px solid #CBD5E1', 
+      <section
+        style={{
+          backgroundColor: '#FFFFFF',
+          borderTop: '1px solid #CBD5E1',
+          borderBottom: '1px solid #CBD5E1',
           padding: '4.5rem 0 5rem',
           maxWidth: 'min(100%, calc(50vw + 560px))',
           marginRight: 0,
@@ -443,43 +423,43 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
           overflow: 'hidden'
         }}
       >
-        <div 
-          style={{ 
-            maxWidth: '1120px', 
-            margin: '0 auto', 
+        <div
+          style={{
+            maxWidth: '1120px',
+            margin: '0 auto',
             paddingLeft: '1.5rem',
-            paddingRight: 'max(1.5rem, calc((100vw - 1120px) / 2 + 1.5rem))' 
+            paddingRight: 'max(1.5rem, calc((100vw - 1120px) / 2 + 1.5rem))'
           }}
         >
           <div style={{ marginBottom: '2.5rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#15803D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               EXECUTIVE OVERVIEW & PROBLEM STATEMENT
             </span>
-            <h2 style={{ 
-              fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)", 
-              fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)', 
-              fontWeight: 800, 
-              color: '#0F172A', 
-              letterSpacing: '-0.025em', 
-              display: 'block', 
-              marginTop: '4px' 
+            <h2 style={{
+              fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
+              fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)',
+              fontWeight: 800,
+              color: '#0F172A',
+              letterSpacing: '-0.025em',
+              display: 'block',
+              marginTop: '4px'
             }}>
-              Digitizing Distributed Workforce Operations in Real-Time
-              <span style={{ 
-                display: 'block', 
-                height: '4px', 
-                backgroundColor: '#D97706', 
-                borderRadius: '2px', 
-                width: '60px', 
-                marginTop: '6px' 
+              Managing Field Sales & Service Teams in Real Time
+              <span style={{
+                display: 'block',
+                height: '4px',
+                backgroundColor: '#D97706',
+                borderRadius: '2px',
+                width: '60px',
+                marginTop: '6px'
               }} />
             </h2>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '2rem', marginBottom: '3.5rem' }}>
-            
+
             {/* The Problem Card */}
-            <div 
+            <div
               style={{
                 backgroundColor: '#FFF7ED',
                 border: '1px solid #FFEDD5',
@@ -488,6 +468,12 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
                 boxShadow: '0 4px 12px rgba(234, 88, 12, 0.04)'
               }}
             >
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
+                <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-200">
+                  BEFORE G-TRACK
+                </span>
+                <span className="text-xs font-semibold text-orange-700">Manual Inefficiencies</span>
+              </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '1rem' }}>
                 <div style={{ width: '38px', height: '38px', borderRadius: '10px', backgroundColor: '#FDBA74', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#9A3412' }}>
                   <HelpCircle size={20} />
@@ -515,7 +501,7 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
             </div>
 
             {/* The Solution Card */}
-            <div 
+            <div
               style={{
                 backgroundColor: '#F0FDF4',
                 border: '1px solid #DCFCE7',
@@ -524,6 +510,12 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
                 boxShadow: '0 4px 12px rgba(22, 163, 74, 0.04)'
               }}
             >
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
+                <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  WITH G-TRACK
+                </span>
+                <span className="text-xs font-semibold text-emerald-700">Automated Intelligence</span>
+              </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '1rem' }}>
                 <div style={{ width: '38px', height: '38px', borderRadius: '10px', backgroundColor: '#86EFAC', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#14532D' }}>
                   <CheckCircle2 size={20} />
@@ -552,8 +544,8 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
 
           </div>
 
-          {/* Platform Vision & 4 Core Values */}
-          <div 
+          {/* Lower Architecture Box: The 4 Pillars of G-Track (Balanced 2x2 Grid) */}
+          <div
             style={{
               backgroundColor: '#F8FAFC',
               borderRadius: '22px',
@@ -563,36 +555,78 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
             }}
           >
             <div style={{ textAlign: 'center', maxWidth: '740px', margin: '0 auto 2rem' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', fontWeight: '700', color: '#0F172A', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '6px' }}>
-                <Sparkles size={14} color="#D97706" />
-                <span>Our Guiding Mission & Vision</span>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', fontWeight: '700', color: '#E11D48', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '6px' }}>
+                <Sparkles size={14} color="#E11D48" />
+                <span>THE 4 PILLARS OF G-TRACK</span>
               </div>
-              <p style={{ fontSize: '1.1rem', fontWeight: '600', color: '#0F172A', lineHeight: '1.6', margin: 0 }}>
-                "To create a fully transparent, highly productive, and seamless field work environment where organizations can manage and empower their distributed workforce effortlessly using modern technology."
+              <h3 style={{ fontSize: '1.4rem', fontWeight: '800', color: '#0F172A', margin: '4px 0 8px' }}>
+                Complete Field Visibility
+              </h3>
+              <p style={{ fontSize: '0.92rem', color: '#64748B', margin: 0 }}>
+                Everything operations managers need to verify team presence, guide daily beats, and automate field claims.
               </p>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '1rem' }}>
-              {CORE_VALUES.map((val, idx) => (
-                <div 
-                  key={idx}
-                  style={{
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #CBD5E1',
-                    borderRadius: '14px',
-                    padding: '1.25rem',
-                    boxShadow: '0 2px 6px rgba(0, 0, 0, 0.02)'
-                  }}
-                >
-                  <div style={{ fontSize: '0.95rem', fontWeight: '700', color: '#0F172A', marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#16A34A' }} />
-                    {val.title}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {[
+                {
+                  title: 'Live Route & Map Tracking',
+                  desc: "See every field rep's current location, active client stops, and daily route replay on a live map.",
+                  topBorder: 'border-t-blue-500',
+                  icon: MapPin,
+                  iconBg: 'bg-blue-50 text-blue-600 border-blue-200/80',
+                  badge: 'Live Map'
+                },
+                {
+                  title: 'Location-Locked Attendance',
+                  desc: 'Reps mark attendance only when inside their assigned territory or office radius with a live selfie.',
+                  topBorder: 'border-t-emerald-500',
+                  icon: Clock,
+                  iconBg: 'bg-emerald-50 text-emerald-600 border-emerald-200/80',
+                  badge: 'Geo-Fenced'
+                },
+                {
+                  title: 'Verified Client Visit Check-Ins',
+                  desc: 'Captures exact arrival/departure times, meeting notes, and storefront photos at every customer visit.',
+                  topBorder: 'border-t-amber-500',
+                  icon: Navigation,
+                  iconBg: 'bg-amber-50 text-amber-600 border-amber-200/80',
+                  badge: 'Site Check-Ins'
+                },
+                {
+                  title: 'Auto Travel & Expense Claims',
+                  desc: 'Calculates exact kilometers traveled by GPS and lets reps upload bill photos for fast manager approval.',
+                  topBorder: 'border-t-rose-500',
+                  icon: FileText,
+                  iconBg: 'bg-rose-50 text-rose-600 border-rose-200/80',
+                  badge: 'Expense Sync'
+                }
+              ].map((pillar, idx) => {
+                const IconComponent = pillar.icon;
+                return (
+                  <div
+                    key={idx}
+                    className={`bg-white border border-slate-200/90 ${pillar.topBorder} border-t-2 rounded-2xl p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-200 flex flex-col justify-between`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                          {pillar.badge}
+                        </span>
+                        <div className={`w-9 h-9 rounded-xl border flex items-center justify-center ${pillar.iconBg}`}>
+                          <IconComponent className="w-4 h-4" />
+                        </div>
+                      </div>
+                      <h4 className="text-base font-bold text-slate-900 mb-1.5">
+                        {pillar.title}
+                      </h4>
+                      <p className="text-sm text-slate-600 leading-relaxed">
+                        {pillar.desc}
+                      </p>
+                    </div>
                   </div>
-                  <p style={{ fontSize: '0.82rem', color: '#64748B', lineHeight: '1.5', margin: 0 }}>
-                    {val.desc}
-                  </p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
@@ -604,7 +638,7 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#F8FAFC', padding: '4.5rem 0 5rem', borderBottom: '1px solid #CBD5E1' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               STAKEHOLDER GOALS & VALUE UNLOCKED
@@ -653,7 +687,7 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
           </div>
 
           {/* Active Stakeholder Deep-Dive Card */}
-          <div 
+          <div
             style={{
               backgroundColor: '#FFFFFF',
               borderRadius: '24px',
@@ -663,7 +697,7 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.75rem', flexWrap: 'wrap' }}>
-              <div 
+              <div
                 style={{
                   width: '52px',
                   height: '52px',
@@ -689,7 +723,7 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '2rem', marginBottom: '2rem' }}>
-              
+
               {/* Challenges */}
               <div style={{ backgroundColor: '#F8FAFC', padding: '1.5rem', borderRadius: '16px', border: '1px solid #E2E8F0' }}>
                 <div style={{ fontSize: '0.88rem', fontWeight: '700', color: '#DC2626', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -740,6 +774,17 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
               ))}
             </div>
 
+            {/* Primary Action Button */}
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '2.5rem' }}>
+              <button
+                onClick={onOpenExpertModal}
+                className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#E11D48] hover:bg-[#BE123C] text-white font-semibold text-sm shadow-lg shadow-rose-600/25 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-200 cursor-pointer"
+              >
+                <span>Request Live Demo</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </button>
+            </div>
+
           </div>
 
         </div>
@@ -748,19 +793,19 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
       {/* ========================================================================= */}
       {/* 4.5. VISUAL ODOO-STYLE SHOWCASE 1: "LEVEL UP YOUR FIELD OPERATIONS" (g-track1.jpeg) */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#F8FAFC', 
-          borderBottom: '1px solid #CBD5E1', 
-          padding: '4.5rem 0 5.5rem' 
+      <section
+        style={{
+          backgroundColor: '#F8FAFC',
+          borderBottom: '1px solid #CBD5E1',
+          padding: '4.5rem 0 5.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           {/* Odoo Style Heading with Floating Sticky Note */}
           <div style={{ textAlign: 'center', marginBottom: '3.5rem', position: 'relative' }}>
             <div className="inline-block relative">
-              
+
               {/* Floating Executive Quote Sticky Note */}
               <div className="hidden sm:flex absolute -top-12 sm:-top-14 -right-4 md:-right-24 z-20 items-start">
                 <div className="relative">
@@ -770,9 +815,9 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
                       💬
                     </div>
                   </div>
-                  
+
                   {/* Yellow folded note backing */}
-                  <div 
+                  <div
                     style={{
                       backgroundColor: '#F59E0B',
                       borderRadius: '16px',
@@ -781,7 +826,7 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
                       transform: 'rotate(2.5deg)'
                     }}
                   >
-                    <div 
+                    <div
                       style={{
                         backgroundColor: '#FFFFFF',
                         borderRadius: '12px',
@@ -809,10 +854,10 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
               </div>
 
               {/* Main Headline */}
-              <h2 style={{ 
+              <h2 style={{
                 fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
-                fontSize: 'clamp(1.4rem, 3.5vw, 2.82rem)', 
-                fontWeight: 800, 
+                fontSize: 'clamp(1.4rem, 3.5vw, 2.82rem)',
+                fontWeight: 800,
                 color: '#0F172A',
                 letterSpacing: '-0.025em',
                 lineHeight: 1.2,
@@ -825,13 +870,13 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
               }}>
                 {/* "Level up" with plum highlighter brush background */}
                 <span className="relative inline-block px-3 py-0.5 my-1">
-                  <span 
+                  <span
                     className="absolute inset-0 rounded-md"
-                    style={{ 
-                      backgroundColor: '#FC787D', 
+                    style={{
+                      backgroundColor: '#FC787D',
                       transform: 'skewX(-4deg) rotate(-1.5deg)',
                       opacity: 0.95
-                    }} 
+                    }}
                   />
                   <span className="relative z-10 text-white font-bold">
                     Level up
@@ -868,9 +913,9 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
 
           {/* Elevated Showcase Frame with Elevated Window */}
           <div className="relative w-full max-w-5xl mx-auto">
-            
+
             {/* Main Application Window Card */}
-            <div 
+            <div
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '24px',
@@ -893,7 +938,7 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
                   <div style={{ width: '11px', height: '11px', borderRadius: '50%', backgroundColor: '#F59E0B' }} />
                   <div style={{ width: '11px', height: '11px', borderRadius: '50%', backgroundColor: '#10B981' }} />
                 </div>
-                
+
                 <div style={{
                   fontSize: '0.78rem',
                   fontWeight: '600',
@@ -917,8 +962,8 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
 
               {/* Real Dashboard Image */}
               <div style={{ padding: '0.85rem', backgroundColor: '#F1F5F9' }}>
-                <img 
-                  src={getAssetUrl("/g-track1.jpeg")} 
+                <img
+                  src={getAssetUrl("/g-track1.jpeg")}
                   alt="G-Track Live GPS Journey Timeline & Route Map"
                   style={{
                     width: '100%',
@@ -938,59 +983,52 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
       </section>
 
       {/* ========================================================================= */}
-      {/* 5. THE 3-TIER PLATFORM ECOSYSTEM (MOBILE APP, ADMIN DASHBOARD, API BACKEND) */}
+      {/* 5. THE 3 CORE PILLARS, EFFORTLESS FIELD TRACKING */}
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#FFFFFF', padding: '4.5rem 0 5rem', borderBottom: '1px solid #CBD5E1' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-              PLATFORM ARCHITECTURE ECOSYSTEM
+            <span style={{ fontSize: '0.78rem', color: '#E11D48', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+              CORE CAPABILITIES
             </span>
             <h2 style={{ fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)", fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', marginTop: '4px' }}>
-              3 Integrated Pillars. Zero Friction Telemetry.
+              3 Core Pillars, Effortless Field Tracking
             </h2>
             <p style={{ color: '#64748B', fontSize: '0.95rem', maxWidth: '680px', margin: '0.5rem auto 0', lineHeight: '1.6' }}>
               Modern high-throughput cloud infrastructure connecting mobile field agents with real-time management command screens.
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.75rem' }}>
-            
-            {/* 1. Mobile App for Field Employees */}
-            <div 
-              style={{
-                backgroundColor: '#F8FAFC',
-                border: '1.5px solid #E2E8F0',
-                borderRadius: '22px',
-                padding: '2rem',
-                display: 'flex',
-                flexDirection: 'column',
-                boxShadow: '0 4px 16px rgba(0, 0, 0, 0.03)'
-              }}
-              className="hover:border-emerald-300 transition-colors"
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            {/* 1. Geo-Verified Attendance & Visits */}
+            <div
+              className="bg-white border border-slate-200/90 border-t-emerald-500 border-t-2 rounded-2xl p-7 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-200 flex flex-col justify-between"
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-                <div style={{ width: '46px', height: '46px', borderRadius: '14px', backgroundColor: '#DCFCE7', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#15803D' }}>
-                  <Smartphone size={24} />
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
+                  <div style={{ width: '46px', height: '46px', borderRadius: '14px', backgroundColor: '#DCFCE7', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#15803D' }}>
+                    <Smartphone size={24} />
+                  </div>
+                  <span style={{ fontSize: '0.75rem', fontWeight: '700', color: '#15803D', backgroundColor: '#DCFCE7', padding: '3px 10px', borderRadius: '20px' }}>
+                    Mobile Rep App
+                  </span>
                 </div>
-                <span style={{ fontSize: '0.75rem', fontWeight: '700', color: '#15803D', backgroundColor: '#DCFCE7', padding: '3px 10px', borderRadius: '20px' }}>
-                  Field Staff Client
-                </span>
+                <h3 style={{ fontSize: '1.2rem', fontWeight: '800', color: '#0F172A', marginBottom: '0.5rem' }}>
+                  Geo-Verified Attendance & Visits
+                </h3>
+                <p style={{ fontSize: '0.88rem', color: '#64748B', lineHeight: '1.6', marginBottom: '1.5rem' }}>
+                  Easy mobile punch-in for field reps with selfie verification, automatic work hours, and verified client site check-ins.
+                </p>
               </div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: '#0F172A', marginBottom: '0.5rem' }}>
-                Field Employee Mobile App
-              </h3>
-              <p style={{ fontSize: '0.88rem', color: '#64748B', lineHeight: '1.6', marginBottom: '1.5rem', flex: 1 }}>
-                Intuitive mobile application for field reps to punch attendance, share real-time location telemetry, check in at client sites, and book orders directly on the go.
-              </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', borderTop: '1px solid #E2E8F0', paddingTop: '1.25rem' }}>
                 {[
-                  'One-tap geo-fenced punch-in / punch-out attendance',
-                  'Live background GPS location & battery status sharing',
-                  'Daily assigned route beat checklist & waypoint navigation',
-                  'Digital master product catalog & mobile order booking',
-                  'Instant visit feedback log with client e-signature'
+                  'One-tap punch-in with 50m GPS location check',
+                  'Face selfie check-in to prevent proxy attendance',
+                  'Verified client premises check-in & meeting notes',
+                  'Digital client sign-off directly on mobile screen',
+                  'Direct export to payroll systems & master ERP'
                 ].map((f, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: '#334155' }}>
                     <Check size={14} color="#16A34A" />
@@ -1000,40 +1038,33 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
               </div>
             </div>
 
-            {/* 2. Central Admin Dashboard */}
-            <div 
-              style={{
-                backgroundColor: '#F8FAFC',
-                border: '1.5px solid #E2E8F0',
-                borderRadius: '22px',
-                padding: '2rem',
-                display: 'flex',
-                flexDirection: 'column',
-                boxShadow: '0 4px 16px rgba(0, 0, 0, 0.03)'
-              }}
-              className="hover:border-blue-300 transition-colors"
+            {/* 2. Live Route & Distance Intelligence */}
+            <div
+              className="bg-white border border-slate-200/90 border-t-blue-500 border-t-2 rounded-2xl p-7 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-200 flex flex-col justify-between"
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-                <div style={{ width: '46px', height: '46px', borderRadius: '14px', backgroundColor: '#E0F2FE', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0284C7' }}>
-                  <LayoutDashboard size={24} />
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
+                  <div style={{ width: '46px', height: '46px', borderRadius: '14px', backgroundColor: '#E0F2FE', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0284C7' }}>
+                    <LayoutDashboard size={24} />
+                  </div>
+                  <span style={{ fontSize: '0.75rem', fontWeight: '700', color: '#0284C7', backgroundColor: '#E0F2FE', padding: '3px 10px', borderRadius: '20px' }}>
+                    Web Command Center
+                  </span>
                 </div>
-                <span style={{ fontSize: '0.75rem', fontWeight: '700', color: '#0284C7', backgroundColor: '#E0F2FE', padding: '3px 10px', borderRadius: '20px' }}>
-                  Web Command Center
-                </span>
+                <h3 style={{ fontSize: '1.2rem', fontWeight: '800', color: '#0F172A', marginBottom: '0.5rem' }}>
+                  Live Route & Distance Intelligence
+                </h3>
+                <p style={{ fontSize: '0.88rem', color: '#64748B', lineHeight: '1.6', marginBottom: '1.5rem' }}>
+                  Unified management command portal to view team locations on live maps, assign travel routes, and analyze productivity.
+                </p>
               </div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: '#0F172A', marginBottom: '0.5rem' }}>
-                Central Admin Web Dashboard
-              </h3>
-              <p style={{ fontSize: '0.88rem', color: '#64748B', lineHeight: '1.6', marginBottom: '1.5rem', flex: 1 }}>
-                Unified management control portal to visualize workforce location clusters on live maps, assign travel routes, verify orders, and analyze productivity reports.
-              </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', borderTop: '1px solid #E2E8F0', paddingTop: '1.25rem' }}>
                 {[
-                  'Live real-time interactive workforce location map',
-                  'Historical route replay with speed & dwell-time telemetry',
-                  'Dynamic beat planning & client assignment manager',
-                  'Incoming field order review & approval pipeline',
-                  'Automated TA/DA travel distance and expense reports'
+                  'Live real-time field staff map with active status',
+                  'Historical route replay with accurate road-distance tracking',
+                  'Smart beat planning & client assignment manager',
+                  'Instant alerts when reps enter or leave assigned territory',
+                  'Daily travel distance & automated mileage logs'
                 ].map((f, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: '#334155' }}>
                     <Check size={14} color="#0284C7" />
@@ -1043,43 +1074,36 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
               </div>
             </div>
 
-            {/* 3. Real-Time API Backend */}
-            <div 
-              style={{
-                backgroundColor: '#F8FAFC',
-                border: '1.5px solid #E2E8F0',
-                borderRadius: '22px',
-                padding: '2rem',
-                display: 'flex',
-                flexDirection: 'column',
-                boxShadow: '0 4px 16px rgba(0, 0, 0, 0.03)'
-              }}
-              className="hover:border-red-300 transition-colors"
+            {/* 3. Instant Expense & Order Sync */}
+            <div
+              className="bg-white border border-slate-200/90 border-t-rose-500 border-t-2 rounded-2xl p-7 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-200 flex flex-col justify-between"
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-                <div style={{ width: '46px', height: '46px', borderRadius: '14px', backgroundColor: '#F3E8FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#9333EA' }}>
-                  <Server size={24} />
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
+                  <div style={{ width: '46px', height: '46px', borderRadius: '14px', backgroundColor: '#FEE2E2', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#E11D48' }}>
+                    <Server size={24} />
+                  </div>
+                  <span style={{ fontSize: '0.75rem', fontWeight: '700', color: '#E11D48', backgroundColor: '#FEE2E2', padding: '3px 10px', borderRadius: '20px' }}>
+                    Real-Time Cloud Sync
+                  </span>
                 </div>
-                <span style={{ fontSize: '0.75rem', fontWeight: '700', color: '#9333EA', backgroundColor: '#F3E8FF', padding: '3px 10px', borderRadius: '20px' }}>
-                  High-Throughput Server
-                </span>
+                <h3 style={{ fontSize: '1.2rem', fontWeight: '800', color: '#0F172A', marginBottom: '0.5rem' }}>
+                  Instant Expense & Order Sync
+                </h3>
+                <p style={{ fontSize: '0.88rem', color: '#64748B', lineHeight: '1.6', marginBottom: '1.5rem' }}>
+                  Scalable real-time engine recording field orders, uploading expense bills, and syncing directly to warehouse dispatch queues.
+                </p>
               </div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: '#0F172A', marginBottom: '0.5rem' }}>
-                High-Throughput API Backend
-              </h3>
-              <p style={{ fontSize: '0.88rem', color: '#64748B', lineHeight: '1.6', marginBottom: '1.5rem', flex: 1 }}>
-                Scalable real-time WebSocket and REST engine handling millions of location pings securely with offline buffer support and enterprise ERP webhooks.
-              </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', borderTop: '1px solid #E2E8F0', paddingTop: '1.25rem' }}>
                 {[
-                  'Sub-second GPS telemetry ingestion and indexing',
-                  'Encrypted end-to-end data transmission (AES-256)',
-                  'Offline location buffer syncing on network reconnection',
-                  'Webhooks & REST APIs for Enterprise ERP & SAP sync',
-                  '99.99% cloud uptime SLA with horizontal auto-scaling'
+                  'Digital product catalog with live stock & special pricing',
+                  'Instant on-field order booking with WhatsApp PDF bill',
+                  'Automated travel expense claims with receipt photos',
+                  'Offline mode with automatic sync once signal returns',
+                  'Seamless connection with central inventory & accounting'
                 ].map((f, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: '#334155' }}>
-                    <Check size={14} color="#9333EA" />
+                    <Check size={14} color="#E11D48" />
                     <span>{f}</span>
                   </div>
                 ))}
@@ -1094,21 +1118,21 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
       {/* ========================================================================= */}
       {/* 5.5. VISUAL ODOO-STYLE SHOWCASE 2: "NO MANUAL TRAVEL LOGS! JUST AUTOMATION" WITH OVERLAPPING CARD & CURVED ARROW (g-track2.jpeg) */}
       {/* ========================================================================= */}
-      <section 
-        style={{ 
-          backgroundColor: '#FFFFFF', 
-          borderBottom: '1px solid #CBD5E1', 
-          padding: '4.5rem 0 5.5rem' 
+      <section
+        style={{
+          backgroundColor: '#FFFFFF',
+          borderBottom: '1px solid #CBD5E1',
+          padding: '4.5rem 0 5.5rem'
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           {/* Odoo Style Handwritten Dual-Line Heading with Cross and Check Badges */}
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            
+
             {/* Line 1: No manual travel logs! */}
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }}>
-              <span 
+              <span
                 style={{
                   width: '26px',
                   height: '26px',
@@ -1126,10 +1150,10 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
               >
                 ✕
               </span>
-              <h2 style={{ 
+              <h2 style={{
                 fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
-                fontSize: 'clamp(1.25rem, 3.34vw, 2.55rem)', 
-                fontWeight: 800, 
+                fontSize: 'clamp(1.25rem, 3.34vw, 2.55rem)',
+                fontWeight: 800,
                 color: '#0F172A',
                 letterSpacing: '-0.025em',
                 lineHeight: 1.1,
@@ -1148,10 +1172,10 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
 
             {/* Line 2: Just automated performance analytics */}
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }}>
-              <h2 style={{ 
+              <h2 style={{
                 fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
-                fontSize: 'clamp(1.25rem, 3.34vw, 2.55rem)', 
-                fontWeight: 800, 
+                fontSize: 'clamp(1.25rem, 3.34vw, 2.55rem)',
+                fontWeight: 800,
                 color: '#0F172A',
                 letterSpacing: '-0.025em',
                 lineHeight: 1.1,
@@ -1159,7 +1183,7 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
               }}>
                 Just automated performance analytics
               </h2>
-              <span 
+              <span
                 style={{
                   width: '26px',
                   height: '26px',
@@ -1187,36 +1211,36 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
 
           {/* Overlapping Dual-Card Layout with Hand-Drawn Curved Arrow */}
           <div className="relative w-full max-w-5xl mx-auto mt-8">
-            
+
             {/* Prominent Curved Hand-Drawn Arrow in Berry Plum (#FC787D) pointing from floating card to main board */}
             <div className="hidden lg:block absolute top-6 right-64 z-30 pointer-events-none">
-              <svg 
-                width="90" 
-                height="80" 
-                viewBox="0 0 90 80" 
-                fill="none" 
+              <svg
+                width="90"
+                height="80"
+                viewBox="0 0 90 80"
+                fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                <path 
-                  d="M 75,5 C 25,10 15,55 35,70" 
-                  stroke="#FC787D" 
-                  strokeWidth="3.5" 
-                  strokeLinecap="round" 
+                <path
+                  d="M 75,5 C 25,10 15,55 35,70"
+                  stroke="#FC787D"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
                   fill="none"
                 />
-                <path 
-                  d="M 23,60 L 35,70 L 40,55" 
-                  stroke="#FC787D" 
-                  strokeWidth="3.5" 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round" 
+                <path
+                  d="M 23,60 L 35,70 L 40,55"
+                  stroke="#FC787D"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                   fill="none"
                 />
               </svg>
             </div>
 
             {/* Floating Overlapping Task Inspector Card (Top-Right) */}
-            <div 
+            <div
               className="hidden sm:block absolute -top-8 -right-4 lg:-right-6 z-20"
               style={{
                 width: '270px',
@@ -1237,11 +1261,11 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
                   Active Reps: 3+
                 </span>
               </div>
-              
+
               <h4 style={{ fontSize: '0.95rem', fontWeight: '700', color: '#FFFFFF', margin: '0 0 6px' }}>
                 Field Travel Telemetry
               </h4>
-              
+
               <p style={{ fontSize: '0.75rem', color: '#94A3B8', margin: '0 0 10px' }}>
                 Status: <strong style={{ color: '#E2E8F0' }}>Live Synchronized</strong> • 0.00 km Leakage
               </p>
@@ -1257,7 +1281,7 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
             </div>
 
             {/* Main Application Window Card displaying g-track2.jpeg */}
-            <div 
+            <div
               style={{
                 backgroundColor: '#FFFFFF',
                 borderRadius: '24px',
@@ -1280,7 +1304,7 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
                   <div style={{ width: '11px', height: '11px', borderRadius: '50%', backgroundColor: '#F59E0B' }} />
                   <div style={{ width: '11px', height: '11px', borderRadius: '50%', backgroundColor: '#10B981' }} />
                 </div>
-                
+
                 <div style={{
                   fontSize: '0.78rem',
                   fontWeight: '600',
@@ -1304,8 +1328,8 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
 
               {/* Real Admin Dashboard Screenshot */}
               <div style={{ padding: '0.85rem', backgroundColor: '#F1F5F9' }}>
-                <img 
-                  src={getAssetUrl("/g-track2.jpeg")} 
+                <img
+                  src={getAssetUrl("/g-track2.jpeg")}
                   alt="G-Track Admin Dashboard & Monthly Employee Travel Report"
                   style={{
                     width: '100%',
@@ -1325,60 +1349,64 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
       </section>
 
       {/* ========================================================================= */}
-      {/* 6. THE 7 FUNCTIONAL MODULES MATRIX */}
+      {/* 6. THE 8 CORE FIELD OPERATIONS MODULES */}
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#F8FAFC', padding: '4.5rem 0 5rem', borderBottom: '1px solid #CBD5E1' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-              SYSTEM CAPABILITIES & SPECIFICATIONS
+            <span style={{ fontSize: '0.78rem', color: '#E11D48', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+              FIELD OPERATIONS MODULES
             </span>
             <h2 style={{ fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)", fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', marginTop: '4px' }}>
-              The 7 Core Field Operations Functional Modules
+              The 8 Core Field Operations Modules
             </h2>
             <p style={{ color: '#64748B', fontSize: '0.95rem', maxWidth: '680px', margin: '0.5rem auto 0', lineHeight: '1.6' }}>
               From geo-fenced attendance to real-time order bookings, discover how every module is engineered for frictionless field execution.
             </p>
           </div>
 
-          {/* 7 Modules Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.25rem', marginBottom: '2.5rem' }}>
-            {CORE_MODULES.map((mod) => {
+          {/* Symmetrical 4x2 Modules Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+            {CORE_MODULES.map((mod, idx) => {
               const IconComp = mod.icon;
+              const topBorders = [
+                'border-t-blue-500',
+                'border-t-emerald-500',
+                'border-t-amber-500',
+                'border-t-rose-500',
+                'border-t-purple-500',
+                'border-t-cyan-500',
+                'border-t-indigo-500',
+                'border-t-emerald-500'
+              ];
+              const borderTopClass = topBorders[idx % topBorders.length];
               return (
-                <div 
+                <div
                   key={mod.id}
-                  style={{
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #CBD5E1',
-                    borderRadius: '18px',
-                    padding: '1.75rem',
-                    boxShadow: '0 2px 8px rgba(0, 0, 0, 0.03)',
-                    display: 'flex',
-                    flexDirection: 'column'
-                  }}
-                  className="hover:shadow-md hover:-translate-y-0.5 transition-all"
+                  className={`bg-white border border-slate-200/90 ${borderTopClass} border-t-2 rounded-2xl p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-200 flex flex-col justify-between`}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-                    <div style={{ width: '42px', height: '42px', borderRadius: '12px', backgroundColor: '#F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0F172A' }}>
-                      <IconComp size={22} />
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
+                      <div style={{ width: '40px', height: '40px', borderRadius: '12px', backgroundColor: '#F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0F172A' }}>
+                        <IconComp size={20} />
+                      </div>
+                      <span style={{ fontSize: '0.72rem', fontFamily: 'monospace', fontWeight: '700', color: '#475569', backgroundColor: '#F1F5F9', padding: '2px 8px', borderRadius: '6px' }}>
+                        {mod.badge}
+                      </span>
                     </div>
-                    <span style={{ fontSize: '0.72rem', fontFamily: 'monospace', fontWeight: '700', color: '#475569', backgroundColor: '#F1F5F9', padding: '2px 8px', borderRadius: '6px' }}>
-                      {mod.badge}
-                    </span>
-                  </div>
 
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: '700', color: '#0F172A', marginBottom: '0.4rem' }}>
-                    {mod.title}
-                  </h3>
-                  <p style={{ fontSize: '0.84rem', color: '#64748B', lineHeight: '1.5', marginBottom: '1.25rem', flex: 1 }}>
-                    {mod.summary}
-                  </p>
+                    <h3 style={{ fontSize: '1.05rem', fontWeight: '700', color: '#0F172A', marginBottom: '0.4rem', lineHeight: '1.35' }}>
+                      {mod.title}
+                    </h3>
+                    <p style={{ fontSize: '0.82rem', color: '#64748B', lineHeight: '1.5', marginBottom: '1.25rem' }}>
+                      {mod.summary}
+                    </p>
+                  </div>
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', borderTop: '1px solid #F1F5F9', paddingTop: '1rem' }}>
                     {mod.features.map((feat, i) => (
-                      <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', fontSize: '0.78rem', color: '#334155', lineHeight: '1.4' }}>
+                      <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', fontSize: '0.76rem', color: '#334155', lineHeight: '1.4' }}>
                         <span style={{ color: '#16A34A', fontWeight: 'bold' }}>•</span>
                         <span>{feat}</span>
                       </div>
@@ -1397,20 +1425,20 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#FFFFFF', padding: '4.5rem 0 5rem', borderBottom: '1px solid #CBD5E1' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#15803D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-              TRANSFORMATION BENCHMARKS
+              BEFORE & AFTER G-TRACK
             </span>
             <h2 style={{ fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)", fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', marginTop: '4px' }}>
-              Manual Field Methods vs. G-Track Automated Telemetry
+              Manual Field Reporting vs. G-Track Smart Tracking
             </h2>
             <p style={{ color: '#64748B', fontSize: '0.95rem', maxWidth: '680px', margin: '0.5rem auto 0', lineHeight: '1.6' }}>
-              Quantifiable performance improvements delivered by transitioning to modern digital field force telemetry.
+              Quantifiable performance improvements delivered by transitioning to modern digital field force tracking.
             </p>
           </div>
 
-          <div 
+          <div
             style={{
               backgroundColor: '#FFFFFF',
               border: '1px solid #CBD5E1',
@@ -1420,13 +1448,13 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
             }}
           >
             <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.88rem' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem' }}>
                 <thead>
                   <tr style={{ backgroundColor: '#0F172A', color: '#FFFFFF' }}>
-                    <th style={{ padding: '1rem 1.25rem', fontWeight: '600' }}>Operational Dimension</th>
-                    <th style={{ padding: '1rem 1.25rem', fontWeight: '600', color: '#FDB4B7' }}>Manual Field Methods</th>
-                    <th style={{ padding: '1rem 1.25rem', fontWeight: '600', color: '#86EFAC' }}>G-Track Automated Platform</th>
-                    <th style={{ padding: '1rem 1.25rem', fontWeight: '600', color: '#93C5FD' }}>Direct Business Impact</th>
+                    <th style={{ padding: '1rem 1.25rem', fontWeight: '600', textAlign: 'left' }}>Operational Dimension</th>
+                    <th style={{ padding: '1rem 1.25rem', fontWeight: '600', color: '#FDB4B7', textAlign: 'left' }}>Manual Field Methods</th>
+                    <th style={{ padding: '1rem 1.25rem', fontWeight: '600', color: '#86EFAC', textAlign: 'center' }}>G-Track Smart Tracking</th>
+                    <th style={{ padding: '1rem 1.25rem', fontWeight: '600', color: '#93C5FD', textAlign: 'center' }}>Direct Business Impact</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1438,17 +1466,25 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
                     { dim: 'Route Compliance', old: 'Random unoptimized travel with high fuel waste', neu: 'Smart beat planning with turn-by-turn guidance', imp: '22% travel fuel cost savings' },
                     { dim: 'Performance Review', old: 'Subjective end-of-month manager opinions', neu: 'Objective daily productivity analytics & rep scorecards', imp: 'Data-driven sales incentives' }
                   ].map((row, idx) => (
-                    <tr 
+                    <tr
                       key={idx}
-                      style={{ 
+                      style={{
                         borderBottom: idx < 5 ? '1px solid #E2E8F0' : 'none',
                         backgroundColor: idx % 2 === 0 ? '#FFFFFF' : '#F8FAFC'
                       }}
                     >
-                      <td style={{ padding: '1rem 1.25rem', fontWeight: '700', color: '#0F172A' }}>{row.dim}</td>
-                      <td style={{ padding: '1rem 1.25rem', color: '#991B1B' }}>✕ {row.old}</td>
-                      <td style={{ padding: '1rem 1.25rem', color: '#166534', fontWeight: '600' }}>✓ {row.neu}</td>
-                      <td style={{ padding: '1rem 1.25rem', color: '#FC787D', fontWeight: '700' }}>{row.imp}</td>
+                      <td style={{ padding: '1rem 1.25rem', fontWeight: '700', color: '#0F172A', textAlign: 'left' }}>{row.dim}</td>
+                      <td style={{ padding: '1rem 1.25rem', color: '#991B1B', textAlign: 'left' }}>✕ {row.old}</td>
+                      <td style={{ padding: '1rem 1.25rem', color: '#166534', fontWeight: '600', textAlign: 'center' }}>
+                        <span className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
+                          ✓ {row.neu}
+                        </span>
+                      </td>
+                      <td style={{ padding: '1rem 1.25rem', color: '#E11D48', fontWeight: '700', textAlign: 'center' }}>
+                        <span className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold">
+                          {row.imp}
+                        </span>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -1464,7 +1500,7 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#F8FAFC', padding: '4rem 0 4.5rem', borderBottom: '1px solid #CBD5E1' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               INTEGRATED ENTERPRISE ECOSYSTEM
@@ -1476,7 +1512,7 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {CONNECTED_APPS.map((app, idx) => (
-              <div 
+              <div
                 key={idx}
                 onClick={() => handleAppClick(app.id)}
                 style={{
@@ -1494,7 +1530,7 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
                 }}
                 className="hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group"
               >
-                <div 
+                <div
                   style={{
                     width: '56px',
                     height: '44px',
@@ -1504,44 +1540,44 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
                     flexShrink: 0
                   }}
                 >
-                  <img 
-                    src={app.image} 
-                    alt={app.name} 
-                    style={{ 
-                      maxWidth: '100%', 
-                      maxHeight: '100%', 
+                  <img
+                    src={app.image}
+                    alt={app.name}
+                    style={{
+                      maxWidth: '100%',
+                      maxHeight: '100%',
                       width: 'auto',
                       height: 'auto',
                       objectFit: 'contain',
                       display: 'block'
-                    }} 
+                    }}
                   />
                 </div>
                 <div style={{ minWidth: 0, flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                  <h4 style={{ 
-                    fontSize: '0.98rem', 
-                    fontWeight: '700', 
-                    color: '#0F172A', 
-                    margin: '0 0 3px', 
+                  <h4 style={{
+                    fontSize: '0.98rem',
+                    fontWeight: '700',
+                    color: '#0F172A',
+                    margin: '0 0 3px',
                     letterSpacing: '-0.01em',
-                    lineHeight: '1.25' 
+                    lineHeight: '1.25'
                   }}>
                     {app.name}
                   </h4>
-                  <p style={{ 
-                    fontSize: '0.76rem', 
-                    color: '#C2410C', 
-                    fontWeight: '600', 
-                    margin: 0, 
+                  <p style={{
+                    fontSize: '0.76rem',
+                    color: '#C2410C',
+                    fontWeight: '600',
+                    margin: 0,
                     lineHeight: '1.35',
                     letterSpacing: '0.01em'
                   }}>
                     {app.tag}
                   </p>
                 </div>
-                <ChevronRight 
-                  size={18} 
-                  className="text-slate-300 group-hover:text-slate-600 group-hover:translate-x-0.5 transition-all flex-shrink-0" 
+                <ChevronRight
+                  size={18}
+                  className="text-slate-300 group-hover:text-slate-600 group-hover:translate-x-0.5 transition-all flex-shrink-0"
                 />
               </div>
             ))}
@@ -1555,20 +1591,20 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#FFFFFF', padding: '5rem 0 5.5rem', textAlign: 'center' }}>
         <div style={{ maxWidth: '840px', margin: '0 auto', padding: '0 1.5rem' }}>
-          
+
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '0.35rem 0.9rem', borderRadius: '20px', backgroundColor: '#DCFCE7', color: '#15803D', fontSize: '0.78rem', fontWeight: '700', letterSpacing: '0.04em', marginBottom: '1.25rem' }}>
             <MapPin size={14} />
             <span>DEPLOY G-TRACK FOR YOUR FIELD WORKFORCE</span>
           </div>
 
-          <h2 style={{ 
-            fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)", 
-            fontSize: 'clamp(1.89rem, 3.7vw, 2.64rem)', 
-            fontWeight: 800, 
-            color: '#0F172A', 
-            letterSpacing: '-0.025em', 
+          <h2 style={{
+            fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
+            fontSize: 'clamp(1.89rem, 3.7vw, 2.64rem)',
+            fontWeight: 800,
+            color: '#0F172A',
+            letterSpacing: '-0.025em',
             lineHeight: 1.15,
-            marginBottom: '1rem' 
+            marginBottom: '1rem'
           }}>
             <span>Empower Field Operations With Real-Time </span>
             <span className="relative inline-block whitespace-nowrap">
@@ -1595,48 +1631,13 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
             Schedule an interactive product consultation to explore custom beat planning, ERP order sync integrations, and pilot field force deployments.
           </p>
 
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
             <button
               onClick={onOpenExpertModal}
-              style={{
-                padding: '0.75rem 1.6rem',
-                borderRadius: '6px',
-                fontSize: '0.9rem',
-                fontWeight: '600',
-                backgroundColor: '#FC787D',
-                color: '#FFFFFF',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 4px 14px rgba(252, 120, 125, 0.25)',
-                transition: 'all 0.2s ease'
-              }}
-              className="hover:bg-[#E86368] hover:shadow-lg transition-all"
+              className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#E11D48] hover:bg-[#BE123C] text-white font-semibold text-sm shadow-lg shadow-rose-600/30 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-200 cursor-pointer"
             >
-              <span>Schedule Platform Consultation</span>
-              <ArrowRight size={14} />
-            </button>
-            <button
-              onClick={onBack}
-              style={{
-                padding: '0.75rem 1.4rem',
-                borderRadius: '6px',
-                fontSize: '0.9rem',
-                fontWeight: '500',
-                backgroundColor: '#F1F5F9',
-                color: '#334155',
-                border: '1px solid #CBD5E1',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px'
-              }}
-              className="hover:bg-slate-100 hover:text-slate-900 transition-colors"
-            >
-              <ArrowLeft size={14} />
-              <span>Back to Solutions</span>
+              <span>Request Live Demo</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
           </div>
 
