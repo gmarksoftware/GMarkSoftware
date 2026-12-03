@@ -551,31 +551,6 @@ export default function SalesPurchaseOrdersPage({ app, onBack, onOpenExpertModal
       {/* ========================================================================= */}
       {/* 4. BOTTOM CTA BANNER                                                      */}
       {/* ========================================================================= */}
-      <motion.section
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.5 }}
-        className="bg-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 text-center"
-      >
-        <div className="max-w-3xl mx-auto">
-          <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-            Streamline Your Sales &amp; Purchasing Operations
-          </h3>
-          <p className="text-slate-600 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl mx-auto">
-            Connect customer orders, stock deliveries, and supplier purchases in one easy workflow.
-          </p>
-          <div className="flex justify-center">
-            <button
-              onClick={onOpenExpertModal}
-              className="group inline-flex items-center justify-center gap-2.5 px-8 py-4 text-base font-bold text-white rounded-xl shadow-lg shadow-rose-600/25 bg-[#E11D48] hover:bg-[#BE123C] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 cursor-pointer select-none"
-            >
-              <span>Book a Free Demo</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </button>
-          </div>
-        </div>
-      </motion.section>
     </div>
   );
 }

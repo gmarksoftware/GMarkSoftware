@@ -57,10 +57,10 @@ export default function HomePage({ onOpenExpertModal, onNavigate, onSelectApp })
 
       {/* UPPER SECTION 2 — Core Business Benefits ("Built to Save Time, Cut Downtime & Scale Fast") */}
       <motion.section
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.5 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
         id="benefits-section"
         className="w-full min-h-0 flex flex-col items-center overflow-x-clip"
       >
@@ -69,10 +69,10 @@ export default function HomePage({ onOpenExpertModal, onNavigate, onSelectApp })
 
       {/* UPPER SECTION 3 — Pain vs. Gain Comparison ("No more integration headaches.") */}
       <motion.section
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.5 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
         id="comparison-section"
         className="w-full min-h-0 flex flex-col items-center overflow-x-clip"
       >
@@ -85,10 +85,10 @@ export default function HomePage({ onOpenExpertModal, onNavigate, onSelectApp })
 
       {/* LOWER SECTION 4 — Flagship Product Spotlight ("Meet 4M — Smart Manufacturing & Maintenance") */}
       <motion.section
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.5 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
         id="software-products-section"
         className="w-full min-h-0 flex flex-col items-center overflow-x-clip"
       >
@@ -97,10 +97,10 @@ export default function HomePage({ onOpenExpertModal, onNavigate, onSelectApp })
 
       {/* LOWER SECTION 5 — Interactive Module & Feature Details ("Everything you need with top-notch user experience.") */}
       <motion.section
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.5 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
         id="value-proposition-section"
         className="w-full min-h-0 flex flex-col items-center overflow-x-clip"
       >
@@ -114,10 +114,10 @@ export default function HomePage({ onOpenExpertModal, onNavigate, onSelectApp })
 
       {/* LOWER SECTION 6 — Platform Security & Operational Details ("Let Your Data Take Your Business to Higher Grounds.") */}
       <motion.section
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.5 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
         id="data-vision-section"
         className="w-full min-h-0 flex flex-col items-center overflow-x-clip"
       >
@@ -126,10 +126,10 @@ export default function HomePage({ onOpenExpertModal, onNavigate, onSelectApp })
 
       {/* LOWER SECTION 7 — Immediate Impact Metrics Strip (10+, Real-Time, 100%, 99.99%) */}
       <motion.section
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.5 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
         id="impact-stats-section"
         className="w-full min-h-0 flex flex-col items-center overflow-x-clip"
       >
@@ -138,16 +138,15 @@ export default function HomePage({ onOpenExpertModal, onNavigate, onSelectApp })
 
       {/* BOTTOM SECTION 8 — Conversion CTA Banner ("Unleash your enterprise growth.") */}
       <motion.section
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.5 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
         id="conversion-cta-section"
         className="w-full min-h-0 flex flex-col items-center overflow-x-clip"
       >
         <ConversionCtaBanner
           onOpenExpertModal={onOpenExpertModal}
-          onExploreApps={scrollToSolutions}
         />
       </motion.section>
     </div>

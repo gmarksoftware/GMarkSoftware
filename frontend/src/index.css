@@ -97,45 +97,57 @@
   --radius-xl: 24px;
 }
 
-@keyframes floatSlow {
-  0% {
-    transform: translateY(0px) rotate(0deg);
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
   }
 
   50% {
-    transform: translateY(-8px) rotate(0.8deg);
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes floatSlow {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(0.8deg);
   }
 
   100% {
-    transform: translateY(0px) rotate(0deg);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
 }
 
 @keyframes floatMedium {
   0% {
-    transform: translateY(0px) rotate(0deg);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
 
   50% {
-    transform: translateY(-11px) rotate(-0.6deg);
+    transform: translate3d(0, -11px, 0) rotate(-0.6deg);
   }
 
   100% {
-    transform: translateY(0px) rotate(0deg);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
 }
 
 @keyframes floatDelayed {
   0% {
-    transform: translateY(0px) rotate(0deg);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
 
   50% {
-    transform: translateY(-7px) rotate(0.5deg);
+    transform: translate3d(0, -7px, 0) rotate(0.5deg);
   }
 
   100% {
-    transform: translateY(0px) rotate(0deg);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
 }
 

@@ -183,7 +183,7 @@ export default function VillageNodeIngestionPage({ app, onBack, onOpenExpertModa
           >
             <span>Village </span>
             <span className="relative inline-block whitespace-nowrap">
-              <span className="relative z-10">Node Ingestion</span>
+              <span className="relative z-10 text-[#E11D48]">Node Ingestion</span>
               <svg
                 className="absolute -bottom-2 sm:-bottom-2.5 left-0 w-full h-3 sm:h-3.5 pointer-events-none z-0 overflow-visible"
                 viewBox="0 0 100 12"
@@ -323,64 +323,38 @@ export default function VillageNodeIngestionPage({ app, onBack, onOpenExpertModa
             </p>
           </motion.div>
 
-          {/* Connected Flow Chain */}
-          <div className="relative">
-            {/* Continuous horizontal gradient track on desktop */}
-            <div
-              className="hidden lg:block absolute top-12 left-[10%] right-[10%] h-[3px] bg-gradient-to-r from-blue-200 via-emerald-200 to-rose-200 rounded-full z-0 animate-pulse pointer-events-none"
-              aria-hidden="true"
-            />
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
-              {workflowSteps.map((step, idx) => (
-                <div key={idx} className="relative flex flex-col">
-                  <motion.div
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.5, delay: idx * 0.14 }}
-                    className={`bg-white border border-slate-200/90 ${step.topBorder} border-t-4 rounded-2xl p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-200 flex-1 flex flex-col justify-between`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <span
-                          className="text-2xl font-black tracking-tight"
-                          style={{ color: step.color }}
-                        >
-                          {step.step}
-                        </span>
-                        <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${step.badgeBg}`}>
-                          STEP {idx + 1}
-                        </span>
-                      </div>
-                      <h4 className="text-base font-bold text-slate-900 mb-2 leading-snug">
-                        {step.title}
-                      </h4>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        {step.desc}
-                      </p>
-                    </div>
-                  </motion.div>
-
-                  {/* Desktop connector arrow badge between cards */}
-                  {idx < workflowSteps.length - 1 && (
-                    <div
-                      className="hidden lg:flex absolute -right-3 top-10 w-8 h-8 rounded-full bg-white border-2 border-slate-200 shadow-sm items-center justify-center text-[#E11D48] z-20 pointer-events-none"
-                      aria-hidden="true"
+          {/* 4-Step Village Hub Parcel Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+            {workflowSteps.map((step, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.05 }}
+                transition={{ duration: 0.35 }}
+                className={`bg-white border border-slate-200/90 ${step.topBorder} border-t-2 rounded-2xl p-5 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 h-full flex flex-col justify-between`}
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span
+                      className="text-2xl font-black tracking-tight"
+                      style={{ color: step.color }}
                     >
-                      <ChevronRight className="w-4 h-4" />
-                    </div>
-                  )}
-
-                  {/* Mobile downward connector */}
-                  {idx < workflowSteps.length - 1 && (
-                    <div className="flex lg:hidden justify-center my-2 text-slate-400">
-                      <ChevronDown className="w-5 h-5 text-slate-300" />
-                    </div>
-                  )}
+                      {step.step}
+                    </span>
+                    <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${step.badgeBg}`}>
+                      STEP {idx + 1}
+                    </span>
+                  </div>
+                  <h4 className="text-base font-bold text-[#0F172A] mb-2 leading-snug">
+                    {step.title}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {step.desc}
+                  </p>
                 </div>
-              ))}
-            </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
@@ -444,34 +418,18 @@ export default function VillageNodeIngestionPage({ app, onBack, onOpenExpertModa
       {/* ========================================================================= */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-20">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.5 }}
-          className="bg-[#0F172A] rounded-3xl p-8 sm:p-12 text-center text-white shadow-xl relative overflow-hidden"
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.38 }}
+          className="bg-[#0F172A] rounded-3xl p-8 md:p-12 text-center text-white shadow-xl"
         >
-          {/* Subtle background glow */}
-          <div
-            className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"
-            aria-hidden="true"
-          />
-
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-3 tracking-tight relative z-10">
-            Build a Reliable Village Pickup & Delivery Network
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-3 tracking-tight">
+            Build a Reliable Village Pickup &amp; Delivery Network
           </h2>
-          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed relative z-10">
+          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
             Connect with our specialists to onboard local village hubs, enable QR handover tracking, and launch automated buyer SMS alerts.
           </p>
-
-          <div className="flex justify-center relative z-10">
-            <button
-              onClick={onOpenExpertModal}
-              className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#E11D48] hover:bg-[#BE123C] text-white font-semibold text-sm shadow-lg shadow-rose-600/30 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-200 cursor-pointer"
-            >
-              <span>Consult a Specialist</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </button>
-          </div>
         </motion.div>
       </section>
     </div>

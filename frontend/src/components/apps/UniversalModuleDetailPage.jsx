@@ -377,23 +377,6 @@ export default function UniversalModuleDetailPage({ module, onBack, onOpenExpert
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
             <button
-              onClick={onOpenExpertModal}
-              style={{
-                backgroundColor: '#FC787D',
-                color: '#FFFFFF',
-                fontWeight: 600,
-                padding: '0.85rem 2rem',
-                borderRadius: '6px',
-                border: 'none',
-                cursor: 'pointer',
-                fontSize: '0.95rem',
-                boxShadow: '0 4px 16px rgba(252, 120, 125, 0.35)'
-              }}
-              className="hover:bg-[#E86368] active:scale-[0.98] transition-all"
-            >
-              Consult a Specialist
-            </button>
-            <button
               onClick={onBack}
               style={{
                 backgroundColor: 'transparent',

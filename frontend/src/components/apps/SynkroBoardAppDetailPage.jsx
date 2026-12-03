@@ -1,44 +1,17 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
-  ArrowLeft,
   ArrowRight,
   Check,
   CheckCircle2,
   ShieldCheck,
   Zap,
-  Activity,
-  Layers,
   Users,
-  Calendar,
-  Clock,
   LayoutGrid,
-  Kanban,
-  FileCheck,
-  SlidersHorizontal,
-  FolderKanban,
-  MessageSquare,
-  Bell,
-  BarChart3,
-  Search,
   Sparkles,
-  Award,
-  TrendingUp,
-  Cpu,
-  Smartphone,
-  Server,
-  Lock,
-  Workflow,
-  PlusCircle,
-  HelpCircle,
-  Settings,
-  Flame,
-  Globe,
-  FileSpreadsheet,
   CheckSquare2,
-  GitBranch,
-  Timer,
-  ChevronRight
+  ChevronRight,
+  Link2
 } from 'lucide-react';
 
 import { APPLICATIONS } from '../ApplicationsGridSection';
@@ -46,137 +19,192 @@ import { getAssetUrl } from '@/utils/asset';
 
 export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, onSelectApp }) {
   const [activeVisualizationTab, setActiveVisualizationTab] = useState(0);
-  const [activeRoleTab, setActiveRoleTab] = useState(0);
 
-  // Key Value Metrics Pills
-  const metricPills = [
-    { label: '5-in-1', sub: 'Project Views (Kanban/Gantt/RACI)', icon: LayoutGrid },
-    { label: '< 200 ms', sub: 'WebSocket Live Sync', icon: Zap },
-    { label: '40%', sub: 'Team Velocity Increase', icon: TrendingUp },
-    { label: '100%', sub: 'RACI Accountability', icon: ShieldCheck }
+  // 4 Hero Metric Cards
+  const metricCards = [
+    {
+      val: '+42%',
+      label: 'Faster project & task completion',
+      accentColor: 'text-emerald-600',
+      borderTop: 'border-t-emerald-500'
+    },
+    {
+      val: '-65%',
+      label: 'Fewer status follow-up meetings',
+      accentColor: 'text-[#E11D48]',
+      borderTop: 'border-t-rose-500'
+    },
+    {
+      val: '5 Views',
+      label: 'Kanban, Timeline, List, Calendar & Workload',
+      accentColor: 'text-blue-600',
+      borderTop: 'border-t-blue-500'
+    },
+    {
+      val: '100%',
+      label: 'Clear task ownership & deadline visibility',
+      accentColor: 'text-amber-600',
+      borderTop: 'border-t-amber-500'
+    }
   ];
 
-  // 5 Multi-View Visualization Engines
+  // 5 Dynamic Project Views
   const visualizationViews = [
     {
       id: 'kanban',
-      title: 'Interactive Kanban Boards',
-      badge: 'AGILE EXECUTION',
-      color: '#F97316',
-      bgColor: '#FFF7ED',
-      desc: 'Drag-and-drop visual workflow stages with custom columns, WIP limits, task color tags, card archiving, and real-time member assignment.',
-      highlights: ['Customizable stage pipelines', 'Work-in-Progress (WIP) constraints', 'Subtask checklist counters', 'Instant card search & priority badges']
-    },
-    {
-      id: 'raci',
-      title: 'RACI Responsibility Matrix',
-      badge: 'GOVERNANCE',
-      color: '#0284C7',
-      bgColor: '#E0F2FE',
-      desc: 'Formal assignment and real-time auditing of Responsible, Accountable, Consulted, and Informed stakeholders across all project deliverables.',
-      highlights: ['Zero ownership ambiguity', 'Audit-ready compliance tracking', 'Multi-department stakeholder mapping', 'Automated approval escalations']
+      title: 'Kanban Board',
+      badge: 'VISUAL WORKFLOW',
+      color: '#E11D48',
+      bgColor: '#FFF1F2',
+      desc: 'Drag-and-drop visual workflow stages with custom columns, active-card limits, color labels, subtasks, and clear member ownership.',
+      highlights: ['Customizable team stage columns', 'Active-task limits to stop bottlenecks', 'Subtask checklist counters', 'Instant card search & priority labels']
     },
     {
       id: 'gantt',
-      title: 'Interactive Gantt & Timeline',
+      title: 'Timeline & Gantt',
       badge: 'SCHEDULE PLANNING',
-      color: '#8B5CF6',
-      bgColor: '#F5F3FF',
-      desc: 'High-precision timeline scheduling with milestone tracking, task duration mapping, predecessor-successor dependencies, and critical path analysis.',
-      highlights: ['Interactive drag timeline bars', 'Task dependency links', 'Milestone completion markers', 'Multi-project horizon view']
+      color: '#2563EB',
+      bgColor: '#EFF6FF',
+      desc: 'Clear project schedule bars showing milestones, task durations, and which jobs must finish before the next stage begins.',
+      highlights: ['Drag timeline bars to update dates', 'Clear task dependency links', 'Milestone completion markers', 'Multi-project schedule overview']
     },
     {
-      id: 'eisenhower',
-      title: 'Eisenhower Priority Matrix',
-      badge: 'HIGH IMPACT',
-      color: '#16A34A',
-      bgColor: '#DCFCE7',
-      desc: '4-Quadrant prioritization (Do First, Schedule, Delegate, Don’t Do) enabling fast-moving teams and executives to focus on high-leverage outcomes.',
-      highlights: ['Urgent vs Important classification', 'Instant focus quadrant filtering', 'Delegation workflow triggers', 'Burnout reduction framework']
+      id: 'list',
+      title: 'Task List',
+      badge: 'STRUCTURED EXECUTION',
+      color: '#10B981',
+      bgColor: '#ECFDF5',
+      desc: 'Clean spreadsheet-free list view showing assignees, priority tags, due dates, role ownership, and instant bulk updates.',
+      highlights: ['Sort & filter by assignee or due date', 'Role ownership clarity (Responsible & Approver)', 'Quick priority & status updates', 'One-click export to Excel or PDF']
     },
     {
       id: 'calendar',
-      title: 'Day Planner & Unified Calendar',
-      badge: 'PERSONAL FOCUS',
-      color: '#EC4899',
-      bgColor: '#FDF2F8',
-      desc: 'Personalized "Today’s Focus" / "My Day" schedule synchronized with project milestone due dates, holiday calendars, and approved employee leaves.',
-      highlights: ['Personal daily agenda view', 'Leave-aware deadline scheduling', 'Google/Outlook calendar sync', 'One-click daily check-in']
+      title: 'Team Calendar',
+      badge: 'DEADLINES & LEAVES',
+      color: '#D97706',
+      bgColor: '#FFFBEB',
+      desc: 'Personalized daily focus schedule synced with project due dates, public holidays, and approved staff leave requests.',
+      highlights: ['Personal "My Day" focus agenda', 'Leave-aware deadline alerts', 'Google & Outlook calendar sync', 'Clear weekly milestone view']
+    },
+    {
+      id: 'workload',
+      title: 'Workload View',
+      badge: 'CAPACITY BALANCE',
+      color: '#7C3AED',
+      bgColor: '#F5F3FF',
+      desc: 'See how many tasks and hours each person carries this week—making it easy to balance work fairly across your entire team.',
+      highlights: ['Spot overloaded team members early', 'Reassign tasks in one click', 'Factors in approved leave days', 'Balanced sprint & project pacing']
     }
   ];
 
-  // 13 System Modules (from Section 7 "What the System Does")
+  // 13 Core Functional Modules Matrix (Plain-English Descriptions)
   const systemModules = [
-    { area: 'Workspace Management', purpose: 'Create, configure, and isolate multi-tenant workspaces with custom settings and member role permissions.', tag: 'Multi-Tenant' },
-    { area: 'Project Management', purpose: 'Organize projects with categories, status workflows, budget tracking, member assignments, and health metrics.', tag: 'Projects' },
-    { area: 'Kanban Board System', purpose: 'Visual workflow management with customizable stages/columns, WIP limits, color tagging, card archiving, and reordering.', tag: 'Agile' },
-    { area: 'Task Lifecycle & Checklists', purpose: 'Comprehensive task tracking with priorities, due dates, estimates, subtask checklists, and file attachments.', tag: 'Tasks' },
-    { area: 'RACI Matrix Governance', purpose: 'Formal assignment and auditing of Responsible, Accountable, Consulted, and Informed stakeholders per task.', tag: 'Accountability' },
-    { area: 'Gantt & Timeline Scheduling', purpose: 'Interactive project schedules, dependency tracking, duration planning, and milestone monitoring.', tag: 'Gantt' },
-    { area: 'Eisenhower Matrix Planning', purpose: '4-Quadrant prioritization (Urgent/Important) for rapid decision making and high-impact task execution.', tag: 'Priority' },
-    { area: 'Calendar & Day Planner', purpose: 'Centralized team calendar combining project deadlines, personal "Today’s Focus" schedules, and holiday events.', tag: 'Planning' },
-    { area: 'Leave & Absence Management', purpose: 'Submit and approve employee leaves (Sick, Casual, Annual) with automated task timeline recalculation.', tag: 'HR & Leaves' },
-    { area: 'Real-Time Team Chat', purpose: 'Contextual direct messaging and group channels with live typing indicators, read receipts, and emoji reactions.', tag: 'WebSocket Chat' },
-    { area: 'Alerts & Push Notifications', purpose: 'Real-time WebSocket alerts and mobile push notifications for task assignments, mentions, and approaching deadlines.', tag: 'Alerts' },
-    { area: 'Role-Based Dashboards', purpose: 'Dedicated analytical views for Super Admins (system health), Admins (team progress), and Employees (personal focus).', tag: 'Analytics' },
-    { area: 'User & Role Administration', purpose: 'Comprehensive user lifecycle management, invitation flows, status toggles, and granular role assignments.', tag: 'RBAC Security' }
+    { area: 'Workspace Management', purpose: 'Create dedicated department or client workspaces with clear team roles and access boundaries.', availability: 'Core' },
+    { area: 'Project Management', purpose: 'Organize projects with categories, budgets, team rosters, and live completion progress.', availability: 'Core' },
+    { area: 'Kanban Task Boards', purpose: 'Move tasks visually across custom workflow columns with stage limits and color labels.', availability: 'Included' },
+    { area: 'Task Lists & Subtasks', purpose: 'Track tasks with priorities, due dates, time estimates, subtask checklists, and file uploads.', availability: 'Included' },
+    { area: 'Role Ownership Matrix (RACI)', purpose: 'Shows clearly who executes, who approves, and who stays informed on every deliverable.', availability: 'Enterprise' },
+    { area: 'Project Timelines & Task Dependencies', purpose: 'Interactive project timelines, milestone tracking, and task dependency links.', availability: 'Included' },
+    { area: 'Priority Focus Matrix', purpose: '4-quadrant Urgent vs. Important view so teams tackle high-impact work first.', availability: 'Included' },
+    { area: 'Team Calendar & Day Planner', purpose: 'Shared calendar combining project deadlines, daily to-do lists, and company holidays.', availability: 'Included' },
+    { area: 'Leave & Availability Sync', purpose: 'Approve staff leaves and automatically adjust affected task deadlines right away.', availability: 'Core' },
+    { area: 'Live Team Chat & Threads', purpose: 'Keep project discussions directly inside task cards and team channels without losing context.', availability: 'Included' },
+    { area: 'Smart Due-Date & Mention Alerts', purpose: 'Instant desktop and mobile alerts for new task assignments, @mentions, and upcoming deadlines.', availability: 'Included' },
+    { area: 'Manager & Executive Dashboards', purpose: 'Role-specific views showing company-wide project health, team progress, and daily focus.', availability: 'Enterprise' },
+    { area: 'Role-Based Permissions & Single Sign-On', purpose: 'Quick team onboarding, granular user access controls, and secure company login.', availability: 'Enterprise' }
   ];
 
-  // Stakeholder Personas & Goals (from Section 4 in PDF)
+  // Stakeholder Cards (Executive Leadership, Project & Team Managers, Individual Contributors)
   const stakeholderRoles = [
     {
-      title: 'Project Managers & Team Leaders',
+      title: 'Executive Leadership',
       badge: 'LEADERSHIP',
-      color: '#F97316',
-      bgColor: '#FFF7ED',
-      icon: Users,
-      summary: 'Empowers leaders to maintain total control over project velocity, remove bottlenecks, and ensure equitable workload distribution.',
-      points: [
-        'Complete visibility over project timelines, task lifecycles, and team velocity in real time.',
-        'Eliminate ambiguity in ownership with built-in RACI responsibility matrices and automated milestone tracking.',
-        'Optimize team workload and automatically adjust task deadlines based on member leaves and availability.',
-        'Accelerate project delivery through agile Kanban boards with customizable workflows and WIP limits.'
-      ]
-    },
-    {
-      title: 'Team Members & Employees',
-      badge: 'EXECUTION',
-      color: '#0284C7',
-      bgColor: '#E0F2FE',
-      icon: CheckSquare2,
-      summary: 'Designed for distraction-free focus, clear daily priorities, and seamless collaboration without tool fragmentation.',
-      points: [
-        'Intuitive "Today’s Focus" / "My Day" dashboard for effortless daily task prioritization.',
-        'Streamline task execution with rich subtask checklists, markdown descriptions, file attachments, and activity timelines.',
-        'Integrated, instant team chat, group channels, and real-time socket notifications.',
-        'Simplified absence management with 1-click leave requests and transparent holiday schedules.'
-      ]
-    },
-    {
-      title: 'Executives & Super Admins',
-      badge: 'GOVERNANCE',
-      color: '#16A34A',
-      bgColor: '#DCFCE7',
+      color: '#E11D48',
+      topBorder: 'border-t-rose-500',
+      bgColor: '#FFF1F2',
       icon: ShieldCheck,
-      summary: 'Delivers complete organizational oversight, multi-tenant isolation, cross-project health, and strict security governance.',
+      summary: 'Complete company-wide visibility across projects, department progress, and milestone delivery health.',
       points: [
-        'Enterprise-grade data security with multi-tenant workspace isolation and granular role-based permissions (RBAC).',
-        'Actionable organizational insights through executive-level productivity analytics and cross-project health metrics.',
-        'Seamless user onboarding, workspace memberships, and system-wide configurations from a single centralized hub.',
-        'Foster a culture of accountability, transparency, and operational excellence across the entire enterprise.'
+        'Executive productivity dashboards tracking cross-department project status at a glance.',
+        'Strict workspace isolation and role-based access controls protecting sensitive data.',
+        'Quick team onboarding and centralized department permissions from one portal.',
+        'Builds a transparent, accountable execution culture across every branch.'
+      ]
+    },
+    {
+      title: 'Project & Team Managers',
+      badge: 'MANAGEMENT',
+      color: '#2563EB',
+      topBorder: 'border-t-blue-500',
+      bgColor: '#EFF6FF',
+      icon: Users,
+      summary: 'Keep total control over timelines, spot bottlenecks early, and balance workloads fairly.',
+      points: [
+        'Real-time visibility over project schedules, blockers, and team delivery speed.',
+        'Clear task ownership with built-in approval matrices and milestone tracking.',
+        'Automatically adjusts task timelines when a team member is on approved leave.',
+        'Accelerates delivery using visual Kanban boards with custom columns and work limits.'
+      ]
+    },
+    {
+      title: 'Individual Contributors',
+      badge: 'DAILY FOCUS',
+      color: '#10B981',
+      topBorder: 'border-t-emerald-500',
+      bgColor: '#ECFDF5',
+      icon: CheckSquare2,
+      summary: 'Distraction-free daily focus with clear priorities, checklists, and fast in-task team messaging.',
+      points: [
+        'Clean "Today\'s Focus" list showing your exact tasks and priorities for the day.',
+        'Clear checklists, notes, file attachments, and activity updates inside every card.',
+        'Built-in team chat and instant notifications without bouncing between separate apps.',
+        'Simple one-click leave applications and transparent team holiday calendars.'
       ]
     }
   ];
 
-  // Core Organizational Values (from Section 6 in PDF)
-  const coreValues = [
-    { title: 'Clarity & Accountability', desc: 'Ensure every project role, task ownership, and milestone is crystal clear through structured RACI modeling.' },
-    { title: 'Real-Time Agility', desc: 'Deliver instantaneous state synchronization across Web and Mobile via live WebSockets.' },
-    { title: 'Employee Well-Being & Balance', desc: 'Respect human capacity by integrating absence awareness directly into project schedules and deadlines.' },
-    { title: 'Data Privacy & Security', desc: 'Guarantee enterprise-level data segregation through strict multi-tenancy and role-based access control.' },
-    { title: 'User-Centric Simplicity', desc: 'Craft clean, modern, and friction-free user experiences that teams genuinely love using every single day.' },
-    { title: 'Continuous Innovation', desc: 'Empower teams with versatile views (Kanban, Gantt, Eisenhower, Calendar) tailored to diverse working styles.' },
-    { title: 'Collaborative Synergy', desc: 'Unify execution with contextual communication so discussions happen where work is being done.' }
+  // 8 Core Team Productivity Pillars (Symmetrical 4x2 Grid with Odoo Top Borders)
+  const productivityPillars = [
+    {
+      title: '1. Clear Ownership',
+      desc: 'Know exactly who owns, reviews, and approves every deliverable with structured accountability.',
+      topBorder: 'border-t-rose-500'
+    },
+    {
+      title: '2. Live Team Updates',
+      desc: 'Task moves, comments, and progress updates appear instantly for everyone without refreshing.',
+      topBorder: 'border-t-blue-500'
+    },
+    {
+      title: '3. Leave-Aware Scheduling',
+      desc: 'Connects approved employee leaves directly to timelines so deadlines never catch you off guard.',
+      topBorder: 'border-t-emerald-500'
+    },
+    {
+      title: '4. Private & Role-Safe Access',
+      desc: 'Keep each department and client workspace strictly separated with role-based permissions.',
+      topBorder: 'border-t-amber-500'
+    },
+    {
+      title: '5. Zero-Clutter Simplicity',
+      desc: 'Clean, everyday screens that new team members pick up in minutes without heavy training.',
+      topBorder: 'border-t-indigo-500'
+    },
+    {
+      title: '6. Flexible Work Views',
+      desc: 'Switch effortlessly between Kanban, Timeline, List, Calendar, and Workload views anytime.',
+      topBorder: 'border-t-teal-500'
+    },
+    {
+      title: '7. Conversations In Context',
+      desc: 'Keep comments, files, and approvals right inside the task card instead of buried in email threads.',
+      topBorder: 'border-t-violet-500'
+    },
+    {
+      title: '8. Team Workload & Capacity Balance',
+      desc: 'Spot overloaded team members early and rebalance tasks across your team in one click.',
+      topBorder: 'border-t-emerald-500'
+    }
   ];
 
   // Connected Ecosystem Applications
@@ -200,10 +228,6 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
 
   return (
     <div style={{ backgroundColor: '#F8FAFC', minHeight: '100vh', overflowX: 'clip', fontFamily: 'var(--font-sans)' }}>
-
-      {/* ========================================================================= */}
-      {/* 1. TOP NAVIGATION / HEADER */}
-
 
       {/* ========================================================================= */}
       {/* 2. HERO SECTION WITH Plus Jakarta Sans HEADING & FLOATING SYNKROBOARD LOGO BADGE */}
@@ -296,7 +320,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
               >
                 All-in-One Enterprise{' '}
                 <span className="relative inline-block whitespace-nowrap">
-                  <span className="relative z-10 font-extrabold" style={{ color: '#FC787D' }}>
+                  <span className="relative z-10 font-extrabold" style={{ color: '#E11D48' }}>
                     Task Management
                   </span>
                   <svg
@@ -308,80 +332,47 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
                   >
                     <path
                       d="M 4,14 Q 130,5 256,12 Q 130,20 6,17"
-                      fill="#FC787D"
+                      fill="#E11D48"
                       fillOpacity="0.25"
                     />
                   </svg>
                 </span>
-                {' '}& Workspace Ecosystem
+                {' '}&amp; Workspace Ecosystem
               </h1>
             </div>
 
-            <p style={{ fontSize: 'clamp(0.92rem, 1.58vw, 1.07rem)', color: '#475569', lineHeight: '1.65', margin: '0 auto 2rem', maxWidth: '780px' }}>
-              Bridge the gap between strategic project governance and real-time operational execution. Powered by multi-view visualization (Kanban, RACI, Gantt, Eisenhower), absence-aware scheduling, and sub-second WebSocket team synchronization.
+            <p style={{ fontSize: 'clamp(0.95rem, 1.58vw, 1.1rem)', color: '#475569', lineHeight: '1.65', margin: '0 auto 2rem', maxWidth: '800px' }}>
+              Plan projects, assign team tasks, track deadlines, and monitor daily progress in one unified workspace—replacing scattered spreadsheets, missed follow-ups, and endless status meetings.
             </p>
 
             {/* Hero CTA Button */}
             <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
               <button
                 onClick={onOpenExpertModal}
-                style={{
-                  padding: '0.85rem 2.25rem',
-                  borderRadius: '6px',
-                  fontSize: '0.95rem',
-                  fontWeight: '600',
-                  backgroundColor: '#FC787D',
-                  color: '#FFFFFF',
-                  border: 'none',
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  boxShadow: '0 4px 16px rgba(252, 120, 125, 0.35)'
-                }}
-                className="hover:bg-[#E86368] transition-colors"
+                className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#E11D48] hover:bg-[#BE123C] text-white font-semibold text-sm shadow-lg shadow-rose-600/25 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-200 cursor-pointer"
               >
-                <span>Request SynkroBoard Demo</span>
-                <ArrowRight size={16} />
+                <span>Request Live Demo</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
             </div>
 
           </div>
 
-          {/* Metric Badges */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
-              gap: '1rem'
-            }}
-          >
-            {metricPills.map((m, idx) => {
-              const IconComp = m.icon;
-              return (
-                <div
-                  key={idx}
-                  style={{
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #CBD5E1',
-                    borderRadius: '16px',
-                    padding: '1.25rem 1rem',
-                    textAlign: 'center',
-                    boxShadow: '0 2px 6px rgba(15, 23, 42, 0.04)'
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.4rem', color: '#F97316' }}>
-                    <IconComp size={22} />
-                  </div>
-                  <div style={{ fontSize: '1.4rem', fontWeight: '700', color: '#0F172A', letterSpacing: '-0.02em' }}>
-                    {m.label}
-                  </div>
-                  <div style={{ fontSize: '0.8rem', color: '#64748B', marginTop: '2px', fontWeight: '500' }}>
-                    {m.sub}
-                  </div>
+          {/* 4 Hero Metric Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto">
+            {metricCards.map((m, idx) => (
+              <div
+                key={idx}
+                className={`bg-white border border-slate-200/90 ${m.borderTop} border-t-2 rounded-2xl p-5 text-left shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-200`}
+              >
+                <div className={`text-2xl sm:text-3xl font-extrabold ${m.accentColor} tracking-tight mb-1`}>
+                  {m.val}
                 </div>
-              );
-            })}
+                <div className="text-xs sm:text-sm font-medium text-slate-600 leading-snug">
+                  {m.label}
+                </div>
+              </div>
+            ))}
           </div>
 
         </div>
@@ -399,8 +390,14 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
 
-          <div style={{ marginBottom: '2.5rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '400', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5 }}
+            style={{ marginBottom: '2.5rem' }}
+          >
+            <span style={{ fontSize: '0.78rem', color: '#E11D48', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               EXECUTIVE CONTEXT
             </span>
             <h2 style={{
@@ -422,55 +419,51 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
                 marginTop: '6px'
               }} />
             </h2>
-          </div>
+          </motion.div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.5rem' }}>
 
             {/* Problem Card */}
-            <div
-              style={{
-                backgroundColor: '#FFFFFF',
-                border: '1px solid #CBD5E1',
-                borderRadius: '20px',
-                padding: '2rem',
-                boxShadow: '0 4px 16px rgba(0, 0, 0, 0.04)'
-              }}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5 }}
+              className="bg-white border border-slate-200/90 border-t-2 border-t-rose-500 rounded-2xl p-8 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-200"
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '1rem' }}>
                 <span style={{ fontSize: '0.75rem', fontWeight: '700', color: '#DC2626', backgroundColor: '#FEE7E8', padding: '3px 10px', borderRadius: '100px', letterSpacing: '0.04em' }}>
-                  THE CORE PROBLEM
+                  THE SILOED REALITY
                 </span>
               </div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '600', color: '#0F172A', marginBottom: '0.75rem' }}>
-                Fragmented Tools & Scattered Task Accountability
+              <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: '#0F172A', marginBottom: '0.75rem' }}>
+                Fragmented Tools &amp; Scattered Task Accountability
               </h3>
               <p style={{ fontSize: '0.92rem', color: '#475569', lineHeight: '1.65', margin: 0 }}>
-                Modern organizations, distributed teams, and executives struggle with fragmented workflows, lack of transparent task accountability, scattered communication channels, and rigid project management tools. Existing platforms disconnect high-level strategic tracking (RACI matrix, milestones, team availability) from daily execution (Kanban boards, subtasks, real-time discussions), resulting in missed deadlines, resource bottlenecks, unmonitored team absences, and inefficient team collaboration.
+                Growing teams often juggle spreadsheets, chat threads, and disconnected trackers. High-level milestones get separated from daily to-dos and staff leave calendars—causing missed deadlines, unclear ownership, overloaded team members, and constant status meetings.
               </p>
-            </div>
+            </motion.div>
 
             {/* Solution Card */}
-            <div
-              style={{
-                backgroundColor: '#FFFFFF',
-                border: '1px solid #CBD5E1',
-                borderRadius: '20px',
-                padding: '2rem',
-                boxShadow: '0 4px 16px rgba(0, 0, 0, 0.04)'
-              }}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: 0.08 }}
+              className="bg-white border border-slate-200/90 border-t-2 border-t-emerald-500 rounded-2xl p-8 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-200"
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '1rem' }}>
                 <span style={{ fontSize: '0.75rem', fontWeight: '700', color: '#16A34A', backgroundColor: '#DCFCE7', padding: '3px 10px', borderRadius: '100px', letterSpacing: '0.04em' }}>
-                  THE SYNKROBOARD SOLUTION
+                  THE SYNKROBOARD ADVANTAGE
                 </span>
               </div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '600', color: '#0F172A', marginBottom: '0.75rem' }}>
-                All-in-One Enterprise Task & Workspace Ecosystem
+              <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: '#0F172A', marginBottom: '0.75rem' }}>
+                All-in-One Enterprise Task &amp; Workspace Ecosystem
               </h3>
               <p style={{ fontSize: '0.92rem', color: '#475569', lineHeight: '1.65', margin: 0 }}>
-                SynkroBoard provides an all-in-one collaborative ecosystem that unifies strategic project governance with real-time operational execution. It includes a responsive Web Application and cross-platform Mobile Applications (iOS & Android) for on-the-go productivity and team chat, powered by a centralized NestJS backend with real-time WebSocket synchronization, role-based access control, intelligent absence-aware task scheduling, and comprehensive auditability.
+                SynkroBoard connects project planning with daily execution across desktop web and iOS/Android mobile apps. Teams get instant live task updates, built-in team messaging, clear user permissions, leave-aware deadlines, and complete activity tracking.
               </p>
-            </div>
+            </motion.div>
 
           </div>
 
@@ -914,9 +907,15 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
 
-          <div style={{ marginBottom: '2.5rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '400', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-              VERSATILE PROJECT VISUALIZATION
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5 }}
+            style={{ marginBottom: '2.5rem' }}
+          >
+            <span style={{ fontSize: '0.78rem', color: '#E11D48', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+              VERSATILE PROJECT VIEWS
             </span>
             <h2 style={{
               fontFamily: 'var(--font-sans)',
@@ -938,41 +937,22 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
               }} />
             </h2>
             <p style={{ fontSize: '0.95rem', color: '#64748B', marginTop: '0.5rem' }}>
-              Switch seamlessly between agile execution, strategic governance, timeline scheduling, and personal daily focus:
+              Switch effortlessly between visual boards, project timelines, structured task lists, team calendars, and workload views:
             </p>
-          </div>
+          </motion.div>
 
           {/* View Tabs */}
-          <div
-            style={{
-              display: 'flex',
-              gap: '0.5rem',
-              overflowX: 'auto',
-              paddingBottom: '0.5rem',
-              marginBottom: '1.5rem'
-            }}
-          >
+          <div className="flex flex-wrap gap-2 pb-2 mb-6">
             {visualizationViews.map((v, idx) => (
               <button
                 key={idx}
                 onClick={() => setActiveVisualizationTab(idx)}
-                style={{
-                  padding: '0.75rem 1.25rem',
-                  borderRadius: '12px',
-                  border: activeVisualizationTab === idx ? '1px solid #0F172A' : '1px solid #CBD5E1',
-                  backgroundColor: activeVisualizationTab === idx ? '#0F172A' : '#FFFFFF',
-                  color: activeVisualizationTab === idx ? '#FFFFFF' : '#334155',
-                  fontSize: '0.88rem',
-                  fontWeight: '600',
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  whiteSpace: 'nowrap',
-                  transition: 'all 0.15s ease'
-                }}
+                className={`px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer border ${activeVisualizationTab === idx
+                    ? 'bg-[#E11D48] text-white border-[#E11D48] shadow-md shadow-rose-600/20'
+                    : 'bg-white text-slate-700 border-slate-200 hover:border-rose-200 hover:bg-rose-50/40'
+                  }`}
               >
-                <span>{v.title}</span>
+                {v.title}
               </button>
             ))}
           </div>
@@ -1005,7 +985,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
                     {currentView.badge}
                   </span>
                   <span style={{ fontSize: '0.8rem', color: '#64748B', fontWeight: '500' }}>
-                    Instant Tab Switching • Live Sync
+                    One-Click Switching • Instant Live Updates
                   </span>
                 </div>
 
@@ -1017,8 +997,8 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
                 </p>
 
                 <div style={{ borderTop: '1px solid #F1F5F9', paddingTop: '1.5rem' }}>
-                  <h4 style={{ fontSize: '0.85rem', fontWeight: '700', color: '#FC787D', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '1rem' }}>
-                    Core Architectural Capabilities
+                  <h4 style={{ fontSize: '0.85rem', fontWeight: '700', color: '#E11D48', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '1rem' }}>
+                    Key Workspace Highlights
                   </h4>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.85rem' }}>
                     {currentView.highlights.map((h, hIdx) => (
@@ -1038,7 +1018,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       </section>
 
       {/* ========================================================================= */}
-      {/* 7. COMPLETE 13 SYSTEM MODULES MATRIX (FULL TABLE) */}
+      {/* 7. COMPLETE 13 CORE FUNCTIONAL MODULES MATRIX (CENTERED AVAILABILITY BADGES) */}
       {/* ========================================================================= */}
       <section
         style={{
@@ -1049,9 +1029,15 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
 
-          <div style={{ marginBottom: '2.5rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-              SYSTEM CAPABILITIES
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5 }}
+            style={{ marginBottom: '2.5rem' }}
+          >
+            <span style={{ fontSize: '0.78rem', color: '#E11D48', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+              WORKSPACE CAPABILITIES
             </span>
             <h2 style={{
               fontFamily: 'var(--font-sans)',
@@ -1073,46 +1059,48 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
               }} />
             </h2>
             <p style={{ fontSize: '0.95rem', color: '#64748B', marginTop: '0.5rem' }}>
-              Comprehensive breakdown of platform features derived directly from the SynkroBoard architectural specification:
+              Every workspace tool built into SynkroBoard to keep teams aligned, on schedule, and stress-free:
             </p>
-          </div>
+          </motion.div>
 
-          <div
-            style={{
-              backgroundColor: '#FFFFFF',
-              border: '1px solid #CBD5E1',
-              borderRadius: '20px',
-              overflow: 'hidden',
-              boxShadow: '0 4px 16px rgba(0, 0, 0, 0.04)'
-            }}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5 }}
+            className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-sm"
           >
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.88rem' }}>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-sm">
                 <thead>
-                  <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '1px solid #CBD5E1' }}>
-                    <th style={{ padding: '1.1rem 1.5rem', fontWeight: '600', color: '#0F172A', width: '28%' }}>Functional Area</th>
-                    <th style={{ padding: '1.1rem 1.5rem', fontWeight: '600', color: '#0F172A', width: '54%' }}>System Purpose & Scope</th>
-                    <th style={{ padding: '1.1rem 1.5rem', fontWeight: '600', color: '#0F172A', width: '18%' }}>Module Tag</th>
+                  <tr className="bg-slate-50 border-b border-slate-200/90 text-slate-800 text-xs font-bold uppercase tracking-wider">
+                    <th className="py-4 px-5 sm:px-6 text-left w-[28%]">Module</th>
+                    <th className="py-4 px-5 sm:px-6 text-left w-[54%]">Capability &amp; Business Impact</th>
+                    <th className="py-4 px-5 sm:px-6 text-center w-[18%]">Availability</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="divide-y divide-slate-200/80">
                   {systemModules.map((row, idx) => (
                     <tr
                       key={idx}
-                      style={{
-                        borderBottom: idx < systemModules.length - 1 ? '1px solid #E2E8F0' : 'none',
-                        backgroundColor: idx % 2 === 0 ? '#FFFFFF' : '#FBFDFF'
-                      }}
+                      className={idx % 2 === 0 ? 'bg-white hover:bg-slate-50/70 transition-colors' : 'bg-slate-50/50 hover:bg-slate-100/40 transition-colors'}
                     >
-                      <td style={{ padding: '1.1rem 1.5rem', fontWeight: '600', color: '#0F172A' }}>
+                      <td className="py-4 px-5 sm:px-6 font-semibold text-slate-900 text-left">
                         {row.area}
                       </td>
-                      <td style={{ padding: '1.1rem 1.5rem', color: '#334155', lineHeight: '1.5' }}>
+                      <td className="py-4 px-5 sm:px-6 text-slate-600 leading-relaxed text-left">
                         {row.purpose}
                       </td>
-                      <td style={{ padding: '1.1rem 1.5rem' }}>
-                        <span style={{ fontSize: '0.75rem', fontWeight: '600', color: '#F97316', backgroundColor: '#FFF7ED', padding: '3px 8px', borderRadius: '6px', border: '1px solid #FFEDD5' }}>
-                          {row.tag}
+                      <td className="py-4 px-5 sm:px-6 text-center">
+                        <span
+                          className={`inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-bold border whitespace-nowrap ${row.availability === 'Included'
+                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80'
+                              : row.availability === 'Core'
+                                ? 'bg-blue-50 text-blue-700 border-blue-200/80'
+                                : 'bg-rose-50 text-[#E11D48] border-rose-200/80'
+                            }`}
+                        >
+                          {row.availability}
                         </span>
                       </td>
                     </tr>
@@ -1120,7 +1108,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
                 </tbody>
               </table>
             </div>
-          </div>
+          </motion.div>
 
         </div>
       </section>
@@ -1137,9 +1125,15 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
 
-          <div style={{ marginBottom: '2.5rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-              ORGANIZATIONAL GOALS & ROLES
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5 }}
+            style={{ marginBottom: '2.5rem' }}
+          >
+            <span style={{ fontSize: '0.78rem', color: '#E11D48', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+              ORGANIZATIONAL GOALS &amp; ROLES
             </span>
             <h2 style={{
               fontFamily: 'var(--font-sans)',
@@ -1160,24 +1154,19 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
                 marginTop: '6px'
               }} />
             </h2>
-          </div>
+          </motion.div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.5rem' }}>
             {stakeholderRoles.map((role, idx) => {
               const RoleIcon = role.icon;
               return (
-                <div
+                <motion.div
                   key={idx}
-                  style={{
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #CBD5E1',
-                    borderRadius: '20px',
-                    padding: '2rem',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    boxShadow: '0 2px 10px rgba(0, 0, 0, 0.04)'
-                  }}
-                  className="hover:shadow-md transition-all duration-200"
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.5, delay: idx * 0.08 }}
+                  className={`bg-white border border-slate-200/90 ${role.topBorder} border-t-2 rounded-2xl p-8 flex flex-col shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-200`}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
                     <div style={{ width: '42px', height: '42px', borderRadius: '12px', backgroundColor: role.bgColor, color: role.color, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -1215,7 +1204,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
                       ))}
                     </ul>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -1224,7 +1213,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       </section>
 
       {/* ========================================================================= */}
-      {/* 9. 3-TIER ENTERPRISE PLATFORM ECOSYSTEM */}
+      {/* 9. ENTERPRISE-GRADE PLATFORM ECOSYSTEM */}
       {/* ========================================================================= */}
       <section
         style={{
@@ -1235,9 +1224,15 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
 
-          <div style={{ marginBottom: '2.5rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-              ENTERPRISE ARCHITECTURE
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5 }}
+            style={{ marginBottom: '2.5rem' }}
+          >
+            <span style={{ fontSize: '0.78rem', color: '#E11D48', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+              ENTERPRISE RELIABILITY
             </span>
             <h2 style={{
               fontFamily: 'var(--font-sans)',
@@ -1248,7 +1243,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
               display: 'block',
               marginTop: '4px'
             }}>
-              3-Tier SynkroBoard Platform Ecosystem
+              Enterprise-Grade Platform Ecosystem
               <span style={{
                 display: 'block',
                 height: '4px',
@@ -1258,69 +1253,63 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
                 marginTop: '6px'
               }} />
             </h2>
-          </div>
+          </motion.div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
-            <div
-              style={{
-                backgroundColor: '#FFFFFF',
-                border: '1px solid #CBD5E1',
-                borderRadius: '20px',
-                padding: '2rem',
-                boxShadow: '0 2px 10px rgba(0, 0, 0, 0.04)'
-              }}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5 }}
+              className="bg-white border border-slate-200/90 border-t-2 border-t-blue-500 rounded-2xl p-8 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-200"
             >
-              <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: '#FFF7ED', color: '#F97316', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
-                <LayoutGrid size={24} />
+              <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+                <ShieldCheck size={24} />
               </div>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: '700', color: '#0F172A', marginBottom: '0.5rem' }}>
-                Web Application
+              <h3 className="text-lg font-bold text-slate-900 mb-2">
+                Enterprise Data Security
               </h3>
-              <p style={{ fontSize: '0.88rem', color: '#64748B', lineHeight: '1.6', margin: 0 }}>
-                A high-performance, responsive desktop application for workspace administrators, project managers, and collaborative power users with multi-monitor support and fast keyboard shortcuts.
+              <p className="text-sm text-slate-600 leading-relaxed m-0">
+                Keep every department and client workspace private with encrypted backups, strict role permissions, and secure company login.
               </p>
-            </div>
+            </motion.div>
 
-            <div
-              style={{
-                backgroundColor: '#FFFFFF',
-                border: '1px solid #CBD5E1',
-                borderRadius: '20px',
-                padding: '2rem',
-                boxShadow: '0 2px 10px rgba(0, 0, 0, 0.04)'
-              }}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: 0.08 }}
+              className="bg-white border border-slate-200/90 border-t-2 border-t-emerald-500 rounded-2xl p-8 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-200"
             >
-              <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: '#E0F2FE', color: '#0284C7', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
-                <Smartphone size={24} />
+              <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                <Zap size={24} />
               </div>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: '700', color: '#0F172A', marginBottom: '0.5rem' }}>
-                Mobile Apps (iOS & Android)
+              <h3 className="text-lg font-bold text-slate-900 mb-2">
+                99.99% Uptime Reliability
               </h3>
-              <p style={{ fontSize: '0.88rem', color: '#64748B', lineHeight: '1.6', margin: 0 }}>
-                Native cross-platform mobile apps for on-the-go task updates, real-time team chat, 1-click leave applications, personal calendar access, and instant push notifications.
+              <p className="text-sm text-slate-600 leading-relaxed m-0">
+                Always-on desktop web and iOS/Android mobile apps keep project boards, comments, and approvals synced across teams in real time.
               </p>
-            </div>
+            </motion.div>
 
-            <div
-              style={{
-                backgroundColor: '#FFFFFF',
-                border: '1px solid #CBD5E1',
-                borderRadius: '20px',
-                padding: '2rem',
-                boxShadow: '0 2px 10px rgba(0, 0, 0, 0.04)'
-              }}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: 0.16 }}
+              className="bg-white border border-slate-200/90 border-t-2 border-t-rose-500 rounded-2xl p-8 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-200"
             >
-              <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: '#DCFCE7', color: '#16A34A', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
-                <Server size={24} />
+              <div className="w-11 h-11 rounded-xl bg-rose-50 text-[#E11D48] flex items-center justify-center mb-4">
+                <Link2 size={24} />
               </div>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: '700', color: '#0F172A', marginBottom: '0.5rem' }}>
-                Centralized Backend API & WebSockets
+              <h3 className="text-lg font-bold text-slate-900 mb-2">
+                Seamless ERP &amp; Email Sync
               </h3>
-              <p style={{ fontSize: '0.88rem', color: '#64748B', lineHeight: '1.6', margin: 0 }}>
-                A robust NestJS RESTful and WebSocket server providing real-time state synchronization, enterprise security (JWT/RBAC), background schedule engine, and automated absence recalibration.
+              <p className="text-sm text-slate-600 leading-relaxed m-0">
+                Connect tasks straight to your G-Mark ERP work orders, Google/Outlook calendars, and daily email digests without manual copy-paste.
               </p>
-            </div>
+            </motion.div>
 
           </div>
 
@@ -1328,7 +1317,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       </section>
 
       {/* ========================================================================= */}
-      {/* 10. CORE VALUES & CULTURE */}
+      {/* 10. BUILT FOR EVERYDAY TEAM PRODUCTIVITY (BALANCED 4x2 GRID) */}
       {/* ========================================================================= */}
       <section
         style={{
@@ -1339,9 +1328,15 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
 
-          <div style={{ marginBottom: '2.5rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-              OUR VALUES & VISION
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5 }}
+            style={{ marginBottom: '2.5rem' }}
+          >
+            <span style={{ fontSize: '0.78rem', color: '#E11D48', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+              OUR VALUES &amp; TEAM FOCUS
             </span>
             <h2 style={{
               fontFamily: 'var(--font-sans)',
@@ -1352,7 +1347,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
               display: 'block',
               marginTop: '4px'
             }}>
-              Engineered for Human-Centric Productivity
+              Built for Everyday Team Productivity
               <span style={{
                 display: 'block',
                 height: '4px',
@@ -1362,30 +1357,28 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
                 marginTop: '6px'
               }} />
             </h2>
-          </div>
+          </motion.div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.25rem' }}>
-            {coreValues.map((val, idx) => (
-              <div
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {productivityPillars.map((val, idx) => (
+              <motion.div
                 key={idx}
-                style={{
-                  backgroundColor: '#FFFFFF',
-                  border: '1px solid #CBD5E1',
-                  borderRadius: '16px',
-                  padding: '1.5rem',
-                  boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)'
-                }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: idx * 0.05 }}
+                className={`bg-white border border-slate-200/90 ${val.topBorder} border-t-2 rounded-2xl p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-200`}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '0.5rem' }}>
-                  <Sparkles size={16} style={{ color: '#F97316' }} />
-                  <h3 style={{ fontSize: '1.05rem', fontWeight: '700', color: '#0F172A', margin: 0 }}>
+                <div className="flex items-center gap-2 mb-2">
+                  <Sparkles size={15} className="text-[#E11D48] shrink-0" />
+                  <h3 className="text-base font-bold text-slate-900 m-0">
                     {val.title}
                   </h3>
                 </div>
-                <p style={{ fontSize: '0.85rem', color: '#64748B', lineHeight: '1.55', margin: 0 }}>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed m-0">
                   {val.desc}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </div>
 
@@ -1393,7 +1386,7 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       </section>
 
       {/* ========================================================================= */}
-      {/* 11. CONNECTED MARKG ECOSYSTEM */}
+      {/* 11. CONNECTED G MARK ECOSYSTEM */}
       {/* ========================================================================= */}
       <section
         style={{
@@ -1404,14 +1397,20 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
 
-          <div style={{ marginBottom: '2.5rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5 }}
+            style={{ marginBottom: '2.5rem' }}
+          >
+            <span style={{ fontSize: '0.78rem', color: '#E11D48', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               INTEGRATED PLATFORM ARCHITECTURE
             </span>
             <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: 'clamp(1.5rem, 2.64vw, 2.25rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', marginTop: '4px' }}>
               Seamlessly Connected to the G Mark Ecosystem
             </h2>
-          </div>
+          </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {CONNECTED_APPS.map((app, idx) => (
@@ -1499,13 +1498,19 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
           padding: '5rem 0'
         }}
       >
-        <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem', textAlign: 'center' }}>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5 }}
+          style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem', textAlign: 'center' }}
+        >
 
           <span
             style={{
               fontSize: '0.78rem',
-              color: '#FC787D',
-              fontWeight: '400',
+              color: '#E11D48',
+              fontWeight: '700',
               letterSpacing: '0.12em',
               textTransform: 'uppercase',
               display: 'inline-block',
@@ -1537,54 +1542,20 @@ export default function SynkroBoardAppDetailPage({ onBack, onOpenExpertModal, on
               lineHeight: '1.6'
             }}
           >
-            Experience frictionless agile collaboration, RACI accountability, and sub-second WebSocket task management across your enterprise.
+            Experience smooth team collaboration, clear task ownership, and live deadline tracking across your entire organization.
           </p>
 
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
             <button
               onClick={onOpenExpertModal}
-              style={{
-                padding: '0.65rem 1.5rem',
-                borderRadius: '6px',
-                fontSize: '0.88rem',
-                fontWeight: '600',
-                backgroundColor: '#FC787D',
-                color: '#FFFFFF',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                boxShadow: '0 4px 16px rgba(252, 120, 125, 0.35)'
-              }}
-              className="hover:bg-[#E86368] transition-colors"
+              className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#E11D48] hover:bg-[#BE123C] text-white font-semibold text-sm shadow-lg shadow-rose-600/25 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-200 cursor-pointer"
             >
-              <span>Schedule Live SynkroBoard Demo</span>
-              <ArrowRight size={14} />
-            </button>
-            <button
-              onClick={onBack}
-              style={{
-                padding: '0.65rem 1.35rem',
-                borderRadius: '6px',
-                fontSize: '0.88rem',
-                fontWeight: '500',
-                backgroundColor: '#FFFFFF',
-                color: '#334155',
-                border: '1px solid #CBD5E1',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px'
-              }}
-              className="hover:bg-slate-50 transition-colors"
-            >
-              <ArrowLeft size={14} />
-              <span>Back to Solutions</span>
+              <span>Request Live Demo</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
           </div>
 
-        </div>
+        </motion.div>
       </section>
 
     </div>

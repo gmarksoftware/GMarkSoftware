@@ -149,7 +149,7 @@ export default function BenefitsSection() {
                     >
                       <IconComponent className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]" style={{ color: b.iconColor }} />
                     </div>
-                    <span className={`text-[11px] font-extrabold px-2.5 py-1 rounded-full border whitespace-nowrap tracking-tight ${b.metricBg}`}>
+                    <span className="bg-slate-100 text-slate-600 border border-slate-200/80 text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap">
                       {b.metric}
                     </span>
                   </div>

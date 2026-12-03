@@ -1,8 +1,9 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Check, X } from 'lucide-react';
+import { CheckCircle2, CircleX, AlertTriangle } from 'lucide-react';
+import ProductIconBadge from '@/components/ui/ProductIconBadge';
 
-const SMOOTH_SLOW_EASING = [0.16, 1, 0.3, 1];
+const SMOOTH_EASE = [0.22, 1, 0.36, 1];
 
 export default function OdooComparisonSection() {
   const prefersReduced = useReducedMotion();
@@ -23,35 +24,31 @@ export default function OdooComparisonSection() {
 
   return (
     <section
-      className="w-full bg-[#F8FAFC] py-16 sm:py-20 border-b border-slate-200/60"
+      className="w-full bg-white py-16 sm:py-20 border-y border-slate-200/80"
       style={{
         fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
       }}
     >
       <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
 
-        {/* Section Heading: Authentic Odoo Style with Smooth Slow Slide Up */}
+        {/* Section Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 35 }}
+          initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.8, ease: SMOOTH_SLOW_EASING }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.42, ease: SMOOTH_EASE }}
           className="text-center max-w-3xl mx-auto mb-12 sm:mb-16"
         >
           <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-amber-700 bg-amber-50 border border-amber-200/80 px-3.5 py-1 rounded-full inline-block mb-3.5">
             Clear Business Advantage
           </span>
 
-          <h2
-            className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-slate-900 tracking-tight leading-tight"
-            style={{ color: '#1E293B' }}
-          >
+          <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-[#0F172A] tracking-tight leading-tight">
             No more{' '}
-            <span className="text-[#F45D5D] relative inline-block">
+            <span className="text-[#E11D48] relative inline-block">
               integration headaches.
-              {/* Hand-drawn coral underline stroke */}
               <svg
-                className="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#F45D5D]/70 pointer-events-none select-none overflow-visible"
+                className="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#E11D48]/75 pointer-events-none select-none overflow-visible"
                 viewBox="0 0 240 12"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -69,30 +66,25 @@ export default function OdooComparisonSection() {
               </svg>
             </span>
           </h2>
-          <p
-            className="mt-4 text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl mx-auto"
-            style={{ color: '#4B5563' }}
-          >
+          <p className="mt-4 text-base sm:text-lg text-[#475569] font-normal leading-relaxed max-w-2xl mx-auto">
             If you use separate software for accounting, maintenance, and field tracking, you&apos;re paying too much and slowing down your daily operations.
           </p>
         </motion.div>
 
-        {/* Side-by-Side Comparison Grid (Smooth Slow Slide Up from Bottom) */}
+        {/* Side-by-Side Comparison Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
           {/* Left Column: Traditional Fragmented Software */}
           <motion.div
-            initial={{ opacity: 0, y: 45 }}
+            initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.85, ease: SMOOTH_SLOW_EASING }}
-            className="p-6 sm:p-9 rounded-3xl bg-slate-50/90 border border-slate-200/90 shadow-2xs"
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.42, ease: SMOOTH_EASE }}
+            className="p-6 sm:p-9 rounded-3xl bg-slate-50/80 border border-slate-200/90 border-t-2 border-t-[#D97706] shadow-sm hover:-translate-y-1 hover:shadow-[0_12px_28px_-8px_rgba(15,23,42,0.12)] transition-all duration-200 ease-out"
           >
-            <div className="flex items-center gap-2.5 mb-6">
-              <span className="w-7 h-7 rounded-full bg-rose-100 flex items-center justify-center text-rose-600 shrink-0">
-                <X className="w-4 h-4" />
-              </span>
-              <h3 className="text-xl font-bold text-slate-800">
+            <div className="flex items-center gap-3 mb-6">
+              <ProductIconBadge icon={AlertTriangle} variant="amber" size="md" />
+              <h3 className="text-xl font-bold text-[#0F172A]">
                 Separate, Disconnected Tools
               </h3>
             </div>
@@ -100,14 +92,12 @@ export default function OdooComparisonSection() {
             <div className="space-y-5">
               {PAIN_POINTS.map((item, idx) => (
                 <div key={idx} className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-rose-100 flex items-center justify-center shrink-0 mt-0.5">
-                    <X className="w-3.5 h-3.5 text-rose-600" />
-                  </div>
+                  <CircleX className="w-5 h-5 text-[#E11D48] shrink-0 mt-0.5" strokeWidth={2.2} />
                   <div>
-                    <h4 className="text-sm font-bold text-slate-800">
+                    <h4 className="text-sm font-bold text-[#0F172A]">
                       {item.title}
                     </h4>
-                    <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                    <p className="text-xs text-[#475569] mt-0.5 leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -118,26 +108,28 @@ export default function OdooComparisonSection() {
 
           {/* Right Column: G Mark All-in-One Platform */}
           <motion.div
-            initial={{ opacity: 0, y: 45 }}
+            initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.85, delay: 0.1, ease: SMOOTH_SLOW_EASING }}
-            className="p-6 sm:p-9 rounded-3xl bg-white border-2 border-[#F45D5D] shadow-[0_16px_40px_-10px_rgba(244,93,93,0.18)] relative overflow-hidden"
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.42, delay: 0.08, ease: SMOOTH_EASE }}
+            className="p-6 sm:p-9 rounded-3xl bg-white border border-slate-200/90 border-t-2 border-t-[#059669] shadow-[0_16px_40px_-10px_rgba(225,29,72,0.14)] hover:-translate-y-1 hover:shadow-[0_18px_42px_-10px_rgba(15,23,42,0.14)] transition-all duration-200 ease-out relative overflow-hidden"
           >
-            {/* Soft coral-tinted header glow */}
-            <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-r from-rose-50/80 to-white -z-0 pointer-events-none" />
-
+            {/* Subtle top accent band */}
             <div
-              className="absolute top-0 right-0 px-4 py-1 text-[11px] font-bold text-white rounded-bl-xl uppercase tracking-wider shadow-xs bg-[#F45D5D]"
-            >
+              className="absolute top-0 left-0 right-0 h-16 pointer-events-none"
+              style={{
+                background: 'linear-gradient(90deg, rgba(236, 253, 245, 0.7) 0%, rgba(255, 255, 255, 0) 75%)'
+              }}
+              aria-hidden="true"
+            />
+
+            <div className="absolute top-0 right-0 px-4 py-1 text-[11px] font-bold text-white rounded-bl-xl uppercase tracking-wider shadow-xs bg-[#E11D48]">
               All-in-One Choice
             </div>
 
-            <div className="relative z-10 flex items-center gap-2.5 mb-6">
-              <span className="w-7 h-7 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
-                <Check className="w-4 h-4" />
-              </span>
-              <h3 className="text-xl font-bold text-slate-900">
+            <div className="relative z-10 flex items-center gap-3 mb-6">
+              <ProductIconBadge icon={CheckCircle2} variant="emerald" size="md" />
+              <h3 className="text-xl font-bold text-[#0F172A]">
                 G Mark All-in-One Platform
               </h3>
             </div>
@@ -145,14 +137,12 @@ export default function OdooComparisonSection() {
             <div className="relative z-10 space-y-5">
               {GMARK_ADVANTAGES.map((item, idx) => (
                 <div key={idx} className="group/item flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 mt-0.5 transition-transform duration-200 group-hover/item:scale-110">
-                    <Check className="w-3.5 h-3.5 text-emerald-600" />
-                  </div>
+                  <CheckCircle2 className="w-5 h-5 text-[#059669] shrink-0 mt-0.5 transition-transform duration-200 group-hover/item:scale-110" strokeWidth={2.2} />
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900 group-hover/item:text-emerald-700 transition-colors">
+                    <h4 className="text-sm font-bold text-[#0F172A] group-hover/item:text-[#059669] transition-colors">
                       {item.title}
                     </h4>
-                    <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                    <p className="text-xs text-[#475569] mt-0.5 leading-relaxed">
                       {item.desc}
                     </p>
                   </div>

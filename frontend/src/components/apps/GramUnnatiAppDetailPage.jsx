@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import {
-  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   Sprout,
@@ -9,27 +9,20 @@ import {
   ShieldCheck,
   Truck,
   Users,
-  Tag,
-  Bell,
   HelpCircle,
-  Image as ImageIcon,
-  TrendingUp,
-  Award,
-  Layers,
-  HeartHandshake,
-  Globe2,
   Sparkles,
-  FileCheck2,
   Package,
   Percent,
   Smartphone,
   LayoutDashboard,
   Check,
   ChevronRight,
-  ArrowUpRight,
   Search,
   CreditCard,
-  BarChart3
+  BarChart3,
+  Mic,
+  QrCode,
+  Wallet
 } from 'lucide-react';
 
 import { APPLICATIONS } from '../ApplicationsGridSection';
@@ -125,226 +118,285 @@ function MobileDeviceMockup({ imageSrc, alt, caption, badge, badgeColor = '#1580
 
 export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onSelectApp }) {
   const [activeStakeholderTab, setActiveStakeholderTab] = useState('farmers');
-  const [activeModuleTab, setActiveModuleTab] = useState('catalog');
 
-  // Stakeholders Data from PDF
+  // Stakeholders Data
   const STAKEHOLDERS = {
     farmers: {
       title: 'Farmers (Producers & Buyers)',
-      tagline: 'Direct marketplace access, transparent price discovery & yield maximization',
-      accentColor: '#FC787D',
+      tagline: 'Direct marketplace access, fair daily prices & higher harvest profits',
+      accentColor: '#E11D48',
       bgColor: '#F8FAFC',
       borderColor: '#E2E8F0',
       icon: Sprout,
       challenges: [
-        'Exploitation by local middlemen and non-transparent mandi commissions',
-        'Lack of direct access to high-quality agri-inputs (certified seeds, fertilizers)',
-        'Inability to reach broader regional and national urban consumer markets',
-        'Distress selling during harvest peaks due to lack of immediate buyer linkages'
+        'Unfair cuts by local middlemen and hidden mandi commissions',
+        'Difficulty finding genuine seeds, fertilizers, and farm inputs nearby',
+        'Limited access to city buyers and bulk wholesale markets',
+        'Forced low-price harvest sales due to lack of direct buyer demand'
       ],
       solutions: [
-        'Direct-to-buyer e-commerce marketplace with fair price discovery algorithms',
-        'Village-to-global market reach through the GramUnnati digital ecosystem',
-        'Integrated access to certified agri-inputs and modern farm equipment',
-        'Real-time price trend alerts, combo harvest packages, and instant order tracking'
+        'Direct farm-to-buyer marketplace with transparent daily rates',
+        'Sell village produce directly to nearby towns and city buyers',
+        'Order genuine seeds, bio-fertilizers, and crop care products from one app',
+        'Daily mandi rate alerts, seasonal combo packs, and live delivery tracking'
       ],
       metrics: [
-        { label: 'Farmer Profit Uplift', value: '+35%', sub: 'Eliminating intermediaries' },
-        { label: 'Input Cost Savings', value: '18%', sub: 'Direct manufacturer pricing' },
-        { label: 'Payment Settlement', value: 'T+1', sub: 'Direct bank account transfer' }
+        { label: 'Farmer Income Lift', value: '+35%', sub: 'Zero middleman cuts' },
+        { label: 'Input Cost Savings', value: '18%', sub: 'Direct brand & factory rates' },
+        { label: 'Direct Bank Payout', value: '< 24 Hrs', sub: 'Fast UPI & bank settlement' }
       ]
     },
     industries: {
       title: 'Rural Micro-Industries & Entrepreneurs',
-      tagline: 'Empowering village-level manufacturing, packaging & national trade',
-      accentColor: '#FC787D',
+      tagline: 'Helping village businesses package, brand & sell nationwide',
+      accentColor: '#E11D48',
       bgColor: '#F8FAFC',
       borderColor: '#E2E8F0',
       icon: Store,
       challenges: [
-        'Limited geographic reach confined to nearby weekly village haats',
-        'High compliance hurdles and difficulty establishing verifiable seller credentials',
-        'Inability to compete with large industrial consumer FMCG brands',
-        'Working capital bottlenecks and delayed receivable recovery cycles'
+        'Sales restricted to small weekly local village haats and fairs',
+        'Paperwork hurdles when building trust with distant buyers',
+        'Hard to showcase handmade foods and local brands against big chains',
+        'Slow customer payments blocking daily working capital'
       ],
       solutions: [
-        'Streamlined digital onboarding with document verification & KYC badges',
-        'Branded digital storefronts showcasing local agro-processed goods & crafts',
-        'B2B and B2C sales channels connecting to institutional buyers and urban retailers',
-        'Automated order management, invoice generation, and courier tracking'
+        'Simple mobile KYC onboarding with verified seller trust badges',
+        'Digital storefronts highlighting village food packs, spices, and crafts',
+        'Sell both single family packs (B2C) and wholesale cartons (B2B)',
+        'Automatic order lists, digital GST bills, and doorstep pickup tracking'
       ],
       metrics: [
-        { label: 'Market Reach Expansion', value: '10x', sub: 'Pan-India consumer access' },
-        { label: 'Order Processing Speed', value: '< 2 hrs', sub: 'From placement to dispatch' },
+        { label: 'Market Reach Expansion', value: '10x', sub: 'City & regional buyer access' },
+        { label: 'Order Dispatch Speed', value: '< 2 Hrs', sub: 'From order confirmation to pickup' },
         { label: 'Revenue Growth', value: '+42%', sub: 'Within 6 months on platform' }
       ]
     },
     shg: {
       title: 'Women Self-Help Groups (SHGs)',
-      tagline: 'Financial self-reliance, regular product creation & zero distress migration',
-      accentColor: '#FC787D',
+      tagline: 'Steady local income, women leadership & zero distress city migration',
+      accentColor: '#E11D48',
       bgColor: '#F8FAFC',
       borderColor: '#E2E8F0',
       icon: Users,
       challenges: [
-        'Lack of formalized marketing channels for handmade rural foods and handicrafts',
-        'Irregular production cycles due to unpredictable seasonal demand',
-        'Dependence on local moneylenders and low financial autonomy for rural women',
-        'Distress migration of families to urban construction hubs for survival wages'
+        'No steady sales channel for handmade snacks, pickles, spices, and crafts',
+        'Unpredictable work due to seasonal-only village buyers',
+        'Dependence on informal lenders and delayed cash collections',
+        'Families forced to leave villages for temporary city labor'
       ],
       solutions: [
-        'Formal marketplace listing for SHG food products, spices, honey, and textiles',
-        'Predictable recurring demand aggregation to foster steady production schedules',
-        'Direct bank account payouts fostering independent financial dignity for women',
-        'Sustainable village livelihoods ensuring families remain together prosperously'
+        'Dedicated digital storefronts for SHG foods, spices, honey, and handicrafts',
+        'Steady weekly bulk and retail orders to keep group work continuous',
+        'Direct bank transfers into women-owned SHG accounts within 24 hours',
+        'Sustainable village jobs keeping families together at home'
       ],
       metrics: [
-        { label: 'SHG Women Empowered', value: '15,000+', sub: 'Active micro-entrepreneurs' },
-        { label: 'Monthly Income Boost', value: '₹8.5k+', sub: 'Average recurring income' },
-        { label: 'Village Retention', value: '98%', sub: 'Zero urban distress migration' }
+        { label: 'SHG Women Empowered', value: '15,000+', sub: 'Active rural micro-sellers' },
+        { label: 'Monthly Income Boost', value: '₹8.5k+', sub: 'Steady recurring earnings' },
+        { label: 'Village Retention', value: '98%', sub: 'Steady local livelihoods' }
       ]
     }
   };
 
-  // 9 Core Modules extracted directly from PDF Section 7
+  // 9 Core Agricultural Marketplace Modules (Balanced 3x3 Grid with Odoo Multi-Color Top Borders)
   const CORE_MODULES = [
     {
-      id: 'users',
-      title: 'User Management & Role-Based Access',
-      category: 'Security & Identities',
+      id: 'shops',
+      title: '1. Farmer, FPO & SHG Digital Shops',
+      category: 'Seller Storefronts',
       icon: Users,
-      badge: 'Core Identity',
-      summary: 'Comprehensive registration, login, and profile lifecycle for Buyers, Sellers, and Admins with OTP authentication.',
+      badge: 'Verified Shops',
+      topBorder: 'border-t-blue-500',
+      iconBg: 'bg-blue-50 text-blue-600 border-blue-200/80',
+      badgeBg: 'bg-blue-50 text-blue-700 border-blue-200/80',
+      summary: 'Dedicated storefronts with simple OTP sign-in and verified KYC badges for farmers, FPOs, and Self-Help Groups.',
       features: [
-        'Multi-role access architecture (Farmer Buyer, Verified Seller, SHG Leader, Super Admin)',
-        'Mobile OTP authentication with localized vernacular interface support',
-        'Unified profile dashboard managing multiple farm locations and delivery addresses',
-        'Detailed transaction history and tax-compliant digital GST billing archives'
+        'Easy registration via Aadhaar, PAN, GST, or FSSAI certificates',
+        'Verified seller trust badge visible on every storefront',
+        'Clear view of past orders, active stock, and GST bills',
+        'Bank account check for fast direct payouts'
       ]
     },
     {
-      id: 'onboarding',
-      title: 'Seller Onboarding & KYC Pipeline',
-      category: 'Compliance & Verification',
-      icon: FileCheck2,
-      badge: 'Trust & Verification',
-      summary: 'Rigorous document verification and certification workflow before merchants can list products.',
+      id: 'language',
+      title: '2. Local Language & Voice-Guided App',
+      category: 'Easy Rural Access',
+      icon: Mic,
+      badge: 'Voice Ready',
+      topBorder: 'border-t-emerald-500',
+      iconBg: 'bg-emerald-50 text-emerald-600 border-emerald-200/80',
+      badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+      summary: 'Designed for effortless use in Marathi, Hindi, and English with large visual product buttons and voice search.',
       features: [
-        'Digital document upload portal for Aadhaar, PAN, GST, FSSAI, and Udyam certificates',
-        'Super-Admin approval workflow with automated compliance status tracking',
-        'Trust verification badge displayed on seller storefronts upon approval',
-        'Automated bank account validation for direct electronic payout settlements'
+        'Speak product names to search crops or farm supplies',
+        'Simple visual menus built for first-time smartphone users',
+        'Clear local-language SMS and mobile order alerts',
+        'Works smoothly even on slow 2G/3G village networks'
       ]
     },
     {
-      id: 'catalog',
-      title: 'Master Product Catalog, Variants & Combos',
-      category: 'Merchandising & Commerce',
-      icon: Package,
-      badge: 'Product Engine',
-      summary: 'Centralized admin master taxonomy supporting complex multi-pack variants, weights, and value bundles.',
+      id: 'mandi',
+      title: '3. Live Mandi Rates & Bulk Bidding',
+      category: 'Fair Pricing',
+      icon: BarChart3,
+      badge: 'Live Mandi',
+      topBorder: 'border-t-amber-500',
+      iconBg: 'bg-amber-50 text-amber-600 border-amber-200/80',
+      badgeBg: 'bg-amber-50 text-amber-700 border-amber-200/80',
+      summary: 'Shows daily APMC market prices side-by-side and lets wholesale buyers bid directly on farmer produce lots.',
       features: [
-        'Standardized central Product Master preventing duplicate or unverified listings',
-        'Multi-variant support (e.g. 1kg, 5kg, 25kg bags, seed grades, cold-pressed purity)',
-        'Curated seasonal agro-combo packages (e.g. Sowing Kit: Seeds + Bio-fertilizer + Spray)',
-        'Rich media gallery with multi-angle crop photos, organic lab tests, and usage advisories'
+        'Compare live nearby mandi prices before selling',
+        'Accept bulk purchase offers directly from processors & traders',
+        'Transparent per-kg and per-quintal price display',
+        'Zero hidden broker fees or secret deductions'
       ]
     },
     {
-      id: 'cart',
-      title: 'Smart Shopping Cart & Order Processing',
-      category: 'Checkout & Transactions',
-      icon: ShoppingBag,
-      badge: 'Checkout Engine',
-      summary: 'Seamless multi-seller checkout with transparent GST computation and milestone-based order dispatch.',
+      id: 'payouts',
+      title: '4. Instant UPI & Split Bank Payouts',
+      category: 'Fast Settlements',
+      icon: Wallet,
+      badge: '< 24 Hr Payout',
+      topBorder: 'border-t-rose-500',
+      iconBg: 'bg-rose-50 text-rose-600 border-rose-200/80',
+      badgeBg: 'bg-rose-50 text-rose-700 border-rose-200/80',
+      summary: 'Collects customer payments by UPI or cash-on-delivery and automatically splits payouts straight to farmers and FPOs.',
       features: [
-        'Multi-seller consolidated cart with real-time stock reservation locks',
-        'Dynamic tax calculation supporting intra-state and inter-state GST rules',
-        'Instant digital invoice generation with QR code payment verification',
-        'Automated order splitting and routing to nearest regional fulfillment nodes'
+        'Accept UPI QR, debit/credit cards, net banking & Cash-on-Delivery',
+        'Automatic payout split between farmer, FPO, and delivery partner',
+        'Direct bank settlement within 24 hours of verified delivery',
+        'Downloadable digital payout slips for every transaction'
       ]
     },
     {
-      id: 'offers',
-      title: 'Promotional Offers & Discount Coupon Engine',
-      category: 'Growth & Incentives',
-      icon: Percent,
-      badge: 'Promotion System',
-      summary: 'Dynamic discount and promotional campaign engine enabling sellers to run harvest flash sales.',
-      features: [
-        'Flat cash discount and percentage-based coupon generation tool for sellers',
-        'Minimum order value thresholds and category-specific promotional rules',
-        'Seasonal harvest coupon codes (Kharif/Rabi flash promotions)',
-        'Admin-sponsored subsidy vouchers for smallholder farmers and SHG products'
-      ]
-    },
-    {
-      id: 'shipment',
-      title: 'End-to-End Shipment & Logistics Tracking',
-      category: 'Supply Chain Telemetry',
+      id: 'logistics',
+      title: '5. Village Pickup Hubs & SHG Delivery',
+      category: 'Rural Delivery',
       icon: Truck,
-      badge: 'Live Telemetry',
-      summary: 'Comprehensive state-based delivery tracking from farm gate packaging to final customer doorstep.',
+      badge: 'Verified Delivery',
+      topBorder: 'border-t-teal-500',
+      iconBg: 'bg-teal-50 text-teal-600 border-teal-200/80',
+      badgeBg: 'bg-teal-50 text-teal-700 border-teal-200/80',
+      summary: 'Connects village collection centers, middle-mile trucks, and local SHG women partners for reliable doorstep delivery.',
       features: [
-        '5-stage live shipment progression: Placed -> Verified -> Dispatched -> In-Transit -> Delivered',
-        'Integration with GramUnnati Middle-Mile Transporter & SHG Delivery fleets',
-        'Real-time transit location updates with digital Proof-of-Delivery (e-POD)',
-        'Automated SMS & push notifications on dispatch and out-for-delivery milestones'
+        '5-stage live tracking from farm packing to doorstep handover',
+        'QR parcel scanning at every village pickup hub handover',
+        '4-digit customer OTP check prevents fake deliveries',
+        'Live SMS and app alerts on truck arrival times'
       ]
     },
     {
-      id: 'complaints',
-      title: 'Automated Grievance & Complaint Redressal',
-      category: 'Customer Protection',
-      icon: HelpCircle,
-      badge: 'Dispute Resolution',
-      summary: 'Built-in ticketing mechanism enabling buyers to resolve quality, transit, or payment discrepancies quickly.',
+      id: 'grading',
+      title: '6. Produce Quality Grading & Batch QR',
+      category: 'Trust & Quality',
+      icon: QrCode,
+      badge: 'QR Traceability',
+      topBorder: 'border-t-indigo-500',
+      iconBg: 'bg-indigo-50 text-indigo-600 border-indigo-200/80',
+      badgeBg: 'bg-indigo-50 text-indigo-700 border-indigo-200/80',
+      summary: 'Records produce grade, weight, moisture checks, and batch QR codes so wholesale buyers buy with complete confidence.',
       features: [
-        'One-click ticket generation tied directly to specific order items and batch IDs',
-        'Photo and video evidence upload for damaged packaging or seed germination issues',
-        'Super-Admin mediation dashboard with strict SLA resolution timers (< 24 hrs)',
-        'Automated refund and return dispatch management directly via escrow gateway'
+        'Multi-pack options (1kg, 5kg, 25kg bags) and organic badges',
+        'Scannable QR label shows farm origin and harvest date',
+        'Photo-verified issue reporting with fast 24-hour resolution',
+        'Clear return and refund handling if goods arrive damaged'
       ]
     },
     {
-      id: 'banners',
-      title: 'Targeted Ad Banners & Regional Advisories',
-      category: 'Marketing & Advisory',
-      icon: ImageIcon,
-      badge: 'Advisory Engine',
-      summary: 'Targeted promotional banner system delivering region-specific agri-advisories and product highlights.',
+      id: 'inputs',
+      title: '7. Seeds, Fertilizers & Farm Inputs Store',
+      category: 'Agri Supplies',
+      icon: Package,
+      badge: 'Farm Store',
+      topBorder: 'border-t-emerald-500',
+      iconBg: 'bg-emerald-50 text-emerald-600 border-emerald-200/80',
+      badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+      summary: 'One-stop store where farmers order genuine seeds, bio-fertilizers, and seasonal farm kits straight to their village.',
       features: [
-        'Location-aware promotional banners customized to specific district agro-climatic zones',
-        'Government subsidy alerts and crop disease outbreak prevention advisories',
-        'Click-through navigation directing farmers straight to featured product bundles',
-        'Seasonal scheduling tools allowing pre-planned harvest festival banner campaigns'
+        'Certified seeds, fertilizers, and crop protection sprays',
+        'Curated Kharif & Rabi combo packs to save input costs',
+        'Clear crop usage dosage guides in simple local language',
+        'One-tap shopping cart with upfront GST calculation'
       ]
     },
     {
-      id: 'notifications',
-      title: 'Real-Time Push Notifications (Firebase FCM)',
-      category: 'Cloud Communication',
-      icon: Bell,
-      badge: 'Instant Alerts',
-      summary: 'Sub-second real-time messaging pipeline keeping all stakeholders synchronized on order states.',
+      id: 'credit',
+      title: '8. FPO Member Credit & Khata Ledger',
+      category: 'Financial Records',
+      icon: Percent,
+      badge: 'Digital Khata',
+      topBorder: 'border-t-amber-500',
+      iconBg: 'bg-amber-50 text-amber-600 border-amber-200/80',
+      badgeBg: 'bg-amber-50 text-amber-700 border-amber-200/80',
+      summary: 'Digital passbook and seasonal credit ledger tracking member inputs bought, crop deliveries, and balance settlements.',
       features: [
-        'Cloud-native Firebase Cloud Messaging (FCM) integration with high delivery rates',
-        'Instant alerts for order approvals, price drop alerts, and payment receipts',
-        'Critical weather warning notifications and mandi rate trend broadcasts',
-        'Deep-linking notifications directly opening order tracking or product detail views'
+        'Tracks seasonal seed credit and harvest payout adjustments',
+        'Harvest flash discounts and member loyalty coupons',
+        'Live member balance visible on every farmer smartphone',
+        'Zero paper-register calculation disputes'
+      ]
+    },
+    {
+      id: 'reports',
+      title: '9. FPO Analytics & Compliance Reports',
+      category: 'Governance & Insights',
+      icon: ShieldCheck,
+      badge: 'Admin Reports',
+      topBorder: 'border-t-sky-500',
+      iconBg: 'bg-sky-50 text-sky-600 border-sky-200/80',
+      badgeBg: 'bg-sky-50 text-sky-700 border-sky-200/80',
+      summary: 'Central command reports for FPO directors and administrators covering sales trends, GST filings, and member payouts.',
+      features: [
+        'Track daily sales by crop, village cluster, and SHG group',
+        'Ready-to-download GST and member shareholding reports',
+        'Region-wise crop advisories and subsidy alert broadcasts',
+        'Full audit trail of every order, scan, and payout'
       ]
     }
   ];
 
-  // 7 Core Values from PDF Page 1-2
-  const CORE_VALUES = [
-    { title: 'Empowerment', desc: 'Enable rural women and youth to become successful local digital entrepreneurs.' },
-    { title: 'Self-Reliance', desc: 'Create economic independence through village production, packaging, and distribution.' },
-    { title: 'Transparency', desc: 'Build lasting trust through absolute honesty in pricing, transactions, and profits.' },
-    { title: 'Sustainability', desc: 'Promote environmentally responsible local production and a resilient circular economy.' },
-    { title: 'Technology for Good', desc: 'Make high-tech tools radically simple, localized, and accessible for social development.' },
-    { title: 'Community Prosperity', desc: 'Align every business transaction with the holistic socio-economic growth of the village.' },
-    { title: 'Cultural Pride', desc: 'Elevate authentic local rural crafts, traditional produce, and indigenous skills to global fame.' }
+  // 8 Pillars of GramUnnati (Balanced 4x2 Grid with Odoo Multi-Color Top Borders)
+  const RURAL_PILLARS = [
+    {
+      title: '1. Empowerment',
+      desc: 'Helps rural women and youth launch and run profitable local digital shops.',
+      topBorder: 'border-t-rose-500'
+    },
+    {
+      title: '2. Self-Reliance',
+      desc: 'Creates steady village income through local production, packing, and delivery.',
+      topBorder: 'border-t-blue-500'
+    },
+    {
+      title: '3. Transparency',
+      desc: 'Builds lasting trust with open daily rates, honest weights, and direct bank payouts.',
+      topBorder: 'border-t-emerald-500'
+    },
+    {
+      title: '4. Sustainability',
+      desc: 'Promotes responsible farming and strong, self-sustaining circular village trade.',
+      topBorder: 'border-t-amber-500'
+    },
+    {
+      title: '5. Simple Village Tech',
+      desc: 'Makes mobile selling effortless in local languages with voice-guided buttons.',
+      topBorder: 'border-t-indigo-500'
+    },
+    {
+      title: '6. Community Prosperity',
+      desc: 'Ties every marketplace order directly to higher family earnings across the village.',
+      topBorder: 'border-t-teal-500'
+    },
+    {
+      title: '7. Local Pride',
+      desc: 'Brings authentic local crops, spices, honey, and crafts to regional and city buyers.',
+      topBorder: 'border-t-violet-500'
+    },
+    {
+      title: '8. Crop & Market Price Alerts',
+      desc: 'Shares daily local mandi rates, weather tips, and seasonal demand updates directly with farmers.',
+      topBorder: 'border-t-emerald-500'
+    }
   ];
 
   // Connected Ecosystem Applications
@@ -387,7 +439,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
 
 
 
-          {/* Headline matching modern bold font style with plum highlight */}
+          {/* Headline */}
           <div className="relative inline-block">
             <h1
               className="text-balance text-slate-900"
@@ -407,83 +459,28 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
               <span>GramUnnati Agricultural </span>
               <br className="hidden sm:inline" />
               <span className="relative inline-block whitespace-nowrap">
-                <span className="relative z-10 font-extrabold" style={{ color: '#FC787D' }}>
+                <span className="relative z-10 font-extrabold text-[#E11D48]">
                   E-Commerce
                 </span>
-                {/* Hand-drawn marker brush stroke highlight */}
+                {/* Signature Curved Crimson SVG Underline */}
                 <svg
-                  className="absolute -bottom-2 sm:-bottom-3 left-0 w-full h-3 sm:h-4.5 pointer-events-none z-0 overflow-visible"
+                  className="absolute -bottom-1.5 sm:-bottom-2 left-0 w-full h-3 sm:h-4 pointer-events-none z-0 overflow-visible"
                   viewBox="0 0 260 22"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                   preserveAspectRatio="none"
                 >
                   <path
-                    d="M 4,14 Q 130,5 256,12 Q 130,20 6,17"
-                    fill="#FC787D"
-                    fillOpacity="0.2"
+                    d="M 4 14 Q 130 4 256 14"
+                    stroke="#E11D48"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                    fill="none"
                   />
                 </svg>
               </span>
               <span className="text-slate-900 font-extrabold"> & Rural Marketplace</span>
             </h1>
-
-            {/* Floating App Logo Square Card with Hand-drawn Curved Arrow */}
-            <div className="hidden sm:flex absolute -right-28 md:-right-36 lg:-right-44 bottom-1 md:bottom-2 items-end z-20 pointer-events-none">
-              {/* Hand-drawn curved arrow pointing to the text in #FC787D */}
-              <svg
-                className="w-14 h-10 md:w-16 md:h-12 lg:w-20 lg:h-14 pointer-events-none overflow-visible -mr-1 mb-2"
-                viewBox="0 0 80 50"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M 76 38 C 55 46, 24 38, 8 14"
-                  stroke="#FC787D"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  fill="none"
-                />
-                <path
-                  d="M 6 24 L 8 12 L 20 16"
-                  stroke="#FC787D"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="none"
-                />
-              </svg>
-
-              {/* App Logo Square Card */}
-              <div
-                style={{
-                  width: '92px',
-                  height: '92px',
-                  borderRadius: '22px',
-                  backgroundColor: '#FFFFFF',
-                  border: '1.5px solid #CBD5E1',
-                  padding: '8px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: '0 12px 30px -4px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.04)',
-                  flexShrink: 0,
-                  overflow: 'hidden'
-                }}
-              >
-                <img
-                  src={getAssetUrl("/gramunnati-clean.png")}
-                  alt="GramUnnati Logo"
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'contain',
-                    transform: 'scale(0.9)',
-                    borderRadius: '12px'
-                  }}
-                />
-              </div>
-            </div>
           </div>
 
           <p
@@ -491,82 +488,92 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
             style={{
               fontSize: 'clamp(0.92rem, 1.58vw, 1.1rem)',
               lineHeight: '1.65',
-              maxWidth: '780px',
+              maxWidth: '820px',
               margin: '1.25rem auto 2.25rem',
               position: 'relative',
               zIndex: 1,
               fontWeight: 400
             }}
           >
-            All-in-one agricultural e-commerce ecosystem connecting farmers, rural micro-enterprises, and Self-Help Groups with verified buyers, quality agri-inputs, transparent pricing, and direct bank payouts.
+            Connect farmers, Self-Help Groups (SHGs), FPOs, and rural buyers on one simple digital marketplace. List local farm produce and handmade goods, accept UPI or cash-on-delivery orders, track village deliveries, and settle payments directly to producer bank accounts.
           </p>
 
-          {/* Action Button styled in #FC787D with matching enterprise radius */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '3.75rem', position: 'relative', zIndex: 1 }}>
+          {/* Single Upper Hero CTA Button */}
+          <div className="flex justify-center mb-10 relative z-10">
             <button
               onClick={onOpenExpertModal}
-              style={{
-                padding: '0.85rem 2.15rem',
-                borderRadius: '6px',
-                fontSize: '0.95rem',
-                fontWeight: '600',
-                backgroundColor: '#FC787D',
-                color: '#FFFFFF',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 4px 14px rgba(252, 120, 125, 0.25)',
-                transition: 'all 0.2s ease'
-              }}
-              className="hover:bg-[#E86368] hover:shadow-lg transition-all"
+              className="group inline-flex items-center gap-2 bg-[#E11D48] hover:bg-[#BE123C] text-white font-semibold px-7 py-3.5 rounded-full shadow-md opacity-100 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
             >
-              <span>Request Platform Demo</span>
-              <ArrowRight size={16} />
+              <span>Request GramUnnati Demo</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
           </div>
 
-          {/* 4 Impact Metric Highlights Ribbon */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
-              gap: '1rem',
-              maxWidth: '960px',
-              margin: '0 auto',
-              position: 'relative',
-              zIndex: 1
-            }}
-          >
+          {/* 4 Color-Coded Hero Metric Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto relative z-10 items-stretch">
             {[
-              { val: '+35%', label: 'Farmer Net Profit', sub: 'Zero middleman commission leakage' },
-              { val: '100%', label: 'KYC Verified Sellers', sub: 'Aadhaar, GST & FSSAI certified' },
-              { val: '150+', label: 'Agro Categories', sub: 'Seeds, bio-nutrients & craft goods' },
-              { val: '0%', label: 'Distress Migration', sub: 'Dignified village livelihood creation' }
-            ].map((stat, i) => (
-              <div
-                key={i}
-                style={{
-                  backgroundColor: '#FFFFFF',
-                  borderRadius: '16px',
-                  border: '1px solid #CBD5E1',
-                  padding: '1.25rem 1rem',
-                  boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)',
-                  textAlign: 'center'
-                }}
-              >
-                <div style={{ fontSize: '1.75rem', fontWeight: '800', color: '#0F172A', lineHeight: 1 }}>
-                  {stat.val}
+              {
+                pill: 'Direct Earnings',
+                val: '0% Middlemen',
+                label: 'Sell farm produce and SHG goods directly to buyers.',
+                icon: Sprout,
+                iconWrap: 'bg-gradient-to-b from-emerald-50 to-emerald-100/80 text-emerald-600 border-emerald-200/80',
+                accentColor: 'text-emerald-600',
+                borderTop: 'border-t-emerald-500'
+              },
+              {
+                pill: 'Fast Payouts',
+                val: 'T+1 Direct',
+                label: 'Automated bank and UPI settlements within 24 hours.',
+                icon: Wallet,
+                iconWrap: 'bg-gradient-to-b from-indigo-50 to-indigo-100/80 text-indigo-600 border-indigo-200/80',
+                accentColor: 'text-indigo-600',
+                borderTop: 'border-t-indigo-500'
+              },
+              {
+                pill: 'Voice & Local',
+                val: '3-Language',
+                label: 'Marathi, Hindi, and English menus with voice search.',
+                icon: Mic,
+                iconWrap: 'bg-gradient-to-b from-amber-50 to-amber-100/80 text-amber-600 border-amber-200/80',
+                accentColor: 'text-amber-600',
+                borderTop: 'border-t-amber-500'
+              },
+              {
+                pill: 'Trusted Handover',
+                val: '100% Verified',
+                label: 'Every doorstep delivery confirmed via QR & 4-digit OTP.',
+                icon: ShieldCheck,
+                iconWrap: 'bg-gradient-to-b from-rose-50 to-rose-100/80 text-[#E11D48] border-rose-200/80',
+                accentColor: 'text-[#E11D48]',
+                borderTop: 'border-t-rose-500'
+              }
+            ].map((stat, i) => {
+              const IconComp = stat.icon;
+              return (
+                <div
+                  key={i}
+                  className={`group h-full bg-white border border-slate-200/90 ${stat.borderTop} border-t-2 rounded-2xl p-5 text-left shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-200 flex flex-col justify-between`}
+                >
+                  <div>
+                    <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-50/90 text-[#E11D48] border border-rose-200/70 mb-3">
+                      {stat.pill}
+                    </span>
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 shadow-[0_2px_6px_-1px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,0.95)] ${stat.iconWrap}`}>
+                        <IconComp className="w-5 h-5 stroke-[2.1]" />
+                      </div>
+                      <div className={`text-xl sm:text-2xl font-extrabold ${stat.accentColor} tracking-tight`}>
+                        {stat.val}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="text-xs sm:text-sm font-medium text-slate-600 leading-snug">
+                    {stat.label}
+                  </div>
                 </div>
-                <div style={{ fontSize: '0.85rem', fontWeight: '600', color: '#334155', marginTop: '6px' }}>
-                  {stat.label}
-                </div>
-                <div style={{ fontSize: '0.72rem', color: '#64748B', marginTop: '2px' }}>
-                  {stat.sub}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Farmer Onboarding App Spotlight: Your Farming Companion */}
@@ -730,9 +737,9 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
               </p>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {[
-                  'Opaque local mandi price setting without real-time benchmark telemetry',
-                  'Inaccessible certified agri-inputs leading to poor crop yield and quality',
-                  'High urban distress migration due to lack of stable village livelihoods'
+                  'Unclear local mandi prices with no live regional price checks',
+                  'Hard-to-find genuine seeds and fertilizers leading to poor crop yields',
+                  'Families forced to migrate to cities for unstable daily-wage labor'
                 ].map((item, idx) => (
                   <li key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '0.85rem', color: '#9A3412' }}>
                     <span style={{ color: '#EA580C', fontWeight: 'bold' }}>✕</span>
@@ -758,17 +765,17 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
                 </div>
                 <div>
                   <h3 style={{ fontSize: '1.1rem', fontWeight: '700', color: '#14532D', margin: 0 }}>The GramUnnati Solution</h3>
-                  <p style={{ fontSize: '0.78rem', color: '#15803D', margin: 0 }}>Unified 3-tier digital commerce ecosystem</p>
+                  <p style={{ fontSize: '0.78rem', color: '#15803D', margin: 0 }}>Simple connected marketplace for village trade</p>
                 </div>
               </div>
               <p style={{ fontSize: '0.92rem', color: '#166534', lineHeight: '1.65', marginBottom: '1rem' }}>
-                GramUnnati delivers an all-in-one agricultural e-commerce platform tailored for rural trade. Featuring Buyer Mobile App, Seller Mobile App, and Central Admin Dashboard for end-to-end order routing, transparent escrow payments, and live logistics tracking.
+                GramUnnati brings buyers, rural producers, and delivery teams onto one connected digital platform—handling simple online orders, live parcel tracking, and direct next-day bank &amp; UPI settlements.
               </p>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {[
-                  'Direct digital seller storefronts with verified KYC compliance',
-                  'Central Master Product Catalog supporting multi-pack variants & combo packs',
-                  'Integrated shipment tracking with direct T+1 electronic bank settlements'
+                  'Verified digital shops for farmers, FPOs, and women SHGs',
+                  'Central product catalog supporting multiple pack sizes & combo bundles',
+                  'Tracked village delivery with direct bank & UPI payouts within 24 hours'
                 ].map((item, idx) => (
                   <li key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '0.85rem', color: '#14532D' }}>
                     <Check size={16} color="#16A34A" style={{ flexShrink: 0, marginTop: '2px' }} />
@@ -780,7 +787,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
 
           </div>
 
-          {/* Rural Vision & 7 Core Values */}
+          {/* The 8 Pillars of GramUnnati (Symmetrical 4x2 Grid with Odoo Top Accent Borders) */}
           <div
             style={{
               backgroundColor: '#F8FAFC',
@@ -790,33 +797,26 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
               marginBottom: '1rem'
             }}
           >
-            <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2rem' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', fontWeight: '700', color: '#0F172A', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '6px' }}>
+            <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 2rem' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', fontWeight: '700', color: '#E11D48', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '6px' }}>
                 <Sparkles size={14} color="#D97706" />
-                <span>Our Guiding Rural Vision</span>
+                <span>THE 8 PILLARS OF GRAMUNNATI — END-TO-END RURAL COMMERCE</span>
               </div>
               <p style={{ fontSize: '1.1rem', fontWeight: '600', color: '#0F172A', lineHeight: '1.6', margin: 0 }}>
-                "To build a self-reliant, prosperous, and self-sufficient rural India where every family earns a dignified livelihood within their own village and there is zero need to migrate to cities."
+                &ldquo;To build a self-reliant, prosperous rural economy where every farming family earns a steady, dignified livelihood right inside their own village.&rdquo;
               </p>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '1rem' }}>
-              {CORE_VALUES.map((val, idx) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {RURAL_PILLARS.map((val, idx) => (
                 <div
                   key={idx}
-                  style={{
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #CBD5E1',
-                    borderRadius: '14px',
-                    padding: '1.1rem',
-                    boxShadow: '0 2px 6px rgba(0, 0, 0, 0.02)'
-                  }}
+                  className={`bg-white border border-slate-200/90 ${val.topBorder} border-t-2 rounded-2xl p-5 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-200`}
                 >
-                  <div style={{ fontSize: '0.92rem', fontWeight: '700', color: '#0F172A', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#16A34A' }} />
+                  <div className="text-sm font-bold text-slate-900 mb-1.5">
                     {val.title}
                   </div>
-                  <p style={{ fontSize: '0.8rem', color: '#64748B', lineHeight: '1.5', margin: 0 }}>
+                  <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed m-0">
                     {val.desc}
                   </p>
                 </div>
@@ -833,17 +833,23 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
       <section style={{ backgroundColor: '#F8FAFC', padding: '4.5rem 0 5rem', borderBottom: '1px solid #CBD5E1' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
 
-          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-              STAKEHOLDER GOALS & VALUE CREATION
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5 }}
+            style={{ textAlign: 'center', marginBottom: '2.5rem' }}
+          >
+            <span style={{ fontSize: '0.78rem', color: '#E11D48', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+              STAKEHOLDER GOALS &amp; VALUE CREATION
             </span>
             <h2 style={{ fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)", fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', marginTop: '4px' }}>
-              Tailored Impact Across the Rural Value Chain
+              Built for Every Role in the Rural Supply Chain
             </h2>
             <p style={{ color: '#64748B', fontSize: '0.95rem', maxWidth: '680px', margin: '0.5rem auto 0', lineHeight: '1.6' }}>
-              Explore how GramUnnati unlocks unprecedented economic leverage and fair trade for farmers, micro-industries, and women self-help collectives.
+              Explore how GramUnnati creates higher earnings and reliable market access for farmers, micro-businesses, and women Self-Help Groups.
             </p>
-          </div>
+          </motion.div>
 
           {/* Stakeholder Switcher Tabs */}
           <div style={{ display: 'flex', justifyContent: 'center', gap: '0.75rem', marginBottom: '2.5rem', flexWrap: 'wrap' }}>
@@ -999,7 +1005,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
                     marginBottom: '1rem'
                   }}
                 >
-                  Start Your Farming Journey: Fast & Hassle-Free Mobile Sign-Up
+                  Quick OTP Login &amp; Instant Role Onboarding
                 </h3>
                 <p style={{ fontSize: '0.92rem', color: '#475569', lineHeight: '1.65', marginBottom: '1.25rem' }}>
                   Getting started on GramUnnati is designed specifically for rural ease. Cultivators register directly with their 10-digit mobile number, agreeing to transparent Terms and Privacy Policies to unlock quick and easy farming solutions.
@@ -1035,16 +1041,71 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
                 </div>
               </div>
 
-              {/* Smartphone Mockup */}
+              {/* Smartphone Mockup: OTP Verification & Role Selection UI */}
               <div className="lg:col-span-5 flex justify-center order-1 lg:order-2">
-                <MobileDeviceMockup
-                  imageSrc={getAssetUrl('/gramunnati-farmer-registration.png')}
-                  alt="GramUnnati Mobile App - Start Your Farming Journey Registration Screen"
-                  caption="Mobile Registration: Start your farming journey"
-                  badge="Simple Sign-Up"
-                  badgeColor="#15803D"
-                  badgeBg="#DCFCE7"
-                />
+                <div className="flex flex-col items-center justify-center w-full my-2">
+                  <span className="text-[11px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 mb-2.5 inline-block">
+                    OTP &amp; Role Onboarding
+                  </span>
+                  <div
+                    className="w-full max-w-[280px] bg-[#0F172A] rounded-[36px] p-2.5 pb-3 relative mx-auto"
+                    style={{
+                      boxShadow:
+                        '0 20px 45px -10px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.08) inset'
+                    }}
+                  >
+                    <div className="w-[76px] h-[14px] bg-[#0F172A] rounded-b-[10px] -mt-2.5 mx-auto mb-1.5 relative z-10" />
+                    <div className="rounded-[24px] overflow-hidden bg-white border border-slate-700 p-4 text-left">
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="text-xs font-extrabold text-slate-900">GramUnnati</span>
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                          <CheckCircle2 className="w-3 h-3" />
+                          OTP Verified
+                        </span>
+                      </div>
+                      <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 mb-3">
+                        <div className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+                          Verified Mobile
+                        </div>
+                        <div className="text-xs font-bold text-slate-900 mt-0.5">+91 98765 43210</div>
+                        <div className="flex gap-1.5 mt-2">
+                          {['4', '8', '2', '9', '1', '6'].map((d, i) => (
+                            <span
+                              key={i}
+                              className="w-7 h-7 rounded-lg bg-white border border-emerald-300 text-emerald-700 font-extrabold text-xs flex items-center justify-center shadow-2xs"
+                            >
+                              {d}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="text-[11px] font-bold text-slate-700 mb-2">
+                        Select Your Role
+                      </div>
+                      <div className="space-y-2">
+                        {[
+                          { title: 'Farmer / Producer', sub: 'List crops & receive direct payouts', active: true },
+                          { title: 'Bulk Buyer / Mandi Trader', sub: 'Bid & buy verified lots', active: false },
+                          { title: 'FPO / Cooperative Admin', sub: 'Manage member storefronts', active: false }
+                        ].map((role, idx) => (
+                          <div
+                            key={idx}
+                            className={`rounded-xl p-2.5 border text-left transition-colors ${role.active
+                              ? 'bg-emerald-50/80 border-emerald-400'
+                              : 'bg-white border-slate-200'
+                              }`}
+                          >
+                            <div className="flex items-center justify-between">
+                              <span className="text-xs font-bold text-slate-900">{role.title}</span>
+                              {role.active && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />}
+                            </div>
+                            <div className="text-[10px] text-slate-500 mt-0.5">{role.sub}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1058,17 +1119,23 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
       <section style={{ backgroundColor: '#FFFFFF', padding: '4.5rem 0 5rem', borderBottom: '1px solid #CBD5E1' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
 
-          <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-              END-TO-END APPLICATION ECOSYSTEM
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5 }}
+            style={{ textAlign: 'center', marginBottom: '3.5rem' }}
+          >
+            <span style={{ fontSize: '0.78rem', color: '#E11D48', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+              END-TO-END MOBILE &amp; WEB SUITE
             </span>
             <h2 style={{ fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)", fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', marginTop: '4px' }}>
-              3 Specialized Interfaces. One Connected Platform.
+              4 Specialized Interfaces, One Connected Platform
             </h2>
             <p style={{ color: '#64748B', fontSize: '0.95rem', maxWidth: '680px', margin: '0.5rem auto 0', lineHeight: '1.6' }}>
-              Purpose-built digital applications tailored for on-the-ground rural buyers, local merchant sellers, and centralized enterprise governance.
+              Purpose-built mobile screens for buyers, SHG &amp; farmer sellers, village delivery teams, and FPO administrators.
             </p>
-          </div>
+          </motion.div>
 
           {/* 1. Buyer Mobile Application Showcase */}
           <div
@@ -1219,7 +1286,7 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '0.4rem 0.9rem', borderRadius: '9999px', backgroundColor: '#F0F9FF', border: '1px solid #BAE6FD', color: '#0284C7', fontSize: '0.8rem', fontWeight: '600' }}>
                     <BarChart3 size={14} />
-                    <span>Real-Time Revenue Telemetry</span>
+                    <span>Live Revenue &amp; Sales Tracking</span>
                   </div>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '0.4rem 0.9rem', borderRadius: '9999px', backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', color: '#475569', fontSize: '0.8rem', fontWeight: '600' }}>
                     <CreditCard size={14} />
@@ -1276,11 +1343,11 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
               <div className="lg:col-span-7">
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '10px' }}>
                   {[
-                    'Seller document verification & approval pipeline',
-                    'Master Product Catalog taxonomy governance',
-                    'Targeted regional ad banner & advisory manager',
-                    'Firebase FCM push notification broadcaster',
-                    'Complaint ticket mediation & refund approval system'
+                    'Seller KYC verification & storefront approvals',
+                    'Central product catalog & combo pack manager',
+                    'Local-area crop advisories & seasonal banners',
+                    'Instant mobile app & WhatsApp order alerts',
+                    'Order issue tracking & 24-hour refund approvals'
                   ].map((f, i) => (
                     <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: '#334155', backgroundColor: '#FFFFFF', padding: '10px 14px', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
                       <Check size={14} color="#9333EA" style={{ flexShrink: 0 }} />
@@ -1296,66 +1363,69 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
       </section>
 
       {/* ========================================================================= */}
-      {/* 6. THE 9 FUNCTIONAL MODULES MATRIX (DIRECT FROM PDF SECTION 7 & 9) */}
+      {/* 6. THE 9 CORE AGRICULTURAL MARKETPLACE MODULES (3x3 ODOO-ACCENTED GRID) */}
       {/* ========================================================================= */}
-      <section style={{ backgroundColor: '#F8FAFC', padding: '4.5rem 0 5rem', borderBottom: '1px solid #CBD5E1' }}>
+      <section className="py-12 md:py-16" style={{ backgroundColor: '#F8FAFC', borderBottom: '1px solid #CBD5E1' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
 
-          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-              PLATFORM SPECIFICATIONS & CORE CAPABILITIES
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.38 }}
+            style={{ textAlign: 'center', marginBottom: '2.5rem' }}
+          >
+            <span style={{ fontSize: '0.78rem', color: '#E11D48', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+              EVERYDAY RURAL COMMERCE FEATURES
             </span>
             <h2 style={{ fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)", fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', marginTop: '4px' }}>
-              The 9 Core Architectural Functional Modules
+              The 9 Core Agricultural Marketplace Modules
             </h2>
             <p style={{ color: '#64748B', fontSize: '0.95rem', maxWidth: '680px', margin: '0.5rem auto 0', lineHeight: '1.6' }}>
-              Engineered for extreme reliability, low bandwidth rural network tolerance, and multi-tenant security across millions of transactions.
+              Built for fast, dependable rural selling and buying—working smoothly even over low-speed village mobile connections.
             </p>
-          </div>
+          </motion.div>
 
-          {/* 9 Modules Interactive Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.25rem', marginBottom: '2.5rem' }}>
+          {/* 9 Modules Balanced 3x3 Grid with Odoo-Inspired Top Accents */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {CORE_MODULES.map((mod) => {
               const IconComp = mod.icon;
               return (
-                <div
+                <motion.div
                   key={mod.id}
-                  style={{
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #CBD5E1',
-                    borderRadius: '18px',
-                    padding: '1.75rem',
-                    boxShadow: '0 2px 8px rgba(0, 0, 0, 0.03)',
-                    display: 'flex',
-                    flexDirection: 'column'
-                  }}
-                  className="hover:shadow-md hover:-translate-y-0.5 transition-all"
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{ duration: 0.35 }}
+                  className={`bg-white border border-slate-200 ${mod.topBorder} border-t-2 rounded-2xl p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-200 flex flex-col justify-between`}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-                    <div style={{ width: '42px', height: '42px', borderRadius: '12px', backgroundColor: '#F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0F172A' }}>
-                      <IconComp size={22} />
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className={`w-10 h-10 rounded-xl border flex items-center justify-center ${mod.iconBg}`}>
+                        <IconComp className="w-5 h-5" strokeWidth={2.2} />
+                      </div>
+                      <span className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${mod.badgeBg}`}>
+                        {mod.badge}
+                      </span>
                     </div>
-                    <span style={{ fontSize: '0.72rem', fontFamily: 'monospace', fontWeight: '700', color: '#475569', backgroundColor: '#F1F5F9', padding: '2px 8px', borderRadius: '6px' }}>
-                      {mod.badge}
-                    </span>
+
+                    <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2 leading-snug">
+                      {mod.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                      {mod.summary}
+                    </p>
                   </div>
 
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: '700', color: '#0F172A', marginBottom: '0.4rem' }}>
-                    {mod.title}
-                  </h3>
-                  <p style={{ fontSize: '0.84rem', color: '#64748B', lineHeight: '1.5', marginBottom: '1.25rem', flex: 1 }}>
-                    {mod.summary}
-                  </p>
-
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', borderTop: '1px solid #F1F5F9', paddingTop: '1rem' }}>
+                  <div className="flex flex-col gap-1.5 border-t border-slate-100 pt-3.5">
                     {mod.features.map((feat, i) => (
-                      <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', fontSize: '0.78rem', color: '#334155', lineHeight: '1.4' }}>
-                        <span style={{ color: '#16A34A', fontWeight: 'bold' }}>•</span>
+                      <div key={i} className="flex items-start gap-2 text-xs text-slate-700 leading-relaxed">
+                        <span className="text-emerald-600 font-bold mt-0.5">•</span>
                         <span>{feat}</span>
                       </div>
                     ))}
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -1364,68 +1434,73 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
       </section>
 
       {/* ========================================================================= */}
-      {/* 7. BEFORE VS AFTER COMPARISON MATRIX */}
+      {/* 7. BEFORE VS AFTER COMPARISON MATRIX (CENTERED GRAMUNNATI ADVANTAGE BADGES) */}
       {/* ========================================================================= */}
       <section style={{ backgroundColor: '#FFFFFF', padding: '4.5rem 0 5rem', borderBottom: '1px solid #CBD5E1' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
 
-          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5 }}
+            style={{ textAlign: 'center', marginBottom: '3rem' }}
+          >
             <span style={{ fontSize: '0.78rem', color: '#15803D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               TRANSFORMATION BENCHMARKS
             </span>
             <h2 style={{ fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)", fontSize: 'clamp(1.35rem, 3.5vw, 2.16rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', marginTop: '4px' }}>
-              Traditional Rural Trade vs. GramUnnati Digital Platform
+              Traditional Mandi Chains vs. GramUnnati Digital Platform
             </h2>
             <p style={{ color: '#64748B', fontSize: '0.95rem', maxWidth: '680px', margin: '0.5rem auto 0', lineHeight: '1.6' }}>
-              Measurable operational and financial advantages delivered by digitizing the agricultural supply chain.
+              Measurable income and speed gains delivered when villages trade directly on a digital platform.
             </p>
-          </div>
+          </motion.div>
 
-          <div
-            style={{
-              backgroundColor: '#FFFFFF',
-              border: '1px solid #CBD5E1',
-              borderRadius: '20px',
-              overflow: 'hidden',
-              boxShadow: '0 4px 16px rgba(0, 0, 0, 0.04)'
-            }}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.38 }}
+            className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-sm"
           >
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.88rem' }}>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-sm">
                 <thead>
-                  <tr style={{ backgroundColor: '#0F172A', color: '#FFFFFF' }}>
-                    <th style={{ padding: '1rem 1.25rem', fontWeight: '600' }}>Operational Dimension</th>
-                    <th style={{ padding: '1rem 1.25rem', fontWeight: '600', color: '#FDB4B7' }}>Traditional Village Mandi</th>
-                    <th style={{ padding: '1rem 1.25rem', fontWeight: '600', color: '#86EFAC' }}>GramUnnati Digital Platform</th>
-                    <th style={{ padding: '1rem 1.25rem', fontWeight: '600', color: '#93C5FD' }}>Direct Impact</th>
+                  <tr className="bg-[#0F172A] text-white text-xs font-bold uppercase tracking-wider">
+                    <th className="py-4 px-5 text-left">Dimension</th>
+                    <th className="py-4 px-5 text-left text-rose-200">Traditional Middleman Chains</th>
+                    <th className="py-4 px-5 text-left text-emerald-200">GramUnnati Digital Platform</th>
+                    <th className="py-4 px-5 text-center text-sky-200">GramUnnati Advantage</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="divide-y divide-slate-200/80">
                   {[
-                    { dim: 'Price Discovery', old: 'Dictated by local commission agents & middlemen', neu: 'Algorithmic fair pricing based on regional demand', imp: '+28% to 35% higher realization' },
-                    { dim: 'Market Reach', old: 'Restricted to nearby 10-15 km weekly haats', neu: 'Pan-India direct-to-consumer & B2B digital storefront', imp: '10x market footprint' },
-                    { dim: 'Agri-Input Sourcing', old: 'Counterfeit risk, uncertified seeds, inflated rates', neu: 'Direct manufacturer catalog with verified lab reports', imp: '18% input cost savings' },
-                    { dim: 'Payment Cycle', old: 'Deferred 30-60 days with frequent bad debts', neu: 'Instant escrow settlement upon digital POD (T+1)', imp: '100% liquidity certainty' },
-                    { dim: 'Women SHG Participation', old: 'Isolated artisan sales with zero formal branding', neu: 'Dedicated SHG micro-enterprise store listings', imp: '15,000+ women self-reliant' },
-                    { dim: 'Dispute Redressal', old: 'No formal recourse for damaged or spoiled goods', neu: 'Integrated complaint ticketing with < 24h SLA', imp: '99.4% resolution rate' }
+                    { dim: 'Price Discovery', old: 'Dictated by local commission agents & middlemen', neu: 'Open daily rates based on real regional demand', imp: '+35% Higher Earnings' },
+                    { dim: 'Market Reach', old: 'Restricted to nearby 10-15 km weekly village fairs', neu: 'Sell directly to town & city retail and bulk buyers', imp: '10x Market Reach' },
+                    { dim: 'Farm Inputs & Seeds', old: 'Unverified seeds & high local retail markups', neu: 'Genuine brand seeds & fertilizers with lab reports', imp: '18% Input Savings' },
+                    { dim: 'Payment Cycle', old: 'Delayed 30-60 days with frequent unpaid dues', neu: 'Direct bank & UPI payout within 24 hrs of delivery', imp: '< 24 Hr Payouts' },
+                    { dim: 'Women SHG Trade', old: 'Small irregular local sales with zero branding', neu: 'Dedicated verified SHG shops for foods & crafts', imp: '15,000+ SHGs Active' },
+                    { dim: 'Issue Resolution', old: 'No formal help for spoiled or damaged parcels', neu: 'Photo-based support tickets resolved in 24 hours', imp: '99.4% Resolved' }
                   ].map((row, idx) => (
                     <tr
                       key={idx}
-                      style={{
-                        borderBottom: idx < 5 ? '1px solid #E2E8F0' : 'none',
-                        backgroundColor: idx % 2 === 0 ? '#FFFFFF' : '#F8FAFC'
-                      }}
+                      className={idx % 2 === 0 ? 'bg-white hover:bg-slate-50/70 transition-colors' : 'bg-slate-50/60 hover:bg-slate-100/50 transition-colors'}
                     >
-                      <td style={{ padding: '1rem 1.25rem', fontWeight: '700', color: '#0F172A' }}>{row.dim}</td>
-                      <td style={{ padding: '1rem 1.25rem', color: '#991B1B' }}>✕ {row.old}</td>
-                      <td style={{ padding: '1rem 1.25rem', color: '#166534', fontWeight: '600' }}>✓ {row.neu}</td>
-                      <td style={{ padding: '1rem 1.25rem', color: '#FC787D', fontWeight: '700' }}>{row.imp}</td>
+                      <td className="py-4 px-5 font-bold text-slate-900 text-left">{row.dim}</td>
+                      <td className="py-4 px-5 text-rose-800 text-left">✕ {row.old}</td>
+                      <td className="py-4 px-5 text-emerald-800 font-semibold text-left">✓ {row.neu}</td>
+                      <td className="py-4 px-5 text-center">
+                        <span className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-rose-50 text-[#E11D48] font-bold text-xs border border-rose-200/80 whitespace-nowrap">
+                          {row.imp}
+                        </span>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-          </div>
+          </motion.div>
 
         </div>
       </section>
@@ -1436,14 +1511,20 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
       <section style={{ backgroundColor: '#F8FAFC', padding: '4rem 0 4.5rem', borderBottom: '1px solid #CBD5E1' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
 
-          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#FC787D', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5 }}
+            style={{ textAlign: 'center', marginBottom: '2.5rem' }}
+          >
+            <span style={{ fontSize: '0.78rem', color: '#E11D48', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               INTEGRATED PLATFORM ARCHITECTURE
             </span>
             <h2 style={{ fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)", fontSize: 'clamp(1.35rem, 2.64vw, 1.98rem)', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', marginTop: '4px' }}>
-              Seamlessly Connected to the G Mark Ecosystem
+              Directly Connected to Your ERP Ecosystem
             </h2>
-          </div>
+          </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {CONNECTED_APPS.map((app, idx) => (
@@ -1516,99 +1597,6 @@ export default function GramUnnatiAppDetailPage({ onBack, onOpenExpertModal, onS
                 />
               </div>
             ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 9. BOTTOM ACTION CTA BANNER */}
-      {/* ========================================================================= */}
-      <section style={{ backgroundColor: '#FFFFFF', padding: '5rem 0 5.5rem', textAlign: 'center' }}>
-        <div style={{ maxWidth: '840px', margin: '0 auto', padding: '0 1.5rem' }}>
-
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '0.35rem 0.9rem', borderRadius: '20px', backgroundColor: '#DCFCE7', color: '#15803D', fontSize: '0.78rem', fontWeight: '700', letterSpacing: '0.04em', marginBottom: '1.25rem' }}>
-            <Sprout size={14} />
-            <span>DEPLOY GRAMUNNATI IN YOUR REGION</span>
-          </div>
-
-          <h2 style={{
-            fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
-            fontSize: 'clamp(1.5rem, 3.7vw, 2.64rem)',
-            fontWeight: 800,
-            color: '#0F172A',
-            letterSpacing: '-0.025em',
-            lineHeight: 1.15,
-            marginBottom: '1rem'
-          }}>
-            <span>Empower Farmers, Rural Enterprises & </span>
-            <span className="relative inline-block whitespace-nowrap">
-              <span className="relative z-10 text-[#FC787D] font-extrabold">
-                Self-Help Groups
-              </span>
-              <svg
-                className="absolute -bottom-1 left-0 w-full h-3 pointer-events-none z-0 overflow-visible"
-                viewBox="0 0 260 22"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                preserveAspectRatio="none"
-              >
-                <path
-                  d="M 4,14 Q 130,5 256,12 Q 130,20 6,17"
-                  fill="#FC787D"
-                  fillOpacity="0.2"
-                />
-              </svg>
-            </span>
-          </h2>
-
-          <p style={{ fontSize: '1rem', color: '#64748B', lineHeight: '1.6', margin: 0, marginBottom: '2.5rem', maxWidth: '680px', marginLeft: 'auto', marginRight: 'auto' }}>
-            Schedule an interactive platform consultation to explore custom FPO onboarding, SHG federation integrations, and rural commerce deployment blueprints.
-          </p>
-
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-            <button
-              onClick={onOpenExpertModal}
-              style={{
-                padding: '0.75rem 1.6rem',
-                borderRadius: '6px',
-                fontSize: '0.9rem',
-                fontWeight: '600',
-                backgroundColor: '#FC787D',
-                color: '#FFFFFF',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 4px 14px rgba(252, 120, 125, 0.25)',
-                transition: 'all 0.2s ease'
-              }}
-              className="hover:bg-[#E86368] hover:shadow-lg transition-all"
-            >
-              <span>Schedule Platform Consultation</span>
-              <ArrowRight size={14} />
-            </button>
-            <button
-              onClick={onBack}
-              style={{
-                padding: '0.75rem 1.4rem',
-                borderRadius: '6px',
-                fontSize: '0.9rem',
-                fontWeight: '500',
-                backgroundColor: '#F1F5F9',
-                color: '#334155',
-                border: '1px solid #CBD5E1',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px'
-              }}
-              className="hover:bg-slate-100 hover:text-slate-900 transition-colors"
-            >
-              <ArrowLeft size={14} />
-              <span>Back to Solutions</span>
-            </button>
           </div>
 
         </div>

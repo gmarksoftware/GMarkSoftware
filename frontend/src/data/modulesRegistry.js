@@ -899,31 +899,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'field-force-telemetry',
     navigationOrigin: 'solutions',
     badge: 'Location Intelligence',
-    tagline: 'High-precision breadcrumb location trails, speed monitoring, halt detection & odometer verification',
-    description: 'Continuous location telemetry engine. Captures latitude, longitude, speed, heading, and battery health, intelligently filtering out GPS drift to render smooth, accurate travel breadcrumbs and verified odometer readings.',
+    tagline: 'Live route history, stop detection, battery-friendly GPS updates & verified travel mileage',
+    description: 'Live GPS route and location tracking for your field sales and service teams. Records exact travel paths, stop durations, and phone battery status while filtering out signal jumps—so every kilometer claimed is 100% accurate.',
     metrics: [
-      { label: 'Location Accuracy', sub: 'Multi-GNSS Positioning', val: '± 3 Metres' },
-      { label: 'Drift Elimination', sub: 'Kalman Filter Noise Removal', val: '100%' },
-      { label: 'Odometer Verification', sub: 'Travel Allowance Audit', val: 'Tamper-Proof' },
-      { label: 'Update Interval', sub: 'Dynamic Moving Telemetry', val: '5 - 15 Sec' }
+      { label: 'Pinpoint Accuracy', sub: 'Pinpoint road & stop accuracy', val: '± 3 Metres' },
+      { label: 'Route Replay', sub: 'Daily route replay & history', val: '100%' },
+      { label: 'Distance Logs', sub: 'Verified travel distance logs', val: 'Tamper-Proof' },
+      { label: 'Live Updates', sub: 'Live map position updates', val: '5 – 15 Sec' }
     ],
     pillars: [
-      { title: 'Kalman Filter Noise Filtering', desc: 'Applies mathematical Kalman filtering to remove erratic GPS multipath reflections and static location jumping.', badge: 'Kalman Filter' },
-      { title: 'Intelligent Motion Polling', desc: 'Switches to high-frequency polling while moving and enters low-power sleep state when stationary.', badge: 'Battery Saver' },
-      { title: 'Halt & Idle Time Classification', desc: 'Automatically flags stops longer than 10 minutes, distinguishing legitimate client meetings from idle downtime.', badge: 'Halt Detector' },
-      { title: 'Verified Mileage Claim Engine', desc: 'Computes exact road kilometers traveled, eliminating inflated travel allowance expense fraud.', badge: 'Mileage Audit' }
+      { title: 'Smart GPS Signal Smoothing', desc: 'Removes indoor GPS signal jumps and zig-zag drift automatically so manager maps show clean, true road routes.', badge: 'Smooth Routes' },
+      { title: 'Battery-Friendly Movement Tracking', desc: 'Updates location every few seconds while driving and switches to low-battery sleep mode when a rep is stationary in a meeting.', badge: 'Battery Saver' },
+      { title: 'Automatic Stop & Meeting Detection', desc: 'Distinguishes brief traffic stops from actual customer visits—logging exact arrival time, departure time, and visit duration.', badge: 'Stop Detection' },
+      { title: 'Verified Distance & Fuel Claim Engine', desc: 'Calculates exact road kilometers traveled per day to eliminate inflated manual odometer or petrol allowance claims.', badge: 'Mileage Audit' }
     ],
     workflow: [
-      { step: '1', title: 'Continuous Satellite Fix', desc: 'Smartphone acquires multi-constellation GNSS satellites (GPS, GLONASS, NavIC).' },
-      { step: '2', title: 'Edge Distance Filtering', desc: 'Discard duplicate points if distance traveled is under 15 meters to conserve power.' },
-      { step: '3', title: 'Encrypted Stream Transmission', desc: 'Stream coordinate packets to cloud over secure WebSocket or lightweight MQTT.' },
-      { step: '4', title: 'Manager Map Visualization', desc: 'Plot animated trail on dashboard with color-coded speed brackets and stop markers.' }
+      { step: '1', title: 'High-Accuracy Satellite Location', desc: 'Mobile app locks onto GPS, GLONASS, and NavIC satellites for fast, reliable road positioning.' },
+      { step: '2', title: 'Smart Movement & Battery Filter', desc: 'Records a new route point only when the rep actually moves, saving phone battery throughout the day.' },
+      { step: '3', title: 'Encrypted Live Cloud Sync', desc: 'Sends location updates securely to the server using minimal mobile data—and buffers offline if signal drops.' },
+      { step: '4', title: 'Live Manager Map & Route Replay', desc: 'Shows real-time team pins, color-coded travel trails, client stops, and exact daily distance reports.' }
     ],
     technicalSpecs: [
-      { label: 'Satellite Constellations', value: 'GPS, GLONASS, Galileo, BeiDou, and Indian NavIC' },
-      { label: 'Map Projection', value: 'Web Mercator EPSG:3857 with OpenLayers / Mapbox GL' },
-      { label: 'Data Points Captured', value: 'Latitude, Longitude, Altitude, Speed (km/h), Bearing, Battery %' },
-      { label: 'Storage Retention', value: 'Unlimited historical route playback with 1-second scrub slider' }
+      { label: 'Satellite Networks', value: 'GPS, GLONASS, Galileo, NavIC & Offline Mobile Buffer' },
+      { label: 'Interactive Maps', value: 'Google Maps, OpenStreetMap & Mapbox Live Route Views' },
+      { label: 'Recorded Trip Details', value: 'GPS Coordinates, Road Distance, Speed, Stop Duration & Phone Battery %' },
+      { label: 'Route History & Replay', value: 'Full Day-by-Day Route Playback & Exportable Excel / PDF Mileage Logs' }
     ]
   },
 
@@ -934,31 +934,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'field-force-telemetry',
     navigationOrigin: 'solutions',
     badge: 'Workforce Governance',
-    tagline: 'Facial recognition selfie check-in with geographic radius locking and anti-spoofing validation',
-    description: 'Modern mobile biometric attendance. Allows staff to clock in from designated work sites, depots, or field customer clusters, enforcing real-time GPS coordinate checks and AI liveness detection to defeat mock location apps and photo spoofing.',
+    tagline: 'Location-verified mobile selfie check-ins, approved work zones & automatic payroll sync',
+    description: 'Location-verified mobile attendance for field staff, branch offices, and site workers. Employees clock in with a live selfie inside approved work zones—blocking fake GPS apps, buddy punching, and photo spoofing automatically.',
     metrics: [
-      { label: 'Mock GPS Detection', sub: 'Fake Location App Blocker', val: '100% Block' },
-      { label: 'Liveness Accuracy', sub: 'Facial Anti-Spoofing AI', val: '99.8%' },
-      { label: 'Punch Radius Gate', sub: 'Configurable Office Boundary', val: '25 - 200m' },
-      { label: 'Payroll Integration', sub: 'Direct Overtime & Leave Sync', val: 'Automated' }
+      { label: 'Fake GPS Blocker', sub: 'Stops fake GPS & location-spoofing apps', val: '100% Block' },
+      { label: 'Live Selfie Accuracy', sub: 'Live selfie check prevents photo fraud', val: '99.8%' },
+      { label: 'Work Zone Radius', sub: 'Custom office or site boundary radius', val: '25 – 200m' },
+      { label: 'Payroll Sync', sub: 'Direct payroll & shift hours sync', val: 'Automated' }
     ],
     pillars: [
-      { title: 'Virtual Geofence Perimeter', desc: 'Defines circular or polygonal boundary around company offices, warehouse yards, or client sites.', badge: 'Geofence Gate' },
-      { title: 'Anti-Mock GPS Enforcement', desc: 'Detects developer mock location tools, rooted devices, and GPS emulation software, blocking fraudulent punches.', badge: 'Anti-Spoof' },
-      { title: 'AI Facial Liveness Detection', desc: 'Requires employee to blink or smile during selfie capture, verifying live physical presence.', badge: 'Liveness AI' },
-      { title: 'Automated Shift & Overtime Sync', desc: 'Calculates regular working hours, late arrivals, half-days, and overtime directly into payroll software.', badge: 'Payroll Sync' }
+      { title: 'Custom Office & Site Boundaries', desc: 'Set circular or custom map boundaries around offices, warehouses, construction sites, or client territories so staff can only clock in on-site.', badge: 'Work Zone Gate' },
+      { title: 'Fake GPS & Mock Location Blocker', desc: 'Detects developer mock-location settings, VPNs, and GPS-spoofing apps on phones and blocks fraudulent punch-ins immediately.', badge: 'Anti-Spoof' },
+      { title: 'Live Selfie & Blink Verification', desc: 'Requires a real-time camera selfie with quick blink/movement check so nobody can mark attendance using a printed photo or another phone screen.', badge: 'Live Selfie' },
+      { title: 'Automatic Shift, Late & Overtime Sync', desc: 'Calculates regular working hours, late arrivals, half-days, and overtime automatically and syncs straight into your payroll register.', badge: 'Payroll Sync' }
     ],
     workflow: [
-      { step: '1', title: 'Punch Initiation', desc: 'Employee taps "Punch In" on G Track mobile app upon reaching work site.' },
-      { step: '2', title: 'Geographic Perimeter Verification', desc: 'App queries hardware GPS chip and verifies position is within active geofence.' },
-      { step: '3', title: 'Liveness Selfie Capture', desc: 'Employee takes quick camera selfie; AI engine verifies face and liveness in 400ms.' },
-      { step: '4', title: 'HR Attendance Ledger Committal', desc: 'Record attendance timestamp and notify shift supervisor of successful check-in.' }
+      { step: '1', title: 'Tap Clock-In on Mobile App', desc: 'Employee taps Clock In on the app; device checks phone integrity and fetches live GPS coordinates.' },
+      { step: '2', title: 'Approved Work Zone Check', desc: 'System confirms the employee is physically inside their assigned office, depot, or client zone.' },
+      { step: '3', title: 'Instant Live Selfie Check', desc: 'Front camera captures a quick live selfie and verifies face match & liveness in under 400 milliseconds.' },
+      { step: '4', title: 'Instant HR & Payroll Update', desc: 'Logs timestamped attendance on the manager dashboard and updates shift & overtime records automatically.' }
     ],
     technicalSpecs: [
-      { label: 'Perimeter Geometry', value: 'Circular radius (50m - 500m) or custom MultiPolygon GeoJSON' },
-      { label: 'Biometric AI Engine', value: 'On-device lightweight MobileNet face embedding extractor' },
-      { label: 'Anti-Tamper Checks', value: 'Root detection, Mock provider hook detection, System clock check' },
-      { label: 'Export Compatibility', value: 'Standard Biometric Time & Attendance software format / CSV / API' }
+      { label: 'Work Zone Boundaries', value: 'Circular Radius (25m – 500m) or Custom Multi-Point Map Polygons' },
+      { label: 'Selfie & Face Check', value: 'On-Device Live Face Match & Anti-Photo Liveness Detection (< 400ms)' },
+      { label: 'Anti-Fraud Checks', value: 'Mock GPS Blocker, Root/Jailbreak Check, Time-Tamper Guard & Device Lock' },
+      { label: 'Payroll & HR Sync', value: 'Direct Integration with G-Mark Payroll, Excel / CSV Export & Biometric Logs' }
     ]
   },
 
@@ -969,31 +969,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'field-force-telemetry',
     navigationOrigin: 'solutions',
     badge: 'Sales Route Planning',
-    tagline: 'Permanent Journey Plans (PJP), recurring weekly dealer beats & territory sales optimization',
-    description: 'Automates Permanent Journey Plans (PJP) for retail distribution and FMCG sales forces. Assigns structured daily beats (e.g. Monday: Sector 1 Retailers, Tuesday: Sector 2 Wholesalers) to maximize market coverage and reduce travel exhaustion.',
+    tagline: 'Day-wise retail visit schedules, nearby shop grouping & live beat coverage tracking',
+    description: 'Plan smart daily sales beats for retail and FMCG distribution teams. Assign clear area-wise visit schedules (e.g., Monday: Market A Retailers, Tuesday: Market B Wholesalers) so reps cover more shops with less travel fatigue.',
     metrics: [
-      { label: 'Beat Adherence', sub: 'Scheduled vs Visited Ratio', val: '94.5%' },
-      { label: 'Territory Coverage', sub: 'Elimination of Missed Outlets', val: '+ 30%' },
-      { label: 'Planner Setup', sub: 'Drag-and-Drop Route Matrix', val: '< 10 Mins' },
-      { label: 'Sales Lift', sub: 'Predictable Merchant Visits', val: '+ 22%' }
+      { label: 'Beat Completion', sub: 'Scheduled shop visits completed', val: '94.5%' },
+      { label: 'Area Coverage', sub: 'More shops covered per sales rep', val: '+30%' },
+      { label: 'Quick Setup', sub: 'Quick drag-and-drop beat setup', val: '< 10 Mins' },
+      { label: 'Order Growth', sub: 'Higher order frequency per outlet', val: '+22%' }
     ],
     pillars: [
-      { title: 'Permanent Journey Plans (PJP)', desc: 'Assigns recurring weekly or bi-weekly visit schedules to sales representatives based on retailer tiering.', badge: 'PJP Matrix' },
-      { title: 'Retailer Clustering by Density', desc: 'Groups outlets by geographic proximity to minimize transit time between consecutive sales calls.', badge: 'Outlet Clusters' },
-      { title: 'Unplanned / Ad-Hoc Call Support', desc: 'Allows reps to log impromptu visits to prospective clients while maintaining scheduled beat accountability.', badge: 'Ad-Hoc Visits' },
-      { title: 'Manager Beat Coverage Dashboards', desc: 'Visual heatmaps displaying visited outlets, skipped merchants, and overdue retailer follow-ups.', badge: 'Coverage Heatmap' }
+      { title: 'Weekly & Bi-Weekly Beat Schedules (PJP)', desc: 'Assign recurring day-wise shop visit schedules to every sales rep based on store priority and order frequency.', badge: 'Daily Beat Plan' },
+      { title: 'Nearby Shop Grouping by Area', desc: 'Groups retailers by neighborhood proximity so reps move cleanly from shop to shop without wasting fuel backtracking.', badge: 'Area Clusters' },
+      { title: 'Urgent & Extra Shop Visit Support', desc: 'Lets reps log urgent walk-in or new-lead visits alongside their planned daily beat while keeping full manager visibility.', badge: 'Extra Visits' },
+      { title: 'Live Beat Coverage & Missed-Shop Alerts', desc: 'Shows managers which scheduled shops were visited, skipped, or pending—and highlights neglected outlets automatically.', badge: 'Coverage Alerts' }
     ],
     workflow: [
-      { step: '1', title: 'Outlet Mapping & Tiering', desc: 'Categorize dealers into Class A (Weekly), Class B (Bi-Weekly), and Class C (Monthly).' },
-      { step: '2', title: 'Beat Schedule Generation', desc: 'Construct weekly schedule allocating specific dealer lists to each sales executive.' },
-      { step: '3', title: 'Daily Beat Push to Mobile', desc: 'Sales rep opens app and sees today\'s ordered sequence of customer visits.' },
-      { step: '4', title: 'Adherence Audit & Review', desc: 'Managers track real-time beat adherence percentage and outlet conversion rates.' }
+      { step: '1', title: 'Group & Prioritize Retail Shops', desc: 'Organizes dealers and retailers by area and order value (Weekly, Bi-Weekly, or Monthly visits).' },
+      { step: '2', title: 'Assign Day-Wise Beat Routes', desc: 'Builds balanced Monday-to-Saturday visit schedules across your sales team in minutes.' },
+      { step: '3', title: 'Send Daily Beat List to Rep App', desc: "Each morning, reps open their mobile app to see today's shop list in the fastest driving order." },
+      { step: '4', title: 'Track Beat Completion & Missed Shops', desc: 'Managers review daily visit completion rates, orders booked, and any skipped outlets.' }
     ],
     technicalSpecs: [
-      { label: 'Scheduling Cadence', value: 'Daily, Alternate Days, Weekly, Fortnightly, Monthly cycles' },
-      { label: 'Route Mapping', value: 'Interactive OpenStreetMap route display with turn-by-turn guidance' },
-      { label: 'Dealer Classification', value: 'Revenue tiers, credit ratings, geographic pincode zones' },
-      { label: 'Performance Metric', value: 'Beat Adherence % = (Actual Beat Outlets Visited / Scheduled) × 100' }
+      { label: 'Visit Schedules', value: 'Daily, Alternate-Day, Weekly, Bi-Weekly & Monthly Cycles' },
+      { label: 'Route Mapping', value: 'Interactive Map Pinning, Shortest Stop Order & Travel Time Estimates' },
+      { label: 'Shop Priority Tiers', value: 'Gold, Silver & Standard Dealer Tiers by Order Volume & Area' },
+      { label: 'Coverage Tracking', value: 'Live Beat Completion % (Planned vs. Visited Shops) & Missed-Outlet Alerts' }
     ]
   },
 
@@ -1004,31 +1004,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'field-force-telemetry',
     navigationOrigin: 'solutions',
     badge: 'Mobile B2B Orders',
-    tagline: 'Offline-ready mobile dealer ordering, real-time distributor price books & scheme promotions',
-    description: 'Empowers field sales executives to take wholesale orders directly inside customer stores. Features full offline product catalogs, live warehouse stock checks, dealer-specific discount tiers, promotional trade schemes, and instant ERP order dispatch.',
+    tagline: 'Offline mobile product catalogs, auto-applied dealer schemes & instant warehouse sync',
+    description: "Let field sales reps take retail and wholesale orders right inside the customer's shop. Browse full offline product catalogs, check live warehouse stock, apply dealer discounts and free-item schemes automatically, and send orders straight to billing.",
     metrics: [
-      { label: 'Order Processing Time', sub: 'Floor Booking to Warehouse', val: '< 60 Sec' },
-      { label: 'Ordering Errors', sub: 'Digital Product Code Matching', val: '0.0%' },
-      { label: 'Scheme Adoption', sub: 'Buy-N-Get-1 Free Promos', val: '+ 45%' },
-      { label: 'Offline Capability', sub: 'Full Local Order Storage', val: '100% Offline' }
+      { label: 'Order Entry', sub: 'Fast order entry straight to warehouse', val: '< 60 Sec' },
+      { label: 'Zero Errors', sub: 'Zero pricing or calculation mistakes', val: '0.0%' },
+      { label: 'Auto Schemes', sub: 'Higher sales from auto-applied offers', val: '+45%' },
+      { label: 'Offline Catalog', sub: 'Full product catalog works without signal', val: '100% Offline' }
     ],
     pillars: [
-      { title: 'Dealer-Specific Price Lists', desc: 'Automatically applies assigned dealer wholesale discounts, payment terms, and tax brackets upon merchant selection.', badge: 'Custom Pricing' },
-      { title: 'Dynamic Trade Scheme Engine', desc: 'Calculates volume discounts, promotional free goods (e.g., Buy 10 Bags, Get 1 Free), and cash rebates.', badge: 'Trade Schemes' },
-      { title: 'Live Warehouse Stock Glance', desc: 'Displays Available-to-Promise (ATP) stock levels to prevent booking unavailable product variants.', badge: 'ATP Stock Glance' },
-      { title: 'Instant WhatsApp Order Summary', desc: 'Dispatches automated order confirmation and pro-forma invoice to the retailer\'s WhatsApp number immediately.', badge: 'WhatsApp Invoice' }
+      { title: 'Custom Dealer & Retailer Price Lists', desc: "Automatically loads each shop's assigned wholesale price tier, credit limit, and GST tax rates with zero manual guesswork.", badge: 'Custom Pricing' },
+      { title: 'Automatic Trade Schemes & Free-Item Offers', desc: 'Applies volume discounts, combo deals, and free goods (e.g., Buy 10 Boxes, Get 1 Free) automatically at checkout.', badge: 'Auto Offers' },
+      { title: 'Live Warehouse Stock Availability', desc: 'Shows real-time available stock before the rep confirms an order—preventing promises on out-of-stock items.', badge: 'Live Stock Check' },
+      { title: 'Instant WhatsApp & PDF Order Receipt', desc: "Sends a clean, itemized order summary directly to the shopkeeper's WhatsApp the moment the order is booked.", badge: 'WhatsApp Summary' }
     ],
     workflow: [
-      { step: '1', title: 'Select Retail Customer', desc: 'Select retailer from beat list; app pulls credit limit, outstanding balance, and custom price list.' },
-      { step: '2', title: 'Browse Catalog & Add Items', desc: 'Filter items by category or scan product barcode; enter required bag/box quantities.' },
-      { step: '3', title: 'Apply Discounts & Schemes', desc: 'System automatically calculates trade schemes, cash discounts, and statutory GST splits.' },
-      { step: '4', title: 'Submit & Sync to ERP', desc: 'Generate digital order number; sync to central warehouse dispatch queue in real time.' }
+      { step: '1', title: 'Select Shop & View Credit Balance', desc: 'Sales rep selects the retail store to see their custom price list, pending dues, and past order history.' },
+      { step: '2', title: 'Browse Catalog & Add Quantities', desc: 'Search by brand, category, or barcode scan—and enter box or piece quantities in seconds.' },
+      { step: '3', title: 'Auto-Apply Schemes & GST Total', desc: 'App automatically calculates free-item offers, dealer discounts, and exact GST invoice totals.' },
+      { step: '4', title: 'Send Direct to Warehouse & Billing', desc: 'Submits the confirmed order straight to warehouse packing and sends an instant WhatsApp summary to the buyer.' }
     ],
     technicalSpecs: [
-      { label: 'Offline Database', value: 'High-speed SQLite mobile database holding 20,000+ SKUs' },
-      { label: 'Scheme Logic', value: 'Volume discounts, slab-based rebates, free goods promotions, trade credit' },
-      { label: 'Printing Support', value: 'Direct ESC/POS Bluetooth 58mm/80mm thermal receipt printing' },
-      { label: 'ERP Integration', value: 'Direct JSON REST API payload pushed into G Mark Sales Order table' }
+      { label: 'Offline Product Catalog', value: 'Fast Offline Product Database Holding 50,000+ Items & Images' },
+      { label: 'Offers & Scheme Rules', value: 'Volume Discounts, Slab Offers, Free Goods & Combo Trade Promos' },
+      { label: 'Receipt & Invoice Printing', value: 'Mobile Bluetooth Thermal Printer Support + Instant WhatsApp PDF' },
+      { label: 'Billing & Stock Sync', value: 'Direct Sync with G-Mark Sales Orders, Warehouse Stock & GST Billing' }
     ]
   },
 
@@ -1039,31 +1039,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'field-force-telemetry',
     navigationOrigin: 'solutions',
     badge: 'Proof of Visit',
-    tagline: 'Selfie check-in with client, digital merchant signatures, meeting minutes & competitor stock audits',
-    description: 'Eliminates ghost sales visits and fabricated call reports. Requires field executives to capture a geostamped photo at the retailer counter, obtain the merchant digital signature, log structured meeting notes, and record competitor price benchmarks.',
+    tagline: 'GPS-stamped storefront photos, shopkeeper digital signatures & competitor price audits',
+    description: "Eliminate fake sales visits and fabricated call reports. Require field reps to capture a GPS-stamped storefront photo, collect the shopkeeper's digital signature, log quick meeting notes, and record competitor shelf insights on-site.",
     metrics: [
-      { label: 'Visit Authenticity', sub: 'Geotagged Photo & Signature', val: '100%' },
-      { label: 'Meeting Note Capture', sub: 'Structured Feedback Forms', val: 'Complete' },
-      { label: 'Competitor Intel', sub: 'Shelf Share & Price Logging', val: 'Real-Time' },
-      { label: 'Dispute Elimination', sub: 'Auditable Timestamped Logs', val: '100%' }
+      { label: 'Verified Visits', sub: 'GPS & photo-verified store visits', val: '100%' },
+      { label: 'Meeting Notes', sub: 'Structured meeting & stock notes', val: 'Complete' },
+      { label: 'Market Insights', sub: 'Live competitor price & shelf alerts', val: 'Real-Time' },
+      { label: 'Fake Logs Stopped', sub: 'Eliminates fake or unvisited call logs', val: '100%' }
     ],
     pillars: [
-      { title: 'Geotagged Counter Selfies', desc: 'Captures camera photo embedded with irreversible GPS coordinates, date, and microsecond timestamp watermark.', badge: 'Watermarked Photo' },
-      { title: 'Digital Merchant Signature', desc: 'Touchscreen signature canvas allowing store owners to confirm sales rep physical visit and meeting discussion.', badge: 'Merchant Sign' },
-      { title: 'Shelf Share & Competitor Audits', desc: 'Records competitor brand pricing, shelf space percentage, and distributor promotional activities.', badge: 'Market Intel' },
-      { title: 'Customer Feedback & Issue Logging', desc: 'Logs customer complaints regarding damaged goods, delayed dispatches, or credit note requests.', badge: 'Issue Tracker' }
+      { title: 'GPS & Time-Stamped Store Photos', desc: 'Captures live camera photos stamped with exact GPS location, date, and time—blocking gallery uploads or old photos.', badge: 'Verified Photos' },
+      { title: 'On-Screen Shopkeeper Signature', desc: 'Collects a quick touchscreen signature from the store owner or manager to confirm the physical visit and discussion.', badge: 'Digital Sign-Off' },
+      { title: 'Shelf Share & Competitor Price Checks', desc: 'Lets reps record competitor prices, display shelf space, and new rival schemes right during the shop visit.', badge: 'Market Intel' },
+      { title: 'Customer Feedback & Issue Reporting', desc: 'Logs retailer complaints about damaged goods, late deliveries, or credit limits so support teams can act immediately.', badge: 'Issue Tracker' }
     ],
     workflow: [
-      { step: '1', title: 'On-Site Arrival Verification', desc: 'App confirms GPS coordinates match retailer master coordinates within 50m.' },
-      { step: '2', title: 'Storefront / Counter Photo', desc: 'Capture quick photograph with retailer; app stamps GPS watermark onto image.' },
-      { step: '3', title: 'Meeting Form Execution', desc: 'Record discussed agenda, payment collection details, or competitor insights.' },
-      { step: '4', title: 'Merchant Signature & Sign-Off', desc: 'Retailer signs on phone screen; record uploaded to central CRM activity feed.' }
+      { step: '1', title: 'GPS Arrival Check at Customer Shop', desc: "App confirms the rep's live GPS location matches the retailer's registered shop address." },
+      { step: '2', title: 'Live Storefront or Counter Photo', desc: 'Captures a quick live camera photo with automatic GPS coordinates and timestamp watermark.' },
+      { step: '3', title: 'Quick Meeting & Competitor Notes', desc: 'Rep fills a simple checklist covering order discussions, payment follow-ups, and competitor prices.' },
+      { step: '4', title: 'Shopkeeper Digital Signature & Close', desc: 'Retailer signs right on the phone screen to complete and lock the verified visit record.' }
     ],
     technicalSpecs: [
-      { label: 'Watermark Encryption', value: 'EXIF metadata + hard-burned canvas watermark (Lat, Long, Date, Time)' },
-      { label: 'Signature Format', value: 'SVG vector curve + compressed PNG raster image' },
-      { label: 'Form Engine', value: 'Dynamic JSON Schema form renderer supporting text, radio, multi-select, rating' },
-      { label: 'Cloud Storage', value: 'Compressed AWS S3 bucket storage with secure pre-signed URLs' }
+      { label: 'Photo Watermark Proof', value: 'Automatic GPS Coordinates, Date, Time & Rep ID Stamped on Every Photo' },
+      { label: 'Customer Signature', value: 'Smooth On-Screen Touch Signature Saved with Visit Record' },
+      { label: 'Custom Visit Checklists', value: 'Configurable Forms for Sales Calls, Competitor Audits & Quality Checks' },
+      { label: 'Secure Photo History', value: 'Compressed Cloud Photo Archive with Instant Manager Search & Export' }
     ]
   },
 
@@ -1077,13 +1077,13 @@ export const MODULES_REGISTRY = {
     categorySlug: 'agri-commerce-rural',
     navigationOrigin: 'solutions',
     badge: 'Agri B2B Marketplace',
-    tagline: 'Rural B2B agri-commerce platform connecting farmers, FPOs, wholesale buyers & agricultural input vendors',
-    description: 'Transforming rural agricultural commerce. Direct digital trade network enabling Farmer Producer Organizations (FPOs) and agricultural input dealers to trade directly with bulk institutional buyers, corporate food processors, and rural retail networks.',
+    tagline: 'Simple digital marketplace for farmers, SHGs, FPOs & local rural buyers',
+    description: 'Connect farmers, Self-Help Groups (SHGs), FPOs, and rural buyers on one simple digital marketplace. List local farm produce and handmade goods, accept UPI or cash-on-delivery orders, track village deliveries, and settle payments directly to producer bank accounts.',
     metrics: [
-      { label: 'FPO Network', sub: 'Verified Farmer Groups', val: '1,200+' },
-      { label: 'Farmer Income Uplift', sub: 'Direct Intermediary Bypass', val: '+ 28%' },
-      { label: 'Trade Volume', sub: 'Annual Commodity Trade', val: '₹ 150+ Cr' },
-      { label: 'Payout Speed', sub: 'Direct Bank Settlement', val: 'T+1 Days' }
+      { label: 'Farmer Earnings', sub: 'Higher net earnings for local farmers', val: '+35%' },
+      { label: 'Verified Delivery', sub: 'Verified QR & 4-digit OTP deliveries', val: '100%' },
+      { label: 'Fast Payouts', sub: 'Fast direct bank & UPI payouts', val: '< 24 Hrs' },
+      { label: 'Local Languages', sub: 'Marathi, Hindi & English voice-ready app', val: '3+ Languages' }
     ],
     pillars: [
       { title: 'Direct Farm-to-Buyer Trade', desc: 'Bypasses multi-tiered middlemen, allowing institutional buyers to procure directly from verified farmer clusters.', badge: 'Zero Middlemen' },
@@ -1147,31 +1147,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'agri-commerce-rural',
     navigationOrigin: 'solutions',
     badge: 'Institutional Procurement',
-    tagline: 'Direct procurement portal for corporate processors, exporters & agribusiness wholesale buyers',
-    description: 'Procurement portal engineered for corporate food processors, commodity exporters, and wholesale flour/oil mills. Enables buyers to post bulk buy orders, view verified lot assay lab reports, negotiate delivery contracts, and manage supply chain financing.',
+    tagline: 'Direct bulk crop buying with verified pre-dispatch lab reports & milestone escrow payments',
+    description: 'Direct bulk buying portal for food processors, exporters, and wholesale mills. Post bulk crop orders, check verified lab quality reports before dispatch, pay safely in milestones, and access instant working-capital credit.',
     metrics: [
-      { label: 'Procurement Cost', sub: 'Intermediary Markups Cut', val: '- 14%' },
-      { label: 'Quality Dispute Rate', sub: 'Verified Lab Assay Reports', val: '< 0.8%' },
-      { label: 'Contract Fulfillment', sub: 'Direct Guaranteed Sourcing', val: '99.1%' },
-      { label: 'Credit Line Access', sub: 'Trade Financing Partners', val: 'Up to ₹ 5 Cr' }
+      { label: 'Sourcing Savings', sub: 'Lower bulk sourcing costs directly from FPOs', val: '-14%' },
+      { label: 'Quality Control', sub: 'Near-zero quality rejections at factory gate', val: '< 0.8%' },
+      { label: 'On-Time Delivery', sub: 'On-time contracted truck deliveries', val: '99.1%' },
+      { label: 'Working Capital', sub: 'Instant 30–90 day invoice credit lines', val: 'Up to ₹5 Cr' }
     ],
     pillars: [
-      { title: 'Direct RFQ & Tender Creation', desc: 'Post formal buying tenders specifying crop variety, quality grade, delivery location, and contract quantity.', badge: 'Bulk RFQs' },
-      { title: 'Third-Party Lab Assay Reports', desc: 'Inspect verified laboratory test certificates (SGS, TUV, Bureau Veritas) before dispatch committal.', badge: 'Lab Assays' },
-      { title: 'Milestone-Based Escrow Payments', desc: 'Automated release of funds upon physical arrival, quality verification, and weighment certification.', badge: 'Escrow Flow' },
-      { title: 'Supply Chain Financing (SCF)', desc: 'Institutional buyers access 30-90 day invoice discounting and working capital credit from partner NBFCs.', badge: 'Trade Finance' }
+      { title: 'Post Bulk Tenders & Buy Orders (RFQ)', desc: 'Create bulk purchase requests specifying exact crop variety, moisture/quality grade, delivery location, and schedule.', badge: 'Bulk Orders' },
+      { title: 'Verified Pre-Dispatch Lab Quality Reports', desc: 'Review certified lab test reports (moisture, purity, grain size) before trucks leave the village collection center.', badge: 'Lab Quality Check' },
+      { title: 'Milestone-Based Safe Escrow Payments', desc: 'Protects buyer funds by releasing payments in stages—on loading, quality check, and verified factory weighbridge delivery.', badge: 'Milestone Safety' },
+      { title: '30–90 Day Working Capital Credit', desc: 'Gives approved bulk buyers instant 30 to 90 day invoice credit through partner banks and NBFCs while paying farmers on time.', badge: 'Trade Credit' }
     ],
     workflow: [
-      { step: '1', title: 'Procurement Tender Posting', desc: 'Corporate buyer creates buy order specifying commodity, tonnage, and maximum price.' },
-      { step: '2', title: 'FPO Bid Matching', desc: 'Platform matches tender against certified FPOs capable of fulfilling lot specifications.' },
-      { step: '3', title: 'Escrow Funding & Dispatch', desc: 'Buyer deposits contract value into statutory escrow; FPO loads transport vehicles.' },
-      { step: '4', title: 'Weighment & Release', desc: 'Buyer factory confirms weighbridge receipt; platform executes payment release.' }
+      { step: '1', title: 'Post Bulk Order & Quality Specs', desc: 'Buyer publishes required crop quantity, quality parameters, delivery date, and target price.' },
+      { step: '2', title: 'Match Verified FPOs & Compare Quotes', desc: 'System matches the order with certified FPOs and aggregators capable of supplying the exact grade.' },
+      { step: '3', title: 'Safe Escrow Hold & Lab-Checked Dispatch', desc: 'Buyer funds the secure milestone account while FPOs load quality-tested produce onto GPS-tracked trucks.' },
+      { step: '4', title: 'Factory Weighbridge Check & Payout', desc: 'Factory confirms weight and quality on arrival, triggering instant final payment release to the FPO.' }
     ],
     technicalSpecs: [
-      { label: 'Tender Formats', value: 'Fixed Price Buy, Reverse Auction, Milestone Delivery Contracts' },
-      { label: 'Corporate ERP Link', value: 'SAP, Oracle NetSuite, and Microsoft Dynamics procurement APIs' },
-      { label: 'Statutory Documentation', value: 'Tax Invoices, Mandi Tax (APMC) receipts, E-Way bills, Weightment slips' },
-      { label: 'Financing Integration', value: 'TReDS platform API & NBFC automated invoice discounting' }
+      { label: 'Buying Formats', value: 'Fixed-Price Orders, Reverse Auctions & Scheduled Multi-Delivery Contracts' },
+      { label: 'Safe Milestone Banking', value: 'Bank-Backed Escrow Accounts (Yes Bank, ICICI Bank & RazorpayX)' },
+      { label: 'Dispatch & Tax Documents', value: 'GST Invoices, E-Way Bills, Mandi Cess Receipts & Lab Quality Certificates' },
+      { label: 'Working Capital Credit', value: '30 to 90 Day Instant Invoice Discounting via Partner Banks & NBFCs' }
     ]
   },
 
@@ -1182,31 +1182,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'agri-commerce-rural',
     navigationOrigin: 'solutions',
     badge: 'Market Transparency',
-    tagline: 'Real-time APMC mandi commodity rates, price arrival trends & predictive market intelligence',
-    description: 'Empowers farmers and agribusinesses with real-time market transparency. Aggregates live modal, minimum, and maximum prices from over 3,000 Agricultural Produce Market Committees (APMCs) across India with price forecasting and arrival alerts.',
+    tagline: 'Live APMC auction rates, nearby mandi comparisons & morning WhatsApp price alerts',
+    description: "Give farmers, FPOs, and agri-traders live mandi crop rates across India. Compare today's minimum, modal, and maximum auction prices across 3,000+ APMC markets—with arrival volume trends, nearby mandi comparisons, and morning WhatsApp price alerts.",
     metrics: [
-      { label: 'Mandi Coverage', sub: 'APMC Market Feeds Across India', val: '3,000+' },
-      { label: 'Commodities Tracked', sub: 'Grains, Pulses, Spices, Veg', val: '180+' },
-      { label: 'Update Frequency', sub: 'Live Daily Auction Ingest', val: 'Real-Time' },
-      { label: 'Price Forecast Accuracy', sub: 'Historical Seasonal Trends', val: '91.4%' }
+      { label: 'Mandis Covered', sub: 'Live APMC mandis tracked across India', val: '3,000+' },
+      { label: 'Crops Tracked', sub: 'Grains, pulses, vegetables & spices covered', val: '180+' },
+      { label: 'Live Auctions', sub: 'Morning & afternoon auction updates', val: 'Real-Time' },
+      { label: '7-Day Trends', sub: 'Accurate 7-day crop price trend forecasts', val: '91.4%' }
     ],
     pillars: [
-      { title: 'Live Daily APMC Auction Rates', desc: 'Continuous automated ingestion of morning and afternoon auction rates from agricultural mandis nationwide.', badge: 'Live Mandi' },
-      { title: 'Nearby Mandi Distance Arbitrage', desc: 'Compares prices across neighboring markets within a 150km radius to guide farmers where to sell for maximum profit.', badge: 'Price Arbitrage' },
-      { title: 'Arrival Volume Correlation', desc: 'Analyzes daily arrival truckloads against price movements to predict market price softening or surges.', badge: 'Arrival Trends' },
-      { title: 'Personalized WhatsApp Price Alerts', desc: 'Farmers receive morning WhatsApp notifications with daily rates for their specific crops in their local district.', badge: 'WhatsApp Alerts' }
+      { title: 'Live Morning & Afternoon Mandi Rates', desc: 'Shows verified minimum, average (modal), and highest auction prices for every crop and variety directly from APMC yards.', badge: 'Live Mandi Rates' },
+      { title: 'Best Nearby Mandi Price Comparison', desc: 'Compares crop prices across nearby mandis along with transport distance—helping farmers choose where they earn the highest net profit.', badge: 'Best Market Match' },
+      { title: 'Market Supply & 7-Day Price Trends', desc: 'Tracks daily crop arrival volumes alongside price history to show whether mandi prices are likely to rise or soften next week.', badge: '7-Day Trends' },
+      { title: 'Daily Morning WhatsApp Price Alerts', desc: "Sends personalized morning WhatsApp messages in Marathi, Hindi, or English with today's rates for each farmer's chosen crops.", badge: 'WhatsApp Alerts' }
     ],
     workflow: [
-      { step: '1', title: 'Automated APMC Feeds Ingestion', desc: 'Scrape and ingest official Agmarknet and state APMC electronic auction results.' },
-      { step: '2', title: 'Data Cleaning & Normalization', desc: 'Normalize local units (Quintal, Mann, Bori) into standardized metric pricing per quintal.' },
-      { step: '3', title: 'Arbitrage Analysis Calculation', desc: 'Calculate net farmer realization after factoring in transport costs to different mandis.' },
-      { step: '4', title: 'Push Notification Dispatch', desc: 'Broadcast personalized market price summaries to farmer smartphone apps.' }
+      { step: '1', title: 'Collect Live Mandi Auction Rates', desc: 'Pulls official daily price feeds and crop arrival numbers from Agmarknet, e-NAM, and state APMC portals.' },
+      { step: '2', title: 'Standardize Weights & Crop Grades', desc: 'Converts regional weights (bags, maunds, quintals) and local crop names into uniform, easy-to-compare ₹/Quintal rates.' },
+      { step: '3', title: 'Compare Nearby Mandis & Net Profit', desc: 'Calculates net earnings after transport cost across nearby mandis and updates 7-day price trend forecasts.' },
+      { step: '4', title: 'Send Morning WhatsApp & App Alerts', desc: "Delivers personalized crop rate cards and sudden price-jump alerts straight to farmers' WhatsApp and mobile apps." }
     ],
     technicalSpecs: [
-      { label: 'Data Sources', value: 'Agmarknet Gov API, e-NAM portal feeds, Direct mandi reporter network' },
-      { label: 'Pricing Metrics', value: 'Minimum Price, Maximum Price, Modal Price (₹ / Quintal)' },
-      { label: 'Machine Learning', value: 'ARIMA & Prophet timeseries seasonal price forecasting models' },
-      { label: 'Access Channels', value: 'Mobile App, Web Portal, WhatsApp Bot, Automated Voice IVR' }
+      { label: 'Official Market Sources', value: 'Agmarknet Feeds, e-NAM Portal, State APMC Boards & Verified Mandi Reporters' },
+      { label: 'Tracked Price Metrics', value: 'Minimum Price, Average (Modal) Price, Peak Price (₹/Quintal) & Arrival Tonnage' },
+      { label: 'Price Trend Forecasts', value: '7-Day Seasonal Price Trend & Supply Arrival Forecasting Models' },
+      { label: 'Farmer Alert Channels', value: 'WhatsApp Price Cards, Mobile App Notifications & Regional SMS' }
     ]
   },
 
@@ -1217,66 +1217,66 @@ export const MODULES_REGISTRY = {
     categorySlug: 'agri-commerce-rural',
     navigationOrigin: 'solutions',
     badge: 'Universal Catalog',
-    tagline: 'Standardized agricultural SKU database with certified seeds, fertilizers, pesticides & specifications',
-    description: 'Comprehensive agricultural inputs and commodities catalog. Contains standardized technical specifications, active chemical ingredients, recommended dosages, packaging configurations, and government registration certificates.',
+    tagline: 'Ready-to-sell seeds, fertilizers & farm inputs with GST HSN codes & license records',
+    description: 'Ready-to-use digital catalog of seeds, fertilizers, crop-care inputs, and farm commodities. Includes verified product details, per-acre usage guides, pack-to-carton conversions, GST HSN tax codes, and government license records.',
     metrics: [
-      { label: 'Verified SKUs', sub: 'Seeds, Chemicals, Machinery', val: '25,000+' },
-      { label: 'Compliance Data', sub: 'CIBRC & Fertilizer Control Order', val: '100% Valid' },
-      { label: 'Barcode Mapping', sub: 'GS1 & OEM Manufacturer Codes', val: 'Pre-Mapped' },
-      { label: 'Technical Dossiers', sub: 'Usage, Dosage & Safety Sheets', val: 'Included' }
+      { label: 'Verified Items', sub: 'Ready-to-sell seeds, fertilizers & farm inputs', val: '25,000+' },
+      { label: 'License Valid', sub: 'Verified CIBRC & Fertilizer Control licenses', val: '100% Valid' },
+      { label: 'GST & Brands', sub: 'GST HSN tax codes & manufacturer brands', val: 'Pre-Mapped' },
+      { label: 'Media & Guides', sub: 'Crop usage guides, pack photos & safety sheets', val: 'Included' }
     ],
     pillars: [
-      { title: 'Government Regulatory Tagging', desc: 'Tagging of statutory Central Insecticides Board (CIBRC) registration numbers and Fertilizer Control Order (FCO) licenses.', badge: 'Regulatory Tag' },
-      { title: 'Agronomic Dosage Specifications', desc: 'Clear guidelines on chemical formulation, dilution ratios, target pests, and mandatory pre-harvest intervals.', badge: 'Dosage Guides' },
-      { title: 'Hierarchical Multi-Unit Packing', desc: 'Accurate conversion between primary packaging (e.g. 500ml bottle) and master shipping cartons (e.g. 20 bottles/case).', badge: 'Packaging UOM' },
-      { title: 'Instant ERP Inventory Import', desc: 'Agri-retailers import verified product profiles into their local billing software with one click, skipping manual data entry.', badge: '1-Click Import' }
+      { title: 'Government License & GST HSN Verification', desc: 'Pre-tagged with official agriculture registration numbers, CIBRC/FCO license records, and exact GST HSN tax slabs.', badge: 'License & GST Check' },
+      { title: 'Clear Crop Usage & Per-Acre Dosage Guides', desc: 'Lists active ingredients, recommended per-acre dosage, target pests, and mandatory safety intervals in simple farmer-friendly language.', badge: 'Usage Guides' },
+      { title: 'Bottle-to-Box & Bag-to-Quintal Pack Conversions', desc: 'Links single retail bottles or seed packets directly to wholesale cartons (e.g., 10 × 500ml Bottles = 1 Master Box) for accurate billing.', badge: 'Multi-Unit Packs' },
+      { title: 'One-Click Import into Billing & Inventory', desc: 'Agri-dealers and FPOs can import verified product lists straight into their POS and stock software—saving weeks of manual typing.', badge: '1-Click Import' }
     ],
     workflow: [
-      { step: '1', title: 'Manufacturer Data Verification', desc: 'Ingest OEM technical sheets and government chemical registration certificates.' },
-      { step: '2', title: 'Agronomic Enrichment', desc: 'Add regional crop compatibility, application timing, and target weed/pest classifications.' },
-      { step: '3', title: 'High-Resolution Asset Binding', desc: 'Attach verified product pack photos, safety datasheets, and barcode numbers.' },
-      { step: '4', title: 'Universal Marketplace Sync', desc: 'Publish catalog across retail POS networks, GramUnnati marketplace, and ERP inventory.' }
+      { step: '1', title: 'Verify Manufacturer & License Details', desc: 'Imports official brand catalogs and validates government registration numbers and batch compliance.' },
+      { step: '2', title: 'Add Crop Usage & GST Tax Details', desc: 'Adds recommended crops, per-acre dosage guides, GST HSN codes, and wholesale-to-retail pack sizes.' },
+      { step: '3', title: 'Attach Pack Photos & Safety Sheets', desc: 'Links clean product bottle/bag images, label back-panels, and downloadable safety sheets.' },
+      { step: '4', title: 'Sync to Dealer Billing & Online Stores', desc: 'Publishes ready-to-sell items directly into dealer POS billing, online storefronts, and field sales apps.' }
     ],
     technicalSpecs: [
-      { label: 'Catalog Standard', value: 'GS1 Global Product Classification (GPC) for Agriculture' },
-      { label: 'Chemical Verification', value: 'Chemical Abstracts Service (CAS) registry & technical purity %' },
-      { label: 'Search Engine', value: 'Elasticsearch / OpenSearch with phonetic typo tolerance' },
-      { label: 'Media Assets', value: 'Optimized WebP product renders with multi-angle packaging shots' }
+      { label: 'Product Categories', value: 'Seeds, Fertilizers, Crop Protection, Bio-Stimulants, Farm Tools & Grains' },
+      { label: 'License & Tax Compliance', value: 'CIBRC / FCO Registration Numbers, Mandatory Safety Warnings & GST HSN Codes' },
+      { label: 'Multi-Pack Conversions', value: 'Piece, Bottle, Pouch, Carton, Bag & Quintal Unit Hierarchy' },
+      { label: 'Included Product Media', value: 'High-Res Pack Photos, Multilingual Usage Guides & Safety Data Sheets (PDF)' }
     ]
   },
 
   't1-direct-bank-payouts': {
     id: 't1-direct-bank-payouts',
-    name: 'T+1 Direct Bank Payouts',
+    name: 'Direct Bank Settlement',
     category: 'AGRI-COMMERCE & RURAL',
     categorySlug: 'agri-commerce-rural',
     navigationOrigin: 'solutions',
     badge: 'Instant Liquidity',
-    tagline: 'Automated NEFT, RTGS & IMPS direct bank transfers, payout reconciliation & SMS UTR tracking',
-    description: 'Guarantees next-day financial settlement for rural agricultural transactions. Eliminates delayed informal farmer payments with direct bank transfers (NEFT, RTGS, IMPS) executed via automated banking APIs within 24 hours of produce weighment verification.',
+    tagline: 'Next-day direct bank transfers (IMPS, NEFT, RTGS) & instant SMS UTR receipts',
+    description: 'Guarantees next-day direct bank payments for farmers, FPOs, and SHG partners. Eliminates middleman payment delays by sending verified NEFT, RTGS, and IMPS payouts straight to farmer bank accounts within 24 hours of produce weighing.',
     metrics: [
-      { label: 'Settlement Window', sub: 'Produce Delivery to Bank Credit', val: '< 24 Hours' },
-      { label: 'Payment Success Rate', sub: 'Pre-Validated Account Penny Drops', val: '99.8%' },
-      { label: 'Direct Bank Channels', sub: 'IMPS, NEFT, RTGS, UPI', val: 'All Methods' },
-      { label: 'SMS UTR Receipt', sub: 'Instant Bank Reference Delivery', val: 'Immediate' }
+      { label: 'Next-Day Payouts', sub: 'Direct bank payout after produce weighing', val: '< 24 Hours' },
+      { label: 'Success Rate', sub: 'Successful first-attempt bank transfers', val: '99.8%' },
+      { label: 'Payment Modes', sub: 'IMPS, NEFT, RTGS & instant UPI support', val: 'All Methods' },
+      { label: 'SMS & UTR Proof', sub: 'Instant bank UTR number & SMS receipt', val: 'Immediate' }
     ],
     pillars: [
-      { title: 'Pre-Validation Penny Drop', desc: 'Validates farmer bank account and name matching via a ₹1 penny drop prior to executing large commodity payouts.', badge: 'Penny Drop' },
-      { title: 'Automated T+1 Settlement Queue', desc: 'Executes approved weighbridge payout batches directly through corporate banking API tunnels without manual intervention.', badge: 'Batch Payouts' },
-      { title: 'Instant SMS UTR Confirmation', desc: 'Sends regional-language SMS containing bank UTR reference number so farmers can verify credit at local bank branch.', badge: 'SMS UTR' },
-      { title: 'Zero Reversal Architecture', desc: 'Automated error handling with fallback to alternative verified family bank accounts if primary account encounters freeze.', badge: 'Zero Reversal' }
+      { title: 'Instant Bank Account & IFSC Verification', desc: "Confirms the farmer's or SHG's bank account and IFSC code via a ₹1 test transfer before payout so money never bounces.", badge: 'Account Check' },
+      { title: 'Automatic Next-Day (T+1) Payout Batches', desc: 'Groups approved produce purchase bills and schedules bulk bank transfers automatically without manual banking portal uploads.', badge: 'Auto Batches' },
+      { title: 'Local-Language SMS & Bank UTR Receipt', desc: 'Sends an automatic SMS in Marathi, Hindi, or English with the exact amount credited and official bank UTR reference number.', badge: 'Instant UTR SMS' },
+      { title: 'Backup Account & Failed-Transfer Guard', desc: 'Automatically retries or routes payment to a verified backup family/SHG bank account if a primary bank branch is temporarily down.', badge: 'Fail-Safe Guard' }
     ],
     workflow: [
-      { step: '1', title: 'Weighment Approval & Invoice Generation', desc: 'Destination warehouse approves weighbridge receipt and generates verified farmer payout slip.' },
-      { step: '2', title: 'Automated Payout Batch Queue', desc: 'System compiles daily transactions into secure corporate banking API payment instruction.' },
-      { step: '3', title: 'Banking Gateway Execution', desc: 'Bank executes IMPS/NEFT transfers, returning unique 16-digit UTR numbers within seconds.' },
-      { step: '4', title: 'ERP Ledger & SMS Dispatch', desc: 'Update farmer ledger to "Paid", record transaction UTR, and broadcast SMS confirmation.' }
+      { step: '1', title: 'Confirm Weight & Purchase Receipt', desc: 'Hub manager approves the produce weight slip and quality grade, generating a verified farmer purchase bill.' },
+      { step: '2', title: 'Group Approved Next-Day Payouts', desc: 'System bundles all verified farmer and SHG bills into a secure next-day bank payout batch.' },
+      { step: '3', title: 'Execute Direct Bank Transfer (IMPS/NEFT)', desc: "Connected bank gateway transfers funds directly to each farmer's account and captures the bank UTR number." },
+      { step: '4', title: 'Update Accounts & Send Farmer SMS', desc: "Marks the farmer's ledger as Paid automatically and sends a regional-language SMS with the bank UTR receipt." }
     ],
     technicalSpecs: [
-      { label: 'Banking APIs', value: 'ICICI Connected Banking, HDFC Corporate ENet, RazorpayX Enterprise' },
-      { label: 'Supported Protocols', value: 'IMPS (Immediate Payment), NEFT, RTGS, NACH / Direct Benefit Transfer' },
-      { label: 'Security & Encryption', value: '256-bit RSA asymmetric encryption with digital signature certificates' },
-      { label: 'Reconciliation', value: 'Automated bank statement reconciliation and real-time reversal notifications' }
+      { label: 'Connected Banks', value: 'ICICI Bank, HDFC Bank, Axis Bank, Yes Bank, SBI & RazorpayX Payouts' },
+      { label: 'Transfer Modes', value: 'IMPS (Instant), NEFT, RTGS & Direct UPI Bank Transfers' },
+      { label: 'Banking Security', value: 'Bank-Grade Encryption, Two-Factor Approval & IP-Locked API Security' },
+      { label: 'Auto Accounting Sync', value: 'Automatic Bank Statement Reconciliation & Farmer Ledger Settlement' }
     ]
   },
 
@@ -1290,13 +1290,13 @@ export const MODULES_REGISTRY = {
     categorySlug: 'task-management-synkro',
     navigationOrigin: 'solutions',
     badge: 'Enterprise Workspace',
-    tagline: 'Collaborative task management platform with project boards, milestone tracking & team governance',
-    description: 'Enterprise project governance and operational task collaboration. Bridges industrial shop floors, engineering teams, and executive management with shared workspaces, visual task boards, time logs, and cross-departmental accountability.',
+    tagline: 'Plan projects, assign team tasks, track deadlines & balance team workload in one workspace',
+    description: 'Plan projects, assign team tasks, track deadlines, and monitor daily progress in one unified workspace—replacing scattered spreadsheets, missed follow-ups, and endless status meetings.',
     metrics: [
-      { label: 'Team Velocity', sub: 'Sprint Completion Improvement', val: '+ 32%' },
-      { label: 'Task Visibility', sub: 'Real-Time State Synchronization', val: '100%' },
-      { label: 'Milestone Adherence', sub: 'On-Time Project Delivery', val: '94.8%' },
-      { label: 'Meeting Reduction', sub: 'Asynchronous Status Tracking', val: '- 40%' }
+      { label: 'Faster Delivery', sub: 'Faster project & task completion', val: '+42%' },
+      { label: 'Fewer Meetings', sub: 'Fewer status follow-up meetings', val: '-65%' },
+      { label: 'Project Views', sub: 'Kanban, Timeline, List, Calendar & Workload', val: '5 Views' },
+      { label: 'Clear Ownership', sub: 'Clear task ownership & deadline visibility', val: '100%' }
     ],
     pillars: [
       { title: 'Unified Project Workspaces', desc: 'Organize organizational initiatives into dedicated departmental workspaces with custom access boundaries.', badge: 'Workspaces' },
@@ -1325,31 +1325,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'task-management-synkro',
     navigationOrigin: 'solutions',
     badge: 'Agile Execution',
-    tagline: 'Drag-and-drop Kanban boards, sprint backlogs, WIP limits & automated burndown telemetry',
-    description: 'High-performance visual task execution engine. Features smooth drag-and-drop card movements, Work-In-Progress (WIP) limits to eliminate bottlenecks, sprint planning backlogs, and automated burndown velocity tracking.',
+    tagline: 'Visual drag-and-drop task boards, column task limits & live weekly sprint charts',
+    description: 'Visual task boards and weekly sprint planners for fast-moving teams. Drag and drop tasks across custom workflow stages, limit work overload per column, plan weekly priorities, and track daily completion progress automatically.',
     metrics: [
-      { label: 'Card Move Latency', sub: 'Sub-15ms Drag-and-Drop', val: '< 15ms' },
-      { label: 'WIP Limit Enforcement', sub: 'Bottleneck Prevention Guard', val: 'Enforced' },
-      { label: 'Burndown Accuracy', sub: 'Real-Time Story Point Burn', val: 'Live' },
-      { label: 'Sprint Velocity', sub: 'Historical Team Throughput', val: 'Automated' }
+      { label: 'Instant Moves', sub: 'Instant drag-and-drop task movement', val: '< 15ms' },
+      { label: 'Work Limits', sub: 'Column task limits prevent team overload', val: 'Enforced' },
+      { label: 'Sprint Chart', sub: 'Real-time weekly sprint completion chart', val: 'Live' },
+      { label: 'Auto Rollover', sub: 'Unfinished tasks carry over automatically', val: 'Automated' }
     ],
     pillars: [
-      { title: 'Fluid Drag-and-Drop Interface', desc: 'Optimized gesture and pointer event handling for seamless task reordering across desktop and mobile screens.', badge: 'Fluid Drag' },
-      { title: 'Work-In-Progress (WIP) Limits', desc: 'Enforces maximum allowed task cards in "In Progress" column to prevent multitasking cognitive overload.', badge: 'WIP Limits' },
-      { title: 'Custom Workflow Columns', desc: 'Define domain-specific stages: e.g. Backlog &rarr; Electrical &rarr; Mechanical &rarr; QA Inspection &rarr; Deployed.', badge: 'Custom Stages' },
-      { title: 'Live Sprint Burndown Telemetry', desc: 'Real-time charts plotting actual remaining story points against the ideal sprint burn trajectory.', badge: 'Burndown Chart' }
+      { title: 'Smooth Drag-and-Drop Task Boards', desc: "Move tasks across columns effortlessly with instant live updates across every team member's screen.", badge: 'Fluid Boards' },
+      { title: 'Column Task Limits (WIP Guards)', desc: "Set maximum task limits on 'In Progress' or 'Review' columns so teams finish active work before starting new tasks.", badge: 'WIP Limits' },
+      { title: 'Custom Team Workflow Stages', desc: 'Build stages tailored to your department—such as To Do, In Progress, Client Review, QA Check, and Approved.', badge: 'Custom Stages' },
+      { title: 'Live Sprint Progress & Pace Chart', desc: 'Automatically compares remaining tasks against sprint deadlines so managers spot delays days in advance.', badge: 'Sprint Pace' }
     ],
     workflow: [
-      { step: '1', title: 'Sprint Backlog Grooming', desc: 'Prioritize tasks, estimate effort story points, and assign sprint target goals.' },
-      { step: '2', title: 'Sprint Launch & WIP Allocation', desc: 'Activate sprint with configured column capacity limits.' },
-      { step: '3', title: 'Daily Drag-and-Drop Progress', desc: 'Team members drag cards across columns as work progresses from start to finish.' },
-      { step: '4', title: 'Sprint Completion & Rollover', desc: 'Close sprint, review velocity metrics, and roll incomplete items into next backlog.' }
+      { step: '1', title: 'Prioritize & Size Backlog Tasks', desc: 'Team leads rank upcoming tasks by urgency, assign owners, and set clear effort estimates.' },
+      { step: '2', title: 'Start Weekly Sprint & Set Stage Limits', desc: "Lock in the week's target tasks and set column limits so nobody gets overloaded mid-week." },
+      { step: '3', title: 'Move Cards Across Stages Daily', desc: 'Team members drag tasks from To Do to Done while attaching files, checklists, and comments.' },
+      { step: '4', title: 'Wrap Up Sprint & Roll Over Open Items', desc: 'Reviews completed work, updates team pace metrics, and moves unfinished tasks cleanly into the next sprint.' }
     ],
     technicalSpecs: [
-      { label: 'Drag Engine', value: 'HTML5 Drag and Drop API + Framer Motion spring physics' },
-      { label: 'WIP Enforcement', value: 'Visual warning banners and optional hard-block on exceeding column caps' },
-      { label: 'Sprint Analytics', value: 'Cumulative Flow Diagrams (CFD), Velocity Trends, Cycle Time Histograms' },
-      { label: 'Keyboard Shortcuts', value: 'Full keyboard navigation (J/K up/down, Enter to open, Space to assign)' }
+      { label: 'Interactive Card Controls', value: 'Smooth Multi-Column Drag-and-Drop, Bulk Move & Instant Live Sync' },
+      { label: 'Bottleneck Protection', value: 'Soft Warning Highlights & Hard Column Limits to Prevent Overload' },
+      { label: 'Sprint Progress Charts', value: 'Live Burndown Chart, Team Completion Pace & Cumulative Flow View' },
+      { label: 'Keyboard Shortcuts', value: 'Full Keyboard Navigation, Quick Card Creation & Instant Search' }
     ]
   },
 
@@ -1360,31 +1360,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'task-management-synkro',
     navigationOrigin: 'solutions',
     badge: 'Accountability Governance',
-    tagline: 'Responsible, Accountable, Consulted, and Informed organizational role mapping for zero ownership ambiguity',
-    description: 'Brings crystal-clear institutional governance to industrial workflows. Eliminates the "nobody knew who was responsible" failure by strictly defining exactly who is Responsible (R), Accountable (A), Consulted (C), and Informed (I) for every task and milestone.',
+    tagline: 'Clear R, A, C, and I role ownership, single final approver & automated milestone updates',
+    description: "Give every task and project milestone crystal-clear ownership. Eliminate confusion over 'who is doing what' by defining who is Responsible (R) to do the work, Accountable (A) to approve it, Consulted (C) for advice, and Informed (I) on progress.",
     metrics: [
-      { label: 'Ownership Ambiguity', sub: 'Zero Confusion of Responsibility', val: '0.0%' },
-      { label: 'Dual-Accountability Block', sub: 'Strictly One Accountable Owner', val: 'Enforced' },
-      { label: 'Audit Traceability', sub: 'Role-Based Approval Logs', val: '100%' },
-      { label: 'Notification Precision', sub: 'Noise-Free Targeted Alerts', val: 'Zero Spam' }
+      { label: 'Clear Owners', sub: 'Zero tasks left without a clear owner', val: '0.0%' },
+      { label: 'Single Approver', sub: 'Strictly one final approver per task', val: 'Enforced' },
+      { label: 'Approval Logs', sub: 'Complete sign-off & approval history', val: '100%' },
+      { label: 'Smart Alerts', sub: 'Smart milestone summaries for stakeholders', val: 'Zero Spam' }
     ],
     pillars: [
-      { title: 'Strict Single Accountable Owner', desc: 'System prevents task creation without exactly ONE Accountable (A) individual, establishing ultimate ownership.', badge: 'Single Owner' },
-      { title: 'Responsible Task Doers (R)', desc: 'Assigns one or more team members tasked with executing physical or digital work items.', badge: 'Doer Team' },
-      { title: 'Consulted Subject Matter Experts (C)', desc: 'Two-way consultation channels routing technical approval requests to domain specialists before closure.', badge: 'SME Review' },
-      { title: 'Informed Stakeholders (I)', desc: 'Automatic read-only status broadcasts keeping senior executives and clients informed without cluttering their inbox.', badge: 'Auto Inform' }
+      { title: '1. Single Accountable Owner (A)', desc: 'Every task or milestone requires exactly ONE final owner who reviews and approves completion—preventing split responsibility.', badge: 'Accountable (A)' },
+      { title: '2. Responsible Task Doers (R)', desc: 'Assigns one or more team members to execute the task with clear due dates and step-by-step checklists.', badge: 'Responsible (R)' },
+      { title: '3. Consulted Subject Experts (C)', desc: 'Gives specialists (finance, legal, engineering, or QA) direct review checkpoints before a task moves forward.', badge: 'Consulted (C)' },
+      { title: '4. Informed Stakeholders (I)', desc: 'Sends clean milestone completion updates to leadership and connected teams automatically—without cluttering their task lists.', badge: 'Informed (I)' }
     ],
     workflow: [
-      { step: '1', title: 'RACI Matrix Mapping', desc: 'Define matrix grid linking project deliverables to department roles.' },
-      { step: '2', title: 'Task Generation & Validation', desc: 'System validates that each card has 1 Accountable and designated Responsible parties.' },
-      { step: '3', title: 'Consultation Checkpoints', desc: 'Task cannot be closed until designated Consulted (C) experts submit digital approval.' },
-      { step: '4', title: 'Informed Broadcast Dispatch', desc: 'Automated executive summary notification dispatched to Informed (I) stakeholders upon completion.' }
+      { step: '1', title: 'Set Up Project RACI Role Grid', desc: 'Assign R, A, C, and I roles across departments and deliverables in one simple matrix.' },
+      { step: '2', title: 'Auto-Check Task Owners Before Launch', desc: 'System ensures every task has at least one Responsible doer and strictly one Accountable approver.' },
+      { step: '3', title: 'Expert Review & Approval Sign-Off', desc: 'Consulted specialists add feedback and the Accountable owner signs off before closing the milestone.' },
+      { step: '4', title: 'Send Automatic Stakeholder Updates', desc: 'Notifies Informed leaders and dependent teams the moment a milestone is approved.' }
     ],
     technicalSpecs: [
-      { label: 'Governance Standard', value: 'Standard Project Management Institute (PMI) RACI Model' },
-      { label: 'Validation Engine', value: 'System rule: Exactly 1 [A] per task; Minimum 1 [R] per task' },
-      { label: 'Approval Traceability', value: 'Cryptographically signed audit log of consultations and sign-offs' },
-      { label: 'Visualization', value: 'Cross-functional 2D matrix grid with role filter toggles' }
+      { label: 'Governance Framework', value: 'Standard PMI RACI Framework (Responsible, Accountable, Consulted, Informed)' },
+      { label: 'Role Validation Rules', value: 'Enforces Strictly One Accountable (A) & Minimum One Responsible (R) per Task' },
+      { label: 'Approval Audit Trail', value: 'Timestamped Record of Every Review Comment, Sign-Off & Status Change' },
+      { label: 'Smart Notifications', value: 'In-App, Email & Mobile Alerts with Daily Digest & Quiet-Mode Controls' }
     ]
   },
 
@@ -1395,31 +1395,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'task-management-synkro',
     navigationOrigin: 'solutions',
     badge: 'Project Timelines',
-    tagline: 'Interactive Gantt charts, task dependency links, critical path analysis & synchronized calendar schedules',
-    description: 'Long-range industrial project planning and timeline orchestration. Features interactive Gantt timelines with drag-to-resize duration bars, predecessor/successor dependency connectors, automated critical path calculation, and synchronized team calendars.',
+    tagline: 'Drag-and-drop Gantt timelines, task dependency links & two-way Google/Outlook calendar sync',
+    description: 'Plan multi-week projects on an interactive timeline. Drag task bars to adjust dates, link tasks that depend on each other, spot schedule delays early, and keep Google Calendar and Outlook in sync automatically.',
     metrics: [
-      { label: 'Critical Path Engine', sub: 'Instant Bottleneck Discovery', val: 'Real-Time' },
-      { label: 'Dependency Types', sub: 'FS, SS, FF, SF Connectors', val: '4 Types' },
-      { label: 'Zoom Levels', sub: 'Day, Week, Month, Quarter', val: '4 Scales' },
-      { label: 'Calendar Sync', sub: 'Google / Outlook / iCal Integration', val: '2-Way Sync' }
+      { label: 'Live Shifting', sub: 'Dates shift automatically when a task moves', val: 'Real-Time' },
+      { label: 'Task Links', sub: 'Finish-to-start, parallel & overlap rules', val: '4 Link Types' },
+      { label: 'Timeline Scale', sub: 'Switch between Day, Week, Month & Quarter', val: '4 Zoom Views' },
+      { label: 'Calendar Sync', sub: 'Works live with Google Calendar & Outlook', val: '2-Way Sync' }
     ],
     pillars: [
-      { title: 'Interactive Timeline Drag & Resize', desc: 'Adjust task start dates and durations directly on the visual timeline with instantaneous schedule recalibration.', badge: 'Visual Gantt' },
-      { title: 'Task Dependency Connectors', desc: 'Enforces Finish-to-Start (FS), Start-to-Start (SS), and Finish-to-Finish (FF) predecessor constraints.', badge: 'Dependencies' },
-      { title: 'Critical Path Method (CPM)', desc: 'Highlights the critical chain of dependent tasks directly impacting final project delivery deadlines.', badge: 'Critical Path' },
-      { title: 'Bi-Directional Calendar Integration', desc: 'Synchronizes task deadlines and milestones directly into Google Calendar and Microsoft Outlook.', badge: 'Calendar Sync' }
+      { title: 'Drag-and-Drop Timeline Bars', desc: 'Pull a task bar to extend its duration or move it to a new date—dependent tasks shift forward automatically.', badge: 'Visual Gantt' },
+      { title: 'Visual Task Dependencies', desc: 'Draw simple connector lines between tasks (like Finish-to-Start or Start-to-Start) so teams know what must finish first.', badge: 'Dependencies' },
+      { title: 'Critical Delay Highlights', desc: 'Highlights the chain of must-finish tasks in red so you see immediately if one late task will push back your final launch date.', badge: 'Delay Alerts' },
+      { title: 'Two-Way Calendar Sync', desc: "Syncs project milestones and task deadlines straight to your team's Google Calendar and Microsoft Outlook.", badge: 'Calendar Sync' }
     ],
     workflow: [
-      { step: '1', title: 'Work Breakdown Structure (WBS)', desc: 'Deconstruct project into parent milestones and child sub-tasks.' },
-      { step: '2', title: 'Dependency Linking', desc: 'Draw visual dependency lines between tasks (e.g., Civil Work must finish before Mechanical Assembly).' },
-      { step: '3', title: 'Critical Path Identification', desc: 'System highlights zero-slack tasks in red indicating critical path items.' },
-      { step: '4', title: 'Dynamic Schedule Tracking', desc: 'Sliding any delayed task automatically updates downstream schedules and alerts project managers.' }
+      { step: '1', title: 'Break Work into Phases & Milestones', desc: 'Group tasks under clear project stages with start dates, target deadlines, and assigned owners.' },
+      { step: '2', title: 'Link Dependent Tasks Together', desc: 'Connect tasks that rely on earlier steps so nobody starts work before prerequisites are ready.' },
+      { step: '3', title: 'Spot Critical Deadline Bottlenecks', desc: 'See at a glance which delays directly impact your final delivery date and where you have buffer time.' },
+      { step: '4', title: 'Track Progress & Share Updates', desc: 'Compare planned dates against actual progress and notify owners automatically if a task slips.' }
     ],
     technicalSpecs: [
-      { label: 'Rendering Engine', value: 'High-performance SVG/Canvas timeline virtualized for 5,000+ tasks' },
-      { label: 'Dependency Algorithm', value: 'Topological sorting with circular dependency loop detection' },
-      { label: 'Calendar Standards', value: 'iCalendar RFC 5545 format with CalDAV bi-directional sync' },
-      { label: 'Export Options', value: 'Vector PDF, Microsoft Project (MPX / XML), CSV' }
+      { label: 'Large Project Speed', value: 'Smooth scrolling and zooming across timelines with 10,000+ tasks' },
+      { label: 'Schedule Auto-Adjust', value: 'Automatic date shifting with built-in loop protection so tasks never deadlock' },
+      { label: 'Calendar Connections', value: 'Live two-way sync with Google Calendar, Microsoft Outlook & Apple iCal' },
+      { label: 'Client & Team Exports', value: 'One-click export to PDF, Printable PNG, Excel CSV & MS Project XML' }
     ]
   },
 
@@ -1430,31 +1430,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'task-management-synkro',
     navigationOrigin: 'solutions',
     badge: 'Capacity Planning',
-    tagline: 'Team leave calendar, shift rotation scheduling & automated sprint capacity re-balancing',
-    description: 'Connects employee leave management directly into project capacity planning. When a team member schedules paid time off or shift absence, SynkroBoard automatically adjusts available sprint hours and prompts managers to reassign impending deadlines.',
+    tagline: 'Connect staff leave requests, shift rotations & holidays directly to project schedules',
+    description: 'Connect employee leave and shift schedules directly with your project timelines. When someone requests time off or takes an unplanned leave, SynkroBoard updates available team hours automatically and prompts managers to reassign upcoming deadlines.',
     metrics: [
-      { label: 'Capacity Accuracy', sub: 'True Available Work Hours', val: '100%' },
-      { label: 'Overbooking Alerts', sub: 'Prevents Task Burnout', val: 'Proactive' },
-      { label: 'Approval Speed', sub: 'Mobile Manager Leave Sign-Off', val: '< 1 Hr' },
-      { label: 'Shift Coverage', sub: 'Prevents Zero-Staffing Shifts', val: 'Guaranteed' }
+      { label: 'Hours Synced', sub: 'Approved leave deducts from team hours automatically', val: '100%' },
+      { label: 'Early Warnings', sub: 'Warns managers early if a shift is short-staffed', val: 'Proactive' },
+      { label: 'Fast Sign-Off', sub: 'Fast mobile leave requests & manager approvals', val: '< 1 Hr' },
+      { label: 'Zero Conflicts', sub: 'Never assign tasks on holidays or off-days', val: 'Guaranteed' }
     ],
     pillars: [
-      { title: 'Leave-Aware Capacity Calculator', desc: 'Deducts approved vacation, sick leave, and statutory holidays from sprint story point allocations.', badge: 'Capacity Guard' },
-      { title: 'Shift Rotation Scheduler', desc: 'Plans morning, evening, and night industrial shifts with minimum rest interval validation.', badge: 'Shift Engine' },
-      { title: 'Automatic Task Reassignment Prompts', desc: 'Warns project leads if an employee is assigned a deadline falling during their approved leave window.', badge: 'Conflict Warning' },
-      { title: 'Holiday Calendar Profiles', desc: 'Supports multi-location statutory holiday calendars across different regional offices and manufacturing plants.', badge: 'Holiday Rules' }
+      { title: 'Real-Time Team Availability', desc: 'Deducts approved vacations, sick leave, and public holidays from weekly team capacity so managers never over-promise deadlines.', badge: 'Capacity Check' },
+      { title: 'Morning, Evening & Night Shift Planner', desc: 'Schedule rotating factory or support shifts cleanly while respecting weekly rest days and minimum handoff gaps.', badge: 'Shift Planner' },
+      { title: 'One-Click Task Handover Prompts', desc: 'Alerts project leads immediately if a team member has due tasks during their approved leave so work can be reassigned on time.', badge: 'Task Handover' },
+      { title: 'Multi-Branch Holiday Calendars', desc: 'Supports separate regional holiday calendars across different offices, warehouses, and manufacturing plants.', badge: 'Branch Holidays' }
     ],
     workflow: [
-      { step: '1', title: 'Leave Application Submission', desc: 'Employee applies for leave on mobile app; displays remaining annual balance.' },
-      { step: '2', title: 'Conflict & Capacity Check', desc: 'System checks active task assignments and team shift coverage limits.' },
-      { step: '3', title: 'Manager Approval & Calendar Block', desc: 'Supervisor approves leave; team calendar reflects absence block immediately.' },
-      { step: '4', title: 'Sprint Capacity Recalibration', desc: 'Sprint planning board automatically reduces available team hours for the week.' }
+      { step: '1', title: 'Submit Leave from Web or Mobile', desc: 'Employees request paid leave, sick days, or half-days in seconds while checking their live leave balance.' },
+      { step: '2', title: 'Check Shift Coverage & Conflicts', desc: 'System checks if other teammates are already off on those dates and flags any shift coverage gaps.' },
+      { step: '3', title: 'Manager Approval & Calendar Block', desc: 'Once approved, those dates are blocked on the team calendar and marked unavailable for new tasks.' },
+      { step: '4', title: 'Update Sprint Hours & Reassign Work', desc: 'Adjusts weekly team capacity automatically and prompts leads to hand over any overlapping deadlines.' }
     ],
     technicalSpecs: [
-      { label: 'Leave Types Supported', value: 'Paid Time Off (PTO), Casual Leave, Sick Leave, Maternity/Paternity, Comp-Off' },
-      { label: 'Shift Configurations', value: 'Rotational 3-shift (A/B/C), General shift, Weekend on-call support' },
-      { label: 'Approval Hierarchy', value: 'Single-tier supervisor or multi-tier HR + department lead approval' },
-      { label: 'Payroll Bridge', value: 'Direct export to G Mark Payroll & Attendance module' }
+      { label: 'Supported Leave Types', value: 'Paid Time Off (PTO), Casual Leave, Sick Leave, Parental Leave & Comp-Off' },
+      { label: 'Shift Schedules', value: 'Fixed Office Hours, General Shifts, Weekend Rosters & 24/7 Rotating Shifts' },
+      { label: 'Approval Rules', value: 'Single-Manager or Multi-Level HR Approval with Backup Approver Routing' },
+      { label: 'Payroll Sync', value: 'Direct Export to G-Mark Payroll & Attendance Registers (Excel / CSV)' }
     ]
   },
 
@@ -1465,31 +1465,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'task-management-synkro',
     navigationOrigin: 'solutions',
     badge: 'Executive Visibility',
-    tagline: 'Tailored executive, managerial, and individual contributor performance cockpits with KPI widgets',
-    description: 'Eliminates information overload with role-tailored dashboards. C-level executives see high-level project budget burn and milestone status; project managers see team velocity and bottleneck alerts; individual engineers see their personal to-do list and upcoming deadlines.',
+    tagline: 'Focused dashboards tailored for leadership, team leads, individual contributors, and external clients',
+    description: "Give every role a focused screen instead of cluttered menus. Leadership tracks budgets and major milestones, team leads watch sprint pace and workload bottlenecks, and individual team members see only today's tasks and upcoming deadlines.",
     metrics: [
-      { label: 'Dashboard Roles', sub: 'Executive, Lead, Engineer, Client', val: '4 Profiles' },
-      { label: 'Data Freshness', sub: 'Real-Time Widget Telemetry', val: '< 100ms' },
-      { label: 'Report Generation', sub: 'PDF Executive Status Briefs', val: 'Instant' },
-      { label: 'Focus Lift', sub: 'Zero Clutter Targeted Views', val: '+ 35%' }
+      { label: 'Dashboard Roles', sub: 'Tailored screens for Leaders, Managers, Staff & Clients', val: '4 Role Views' },
+      { label: 'Data Freshness', sub: 'Live charts & task counters update instantly', val: '< 100ms' },
+      { label: 'Report Generation', sub: 'One-click PDF & Excel status reports', val: 'Instant' },
+      { label: 'Focus Lift', sub: 'Faster daily focus with zero screen clutter', val: '+35%' }
     ],
     pillars: [
-      { title: 'C-Suite Executive Overview', desc: 'Aggregated portfolio health, budget utilization, overdue milestone counters, and risk matrices.', badge: 'Executive View' },
-      { title: 'Project Lead Operations Cockpit', desc: 'Sprint velocity gauges, team member workload heatmaps, and unassigned task queues.', badge: 'Manager View' },
-      { title: 'Personal Contributor Focus Pad', desc: 'Clean, distraction-free view showing today\'s priorities, pending review requests, and mentions.', badge: 'My Tasks' },
-      { title: 'Client & Stakeholder Portal', desc: 'Secure, brandable portal providing external clients view-only transparency into project progress.', badge: 'Client Portal' }
+      { title: 'Executive Portfolio Summary', desc: 'Shows company-wide project health, budget spend, department progress, and major milestone risks in one clean view.', badge: 'Executive View' },
+      { title: 'Team Lead Operations View', desc: 'Tracks sprint pace, overloaded team members, overdue tasks, and pending approvals needing a quick sign-off.', badge: 'Manager View' },
+      { title: 'Personal Daily Focus List', desc: "Gives each team member a clean list of today's priorities, upcoming deadlines, and active review requests.", badge: 'Daily Focus' },
+      { title: 'Client & Partner Progress Portal', desc: 'A branded, read-only view where external clients check milestone status and approved deliverables without seeing internal notes.', badge: 'Client Portal' }
     ],
     workflow: [
-      { step: '1', title: 'User Login & Role Resolution', desc: 'System reads user RBAC privileges and loads tailored widget layout.' },
-      { step: '2', title: 'Real-Time KPI Ingestion', desc: 'Widgets poll task velocity, milestone progress, and open tickets.' },
-      { step: '3', title: 'Custom Widget Arrangement', desc: 'Users customize drag-and-drop widget layout according to personal preferences.' },
-      { step: '4', title: 'Scheduled Executive Email Reports', desc: 'System automatically compiles weekly PDF digest and emails to executive board.' }
+      { step: '1', title: 'Check User Role & Access Rules', desc: 'Loads the matching dashboard layout and hides restricted financial or private department data automatically.' },
+      { step: '2', title: 'Pull Live Task & Budget Metrics', desc: 'Fetches up-to-the-second completion rates, overdue counts, and budget totals across active projects.' },
+      { step: '3', title: 'Drag & Resize Custom Widgets', desc: 'Users rearrange, pin, or hide summary cards to match how they review work each morning.' },
+      { step: '4', title: 'Send Scheduled Weekly Email Digests', desc: 'Delivers clean PDF and Excel progress snapshots to leadership and clients every Monday morning automatically.' }
     ],
     technicalSpecs: [
-      { label: 'Widget Framework', value: 'Modular React grid layout engine with resizable tile dimensions' },
-      { label: 'Security Boundary', value: 'Server-side data filtering preventing unauthorized metric exposure' },
-      { label: 'Export Formats', value: 'High-resolution PDF Executive Status Pack, Excel Data Dumps' },
-      { label: 'Dark / Light Modes', value: 'Fully responsive UI optimized for desktop monitors and mobile tablets' }
+      { label: 'Custom Card Layouts', value: 'Drag-and-drop widget grid with resizable charts, counters & task lists' },
+      { label: 'Data Privacy & Access', value: 'Strict role permissions so users only see projects and budgets cleared for their role' },
+      { label: 'Report Downloads', value: 'One-click export to print-ready PDF, PNG charts, and Excel CSV summaries' },
+      { label: 'Display Modes', value: 'Full desktop, tablet & mobile support with clean Light and Dark viewing modes' }
     ]
   },
 
@@ -1503,31 +1503,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'platform-edge-cloud',
     navigationOrigin: 'solutions',
     badge: 'Real-Time Infrastructure',
-    tagline: 'Bidirectional low-latency event distribution bus powered by WebSockets & Redis Pub/Sub cluster',
-    description: 'The real-time communications backbone of the G Mark cloud. Distributes sub-15ms state changes, collaborative task movements, live GPS vehicle trails, and industrial SCADA alarms across thousands of concurrent connected browser and mobile clients.',
+    tagline: 'Two-way live messaging powered by WebSockets and clustered Redis to update screens in under 15ms',
+    description: 'The live messaging backbone behind G-Mark Cloud. Pushes task moves, live GPS vehicle trails, and factory machine alerts to every connected browser and mobile app in under 15 milliseconds—no page refresh needed.',
     metrics: [
-      { label: 'Event Latency', sub: 'Sub-15ms Pub/Sub Broadcast', val: '< 15ms' },
-      { label: 'Concurrent Sockets', sub: 'Horizontal Scaling Capacity', val: '100,000+' },
-      { label: 'Packet Drop Rate', sub: 'Guaranteed In-Order Delivery', val: '0.001%' },
-      { label: 'Heartbeat Protocol', sub: 'Instant Reconnection Recovery', val: '< 1.5 Sec' }
+      { label: 'Event Latency', sub: 'Instant screen updates across web & mobile', val: '< 15ms' },
+      { label: 'Concurrent Sockets', sub: 'Simultaneous live user & device connections', val: '100,000+' },
+      { label: 'Packet Drop Rate', sub: 'Near-zero dropped live messages', val: '0.001%' },
+      { label: 'Reconnect Speed', sub: 'Automatic reconnect after brief signal drops', val: '< 1.5 Sec' }
     ],
     pillars: [
-      { title: 'Bidirectional WebSocket Transport', desc: 'Replaces wasteful HTTP polling with full-duplex persistent TCP connections for instantaneous data exchange.', badge: 'Full Duplex' },
-      { title: 'Redis Pub/Sub Cluster Backing', desc: 'Distributed event broker broadcasting state updates across horizontally scaled multi-node application servers.', badge: 'Redis Broker' },
-      { title: 'Automatic Reconnection & State Recovery', desc: 'Handles mobile network dropouts with exponential backoff and delta-missed-packet synchronization.', badge: 'Resilient Sync' },
-      { title: 'Room & Channel Namespacing', desc: 'Isolates events strictly to authorized company tenants, project rooms, and asset telemetry channels.', badge: 'Namespacing' }
+      { title: 'Two-Way Live Connections', desc: 'Replaces slow page polling with persistent two-way connections so updates appear the moment an event happens.', badge: 'Full Duplex' },
+      { title: 'Multi-Server Pub/Sub Routing', desc: 'Uses clustered Redis messaging so a user connected to one server receives updates triggered on any other server.', badge: 'Redis Cluster' },
+      { title: 'Auto-Reconnect & Catch-Up Sync', desc: 'When a mobile phone switches from Wi-Fi to 4G or loses signal briefly, it reconnects automatically and catches up on missed updates.', badge: 'Auto-Recover' },
+      { title: 'Private Company & Room Channels', desc: 'Isolates live data streams by company, project board, and vehicle fleet so users only receive updates they are authorized to see.', badge: 'Isolated Rooms' }
     ],
     workflow: [
-      { step: '1', title: 'Handshake & JWT Authentication', desc: 'Client opens WebSocket connection; server validates cryptographic JWT session token.' },
-      { step: '2', title: 'Channel Subscription', desc: 'Client subscribes to relevant topic rooms (e.g. `tenant:12:board:45` or `device:88:telemetry`).' },
-      { step: '3', title: 'Event Publication & Fan-Out', desc: 'Backend microservice publishes state mutation to Redis; event fans out to connected clients.' },
-      { step: '4', title: 'Client UI DOM Mutation', desc: 'Client application updates local state store in under 15ms with zero screen flicker.' }
+      { step: '1', title: 'Verify Login Token & Connect', desc: "Browser or mobile app opens a secure encrypted connection using the user's verified session token." },
+      { step: '2', title: 'Join Authorized Project & Fleet Rooms', desc: 'Client subscribes only to the specific boards, vehicles, or factory lines cleared for its company role.' },
+      { step: '3', title: 'Broadcast Event Across Cluster', desc: 'When a task moves or a sensor triggers, Redis broadcasts the event to every active subscriber in milliseconds.' },
+      { step: '4', title: 'Update Live UI Without Refreshing', desc: 'Connected apps apply the change directly on screen—updating pins, counters, and alerts smoothly.' }
     ],
     technicalSpecs: [
-      { label: 'Protocol', value: 'WebSocket RFC 6455 over WSS (TLS 1.3 encrypted)' },
-      { label: 'Message Broker', value: 'Redis Cluster 7.2 with in-memory Pub/Sub & Redis Streams' },
-      { label: 'Framing Format', value: 'Lightweight JSON or binary Protocol Buffers (Protobuf)' },
-      { label: 'Fallback Mode', value: 'Automatic downgrade to HTTP Long-Polling if WebSocket port blocked' }
+      { label: 'Encrypted Transport', value: 'Standard WebSocket (RFC 6455) secured with TLS 1.3 encryption' },
+      { label: 'Message Cluster', value: 'High-availability Redis Cluster with Pub/Sub and durable event streams' },
+      { label: 'Compact Payloads', value: 'Lightweight JSON and binary message frames to save mobile bandwidth' },
+      { label: 'Connection Health', value: 'Automatic heartbeat checks with graceful fallback on restricted networks' }
     ]
   },
 
@@ -1538,31 +1538,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'platform-edge-cloud',
     navigationOrigin: 'solutions',
     badge: 'Notification Dispatch',
-    tagline: 'Intelligent incident notification engine dispatching via SMS, WhatsApp, Voice Calls & Mobile Push',
-    description: 'Mission-critical notification dispatch engine. Routes emergency machinery trips, security geofence breaches, and statutory billing approvals across SMS, WhatsApp Business API, automated IVR phone calls, and mobile push notifications with deduplication.',
+    tagline: 'Urgent alerts sent via WhatsApp, SMS, automated voice calls, push, and email with auto-escalation',
+    description: "Send urgent alerts across WhatsApp, SMS, automated voice calls, mobile push, and email—with smart repeat-alert filtering and automatic supervisor escalation when an emergency isn't acknowledged in time.",
     metrics: [
-      { label: 'Dispatch Latency', sub: 'Trigger to Notification Send', val: '< 500ms' },
-      { label: 'Delivery Redundancy', sub: 'Multi-Carrier Failover', val: '99.98%' },
-      { label: 'Alert Fatigue Guard', sub: 'Smart Flapping Deduplication', val: 'Active' },
-      { label: 'Supported Channels', sub: 'SMS, WhatsApp, Voice, Push, Email', val: '5 Modes' }
+      { label: 'Dispatch Speed', sub: 'Instant dispatch from trigger to phone', val: '< 500ms' },
+      { label: 'Delivery Reliability', sub: 'Multi-carrier failover delivery reliability', val: '99.98%' },
+      { label: 'Noise Filtering', sub: 'Smart duplicate-alert suppression', val: 'Active' },
+      { label: 'Supported Channels', sub: 'WhatsApp, SMS, Voice Call, Push & Email', val: '5 Channels' }
     ],
     pillars: [
-      { title: 'Multi-Tier Escalation Matrix', desc: 'If on-duty technician does not acknowledge an alert within 5 minutes, system auto-escalates to maintenance manager.', badge: 'Escalations' },
-      { title: 'Intelligent Alert Deduplication', desc: 'Suppresses duplicate notifications during sensor flapping to eliminate operator alert fatigue.', badge: 'Anti-Flapping' },
-      { title: 'Direct WhatsApp Interactive Buttons', desc: 'Dispatches rich WhatsApp messages with interactive "Acknowledge" and "Create Ticket" quick-action buttons.', badge: 'WhatsApp API' },
-      { title: 'Critical Voice Call (IVR) Fallback', desc: 'Triggers automated phone call voice broadcast for high-severity fire alarms and water system dry-runs.', badge: 'Voice Alert' }
+      { title: 'Step-by-Step Escalation Rules', desc: 'Notifies the on-duty operator first; if nobody responds within 5 minutes, escalates automatically to the shift supervisor and plant head.', badge: 'Escalations' },
+      { title: 'Duplicate Alert Grouping', desc: "Groups repeated sensor spikes into a single clean summary so operators aren't flooded with 200 identical messages during one fault.", badge: 'Noise Filter' },
+      { title: 'Interactive WhatsApp Action Buttons', desc: "Sends verified WhatsApp alerts with one-tap 'Acknowledge' and 'Assign to Me' buttons right inside the chat.", badge: 'WhatsApp API' },
+      { title: 'Automated Emergency Voice Call Fallback', desc: 'Places an automated phone call with spoken alert details for critical fire, safety, or cold-storage alarms that stay unread.', badge: 'Voice Alert' }
     ],
     workflow: [
-      { step: '1', title: 'Alarm Trigger Ingestion', desc: 'Receive alert event from IoT edge gateway, CMMS rule, or accounting threshold.' },
-      { step: '2', title: 'Severity Classification & Deduplication', desc: 'Check alert priority (P1 Critical, P2 Major, P3 Minor) and filter recent duplicates.' },
-      { step: '3', title: 'Channel Routing & Formatting', desc: 'Dispatch push notification, SMS, and WhatsApp message according to on-call duty roster.' },
-      { step: '4', title: 'Acknowledgment Audit', desc: 'Record operator acknowledgment timestamp and cancel downstream escalation calls.' }
+      { step: '1', title: 'Detect Event or Urgent Trigger', desc: 'Receives real-time triggers from machine sensors, GPS boundary breaches, or pending invoice approvals.' },
+      { step: '2', title: 'Check Urgency & Filter Duplicates', desc: 'Classifies the alert as Critical, Major, or Info and suppresses duplicate repeats within your cooldown window.' },
+      { step: '3', title: 'Deliver via WhatsApp, SMS or Voice', desc: "Dispatches formatted messages across the recipient's active channels—switching to voice call if urgent alerts go unread." },
+      { step: '4', title: 'Log Acknowledgment & Response Time', desc: 'Records exactly who acknowledged the alert, when they replied, and escalates automatically if overdue.' }
     ],
     technicalSpecs: [
-      { label: 'Notification Gateways', value: 'Firebase Cloud Messaging (FCM), Twilio, Gupshup WhatsApp API, AWS SNS' },
-      { label: 'Throughput Capacity', value: '5,000 alerts per second with distributed RabbitMQ task queues' },
-      { label: 'Rate Limiting', value: 'Configurable recipient rate limits and quiet-hour policy rules' },
-      { label: 'Audit Logging', value: 'Immutable delivery receipt log tracking gateway carrier status' }
+      { label: 'Connected Gateways', value: 'WhatsApp Business API, Multi-Carrier SMS, Automated Voice IVR, Firebase Push & Email' },
+      { label: 'Dispatch Speed', value: 'Up to 5,000 alerts per second with automatic carrier failover' },
+      { label: 'Quiet Hours & Grouping', value: 'Configurable cooldown timers, duplicate grouping & non-urgent night quiet hours' },
+      { label: 'Delivery & Reply Logs', value: 'Timestamped delivery receipts, read status, operator replies & escalation history' }
     ]
   },
 
@@ -1573,31 +1573,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'platform-edge-cloud',
     navigationOrigin: 'solutions',
     badge: 'Database Architecture',
-    tagline: 'High-throughput relational timeseries storage with automatic hypertable partitioning & 90% compression',
-    description: 'Industrial-scale timeseries database engine built on PostgreSQL. Ingests millions of sensor telemetry readings per minute, automatically partitioning data into hypertables and applying algorithmic columnar compression to reduce storage footprints by over 90%.',
+    tagline: 'High-speed time-series storage built on PostgreSQL with automatic chunking and over 90% compression',
+    description: 'High-speed time-series database built on PostgreSQL. Stores millions of machine sensor readings, GPS pings, and meter logs per minute—compressing older history by over 90% while keeping multi-year trend charts fast.',
     metrics: [
-      { label: 'Ingestion Throughput', sub: 'Inserts Per Second', val: '100,000+' },
-      { label: 'Storage Compression', sub: 'Columnar Compression Ratio', val: '93% Saved' },
-      { label: 'Query Performance', sub: 'Time-Bucket Aggregation', val: '< 20ms' },
-      { label: 'SQL Compatibility', sub: 'Full Standard PostgreSQL SQL', val: '100% ANSI' }
+      { label: 'Write Throughput', sub: 'Live sensor & GPS readings saved per second', val: '100,000+' },
+      { label: 'Storage Savings', sub: 'Automatic compression shrinks cloud storage bills', val: '93% Saved' },
+      { label: 'Query Speed', sub: 'Fast multi-month chart & average queries', val: '< 20ms' },
+      { label: 'SQL Compatibility', sub: 'Standard PostgreSQL queries & BI tool support', val: '100% SQL' }
     ],
     pillars: [
-      { title: 'Automated Hypertables', desc: 'Partitions continuous sensor data streams across time and space chunks transparently, maintaining lightning-fast query speeds.', badge: 'Hypertables' },
-      { title: 'Algorithmic Columnar Compression', desc: 'Applies Gorilla and delta compression on historical chunks, reducing terabyte-scale sensor storage costs.', badge: 'Compression' },
-      { title: 'Continuous Aggregate Views', desc: 'Pre-computes hourly, daily, and monthly min/max/average metrics automatically in background materialized views.', badge: 'Aggregates' },
-      { title: 'Relational & Timeseries Synergy', desc: 'Join high-speed telemetry directly with business relational tables (assets, customers, technicians) using standard SQL.', badge: 'Relational SQL' }
+      { title: 'Automatic Time-Chunk Partitioning', desc: 'Splits incoming sensor streams into neat daily and weekly chunks automatically so recent inserts stay fast even after years of data.', badge: 'Hypertables' },
+      { title: '90%+ Historical Data Compression', desc: 'Compresses sensor logs older than 7 days automatically—cutting cloud disk costs by up to 93% while keeping every record queryable.', badge: 'Compression' },
+      { title: 'Pre-Computed Hourly & Daily Summaries', desc: 'Maintains live rollups of min, max, and average readings so 12-month trend dashboards load in milliseconds.', badge: 'Fast Rollups' },
+      { title: 'Join Sensor Logs with Business Tables', desc: 'Combines live machine and vehicle readings directly with your asset, customer, and shift tables using standard PostgreSQL queries.', badge: 'Standard SQL' }
     ],
     workflow: [
-      { step: '1', title: 'High-Volume Ingestion Stream', desc: 'Edge gateways push telemetry batches into Kafka queue routing directly to TimescaleDB.' },
-      { step: '2', title: 'Automatic Chunk Partitioning', desc: 'Database writes readings into active 24-hour time chunks without index degradation.' },
-      { step: '3', title: 'Historical Compression Policy', desc: 'Chunks older than 7 days automatically convert into compressed columnar format.' },
-      { step: '4', title: 'Analytical Query Execution', desc: 'Execute complex analytical queries (e.g. `time_bucket(\'15 minutes\', time)`) in milliseconds.' }
+      { step: '1', title: 'Save Live Sensor & GPS Batches', desc: 'Writes thousands of machine readings, meter ticks, and GPS coordinates per second without slowing down.' },
+      { step: '2', title: 'Organize by Time Window Automatically', desc: 'Places incoming rows into time-indexed partitions automatically—zero manual table maintenance required.' },
+      { step: '3', title: 'Compress Older Data in the Background', desc: 'After 7 days, older chunks compress by over 90% in the background without blocking live reads or writes.' },
+      { step: '4', title: 'Serve Fast Charts & Reports', desc: 'Delivers sub-20ms historical trend charts, anomaly queries, and compliance exports to dashboards and BI tools.' }
     ],
     technicalSpecs: [
-      { label: 'Core Engine', value: 'PostgreSQL 16 with TimescaleDB 2.14 Enterprise Extension' },
-      { label: 'Compression Types', value: 'Gorilla (floats), Delta-of-delta (timestamps), LZ4 (strings)' },
-      { label: 'Retention Policies', value: 'Automated data drop or downsampling policies past statutory retention' },
-      { label: 'Query Language', value: 'Standard ANSI SQL with custom Timeseries analytical extensions' }
+      { label: 'Core Database Engine', value: 'PostgreSQL 16 with TimescaleDB Enterprise Time-Series Engine' },
+      { label: 'Lossless Compression', value: 'Automatic Columnar Compression (Gorilla & Zstandard) Saving up to 93% Disk Space' },
+      { label: 'Retention & Archival', value: 'Automated Data Retention Rules, Downsampling Policies & Cold S3 Archival' },
+      { label: 'SQL & BI Compatibility', value: '100% Standard SQL with Native Support for Grafana, Power BI & Tableau' }
     ]
   },
 
@@ -1607,32 +1607,32 @@ export const MODULES_REGISTRY = {
     category: 'PLATFORM & EDGE CLOUD',
     categorySlug: 'platform-edge-cloud',
     navigationOrigin: 'solutions',
-    badge: 'Enterprise ECM',
-    tagline: 'Cryptographically secured enterprise document repository with OCR text extraction & compliance archiving',
-    description: 'Enterprise Content Management (ECM) and statutory document repository. Securely archives tax invoices, vendor agreements, land records, vehicle registrations, and machine manuals with AES-256 encryption, optical character recognition (OCR), and tamper-evident audit logs.',
+    badge: 'Secure Document Vault',
+    tagline: 'Encrypted cloud vault with automatic text search on scanned files and 8-year compliance archiving',
+    description: 'Centralized, encrypted cloud vault for tax invoices, vendor contracts, HR records, vehicle permits, and machine manuals. Automatically reads text from scanned PDFs and photos so your team finds any document in seconds—with full view and download logs.',
     metrics: [
-      { label: 'Encryption Grade', sub: 'At-Rest & In-Transit', val: 'AES-256' },
-      { label: 'OCR Text Search', sub: 'Scanned Document Discovery', val: 'Automated' },
-      { label: 'Storage Durability', sub: 'Cloud S3 Multi-AZ Redundancy', val: '99.999999999%' },
-      { label: 'Retrieval Speed', sub: 'Pre-Signed Secure Download', val: '< 100ms' }
+      { label: 'File Encryption', sub: 'Bank-grade encryption for every uploaded file', val: 'AES-256' },
+      { label: 'OCR Text Search', sub: 'Search inside scanned bills & photos by text', val: 'Automated' },
+      { label: 'Cloud Durability', sub: 'Multi-zone cloud backup prevents file loss', val: '11-Nines' },
+      { label: 'Preview & Downloads', sub: 'Fast, expiring secure download & preview links', val: '< 100ms' }
     ],
     pillars: [
-      { title: 'End-to-End Cryptographic Storage', desc: 'Every uploaded file is encrypted with unique envelope keys before writing to multi-zone cloud storage buckets.', badge: 'AES-256' },
-      { title: 'Automated OCR Text Extraction', desc: 'Extracts printed text, tax numbers, and dates from scanned vendor bills and vehicle papers for instant search.', badge: 'OCR Engine' },
-      { title: 'Role-Based Access & Watermarking', desc: 'Applies dynamic watermarks (user name, timestamp, IP) when sensitive contracts are viewed or downloaded.', badge: 'Watermarking' },
-      { title: 'Statutory Retention Archiving', desc: 'Locks statutory financial documents against deletion for the mandatory 8-year company law compliance period.', badge: 'Statutory Lock' }
+      { title: 'Encrypted Multi-Zone Cloud Storage', desc: 'Encrypts every PDF, image, and contract before saving across redundant cloud servers so files stay safe from leaks or hardware failure.', badge: 'AES-256 Vault' },
+      { title: 'Automatic Text Search on Scanned Files', desc: 'Reads vendor names, invoice numbers, GSTINs, and dates from scanned receipts and phone photos so you can search by keyword.', badge: 'OCR Search' },
+      { title: 'Role Permissions & Dynamic Watermarks', desc: 'Controls who can view, download, or print each folder—and stamps viewer name and timestamp watermarks on confidential contracts.', badge: 'Access & Watermark' },
+      { title: '8-Year Statutory Retention Lock', desc: 'Locks GST invoices, audit reports, and legal agreements against accidental or unauthorized deletion to meet 8-year tax compliance rules.', badge: 'Compliance Lock' }
     ],
     workflow: [
-      { step: '1', title: 'File Upload & Virus Scan', desc: 'Client uploads PDF or image; server scans for malware and computes SHA-256 checksum.' },
-      { step: '2', title: 'OCR & Metadata Indexing', desc: 'Background worker extracts text, indexes keywords, and links file to ERP record.' },
-      { step: '3', title: 'Encrypted Cloud Archiving', desc: 'Encrypt file with AES-256 and store in distributed object storage with redundancy.' },
-      { step: '4', title: 'Authorized Secure Retrieval', desc: 'Generate time-limited (15-minute) pre-signed URL upon verified user permission check.' }
+      { step: '1', title: 'Upload & Scan for Malware', desc: 'Checks uploaded PDFs, Office files, and phone scans for viruses and verifies file integrity immediately.' },
+      { step: '2', title: 'Extract Text & Auto-Tag Fields', desc: 'Reads text inside scanned pages automatically and tags invoice dates, vendor names, and reference numbers.' },
+      { step: '3', title: 'Encrypt & Back Up Across Zones', desc: 'Encrypts the file and stores redundant copies across separate cloud zones with optional retention locks.' },
+      { step: '4', title: 'Share Securely & Log Every View', desc: 'Verifies user role permissions, generates a short-lived secure link, and logs who opened or downloaded the file.' }
     ],
     technicalSpecs: [
-      { label: 'Storage Backend', value: 'Amazon S3 / MinIO Object Storage with SSE-S3 encryption' },
-      { label: 'OCR Engine', value: 'Tesseract OCR + AWS Textract machine learning document analysis' },
-      { label: 'Compliance Standards', value: 'ISO 27001, Indian IT Act 2000, GDPR document retention rules' },
-      { label: 'Audit Trail', value: 'Immutable record of every file upload, preview, download, and deletion attempt' }
+      { label: 'Cloud Storage & Encryption', value: 'Encrypted Multi-Zone Object Storage with Automatic Key Rotation' },
+      { label: 'Scanned Text Recognition', value: 'Built-in OCR Supporting 100+ Languages Including English, Hindi & Marathi' },
+      { label: 'Compliance & Privacy', value: 'Aligned with ISO 27001, SOC 2 Type II, GDPR & India DPDP Act Standards' },
+      { label: 'Complete Activity Trail', value: 'Unalterable Log of Every Upload, Preview, Print, Download & Permission Change' }
     ]
   },
 
@@ -1678,31 +1678,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'platform-edge-cloud',
     navigationOrigin: 'solutions',
     badge: 'Edge Computing',
-    tagline: 'Embedded Linux & microcontroller edge gateways executing offline logic, relay control & telemetry caching',
-    description: 'Decentralized edge computing architecture. G-Nova edge gateways execute local automated control loops, safety trip relays, and offline telemetry buffering directly on factory and pump room premises, ensuring 100% operation even during total internet blackouts.',
+    tagline: 'On-site industrial gateways running local safety shutoffs in under 50ms with 30-day offline buffering',
+    description: 'Rugged on-site industrial gateways installed right inside your factory floor or pump room. Run safety shutoff rules locally in under 50 milliseconds and store up to 30 days of machine data on-device—so operations never stop even during complete internet outages.',
     metrics: [
-      { label: 'Offline Autonomy', sub: 'Local Control Loop Operation', val: '100% Autonomous' },
-      { label: 'Relay Actuation Speed', sub: 'Edge Dry-Run Trip Delay', val: '< 50ms' },
-      { label: 'Local Telemetry Buffer', sub: 'Flash Storage Duration', val: '30 Days' },
-      { label: 'OTA Firmware Updates', sub: 'Encrypted Remote Patches', val: 'Automated' }
+      { label: 'Offline Operation', sub: 'Runs safety & pump rules without cloud internet', val: '100% Local' },
+      { label: 'Relay Response', sub: 'Instant local relay trip on fault detection', val: '< 50ms' },
+      { label: 'Offline Buffer', sub: 'Built-in flash storage during internet cuts', val: '30 Days' },
+      { label: 'Firmware Updates', sub: 'Safe remote firmware updates with auto-rollback', val: 'Automated' }
     ],
     pillars: [
-      { title: 'Zero-Cloud Autonomous Operation', desc: 'Maintains critical pump staging, fire safety interlocks, and sensor trips locally without cloud dependency.', badge: 'Local Logic' },
-      { title: 'Offline Flash Telemetry Caching', desc: 'Stores sensor readings on industrial eMMC flash storage during network outages, syncing smoothly upon reconnection.', badge: 'Flash Buffer' },
-      { title: 'Over-The-Air (OTA) Firmware Management', desc: 'Remotely deploys cryptographically signed firmware updates and security patches to thousands of edge gateways.', badge: 'Remote OTA' },
-      { title: 'Hardware Watchdog & Self-Healing', desc: 'Hardware watchdog timer automatically reboots edge microprocessor in under 2 seconds if software hangs.', badge: 'Self-Healing' }
+      { title: '100% Offline Safety & Machine Control', desc: 'Executes emergency stop relays, pump interlocks, and threshold alarms right inside the plant panel—zero reliance on internet speed.', badge: 'Local Control' },
+      { title: '30-Day Local Flash Data Buffer', desc: 'Saves every sensor reading on industrial flash memory when internet drops, then uploads the full history automatically once reconnected.', badge: 'Flash Buffer' },
+      { title: 'Remote Over-the-Air (OTA) Updates', desc: 'Push security patches and updated machine rules across hundreds of sites remotely—with automatic rollback if an update ever fails.', badge: 'Remote OTA' },
+      { title: 'Hardware Watchdog & Self-Recovery', desc: 'Built-in hardware watchdog monitors system health 24/7 and restarts frozen processes in under 2 seconds without manual site visits.', badge: 'Self-Healing' }
     ],
     workflow: [
-      { step: '1', title: 'Local Sensor Reading', desc: 'Edge processor reads analog 4-20mA lines and RS-485 Modbus registers continuously.' },
-      { step: '2', title: 'Local Safety Logic Evaluation', desc: 'Evaluate rule matrix (e.g. If pressure < 1.0 bar and current > 15A &rarr; trip relay).' },
-      { step: '3', title: 'Immediate Actuation', desc: 'Trigger digital output relay in under 50ms to protect mechanical equipment.' },
-      { step: '4', title: 'Cloud Telemetry Batching', desc: 'Compress events and transmit to cloud platform when connectivity is available.' }
+      { step: '1', title: 'Read Wired Plant Sensors & Meters', desc: 'Collects live signals directly from 4–20mA sensors, RS-485 Modbus meters, and PLC registers.' },
+      { step: '2', title: 'Check Local Safety Limits Immediately', desc: 'Compares temperature, pressure, and current readings against safety thresholds right on the gateway.' },
+      { step: '3', title: 'Trigger Emergency Relay in < 50ms', desc: 'Switches physical relay outputs in under 50 milliseconds to shut down pumps or sound alarms before damage occurs.' },
+      { step: '4', title: 'Batch & Sync Logs to G-Mark Cloud', desc: 'Compresses readings and uploads them to the cloud dashboard—buffering safely on-device if internet is offline.' }
     ],
     technicalSpecs: [
-      { label: 'Hardware Architecture', value: 'G-Nova AIPCU Industrial Gateway (ARM Cortex-A7 / Cortex-M4)' },
-      { label: 'Operating System', value: 'Embedded Linux (Yocto) / FreeRTOS Real-Time Operating System' },
-      { label: 'Physical Interfaces', value: 'RS-485 Modbus RTU, 4-20mA Analog Inputs, Digital Dry Contacts, Relay Outputs' },
-      { label: 'Connectivity', value: '4G LTE Cat-1 with 2G fallback, Dual SIM, Ethernet, Wi-Fi 802.11 b/g/n' }
+      { label: 'Industrial Hardware', value: 'Fanless Quad-Core ARM / x86 Gateway Rated for -20°C to 70°C Factory Floors' },
+      { label: 'Operating System', value: 'Hardened Embedded Linux with Real-Time Control & Dual-Partition OTA Recovery' },
+      { label: 'Sensor & Relay Ports', value: 'RS-485 Modbus RTU, 4–20mA Analog Inputs, Digital Inputs & Safety Relay Outputs' },
+      { label: 'Network Failover', value: 'Dual Ethernet, Dual-SIM 4G LTE Cellular Failover & Industrial Wi-Fi' }
     ]
   },
 
@@ -1716,31 +1716,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'core-stack-cloud-platform',
     navigationOrigin: 'technology',
     badge: 'Frontend Engineering',
-    tagline: 'High-performance Single Page Application (SPA) architecture with sub-second HMR and optimized bundle splitting',
-    description: 'The foundation of G Mark\'s blazing-fast web user interface. Leverages React 18 concurrent rendering, Vite next-generation ES module bundling, dynamic code splitting, and hardware-accelerated animations to deliver a seamless desktop and mobile web experience.',
+    tagline: 'Responsive React 18 interface with fast Vite code splitting and smooth 60fps transitions',
+    description: "The fast web foundation behind G-Mark's user interface. Combines React 18's responsive screen updates with Vite's smart module loading and smooth hardware-accelerated animations—so dashboards open quickly and feel instant on both desktop and mobile.",
     metrics: [
-      { label: 'Initial Page Load', sub: 'Optimized Gzip JS Chunks', val: '< 0.8 Sec' },
-      { label: 'Hot Module Replace', sub: 'Instantaneous Dev Velocity', val: '< 50ms' },
-      { label: 'Lighthouse Score', sub: 'Performance & Accessibility', val: '98 / 100' },
-      { label: 'Bundle Efficiency', sub: 'Tree-Shaken Rollup Build', val: 'Zero Bloat' }
+      { label: 'Initial Page Load', sub: 'Fast initial page load even on 4G mobile data', val: '< 0.8 Sec' },
+      { label: 'Input Latency', sub: 'Instant button clicks & live filter responses', val: '< 50ms' },
+      { label: 'Lighthouse Score', sub: 'High Lighthouse speed & accessibility score', val: '98 / 100' },
+      { label: 'Bundle Efficiency', sub: 'Loads only the screen you open—nothing extra', val: 'Zero Bloat' }
     ],
     pillars: [
-      { title: 'Concurrent React 18 Rendering', desc: 'Uses non-blocking concurrent features (`useTransition`, `useDeferredValue`) to maintain silky smooth 60fps UI responsiveness during heavy data sorting.', badge: 'Concurrent UI' },
-      { title: 'Vite Next-Gen Module Pipeline', desc: 'Replaces legacy Webpack compilation with native browser ES modules during development, cutting build times from minutes to milliseconds.', badge: 'Vite Speed' },
-      { title: 'Dynamic Route Code Splitting', desc: 'Loads application modules on-demand, ensuring visitors only download the JavaScript code needed for their active screen.', badge: 'Lazy Loading' },
-      { title: 'Hardware-Accelerated CSS Transitions', desc: 'Leverages GPU-accelerated CSS transforms and Framer Motion spring physics for smooth, natural interactive feedback.', badge: 'GPU Smooth' }
+      { title: 'Non-Blocking React 18 Updates', desc: 'Keeps typing, searching, and clicking completely responsive—even when large tables or live telemetry feeds refresh in the background.', badge: 'Concurrent UI' },
+      { title: 'Fast Vite Build & Instant Updates', desc: "Uses Vite's modern ES module pipeline so new features and bug fixes build cleanly in seconds and load fast in every browser.", badge: 'Vite Speed' },
+      { title: 'Smart Page-by-Page Code Loading', desc: "Splits the app by route so a field rep opening Attendance doesn't wait to download heavy factory analytics screens.", badge: 'Route Splitting' },
+      { title: 'Smooth 60fps Screen Transitions', desc: 'Uses GPU-accelerated CSS transitions and Framer Motion physics so drawers, tabs, and modals glide smoothly without lag.', badge: 'GPU Smooth' }
     ],
     workflow: [
-      { step: '1', title: 'Component Modularization', desc: 'Structure application into atomic, reusable UI components using strict modern design tokens.' },
-      { step: '2', title: 'State Management & Caching', desc: 'Manage global application state with lightweight reactive stores and optimistic UI updates.' },
-      { step: '3', title: 'Production Tree-Shaking', desc: 'Rollup bundler eliminates unused code exports, outputting compact, immutable hashed chunks.' },
-      { step: '4', title: 'Global Edge CDN Delivery', desc: 'Serve static assets worldwide via high-speed edge caching with automated HTTP/3 compression.' }
+      { step: '1', title: 'Build Clean, Reusable UI Components', desc: 'Structures every screen out of tested, modular React components for consistent behavior across desktop and mobile.' },
+      { step: '2', title: 'Cache Data & Sync Live Screen State', desc: 'Caches recently viewed lists and updates only the exact card or counter that changed—avoiding full-page reloads.' },
+      { step: '3', title: 'Strip Unused Code & Compress Files', desc: "Vite's production tree-shaking removes dead code and compresses assets into lightweight bundles for fast downloads." },
+      { step: '4', title: 'Serve Instantly via Global Edge CDN', desc: 'Delivers cached app bundles from the nearest edge server so offices and field teams load screens in under a second.' }
     ],
     technicalSpecs: [
-      { label: 'Core Framework', value: 'React 18.2 with Concurrent Mode & Hooks architecture' },
-      { label: 'Build Tooling', value: 'Vite 5.x powered by Rollup and esbuild' },
-      { label: 'CSS Architecture', value: 'Tailwind CSS utility engine with custom vanilla design tokens' },
-      { label: 'Animation Engine', value: 'Framer Motion 11 with hardware-accelerated SVG/CSS pipelines' }
+      { label: 'UI Framework', value: 'React 18.3 with Concurrent Rendering & Strict TypeScript Safety' },
+      { label: 'Fast Build & Bundling', value: 'Vite Next-Gen ES Module Bundler with Automatic Route Code-Splitting' },
+      { label: 'Responsive Styling', value: 'Tailwind CSS Design System Built for Desktop, Tablet & Field Mobile Screens' },
+      { label: 'Smooth Motion Engine', value: 'Framer Motion & GPU-Accelerated CSS Transitions Locked at 60fps' }
     ]
   },
 
@@ -1821,31 +1821,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'core-stack-cloud-platform',
     navigationOrigin: 'technology',
     badge: 'In-Memory Telemetry',
-    tagline: 'Sub-15ms in-memory state caching, distributed locks, rate-limiting & Redis Streams event log',
-    description: 'Ultra-low latency in-memory data engine. Provides high-speed session management, distributed Redlock synchronization for concurrent sales reservations, API rate-limiting, and persistent event streaming across distributed clusters.',
+    tagline: 'Sub-1.5ms memory cache, distributed inventory locks, and durable event streams across servers',
+    description: 'High-speed in-memory data layer behind G-Mark Cloud. Serves frequently viewed dashboards in under 1.5 milliseconds, prevents double-booking on live inventory, protects APIs from traffic spikes, and streams real-time events across servers.',
     metrics: [
-      { label: 'Memory Read Latency', sub: 'In-Memory Retrieval Speed', val: '< 1.5ms' },
-      { label: 'Operations Per Second', sub: 'Redis Cluster Throughput', val: '500,000+' },
-      { label: 'Distributed Locking', sub: 'Redlock Mutual Exclusion', val: 'Zero Race' },
-      { label: 'Cluster High Availability', sub: 'Sentinel Auto-Failover', val: '< 3 Sec' }
+      { label: 'Memory Read Speed', sub: 'Instant reads from high-speed memory cache', val: '< 1.5ms' },
+      { label: 'Operations Per Second', sub: 'Live operations & events handled per second', val: '500,000+' },
+      { label: 'Inventory Locking', sub: 'Distributed stock locks prevent overselling', val: 'Zero Double-Sell' },
+      { label: 'Cluster Failover', sub: 'Automatic cluster failover with zero downtime', val: '< 3 Sec' }
     ],
     pillars: [
-      { title: 'Sub-Millisecond Cache Layer', desc: 'Caches frequently accessed master data (product catalogs, tax rates, user roles) directly in RAM.', badge: 'RAM Speed' },
-      { title: 'Distributed Redlock Algorithm', desc: 'Prevents double-booking during concurrent warehouse inventory reservations and sales orders.', badge: 'Redlock Lock' },
-      { title: 'Redis Streams Event Backbone', desc: 'Append-only in-memory log enabling consumer groups to process high-throughput telemetry without data loss.', badge: 'Redis Streams' },
-      { title: 'Token Bucket Rate Limiting', desc: 'Protects backend authentication and transactional endpoints from brute-force and DDoS attacks.', badge: 'Rate Limiter' }
+      { title: 'Sub-1.5ms Memory Cache', desc: 'Keeps frequently checked product lists, price tables, and user sessions in fast RAM—cutting database load by up to 85%.', badge: 'RAM Speed' },
+      { title: 'Safe Distributed Inventory Locks (Redlock)', desc: 'Coordinates concurrent checkouts across servers so two buyers or field reps can never reserve the last unit at the exact same second.', badge: 'Redlock Lock' },
+      { title: 'Durable Event Streams Across Services', desc: 'Delivers order updates, sensor triggers, and background jobs reliably across services—even if a worker restarts briefly.', badge: 'Redis Streams' },
+      { title: 'Smart Traffic & API Rate Protection', desc: 'Uses token-bucket rate guards to absorb sudden traffic spikes or misconfigured integrations without slowing down active users.', badge: 'Rate Guard' }
     ],
     workflow: [
-      { step: '1', title: 'Cache Lookup Check', desc: 'Incoming query checks Redis cache; returns in 1.5ms on cache hit, bypassing database.' },
-      { step: '2', title: 'Distributed Lock Acquisition', desc: 'Acquire Redlock key with TTL before mutating critical shared stock resources.' },
-      { step: '3', title: 'Event Publishing to Stream', desc: 'Publish telemetry mutation to Redis Stream for consumption by multiple background workers.' },
-      { step: '4', title: 'Cache Invalidation on Mutation', desc: 'Automatically purge stale cache keys when records are updated in primary database.' }
+      { step: '1', title: 'Check Memory Cache First', desc: 'Looks up requested dashboard summaries and catalogs in Redis first—returning results in under 1.5ms without querying disk.' },
+      { step: '2', title: 'Lock Critical Stock & Ledger Rows', desc: 'Acquires a short-lived distributed lock during order confirmation or wallet payout so concurrent requests never clash.' },
+      { step: '3', title: 'Publish Event to Worker Streams', desc: 'Appends completed actions to Redis Streams so notifications, webhooks, and audit logs process asynchronously.' },
+      { step: '4', title: 'Auto-Refresh Stale Cache Entries', desc: 'Updates or clears affected cache keys the moment a price, stock count, or task status changes—keeping every screen accurate.' }
     ],
     technicalSpecs: [
-      { label: 'Redis Version', value: 'Redis 7.2 Enterprise Cluster with Sentinel auto-failover' },
-      { label: 'Data Structures Used', value: 'Hashes, Sorted Sets, HyperLogLogs, Redis Streams, Pub/Sub' },
-      { label: 'Persistence Modes', value: 'RDB snapshots every 15 mins + AOF (Append-Only File) every second' },
-      { label: 'Clustering Topology', value: '3 Master nodes + 3 Replica nodes with automatic failover' }
+      { label: 'In-Memory Engine', value: 'Redis 7.2 Cluster Mode with Encrypted TLS Connections' },
+      { label: 'Supported Structures', value: 'Hashes, Sorted Sets, HyperLogLog, Streams & Geospatial Indexes' },
+      { label: 'Crash & Disk Backup', value: 'RDB Point-in-Time Snapshots + Append-Only File (AOF) Every Second' },
+      { label: 'Automatic Failover', value: 'Multi-Node Primary/Replica Cluster with Sub-3-Second Sentinel Failover' }
     ]
   },
 
@@ -1856,31 +1856,32 @@ export const MODULES_REGISTRY = {
     categorySlug: 'core-stack-cloud-platform',
     navigationOrigin: 'technology',
     badge: 'Data Layer',
-    tagline: 'End-to-end type-safe ORM data layer with declarative schema migrations and strict multi-tenant isolation',
-    description: 'Type-safe data access layer ensuring complete database query correctness at compile time. Implements strict logical multi-tenant partitioning, preventing accidental data leakage across different companies, branches, or agricultural cooperatives.',
+    tagline: 'Type-safe Prisma ORM database access with strict multi-tenant company isolation and zero-downtime updates',
+    description: 'Type-safe database access using Prisma ORM and TypeScript with automatic row-level company scoping—guaranteeing one company or branch can never see another’s data, schema upgrades roll out without downtime, and reports load 40% faster.',
     metrics: [
-      { label: 'Query Type Safety', sub: 'Zero Runtime Schema Mismatch', val: '100% Strict' },
-      { label: 'Tenant Isolation', sub: 'Logical Row-Level Security', val: 'Guaranteed' },
-      { label: 'Migration Reliability', sub: 'Declarative Versioned Schemas', val: 'Zero Downtime' },
-      { label: 'Developer Velocity', sub: 'Auto-Generated Client Types', val: '+ 40%' }
+      { label: 'Queries Checked', sub: 'Queries verified before deployment', val: '100% Checked' },
+      { label: 'Tenant Isolation', sub: 'Strict per-company row isolation', val: 'Guaranteed' },
+      { label: 'Database Updates', sub: 'Safe versioned database upgrades', val: 'Zero Downtime' },
+      { label: 'Delivery Speed', sub: 'Auto-typed queries cut delivery time', val: '+40% Faster' }
     ],
     pillars: [
-      { title: 'Compile-Time Type Safety', desc: 'Every database query is strictly validated against TypeScript types at compile time, eliminating runtime SQL bugs.', badge: 'Type Safe' },
-      { title: 'Tenant Scoped Middleware', desc: 'Prisma query extensions automatically inject `tenantId` into every SELECT, UPDATE, and DELETE query.', badge: 'Tenant Guard' },
-      { title: 'Declarative Schema Migrations', desc: 'Version-controlled database schema migrations managed with `prisma migrate`, ensuring seamless zero-downtime updates.', badge: 'Migrations' },
-      { title: 'Optimized Relationship Loading', desc: 'Prevents N+1 query performance traps through intelligent eager loading and query batching algorithms.', badge: 'Query Optimizer' }
+      { title: 'Compile-Time Query Safety', desc: 'Every database read and write is validated against TypeScript types before code ships, preventing runtime query errors and missing-field crashes.', badge: 'Type Safe' },
+      { title: 'Automatic Company Isolation', desc: 'Prisma query middleware automatically injects the signed-in company’s tenantId into every SELECT, UPDATE, and DELETE—so one company can never see another’s data.', badge: 'Tenant Guard' },
+      { title: 'Zero-Downtime Database Updates', desc: 'Versioned schema migrations run through Prisma Migrate with automated shadow-database verification, so updates roll out without locking out live teams.', badge: 'Migrations' },
+      { title: 'Fast Batch Data Loading', desc: 'Prevents slow N+1 query loops across related tables by batching lookups cleanly, keeping multi-branch dashboards and financial reports up to 40% faster.', badge: 'Query Optimizer' }
     ],
     workflow: [
-      { step: '1', title: 'Declarative Schema Modeling', desc: 'Define entities, relationships, indexes, and enum constraints in `schema.prisma` file.' },
-      { step: '2', title: 'Client Generation', desc: 'Generate fully-typed Prisma Client tailored to the exact database schema.' },
-      { step: '3', title: 'Tenant Context Injection', desc: 'Middleware binds authenticated user\'s `tenantId` to all query parameters.' },
-      { step: '4', title: 'Transactional Database Execution', desc: 'Execute queries inside managed transactions with automatic rollback on error.' }
+      { step: '1', title: 'Define Clean Data Models', desc: 'Model tables, relationships, indexes, and constraints inside a single version-controlled schema.prisma blueprint.' },
+      { step: '2', title: 'Generate Typed Client', desc: 'Build a strict TypeScript Prisma Client tailored to your exact database tables so mismatches fail before deployment.' },
+      { step: '3', title: 'Scope Active Company', desc: 'Isolation middleware automatically binds the authenticated user’s company tenantId to every database request.' },
+      { step: '4', title: 'Execute Safe Transactions', desc: 'Run queries inside managed ACID database transactions with automatic rollback if any step hits an error.' }
     ],
     technicalSpecs: [
-      { label: 'ORM Engine', value: 'Prisma 5.x with Query Engine written in Rust' },
-      { label: 'Type System', value: 'Full integration with TypeScript 5 strict compiler' },
-      { label: 'Multi-Tenancy Model', value: 'Shared database with row-level tenant isolation middleware' },
-      { label: 'Migration Tooling', value: 'Prisma Migrate with automated shadow database verification' }
+      { label: 'ORM Engine', value: 'Prisma 5.x powered by a high-throughput Query Engine written in Rust' },
+      { label: 'Type System', value: 'Full integration with the TypeScript 5 strict compiler for compile-time query checks' },
+      { label: 'Multi-Tenancy Model', value: 'Shared database architecture with automatic row-level tenant isolation middleware' },
+      { label: 'Migration Tooling', value: 'Prisma Migrate with automated shadow-database verification for zero-downtime rollouts' },
+      { label: 'Query Performance', value: 'Built-in N+1 query batching and managed ACID database transactions' }
     ]
   },
 
@@ -1894,31 +1895,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'edge-telemetry-protocols',
     navigationOrigin: 'technology',
     badge: 'IoT Protocol',
-    tagline: 'Guaranteed edge sensor publish/subscribe broker with QoS 2 exactly-once delivery and TLS 1.3 encryption',
-    description: 'Industrial-grade message broker engineered for low-bandwidth cellular IoT connections. Utilizes MQTT protocol with Quality of Service Level 2 (QoS 2) to guarantee exactly-once message delivery for critical fire system and booster telemetry.',
+    tagline: 'Guaranteed edge sensor messaging hub with QoS 2 once-only delivery and TLS 1.3 security',
+    description: 'Lightweight industrial messaging hub built for remote cellular and factory sensors. Uses QoS Level 2 delivery so critical fire alarms, pump trips, and booster readings arrive once—never lost and never duplicated, even on weak rural mobile networks.',
     metrics: [
-      { label: 'Delivery Guarantee', sub: 'Exactly-Once Handshake', val: 'QoS Level 2' },
-      { label: 'Packet Overhead', sub: 'Ultra-Compact Header', val: '2 Bytes' },
-      { label: 'Encryption Standard', sub: 'Mutual TLS Authentication', val: 'TLS 1.3' },
-      { label: 'Concurrent Devices', sub: 'Clustered Broker Capacity', val: '100,000+' }
+      { label: 'Delivery Guarantee', sub: 'Guaranteed once-only delivery for critical alarms', val: 'QoS Level 2' },
+      { label: 'Packet Overhead', sub: 'Tiny packet header saves cellular SIM data', val: '2 Bytes' },
+      { label: 'Device Security', sub: 'Hardware certificate security per gateway', val: 'TLS 1.3' },
+      { label: 'Concurrent Devices', sub: 'Simultaneous live field devices & meters', val: '100,000+' }
     ],
     pillars: [
-      { title: 'QoS 2 Exactly-Once Semantics', desc: 'Four-step handshake protocol ensuring critical alarm triggers are delivered exactly once without duplicates or loss.', badge: 'QoS 2 Handshake' },
-      { title: 'Ultra-Low Packet Overhead', desc: 'Compact 2-byte header optimized for low-bandwidth 2G/4G cellular SIM cards in remote agricultural and rural areas.', badge: 'Low Bandwidth' },
-      { title: 'Last Will and Testament (LWT)', desc: 'Automatically broadcasts emergency disconnect alerts if an edge gateway unexpectedly loses power or cell signal.', badge: 'LWT Watchdog' },
-      { title: 'Mutual TLS (mTLS) Security', desc: 'X.509 cryptographic certificate authentication ensuring only verified company hardware can connect to the broker.', badge: 'mTLS Security' }
+      { title: 'Guaranteed Once-Only Delivery (QoS 2)', desc: 'Uses a four-step confirmation handshake so critical fire or machine trip alerts arrive safely once—never dropped and never repeated when signal flickers.', badge: 'QoS 2 Handshake' },
+      { title: 'Ultra-Light 2-Byte Packet Overhead', desc: 'Minimal message headers keep cellular SIM data costs low and ensure fast transmission across rural 2G, 4G LTE, and satellite links.', badge: 'Low Bandwidth' },
+      { title: 'Instant Offline & Power-Cut Alerts (LWT)', desc: 'Automatically notifies supervisors the moment a remote pump house or gateway loses power or drops offline unexpectedly.', badge: 'LWT Watchdog' },
+      { title: 'Mutual TLS Device Certificate Security', desc: 'Verifies each gateway’s unique X.509 security certificate before accepting data—blocking unauthorized or spoofed hardware from connecting.', badge: 'mTLS X.509' }
     ],
     workflow: [
-      { step: '1', title: 'TLS Handshake & Certificate Verification', desc: 'Edge device establishes encrypted TLS 1.3 connection and presents client certificate.' },
-      { step: '2', title: 'QoS 2 Publish Handshake', desc: 'Device sends PUBLISH packet; broker responds with PUBREC, PUBREL, and PUBCOMP.' },
-      { step: '3', title: 'Topic Routing & Distribution', desc: 'Broker routes payload to subscribed TimescaleDB ingestion workers and WebSocket bridges.' },
-      { step: '4', title: 'Keep-Alive & LWT Monitoring', desc: 'Broker monitors ping heartbeats; triggers Last Will alert if device goes silent.' }
+      { step: '01', title: 'Verify Gateway Certificate (mTLS)', desc: 'Checks the field device’s encrypted TLS 1.3 certificate and assigns its company permissions on connection.' },
+      { step: '02', title: 'Confirm Delivery with QoS 2 Handshake', desc: 'Completes the four-step QoS 2 acknowledgment so urgent alarms are confirmed once and cleared from the device queue.' },
+      { step: '03', title: 'Route Messages to Dashboards & Storage', desc: 'Routes incoming sensor topics simultaneously to live dashboards, alert engines, and time-series storage.' },
+      { step: '04', title: 'Monitor Heartbeats & Trigger Offline Alerts', desc: 'Tracks periodic keep-alive pings from every site and fires an offline alert if a gateway stops responding.' }
     ],
     technicalSpecs: [
-      { label: 'Broker Engine', value: 'EMQX Enterprise / Mosquitto MQTT v5.0 Broker' },
-      { label: 'QoS Levels Handled', value: 'QoS 0 (At most once), QoS 1 (At least once), QoS 2 (Exactly once)' },
-      { label: 'Security & Auth', value: 'X.509 Client Certificates, TLS 1.3, Token-based JWT client credentials' },
-      { label: 'Clustering Mechanism', value: 'Erlang Mnesia cluster with automatic node discovery' }
+      { label: 'MQTT Broker Engine', value: 'EMQX Enterprise Distributed Broker Supporting MQTT 5.0 & 3.1.1' },
+      { label: 'Delivery Guarantees', value: 'QoS 0 (Fast Telemetry), QoS 1 (At-Least-Once) & QoS 2 (Guaranteed Once-Only)' },
+      { label: 'Device Security & ACLs', value: 'TLS 1.3 Encryption, X.509 Client Certificates & Topic-Level Permissions' },
+      { label: 'High-Availability Cluster', value: 'Multi-Node Shared-Nothing Cluster with Automatic Session Replication' }
     ]
   },
 
@@ -1930,30 +1931,30 @@ export const MODULES_REGISTRY = {
     navigationOrigin: 'technology',
     badge: 'Industrial Fieldbus',
     tagline: 'Standard RS-485 serial and Ethernet industrial protocol connecting PLCs, digital meters & VFD inverters',
-    description: 'The standard industrial language connecting G-Nova edge gateways directly to shop-floor hardware. Reads and writes holding registers across Schneider, Siemens, ABB, and Delta PLCs, digital energy meters, and variable frequency drives (VFDs).',
+    description: 'The standard industrial protocol linking G-Mark gateways directly to your existing shop-floor machinery. Reads and writes live data across Schneider, Siemens, ABB, and Delta PLCs, digital energy meters, and variable frequency drives (VFDs) without replacing existing hardware.',
     metrics: [
-      { label: 'Baud Rates Supported', sub: 'RS-485 Serial Standards', val: 'Up to 115,200' },
-      { label: 'Register Polling Speed', sub: 'Multi-Register Block Reads', val: '< 25ms' },
-      { label: 'Checksum Verification', sub: 'CRC-16 Polynomial Check', val: '100% Guard' },
-      { label: 'PLC Compatibility', sub: 'Siemens, Schneider, ABB, Delta', val: 'Universal' }
+      { label: 'Baud Rates Supported', sub: 'Standard RS-485 serial speeds up to 1,200m', val: '115,200 bps' },
+      { label: 'Register Polling Speed', sub: 'Fast multi-register reads per machine scan', val: '< 25ms' },
+      { label: 'Checksum Verification', sub: 'CRC-16 check rejects electrical noise errors', val: '100% Guard' },
+      { label: 'PLC Compatibility', sub: 'Works with Siemens, Schneider, ABB & Delta', val: 'Universal' }
     ],
     pillars: [
-      { title: 'RS-485 Two-Wire Differential Bus', desc: 'High-noise-immunity physical layer communicating reliably over cable runs of up to 1,200 meters in noisy factory environments.', badge: 'RS-485 Noise Shield' },
-      { title: 'CRC-16 Error Checking', desc: 'Cyclic Redundancy Check verifying packet data integrity and rejecting packets corrupted by electromagnetic interference.', badge: 'CRC-16 Check' },
-      { title: 'Block Register Polling', desc: 'Reads contiguous holding registers in single transactions to maximize serial bus throughput and reduce query latency.', badge: 'Block Polling' },
-      { title: 'Modbus TCP / RTU Gateway Bridge', desc: 'Seamlessly translates between modern Ethernet Modbus TCP and legacy serial RS-485 Modbus RTU devices.', badge: 'TCP/RTU Bridge' }
+      { title: 'Noise-Resistant RS-485 Wiring (Up to 1,200m)', desc: 'Uses shielded two-wire differential signaling to link up to 32 daisy-chained meters or PLCs across noisy factory floors without signal loss.', badge: 'RS-485 Noise Shield' },
+      { title: 'Automatic CRC-16 Error Verification', desc: 'Verifies every incoming packet with a CRC-16 checksum and discards corrupted frames immediately so electrical interference never triggers false alarms.', badge: 'CRC-16 Check' },
+      { title: 'Fast Multi-Register Block Reads', desc: 'Reads voltage, current, kWh, RPM, and fault registers in contiguous blocks—cutting bus wait times and doubling polling speed.', badge: 'Block Polling' },
+      { title: 'Unified Modbus TCP & Serial RTU Bridge', desc: 'Connects modern Ethernet Modbus TCP controllers and legacy RS-485 serial devices through one unified gateway.', badge: 'TCP/RTU Bridge' }
     ],
     workflow: [
-      { step: '1', title: 'Hardware Bus Initialization', desc: 'Configure serial baud rate, data bits, parity, and stop bits matching target slave PLC.' },
-      { step: '2', title: 'Query Frame Transmission', desc: 'Master gateway issues Function Code 03 (Read Holding Registers) to target device ID.' },
-      { step: '3', title: 'Slave Response & CRC Check', desc: 'Slave returns register byte stream; gateway verifies CRC-16 mathematical checksum.' },
-      { step: '4', title: 'Engineering Unit Scaling', desc: 'Convert raw 16-bit register integers into real-world floating-point values (Volts, Amps, Bar).' }
+      { step: '01', title: 'Configure Port Speed & Device IDs', desc: 'Sets RS-485 baud rate, parity, and unique slave addresses for each connected PLC, energy meter, or VFD.' },
+      { step: '02', title: 'Request Holding & Input Registers', desc: 'Sends clean Modbus read commands (FC03 / FC04) to fetch status coils and contiguous sensor register blocks.' },
+      { step: '03', title: 'Verify Checksum & Reject Noise', desc: 'Validates the device’s response with CRC-16 verification—retrying automatically if motor interference corrupts a frame.' },
+      { step: '04', title: 'Convert Raw Values to Real Units', desc: 'Scales raw 16-bit and 32-bit integers into readable engineering units like °C, Bar, kWh, and Amps.' }
     ],
     technicalSpecs: [
-      { label: 'Supported Protocols', value: 'Modbus RTU (Serial RS-485 / RS-232) & Modbus TCP (Ethernet / IP)' },
-      { label: 'Function Codes Handled', value: 'FC01 (Read Coils), FC02 (Discrete Inputs), FC03 (Holding Regs), FC04 (Input Regs), FC06/16 (Write)' },
-      { label: 'Physical Transceiver', value: 'Galvanically isolated RS-485 transceiver with 2.5kV surge protection' },
-      { label: 'Bus Capacity', value: 'Up to 32 multidrop slave devices per RS-485 bus segment' }
+      { label: 'Supported Protocols', value: 'Modbus RTU (RS-485 / RS-232), Modbus ASCII & Modbus TCP/IP (Ethernet)' },
+      { label: 'Read & Write Commands', value: 'FC01 (Coils), FC02 (Discrete Inputs), FC03 (Holding Registers), FC04, FC05, FC06 & FC16' },
+      { label: 'Industrial Port Isolation', value: 'Optically Isolated RS-485 Transceivers with 2.5kV Surge & ESD Protection' },
+      { label: 'Device Bus Capacity', value: 'Up to 32 Daisy-Chained Devices per RS-485 Port (247 with Repeaters)' }
     ]
   },
 
@@ -1999,31 +2000,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'edge-telemetry-protocols',
     navigationOrigin: 'solutions',
     badge: 'Industrial Edge Hardware',
-    tagline: 'Custom ARM Cortex-M4 microcontroller edge hardware with galvanic isolation, 4G LTE & dry-contact relays',
-    description: 'Proprietary industrial IoT hardware designed and manufactured by G Mark. Built with ruggedized components to withstand factory heat, dust, and electrical surges while executing real-time sensor processing and automated relay trips.',
+    tagline: 'Rugged ARM Cortex-M4 industrial IoT controller with 2.5kV surge isolation, 4G/2G modem & 18h backup',
+    description: 'Purpose-built industrial IoT controller designed and manufactured by G-Mark. Engineered with ruggedized electronics to withstand factory heat, dust, and electrical surges while reading sensors and tripping safety relays in real time.',
     metrics: [
-      { label: 'Processor Core', sub: 'ARM Cortex-M4 with FPU', val: '168 MHz' },
-      { label: 'Galvanic Isolation', sub: 'Surge & Ground Loop Protection', val: '2.5 kV' },
-      { label: 'Operating Temp', sub: 'Industrial Harsh Environment', val: '-20° to +70°C' },
-      { label: 'Cellular Connectivity', sub: '4G LTE Cat-1 with 2G Fallback', val: 'Global Band' }
+      { label: 'Processor Core', sub: 'Dedicated ARM Cortex-M4 processor with FPU', val: '168 MHz' },
+      { label: 'Galvanic Isolation', sub: 'Surge & ground-loop isolation on every port', val: '2.5 kV' },
+      { label: 'Operating Temp', sub: 'Rated for uncooled factory & pump rooms', val: '-20° to +70°C' },
+      { label: 'Cellular Connectivity', sub: 'Global cellular modem with automatic fallback', val: '4G + 2G' }
     ],
     pillars: [
-      { title: 'Galvanic Industrial Isolation', desc: 'Optocoupled inputs and isolated DC-DC converters protect sensitive microcontrollers from high-voltage factory ground loops.', badge: '2.5kV Isolation' },
-      { title: 'Hardware Watchdog Supervisor', desc: 'Dedicated external supervisory IC forces hardware reset if firmware fails to stroke watchdog within 1.6 seconds.', badge: 'Hardware Watchdog' },
-      { title: 'On-Board High-Current Relays', desc: 'Industrial SPDT relays rated at 250VAC / 10A capable of directly driving pump contactors and emergency shutoff valves.', badge: 'Power Relays' },
-      { title: 'Internal LiFePO4 Backup Battery', desc: 'Integrated lithium iron phosphate battery keeps gateway online for 48 hours during total factory power cuts.', badge: 'Backup Battery' }
+      { title: '2.5kV Surge & Ground-Loop Protection', desc: 'Optically isolated inputs and outputs shield the controller board from heavy motor voltage spikes and panel ground noise.', badge: '2.5kV Isolated' },
+      { title: '24/7 Hardware Watchdog Auto-Recovery', desc: 'An independent supervisor chip monitors processor health around the clock and restarts frozen firmware in under 2 seconds.', badge: 'Auto-Recovery' },
+      { title: 'Built-In High-Current Control Relays', desc: 'Includes industrial relays rated at 250VAC / 10A to trip pump contactors, sound hooters, and shut down machines without external relay boards.', badge: '10A Relays' },
+      { title: '18-Hour LiFePO4 Blackout Backup Battery', desc: 'Built-in safe lithium-iron-phosphate battery keeps the gateway running for up to 18 hours during grid power cuts so outage alerts always go through.', badge: '18h Backup' }
     ],
     workflow: [
-      { step: '1', title: 'DIN-Rail Panel Mounting', desc: 'Mount AIPCU gateway on standard 35mm DIN rail inside industrial control panel.' },
-      { step: '2', title: 'Sensor & Contactor Wiring', desc: 'Wire 4-20mA transmitters, RS-485 cables, and pump starter trip relays.' },
-      { step: '3', title: 'Cellular Network Registration', desc: 'Gateway boots, acquires 4G LTE signal, and registers with G Mark cloud server.' },
-      { step: '4', title: 'Autonomous Operational Run', desc: 'Execute continuous sensor acquisition, local safety protection, and telemetry streaming.' }
+      { step: '01', title: 'Snap onto Standard 35mm DIN Rail', desc: 'Clips straight onto standard 35mm DIN rails inside existing electrical control panels—no custom brackets needed.' },
+      { step: '02', title: 'Wire Sensors, Meters & Safety Relays', desc: 'Connects directly to 4–20mA sensors, RS-485 energy meters, limit switches, and emergency shutoff relays.' },
+      { step: '03', title: 'Power Up & Auto-Connect to Cloud', desc: 'Accepts wide 9V–36V DC industrial power and connects automatically to G-Mark Cloud via cellular SIM or Ethernet.' },
+      { step: '04', title: 'Run Safety Checks & Live Telemetry 24/7', desc: 'Monitors thresholds locally every millisecond while streaming live readings to your dashboard and mobile alerts.' }
     ],
     technicalSpecs: [
-      { label: 'Microcontroller', value: 'STM32F407 High-Performance ARM Cortex-M4 with Hardware Floating Point Unit' },
-      { label: 'Input Channels', value: '4x 4-20mA Analog Inputs, 6x Optoisolated Digital Inputs, 1x RS-485 Port' },
-      { label: 'Output Channels', value: '4x 250VAC/10A Form-C Mechanical Relays, 2x Open-Collector Transistor Outputs' },
-      { label: 'Enclosure Rating', value: 'Flame-retardant ABS DIN-rail enclosure with IP54 ingress protection' }
+      { label: 'Industrial Processor', value: '168 MHz ARM Cortex-M4 with Floating-Point Unit (FPU) & Hardware Watchdog' },
+      { label: 'Sensor & Meter Inputs', value: '4× 4–20mA Analog Inputs, 4× Optically Isolated Digital Inputs & RS-485 Modbus Port' },
+      { label: 'Control Relay Outputs', value: '4× Heavy-Duty SPDT Relays (250VAC / 10A Rated) + Dedicated Alarm Buzzer Output' },
+      { label: 'Rugged Enclosure', value: 'Flame-Retardant IP40 Industrial ABS/Aluminum Case for 35mm DIN-Rail Mounting' }
     ]
   },
 
@@ -2034,31 +2035,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'edge-telemetry-protocols',
     navigationOrigin: 'technology',
     badge: 'Geospatial Engineering',
-    tagline: 'High-precision GNSS positioning, spatial indexing, ray-casting point-in-polygon & travel telemetry',
-    description: 'The geospatial computing engine powering G-Track and middle-mile fleet logistics. Executes sub-meter multi-GNSS tracking, spatial indexing via R-Trees and Uber H3 hexagonal bins, and microsecond ray-casting point-in-polygon geofencing calculations.',
+    tagline: 'High-precision NavIC + GPS positioning, H3 spatial indexing & sub-second geo-fencing alerts',
+    description: 'High-precision location and boundary engine powering G-Track field teams and middle-mile delivery fleets. Combines Indian NavIC + GPS satellite positioning with instant custom polygon geo-fences to trigger arrival, departure, and route deviation alerts in under half a second.',
     metrics: [
-      { label: 'Point-in-Polygon Speed', sub: 'Ray-Casting Algorithm Latency', val: '< 2μs' },
-      { label: 'Spatial Indexing', sub: 'Uber H3 Hexagonal Grid & PostGIS', val: 'Resolution 9' },
-      { label: 'Geofence Breach Notice', sub: 'Boundary Entry/Exit Detection', val: '< 500ms' },
-      { label: 'Satellite Support', sub: 'Multi-Constellation GNSS', val: 'NavIC / GPS' }
+      { label: 'Point-in-Polygon Speed', sub: 'Instant custom polygon boundary checks', val: '< 2µs' },
+      { label: 'Spatial Indexing', sub: 'Fast city & highway spatial clustering', val: 'H3 Grid 9' },
+      { label: 'Geofence Breach Notice', sub: 'Real-time zone entry & exit alert dispatch', val: '< 500ms' },
+      { label: 'Satellite Support', sub: 'Indian & global multi-satellite accuracy', val: 'NavIC + GPS' }
     ],
     pillars: [
-      { title: 'Ray-Casting Point-in-Polygon Engine', desc: 'High-speed mathematical algorithm determining whether a vehicle coordinate is inside or outside complex polygonal geofences.', badge: 'Ray-Casting' },
-      { title: 'Uber H3 Hexagonal Spatial Index', desc: 'Discretizes geographic space into hierarchical hexagonal cells for ultra-fast spatial search and density heatmaps.', badge: 'H3 Spatial' },
-      { title: 'Speed & Directional Vectoring', desc: 'Calculates instantaneous speed, heading azimuth, and acceleration vectors to identify harsh braking or speeding.', badge: 'Vector Analytics' },
-      { title: 'PostGIS Spatial Query Engine', desc: 'Executes geographic distance, containment, and intersection queries using PostgreSQL PostGIS extension.', badge: 'PostGIS Engine' }
+      { title: 'Custom Polygon Geo-Fence Detection', desc: 'Checks in microseconds whether a truck or field rep is inside or outside complex factory gates, delivery hubs, or restricted zones.', badge: 'Ray-Casting' },
+      { title: 'Fast Hexagonal Map Indexing (Uber H3)', desc: 'Divides service territories into uniform hexagonal cells so nearby vehicle lookups and regional density heatmaps load instantly.', badge: 'H3 Spatial' },
+      { title: 'Live Speed, Heading & Harsh-Braking Alerts', desc: 'Tracks live speed, direction changes, and sudden deceleration to flag overspeeding, sharp turns, or unsafe driving immediately.', badge: 'Vector Analytics' },
+      { title: 'Route Distance & Corridor Deviation Checks', desc: 'Uses PostgreSQL PostGIS spatial queries to calculate exact road distances, nearest hub matches, and off-route highway alerts.', badge: 'PostGIS Engine' }
     ],
     workflow: [
-      { step: '1', title: 'GNSS Satellite Fix', desc: 'Hardware receiver locks to minimum 8 satellites to compute 3D position and dilution of precision (DOP).' },
-      { step: '2', title: 'Spatial Index Lookup', desc: 'Map coordinate to H3 hexagonal index to find nearby geofence boundary fences.' },
-      { step: '3', title: 'Ray-Casting Boundary Evaluation', desc: 'Execute intersection algorithm; detect boundary transition (Entered, Exited, Stayed).' },
-      { step: '4', title: 'Event Dispatch & Trail Plotting', desc: 'Emit geofence breach event and append point to vehicle movement history.' }
+      { step: '01', title: 'Capture Multi-Satellite NavIC & GPS Fix', desc: 'Receives sub-meter coordinates, speed, heading, and satellite lock quality from vehicle trackers and mobile apps.' },
+      { step: '02', title: 'Filter Nearby Zones via Spatial Index', desc: 'Uses R-Tree and H3 spatial indexes to narrow down candidate customer sites and geo-fences in milliseconds.' },
+      { step: '03', title: 'Verify Boundary Entry or Exit', desc: 'Runs exact point-in-polygon checks with anti-jitter buffering so vehicles parked near a gate never trigger false alarms.' },
+      { step: '04', title: 'Update Live Map Trail & Dispatch Alerts', desc: 'Draws smooth vehicle trails on the live dispatcher map and sends instant WhatsApp or push alerts on boundary breaches.' }
     ],
     technicalSpecs: [
-      { label: 'Spatial Engine', value: 'PostgreSQL 16 with PostGIS 3.4 Spatial Database Extension' },
-      { label: 'Geofencing Algorithm', value: 'Optimized Jordan Curve theorem ray-casting in C++ / WebAssembly' },
-      { label: 'Coordinate System', value: 'WGS 84 (EPSG:4326) with projected metric conversion to EPSG:3857' },
-      { label: 'Spatial Indexing', value: 'Uber H3 Discrete Global Grid System & R-Tree GiST indexes' }
+      { label: 'Spatial Database Engine', value: 'PostgreSQL 16 with PostGIS 3.4 Spatial Extension & Route History' },
+      { label: 'Geo-Fence Calculation', value: 'Optimized Point-in-Polygon Engine (< 2µs Check Latency) with Anti-Drift Buffering' },
+      { label: 'Coordinate & Map Standards', value: 'WGS 84 (EPSG:4326) GPS/NavIC Coordinates with Metric Distance Projections' },
+      { label: 'Fast Spatial Indexing', value: 'GiST R-Tree Indexes + Uber H3 Hexagonal Grid (Resolutions 7–11)' }
     ]
   },
 
@@ -2108,30 +2109,30 @@ export const MODULES_REGISTRY = {
     navigationOrigin: 'technology',
     badge: 'Industrial Framework',
     tagline: 'Man, Machine, Material & Method relational governance engine for Total Productive Maintenance (TPM)',
-    description: 'The industrial operational logic driving G Mark CMMS. Digitizes the renowned Japanese 4M manufacturing model, linking technician skill competencies (Man), telemetry degradation (Machine), inventory buffer stocks (Material), and standard operating procedures (Method).',
+    description: 'The shop-floor operating model behind G-Mark Maintenance (CMMS). Digitizes the proven Japanese 4M manufacturing standard—connecting technician skills (Man), live machine health (Machine), spare-part stock (Material), and safety checklists (Method) in one workflow.',
     metrics: [
-      { label: 'Framework Pillars', sub: 'Man, Machine, Material, Method', val: '4 Pillars' },
-      { label: 'TPM Alignment', sub: 'Total Productive Maintenance', val: 'ISO 55000' },
-      { label: 'OEE Optimization', sub: 'Plant-Wide Productivity Lift', val: '+ 18%' },
-      { label: 'Data Relationship', sub: 'Interconnected 4M Graph', val: 'Unified' }
+      { label: 'Framework Pillars', sub: 'Man, Machine, Material & Method linked live', val: '4 Pillars' },
+      { label: 'TPM Alignment', sub: 'Built for international asset management audits', val: 'ISO 55000' },
+      { label: 'OEE Optimization', sub: 'Higher machine uptime & faster repairs', val: '+18% OEE' },
+      { label: 'Data Relationship', sub: 'One digital audit trail for every machine', val: 'Unified' }
     ],
     pillars: [
-      { title: 'Man: Skill Matrix & Labor Allocation', desc: 'Tracks technician certifications, training hours, and work order execution speeds to assign appropriate personnel.', badge: 'Man Pillar' },
-      { title: 'Machine: Asset Trees & Telemetry', desc: 'Multi-tiered equipment parent-child hierarchy linked directly with live vibration and temperature telemetry.', badge: 'Machine Pillar' },
-      { title: 'Material: MRO Spares & Inventory', desc: 'Tracks critical spare parts, warehouse bins, reorder thresholds, and direct consumption cost center ledgers.', badge: 'Material Pillar' },
-      { title: 'Method: Digital SOPs & Safety Rules', desc: 'Step-by-step procedures, photo proof requirements, tolerance gates, and LOTO safety verification.', badge: 'Method Pillar' }
+      { title: '1. Man: Technician Skill Matrix & Shift Roster', desc: 'Tracks electrician, fitter, and PLC certifications—assigning repairs only to qualified staff currently on shift.', badge: 'Man (Skills)' },
+      { title: '2. Machine: Asset Hierarchy & Live Sensor Health', desc: 'Maps every production line, motor, and pump with live vibration, temperature, and runtime alerts.', badge: 'Machine (Health)' },
+      { title: '3. Material: MRO Spare Parts & Reorder Alerts', desc: 'Links critical bearings, belts, and seals directly to machines—reserving stock on breakdown and posting usage straight to your ledger.', badge: 'Material (Spares)' },
+      { title: '4. Method: Digital SOPs & LOTO Safety Checks', desc: 'Attaches step-by-step repair checklists, torque specs, and mandatory Lockout/Tagout (LOTO) safety sign-offs to every work order.', badge: 'Method (SOPs)' }
     ],
     workflow: [
-      { step: '1', title: 'Asset & Skill Cataloging', desc: 'Configure 4M entities: machine hierarchies, technician skills, spare parts, and standard SOPs.' },
-      { step: '2', title: 'Maintenance Event Trigger', desc: 'Breakdown or PM alert fires; system checks asset location and required spare parts.' },
-      { step: '3', title: 'Automated 4M Synthesis', desc: 'Dispatch work order binding qualified technician (Man), machine telemetry (Machine), spares (Material), and SOP (Method).' },
-      { step: '4', title: 'Post-Maintenance Review', desc: 'Record completed work, verify machine operational recovery, and update reliability database.' }
+      { step: '01', title: 'Link Machines, Skills, Spares & SOPs', desc: 'Connects every machine to its certified technicians, bill of spare parts, and standard repair checklists.' },
+      { step: '02', title: 'Detect Fault or Scheduled Service Due', desc: 'Triggers a work order automatically from a sensor alarm, runtime hour counter, or operator breakdown report.' },
+      { step: '03', title: 'Assign Technician, Reserve Parts & Load SOP', desc: 'Dispatches the right technician (Man) to the asset (Machine), reserves spares (Material), and opens the safety checklist (Method).' },
+      { step: '04', title: 'Verify Repair & Update Uptime Score', desc: 'Logs LOTO sign-off, deducts used spare parts, and updates MTBF and OEE reliability scores automatically.' }
     ],
     technicalSpecs: [
-      { label: 'Standard Framework', value: 'Japanese Total Productive Maintenance (TPM) 4M Manufacturing Model' },
-      { label: 'Data Model', value: 'Relational Graph schema interconnecting Staff, Assets, Spares, and Procedures' },
-      { label: 'Reliability Metrics', value: 'Overall Equipment Effectiveness (OEE), Availability, Performance, Quality' },
-      { label: 'Compliance Standards', value: 'ISO 55001 Asset Management & OHSAS 18001 / ISO 45001 Safety Standards' }
+      { label: 'Maintenance Methodology', value: 'Japanese Total Productive Maintenance (TPM) & 4M Governance Model' },
+      { label: 'Connected 4M Links', value: 'Live Links Across Technician Skills, Equipment Trees, Spare Parts & Digital SOPs' },
+      { label: 'Reliability Metrics', value: 'Automatic OEE, MTBF (Mean Time Between Failures) & MTTR Tracking' },
+      { label: 'Safety & Audit Standards', value: 'Aligned with ISO 55000 Asset Management & OSHA LOTO Safety Rules' }
     ]
   },
 
@@ -2212,31 +2213,31 @@ export const MODULES_REGISTRY = {
     categorySlug: 'enterprise-logic-governance',
     navigationOrigin: 'technology',
     badge: 'Integration Architecture',
-    tagline: 'Standardized REST API resource endpoints, event-driven webhooks & enterprise integration middleware',
-    description: 'The enterprise integration bus. Enables bi-directional data exchange between G Mark and third-party corporate systems (SAP, Oracle, Tally, Salesforce) via secure RESTful APIs and reliable event-driven webhook callbacks with automated exponential retry schedules.',
+    tagline: 'Two-way JSON REST APIs, signed event webhooks & 24-hour retry queues for SAP, Tally & ERP sync',
+    description: 'Two-way integration bridge connecting G-Mark with SAP, Oracle, Tally, Salesforce, and custom corporate tools. Uses clean JSON REST APIs and signed webhook events with automatic retries so invoice, order, and payment updates stay in sync across every system.',
     metrics: [
-      { label: 'API Uptime SLA', sub: 'Enterprise Gateway Availability', val: '99.95%' },
-      { label: 'Webhook Delivery', sub: 'Retry-Protected Dispatch', val: '99.99%' },
-      { label: 'Response Latency', sub: 'Optimized Endpoint Speed', val: '< 40ms' },
-      { label: 'Payload Security', sub: 'HMAC-SHA256 Signatures', val: 'Cryptographic' }
+      { label: 'API Uptime SLA', sub: 'Reliable API gateway uptime for live sync', val: '99.95%' },
+      { label: 'Webhook Delivery', sub: 'Guaranteed webhook delivery with auto-retry', val: '99.99%' },
+      { label: 'Response Latency', sub: 'Fast event dispatch the moment records save', val: '< 40ms' },
+      { label: 'Payload Security', sub: 'Cryptographic signature on every webhook', val: 'SHA-256' }
     ],
     pillars: [
-      { title: 'Standardized RESTful Endpoints', desc: 'Predictable resource-oriented URLs, standard HTTP response codes, and JSON-encoded response payloads.', badge: 'REST Standards' },
-      { title: 'Asynchronous Webhook Callbacks', desc: 'Notifies external ERP and CRM systems immediately when invoices are generated, payments clear, or alarms fire.', badge: 'Async Webhooks' },
-      { title: 'HMAC-SHA256 Request Verification', desc: 'Calculates cryptographic signature for each webhook payload allowing recipients to verify authenticity and integrity.', badge: 'HMAC Signing' },
-      { title: 'Exponential Backoff Retry Schedule', desc: 'Automatically retries failed webhook deliveries up to 5 times over 24 hours if destination server is temporarily down.', badge: 'Auto Retry' }
+      { title: 'Clean, Predictable RESTful JSON APIs', desc: 'Standard REST endpoints with clear HTTP status codes, pagination, and JSON payloads—making it straightforward to pull or push invoices, stock, and customer records.', badge: 'REST JSON' },
+      { title: 'Instant Event Webhooks (No Polling Delays)', desc: 'Pushes real-time JSON updates to SAP, Tally, or custom apps the exact second an invoice is generated, payment clears, or machine alarm fires.', badge: 'Async Webhooks' },
+      { title: 'Tamper-Proof HMAC-SHA256 Signatures', desc: 'Signs every outgoing webhook with a secret HMAC-SHA256 header so your receiving server can verify the message came directly from G-Mark.', badge: 'HMAC Signing' },
+      { title: '24-Hour Smart Retry Queue (Up to 8 Attempts)', desc: 'If a partner server is down for maintenance, G-Mark queues the webhook and retries automatically with exponential backoff for up to 24 hours.', badge: 'Auto Retry' }
     ],
     workflow: [
-      { step: '1', title: 'Webhook Endpoint Registration', desc: 'External customer registers secure HTTPS callback URL and receives secret signing key.' },
-      { step: '2', title: 'System Event Trigger', desc: 'Business event occurs (e.g. Sales invoice generated or vibration trip triggered).' },
-      { step: '3', title: 'HMAC Signature Computation', desc: 'Sign JSON payload using secret key and append `X-GMark-Signature` header.' },
-      { step: '4', title: 'Guaranteed Delivery Dispatch', desc: 'Post payload to external endpoint; queue retry in BullMQ queue if response is non-200.' }
+      { step: '01', title: 'Register Partner URL & Event Triggers', desc: 'Configures the destination HTTPS webhook URL, chooses exact events (Invoice Paid, Order Created), and generates a shared signing secret.' },
+      { step: '02', title: 'Capture Live ERP or Sensor Event', desc: 'Queues a clean, structured JSON payload in under 40ms whenever a matching business record or machine status updates.' },
+      { step: '03', title: 'Sign Payload with HMAC-SHA256', desc: 'Computes a unique cryptographic signature from the payload and secret key and attaches it to the request header.' },
+      { step: '04', title: 'Deliver & Confirm HTTP 200 Receipt', desc: 'Posts the signed event to your server, logs the HTTP 200 confirmation, or schedules automatic retries if delivery times out.' }
     ],
     technicalSpecs: [
-      { label: 'HTTP Framework', value: 'NestJS with Fastify high-performance HTTP adapter' },
-      { label: 'Queue Engine', value: 'BullMQ with Redis-backed distributed task queue and retry scheduler' },
-      { label: 'Signature Algorithm', value: 'HMAC with SHA-256 hash function' },
-      { label: 'Rate Limiting', value: 'Redis token-bucket rate limiter with customizable enterprise tier limits' }
+      { label: 'API Server Engine', value: 'NestJS with High-Speed Fastify HTTP Adapter & OpenAPI / Swagger Docs' },
+      { label: 'Persistent Retry Queue', value: 'BullMQ & Redis Job Queue with Up to 8 Exponential Backoff Retries over 24 Hours' },
+      { label: 'Webhook Security', value: 'HMAC-SHA256 Payload Signatures + Mandatory HTTPS / TLS 1.3 Encryption' },
+      { label: 'Traffic & Rate Protection', value: 'Token-Bucket Rate Limiter per API Key with Instant Burst Headers' }
     ]
   }
 };

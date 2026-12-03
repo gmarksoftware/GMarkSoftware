@@ -25,6 +25,34 @@ import QrBarcodeScanPage from '../components/apps/QrBarcodeScanPage';
 import ClusterBatchRoutingPage from '../components/apps/ClusterBatchRoutingPage';
 import VillageNodeIngestionPage from '../components/apps/VillageNodeIngestionPage';
 import DoorstepBuyerOtpPage from '../components/apps/DoorstepBuyerOtpPage';
+import LiveGpsTelemetryPage from '../components/apps/LiveGpsTelemetryPage';
+import GeoFencedAttendancePage from '../components/apps/GeoFencedAttendancePage';
+import BeatRoutePlanningPage from '../components/apps/BeatRoutePlanningPage';
+import OnFieldOrderBookingPage from '../components/apps/OnFieldOrderBookingPage';
+import ClientVisitVerificationPage from '../components/apps/ClientVisitVerificationPage';
+import B2bBulkBuyerPage from '../components/apps/B2bBulkBuyerPage';
+import DigitalMandiPricePage from '../components/apps/DigitalMandiPricePage';
+import MasterProductCatalogPage from '../components/apps/MasterProductCatalogPage';
+import T1DirectPayoutsPage from '../components/apps/T1DirectPayoutsPage';
+import InteractiveKanbanSprintsPage from '../components/apps/InteractiveKanbanSprintsPage';
+import RaciGovernanceMatrixPage from '../components/apps/RaciGovernanceMatrixPage';
+import GanttTimelinesCalendarPage from '../components/apps/GanttTimelinesCalendarPage';
+import AbsenceLeaveSchedulingPage from '../components/apps/AbsenceLeaveSchedulingPage';
+import RoleBasedDashboardsPage from '../components/apps/RoleBasedDashboardsPage';
+import RealTimeWebsocketBusPage from '../components/apps/RealTimeWebsocketBusPage';
+import MultiChannelAlertEnginePage from '../components/apps/MultiChannelAlertEnginePage';
+import TimescaleDbTimeseriesPage from '../components/apps/TimescaleDbTimeseriesPage';
+import DigitalDocumentVaultPage from '../components/apps/DigitalDocumentVaultPage';
+import EdgeMicroserviceGatewaysPage from '../components/apps/EdgeMicroserviceGatewaysPage';
+import ReactViteArchitecturePage from '../components/apps/ReactViteArchitecturePage';
+import RedisEventStreamingPage from '../components/apps/RedisEventStreamingPage';
+import PrismaMultiTenancyPage from '../components/apps/PrismaMultiTenancyPage';
+import MqttTelemetryBrokerPage from '../components/apps/MqttTelemetryBrokerPage';
+import ModbusFieldBusPage from '../components/apps/ModbusFieldBusPage';
+import AipcuEdgeGatewaysPage from '../components/apps/AipcuEdgeGatewaysPage';
+import GpsTelemetryGeofencingPage from '../components/apps/GpsTelemetryGeofencingPage';
+import FourMAssetGovernancePage from '../components/apps/FourMAssetGovernancePage';
+import RestApiWebhookWebbusPage from '../components/apps/RestApiWebhookWebbusPage';
 import UniversalModuleDetailPage from '../components/apps/UniversalModuleDetailPage';
 import { getModuleById } from '../data/modulesRegistry';
 import DetailSubNavBar from '../components/DetailSubNavBar';
@@ -117,10 +145,157 @@ export default function AppDetailPage({ app, onBack, onOpenExpertModal, onSelect
       );
     }
 
+    // If Client Visit Verification is selected, render dedicated ClientVisitVerificationPage
+    if (
+      app?.id === 'client-visit-verification' ||
+      app?.name?.toLowerCase().includes('client visit') ||
+      app?.name?.toLowerCase().includes('visit verification')
+    ) {
+      return (
+        <ClientVisitVerificationPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If On-Field Digital Order Booking is selected, render dedicated OnFieldOrderBookingPage
+    if (
+      app?.id === 'on-field-order-booking' ||
+      app?.name?.toLowerCase().includes('order booking') ||
+      app?.name?.toLowerCase().includes('on-field')
+    ) {
+      return (
+        <OnFieldOrderBookingPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If Beat & Route Planning is selected, render dedicated BeatRoutePlanningPage
+    if (
+      app?.id === 'beat-route-planning' ||
+      app?.id === 'dynamic-beat-planning' ||
+      app?.name?.toLowerCase().includes('beat & route') ||
+      app?.name?.toLowerCase().includes('beat planning')
+    ) {
+      return (
+        <BeatRoutePlanningPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If Geo-Fenced Mobile Attendance is selected, render dedicated GeoFencedAttendancePage
+    if (
+      app?.id === 'geofenced-mobile-attendance' ||
+      app?.id === 'geo-punch-attendance' ||
+      app?.name?.toLowerCase().includes('geo-fenced') ||
+      app?.name?.toLowerCase().includes('mobile attendance')
+    ) {
+      return (
+        <GeoFencedAttendancePage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If Live GPS Telemetry & Trails is selected, render dedicated LiveGpsTelemetryPage
+    if (
+      app?.id === 'live-gps-telemetry-trails' ||
+      app?.id === 'live-gps-trails' ||
+      app?.id === 'gps-telemetry-trails' ||
+      app?.name?.toLowerCase().includes('live gps') ||
+      app?.name?.toLowerCase().includes('telemetry & trails')
+    ) {
+      return (
+        <LiveGpsTelemetryPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
     // If G-Track is selected, render full G Mark Tracking & Field Force Management page
     if (app?.id === 'g-track' || app?.id === 'gtrack' || app?.id === 'tracking' || app?.name?.toLowerCase().includes('track')) {
       return (
         <GTrackAppDetailPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If T+1 Direct Bank Payouts is selected, render dedicated T1DirectPayoutsPage
+    if (
+      app?.id === 't1-direct-bank-payouts' ||
+      app?.name?.toLowerCase().includes('bank payout') ||
+      app?.name?.toLowerCase().includes('t+1')
+    ) {
+      return (
+        <T1DirectPayoutsPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If Master Product Catalog is selected, render dedicated MasterProductCatalogPage
+    if (
+      app?.id === 'master-product-catalog' ||
+      app?.name?.toLowerCase().includes('master product') ||
+      app?.name?.toLowerCase().includes('product catalog')
+    ) {
+      return (
+        <MasterProductCatalogPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If Digital Mandi Price Discovery is selected, render dedicated DigitalMandiPricePage
+    if (
+      app?.id === 'digital-mandi-price-discovery' ||
+      app?.name?.toLowerCase().includes('mandi price') ||
+      app?.name?.toLowerCase().includes('price discovery')
+    ) {
+      return (
+        <DigitalMandiPricePage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If B2B Bulk Buyer Platform is selected, render dedicated B2bBulkBuyerPage
+    if (
+      app?.id === 'b2b-bulk-buyer-platform' ||
+      app?.name?.toLowerCase().includes('bulk buyer')
+    ) {
+      return (
+        <B2bBulkBuyerPage
           app={app}
           onBack={onBack}
           onOpenExpertModal={onOpenExpertModal}
@@ -169,6 +344,86 @@ export default function AppDetailPage({ app, onBack, onOpenExpertModal, onSelect
     if (app?.id === 'shg-app' || app?.id === 'shg-transporter' || app?.name?.toLowerCase().includes('shg')) {
       return (
         <ShgAppDetailPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If Absence & Leave Scheduling Sync is selected, render dedicated AbsenceLeaveSchedulingPage
+    if (
+      app?.id === 'absence-leave-scheduling' ||
+      app?.name?.toLowerCase().includes('absence') ||
+      app?.name?.toLowerCase().includes('leave scheduling')
+    ) {
+      return (
+        <AbsenceLeaveSchedulingPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If Role-Based Dashboards is selected, render dedicated RoleBasedDashboardsPage
+    if (
+      app?.id === 'role-based-dashboards' ||
+      app?.name?.toLowerCase().includes('role-based dashboard') ||
+      app?.name?.toLowerCase().includes('role-based')
+    ) {
+      return (
+        <RoleBasedDashboardsPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If Gantt Timelines & Calendar is selected, render dedicated GanttTimelinesCalendarPage
+    if (
+      app?.id === 'gantt-timelines-calendar' ||
+      app?.name?.toLowerCase().includes('gantt') ||
+      app?.name?.toLowerCase().includes('timelines & calendar')
+    ) {
+      return (
+        <GanttTimelinesCalendarPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If RACI Governance Matrix is selected, render dedicated RaciGovernanceMatrixPage
+    if (
+      app?.id === 'raci-governance-matrix' ||
+      app?.name?.toLowerCase().includes('raci') ||
+      app?.name?.toLowerCase().includes('role & approval matrix')
+    ) {
+      return (
+        <RaciGovernanceMatrixPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If Interactive Kanban & Sprints is selected, render dedicated InteractiveKanbanSprintsPage
+    if (
+      app?.id === 'interactive-kanban-sprints' ||
+      app?.name?.toLowerCase().includes('kanban') ||
+      app?.name?.toLowerCase().includes('sprint')
+    ) {
+      return (
+        <InteractiveKanbanSprintsPage
           app={app}
           onBack={onBack}
           onOpenExpertModal={onOpenExpertModal}
@@ -349,6 +604,226 @@ export default function AppDetailPage({ app, onBack, onOpenExpertModal, onSelect
     if (app?.id === 'doorstep-buyer-otp-handover' || app?.id === 'doorstep-otp' || app?.id === 'buyer-otp' || (app?.name?.toLowerCase().includes('doorstep') && app?.name?.toLowerCase().includes('otp')) || (app?.name?.toLowerCase().includes('buyer') && app?.name?.toLowerCase().includes('otp')) || (app?.name?.toLowerCase().includes('otp') && app?.name?.toLowerCase().includes('handover'))) {
       return (
         <DoorstepBuyerOtpPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If Real-Time WebSocket Bus is selected, render dedicated RealTimeWebsocketBusPage
+    if (
+      app?.id === 'real-time-websocket-bus' ||
+      app?.name?.toLowerCase().includes('websocket') ||
+      app?.name?.toLowerCase().includes('real-time live data sync')
+    ) {
+      return (
+        <RealTimeWebsocketBusPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If Multi-Channel Alert Engine is selected, render dedicated MultiChannelAlertEnginePage
+    if (
+      app?.id === 'multichannel-alert-engine' ||
+      app?.name?.toLowerCase().includes('multi-channel alert') ||
+      app?.name?.toLowerCase().includes('alert engine')
+    ) {
+      return (
+        <MultiChannelAlertEnginePage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If TimescaleDB Timeseries is selected, render dedicated TimescaleDbTimeseriesPage
+    if (
+      app?.id === 'timescaledb-timeseries' ||
+      app?.name?.toLowerCase().includes('timescaledb') ||
+      app?.name?.toLowerCase().includes('high-speed historical logs')
+    ) {
+      return (
+        <TimescaleDbTimeseriesPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If Digital Document Vault is selected, render dedicated DigitalDocumentVaultPage
+    if (
+      app?.id === 'digital-document-vault' ||
+      app?.name?.toLowerCase().includes('document vault')
+    ) {
+      return (
+        <DigitalDocumentVaultPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If Edge Microservice Gateways is selected, render dedicated EdgeMicroserviceGatewaysPage
+    if (
+      app?.id === 'edge-microservice-gateways' ||
+      app?.name?.toLowerCase().includes('edge microservice') ||
+      app?.name?.toLowerCase().includes('cloud & edge gateways')
+    ) {
+      return (
+        <EdgeMicroserviceGatewaysPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If React 18 & Vite Architecture is selected, render dedicated ReactViteArchitecturePage
+    if (
+      app?.id === 'tech-react-vite' ||
+      app?.name?.toLowerCase().includes('react 18 & vite') ||
+      app?.name?.toLowerCase().includes('modern fast web interface')
+    ) {
+      return (
+        <ReactViteArchitecturePage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If Redis Event Streaming & Cache is selected, render dedicated RedisEventStreamingPage
+    if (
+      app?.id === 'tech-redis-streaming' ||
+      app?.name?.toLowerCase().includes('redis event') ||
+      app?.name?.toLowerCase().includes('high-speed live cache')
+    ) {
+      return (
+        <RedisEventStreamingPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If Prisma ORM & Multi-Tenancy is selected, render dedicated PrismaMultiTenancyPage
+    if (
+      app?.id === 'tech-prisma-multitenancy' ||
+      app?.name?.toLowerCase().includes('prisma orm') ||
+      app?.name?.toLowerCase().includes('isolated multi-company data security')
+    ) {
+      return (
+        <PrismaMultiTenancyPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If MQTT Telemetry Broker (QoS 2) is selected, render dedicated MqttTelemetryBrokerPage
+    if (
+      app?.id === 'tech-mqtt-broker' ||
+      app?.name?.toLowerCase().includes('mqtt telemetry') ||
+      app?.name?.toLowerCase().includes('mqtt')
+    ) {
+      return (
+        <MqttTelemetryBrokerPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If Modbus RTU / TCP Field Bus is selected, render dedicated ModbusFieldBusPage
+    if (
+      app?.id === 'tech-modbus-fieldbus' ||
+      app?.name?.toLowerCase().includes('modbus')
+    ) {
+      return (
+        <ModbusFieldBusPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If AIPCU Hardware Edge Gateways is selected, render dedicated AipcuEdgeGatewaysPage
+    if (
+      app?.id === 'tech-aipcu-hardware' ||
+      app?.name?.toLowerCase().includes('aipcu')
+    ) {
+      return (
+        <AipcuEdgeGatewaysPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If GPS Telemetry & Geo-Fencing is selected, render dedicated GpsTelemetryGeofencingPage
+    if (
+      app?.id === 'tech-gps-telemetry' ||
+      app?.name?.toLowerCase().includes('gps telemetry') ||
+      app?.name?.toLowerCase().includes('geo-fencing')
+    ) {
+      return (
+        <GpsTelemetryGeofencingPage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If 4M Asset Governance Framework is selected, render dedicated FourMAssetGovernancePage
+    if (
+      app?.id === 'tech-4m-asset-framework' ||
+      app?.name?.toLowerCase().includes('4m asset governance')
+    ) {
+      return (
+        <FourMAssetGovernancePage
+          app={app}
+          onBack={onBack}
+          onOpenExpertModal={onOpenExpertModal}
+          onSelectApp={onSelectApp}
+        />
+      );
+    }
+
+    // If RESTful APIs & Webhook Webbus is selected, render dedicated RestApiWebhookWebbusPage
+    if (
+      app?.id === 'tech-restful-webhooks' ||
+      app?.name?.toLowerCase().includes('webhook webbus') ||
+      app?.name?.toLowerCase().includes('restful apis & webhook')
+    ) {
+      return (
+        <RestApiWebhookWebbusPage
           app={app}
           onBack={onBack}
           onOpenExpertModal={onOpenExpertModal}

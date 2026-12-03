@@ -273,83 +273,30 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
               <span>Field Workforce Intelligence & </span>
               <br className="hidden sm:inline" />
               <span className="relative inline-block whitespace-nowrap">
-                <span className="relative z-10 font-extrabold" style={{ color: '#FC787D' }}>
+                <span className="relative z-10 font-extrabold text-[#E11D48]">
                   Tracking
                 </span>
-                {/* Hand-drawn marker brush stroke highlight */}
+                {/* Signature curved crimson SVG underline */}
                 <svg
-                  className="absolute -bottom-2 sm:-bottom-3 left-0 w-full h-3 sm:h-4.5 pointer-events-none z-0 overflow-visible"
-                  viewBox="0 0 260 22"
+                  className="absolute -bottom-2 sm:-bottom-2.5 left-0 w-full h-3 sm:h-3.5 pointer-events-none z-0 overflow-visible"
+                  viewBox="0 0 260 18"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                   preserveAspectRatio="none"
+                  aria-hidden="true"
                 >
                   <path
-                    d="M 4,14 Q 130,5 256,12 Q 130,20 6,17"
-                    fill="#FC787D"
-                    fillOpacity="0.2"
+                    d="M 4 12 C 65 3, 165 2, 256 10 C 175 14, 95 16, 28 15"
+                    stroke="#E11D48"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="animate-svg-draw opacity-90"
                   />
                 </svg>
               </span>
               <span className="text-slate-900 font-extrabold"> System</span>
             </h1>
-
-            {/* Floating App Logo Square Card with Hand-drawn Curved Arrow */}
-            <div className="hidden sm:flex absolute -right-28 md:-right-36 lg:-right-44 bottom-1 md:bottom-2 items-end z-20 pointer-events-none">
-              {/* Hand-drawn curved arrow pointing to the text in #FC787D */}
-              <svg
-                className="w-14 h-10 md:w-16 md:h-12 lg:w-20 lg:h-14 pointer-events-none overflow-visible -mr-1 mb-2"
-                viewBox="0 0 80 50"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M 76 38 C 55 46, 24 38, 8 14"
-                  stroke="#FC787D"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  fill="none"
-                />
-                <path
-                  d="M 6 24 L 8 12 L 20 16"
-                  stroke="#FC787D"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="none"
-                />
-              </svg>
-
-              {/* App Logo Square Card */}
-              <div
-                style={{
-                  width: '92px',
-                  height: '92px',
-                  borderRadius: '22px',
-                  backgroundColor: '#FFFFFF',
-                  border: '1.5px solid #CBD5E1',
-                  padding: '8px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: '0 12px 30px -4px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.04)',
-                  flexShrink: 0,
-                  overflow: 'hidden'
-                }}
-              >
-                <img
-                  src={getAssetUrl("/G Track logo.png")}
-                  alt="G Track Logo"
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'contain',
-                    transform: 'scale(0.9)',
-                    borderRadius: '12px'
-                  }}
-                />
-              </div>
-            </div>
           </div>
 
           <p
@@ -367,13 +314,14 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
             Live GPS location tracking, selfie & location-verified attendance, client meeting check-ins, and instant travel expense claims—giving managers complete visibility over every field sales and service rep.
           </p>
 
-          {/* Action Button styled in signature G-Mark crimson/coral */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '3.75rem', position: 'relative', zIndex: 1 }}>
+          {/* Action Button styled in signature G-Mark crimson */}
+          <div className="flex justify-center gap-4 mb-12 relative z-10">
             <button
+              type="button"
               onClick={onOpenExpertModal}
-              className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#E11D48] hover:bg-[#BE123C] text-white font-semibold text-sm shadow-lg shadow-rose-600/25 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-200 cursor-pointer"
+              className="group inline-flex items-center justify-center gap-2 bg-[#E11D48] hover:bg-[#BE123C] text-white font-semibold px-7 py-3.5 rounded-full shadow-md shadow-rose-600/20 opacity-100 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
             >
-              <span>Request Live Demo</span>
+              <span>Request Tracking Demo</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
           </div>
@@ -774,17 +722,6 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
               ))}
             </div>
 
-            {/* Primary Action Button */}
-            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '2.5rem' }}>
-              <button
-                onClick={onOpenExpertModal}
-                className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#E11D48] hover:bg-[#BE123C] text-white font-semibold text-sm shadow-lg shadow-rose-600/25 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-200 cursor-pointer"
-              >
-                <span>Request Live Demo</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </button>
-            </div>
-
           </div>
 
         </div>
@@ -868,21 +805,9 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
                 justifyContent: 'center',
                 gap: '0.35em'
               }}>
-                {/* "Level up" with plum highlighter brush background */}
-                <span className="relative inline-block px-3 py-0.5 my-1">
-                  <span
-                    className="absolute inset-0 rounded-md"
-                    style={{
-                      backgroundColor: '#FC787D',
-                      transform: 'skewX(-4deg) rotate(-1.5deg)',
-                      opacity: 0.95
-                    }}
-                  />
-                  <span className="relative z-10 text-white font-bold">
-                    Level up
-                  </span>
+                <span className="text-[#E11D48] font-bold">
+                  Level up
                 </span>
-
                 <span>your field force</span>
 
                 {/* "operations" with cyan/teal brush underline */}
@@ -1627,19 +1552,9 @@ export default function GTrackAppDetailPage({ onBack, onOpenExpertModal, onSelec
             </span>
           </h2>
 
-          <p style={{ fontSize: '1rem', color: '#64748B', lineHeight: '1.6', margin: 0, marginBottom: '2.5rem', maxWidth: '680px', marginLeft: 'auto', marginRight: 'auto' }}>
+          <p style={{ fontSize: '1rem', color: '#64748B', lineHeight: '1.6', margin: 0, maxWidth: '680px', marginLeft: 'auto', marginRight: 'auto' }}>
             Schedule an interactive product consultation to explore custom beat planning, ERP order sync integrations, and pilot field force deployments.
           </p>
-
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <button
-              onClick={onOpenExpertModal}
-              className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#E11D48] hover:bg-[#BE123C] text-white font-semibold text-sm shadow-lg shadow-rose-600/30 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-200 cursor-pointer"
-            >
-              <span>Request Live Demo</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </button>
-          </div>
 
         </div>
       </section>

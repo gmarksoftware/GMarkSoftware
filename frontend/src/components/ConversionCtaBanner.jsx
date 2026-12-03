@@ -1,29 +1,30 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 
-const SMOOTH_SLOW_EASING = [0.16, 1, 0.3, 1];
+const SMOOTH_EASE = [0.22, 1, 0.36, 1];
 
-export default function ConversionCtaBanner({ onOpenExpertModal, onExploreApps }) {
+export default function ConversionCtaBanner({ onOpenExpertModal }) {
   const prefersReduced = useReducedMotion();
 
   return (
-    <section className="w-full bg-gradient-to-b from-slate-50/50 to-white pt-2 sm:pt-4 pb-16 sm:pb-20 lg:pb-24">
+    <section className="w-full bg-slate-50/70 pt-2 sm:pt-4 pb-16 sm:pb-20 lg:pb-24">
       <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 1.1, ease: SMOOTH_SLOW_EASING }}
-          className="rounded-3xl p-8 sm:p-14 text-center text-white relative overflow-hidden shadow-[0_24px_50px_-12px_rgba(244,93,93,0.35)] bg-gradient-to-r from-[#F45D5D] via-[#E11D48] to-[#BE123C]"
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.42, ease: SMOOTH_EASE }}
+          className="rounded-3xl py-12 md:py-16 px-6 md:px-12 text-center text-white relative overflow-hidden shadow-[0_24px_50px_-12px_rgba(190,18,60,0.35)] bg-gradient-to-r from-[#BE123C] via-[#E11D48] to-[#9F1239]"
         >
           {/* Subtle decorative radial glow accents */}
           <div
-            className="absolute -top-24 -left-24 w-80 h-80 rounded-full pointer-events-none opacity-25"
+            className="absolute -top-24 -left-24 w-80 h-80 rounded-full pointer-events-none opacity-20"
             style={{ background: 'radial-gradient(circle, #ffffff 0%, transparent 70%)' }}
             aria-hidden="true"
           />
           <div
-            className="absolute -bottom-24 -right-24 w-80 h-80 rounded-full pointer-events-none opacity-25"
+            className="absolute -bottom-24 -right-24 w-80 h-80 rounded-full pointer-events-none opacity-20"
             style={{ background: 'radial-gradient(circle, #ffffff 0%, transparent 70%)' }}
             aria-hidden="true"
           />
@@ -32,28 +33,22 @@ export default function ConversionCtaBanner({ onOpenExpertModal, onExploreApps }
             <h3 className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-white tracking-tight leading-tight mb-4">
               Unleash your enterprise growth.
             </h3>
-            <p className="text-sm sm:text-base text-white/95 leading-relaxed font-normal mb-8 max-w-xl">
+            <p className="text-sm sm:text-base text-white/95 leading-relaxed font-normal mb-8 max-w-xl mx-auto">
               Join growing businesses running on G Mark&apos;s all-in-one software suite—connecting your accounting, factory floor, and field teams effortlessly.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full max-w-md mx-auto">
+            <div className="flex justify-center w-full">
               <button
                 type="button"
                 onClick={onOpenExpertModal}
-                className="w-full sm:w-auto whitespace-nowrap rounded-full px-8 py-3.5 bg-white text-[#F45D5D] hover:bg-rose-50 font-semibold text-sm sm:text-base shadow-md transition-all duration-200 cursor-pointer"
+                className="group mx-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-white text-[#BE123C] font-semibold text-base shadow-[0_10px_25px_-5px_rgba(0,0,0,0.2)] hover:bg-rose-50 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-5px_rgba(0,0,0,0.25)] transition-all duration-200 cursor-pointer"
               >
-                Request Free Consultation
-              </button>
-              <button
-                type="button"
-                onClick={onExploreApps}
-                className="w-full sm:w-auto whitespace-nowrap rounded-full px-8 py-3.5 bg-white/15 hover:bg-white/25 text-white border border-white/40 backdrop-blur-sm font-semibold text-sm sm:text-base transition-all duration-200 cursor-pointer"
-              >
-                Explore All Modules
+                <span>Request Free Consultation</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
               </button>
             </div>
 
-            <p className="text-xs text-white/80 mt-6 font-medium">
+            <p className="mt-6 text-xs md:text-sm text-white/85 tracking-wide font-medium">
               Free workflow consultation • Tailored modules • Cloud or on-premise setup
             </p>
           </div>

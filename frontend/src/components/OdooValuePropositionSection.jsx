@@ -5,15 +5,10 @@ import {
   Settings,
   Cpu,
   Truck,
-  CheckCircle2,
   ArrowRight,
-  Activity,
-  ShieldCheck,
-  BarChart3,
-  Zap,
-  Clock,
   Check
 } from 'lucide-react';
+import ProductIconBadge from '@/components/ui/ProductIconBadge';
 
 const VALUE_TABS = [
   {
@@ -21,6 +16,7 @@ const VALUE_TABS = [
     name: 'ERP & Financial Engine',
     shortLabel: 'ERP & Finance',
     icon: Layers,
+    badgeVariant: 'blue',
     accent: '#2563EB',
     badge: 'Finance & Inventory',
     headline: 'Automated Accounting, GST & Multi-Branch Inventory',
@@ -54,7 +50,8 @@ const VALUE_TABS = [
     name: '4M Smart CMMS',
     shortLabel: '4M CMMS',
     icon: Settings,
-    accent: '#3B82F6',
+    badgeVariant: 'crimson',
+    accent: '#E11D48',
     badge: '4M Smart Maintenance',
     headline: 'Man, Machine, Material & Method Industrial Maintenance',
     description: 'Move from reactive breakdown repairs to scheduled reliability. Automatically plan preventive maintenance by machine run-hours, track operator skills, and enforce digital checklists with photo proof.',
@@ -87,7 +84,8 @@ const VALUE_TABS = [
     name: 'G-Nova IoT Platform',
     shortLabel: 'G-Nova IoT',
     icon: Cpu,
-    accent: '#8B5CF6',
+    badgeVariant: 'amber',
+    accent: '#D97706',
     badge: 'G-Nova IoT Platform',
     headline: 'Real-Time Machine & Utility Monitoring',
     description: 'Connect shop-floor machines, water booster stations, and fire safety lines into one live visual dashboard. Detect voltage spikes early and automatically protect motors from dry-run damage in milliseconds.',
@@ -120,7 +118,8 @@ const VALUE_TABS = [
     name: 'G Track & Field Fleet',
     shortLabel: 'Field & Fleet',
     icon: Truck,
-    accent: '#10B981',
+    badgeVariant: 'emerald',
+    accent: '#059669',
     badge: 'G Track & Field Fleet',
     headline: 'Real-Time GPS Tracking, Staff Attendance & Delivery',
     description: 'Manage your field sales team, delivery vehicles, and customer dispatches in real time. Track live routes, verify on-site staff check-ins, and book customer orders on the spot with instant cloud sync.',
@@ -159,43 +158,37 @@ export default function OdooValuePropositionSection({ onOpenExpertModal, onSelec
 
   return (
     <section
-      className="w-full bg-[#F8FAFC] border-y border-slate-200/60 py-16 lg:py-20"
+      className="w-full bg-[#F8FAFC] border-y border-slate-200/60 py-12 lg:py-16"
       style={{
         fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
       }}
     >
       <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
 
-        {/* Section Heading: Authentic Odoo Style with Smooth Slow Slide Up */}
+        {/* Section Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 55 }}
+          initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-3xl mx-auto mb-6 sm:mb-16"
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center max-w-3xl mx-auto mb-6 sm:mb-12"
         >
 
-          <h2
-            className="text-[22px] xs:text-[25px] sm:text-4xl lg:text-[2.65rem] font-extrabold text-slate-900 tracking-tight leading-tight"
-            style={{ color: '#1E293B' }}
-          >
+          <h2 className="text-[22px] xs:text-[25px] sm:text-4xl lg:text-[2.65rem] font-extrabold text-[#0F172A] tracking-tight leading-tight">
             Everything you need with{' '}
-            <span className="text-[#F45D5D]">top-notch user experience.</span>
+            <span className="text-[#E11D48]">top-notch user experience.</span>
           </h2>
-          <p
-            className="mt-2.5 sm:mt-4 text-[13px] xs:text-[14px] sm:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl mx-auto"
-            style={{ color: '#4B5563' }}
-          >
+          <p className="mt-2.5 sm:mt-4 text-[13px] xs:text-[14px] sm:text-lg text-[#475569] font-normal leading-relaxed max-w-2xl mx-auto">
             Our apps work together in one cloud workspace—letting you automate workflows, track live data, and manage operations from any device.
           </p>
         </motion.div>
 
-        {/* Interactive Odoo Tab Selector with Smooth Slow Slide Up */}
+        {/* Interactive Odoo Tab Selector */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.95, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.42, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           className="grid grid-cols-4 sm:flex sm:flex-wrap items-center justify-center gap-1 sm:gap-3 mb-6 sm:mb-10 w-full max-w-full sm:max-w-4xl mx-auto px-0"
         >
           {VALUE_TABS.map((tab) => {
@@ -208,13 +201,13 @@ export default function OdooValuePropositionSection({ onOpenExpertModal, onSelec
                 type="button"
                 onClick={() => setActiveTabId(tab.id)}
                 className={`w-full sm:w-auto flex items-center justify-center gap-1 sm:gap-2 px-1 xs:px-1.5 sm:px-5 py-2 sm:py-3 rounded-lg sm:rounded-xl text-[9.5px] xs:text-[10.5px] sm:text-sm font-bold transition-all duration-200 cursor-pointer select-none truncate ${isActive
-                  ? 'text-white shadow-md'
-                  : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+                  ? 'bg-[#E11D48] text-white shadow-sm'
+                  : 'bg-white text-[#475569] border border-slate-200/90 hover:border-slate-300 hover:bg-slate-50 hover:text-[#0F172A]'
                   }`}
-                style={isActive ? { backgroundColor: '#F45D5D' } : undefined}
               >
                 <TabIcon
                   className={`w-2.5 h-2.5 xs:w-3 xs:h-3 sm:w-4 sm:h-4 shrink-0 ${isActive ? 'text-white' : ''}`}
+                  strokeWidth={2.2}
                   style={!isActive ? { color: tab.accent } : undefined}
                 />
                 <span>{tab.shortLabel}</span>
@@ -223,23 +216,28 @@ export default function OdooValuePropositionSection({ onOpenExpertModal, onSelec
           })}
         </motion.div>
 
-        {/* Tab Content: Odoo Split Layout with Interactive Preview (Smooth Slow Slide Up) */}
+        {/* Tab Content: Odoo Split Layout with Interactive Preview */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab.id}
-            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
+            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
             className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-md p-4 xs:p-5 sm:p-10 lg:p-12"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
 
               {/* Left Column: Description & Capabilities */}
               <div className="lg:col-span-6 flex flex-col justify-center">
-                <div className="inline-flex items-center gap-2 mb-2 sm:mb-3">
+                <div className="inline-flex items-center gap-2.5 mb-3 sm:mb-4">
+                  <ProductIconBadge
+                    icon={activeTab.icon}
+                    variant={activeTab.badgeVariant || 'blue'}
+                    size="sm"
+                  />
                   <span
-                    className="text-[9.5px] xs:text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full"
+                    className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-slate-200/60"
                     style={{
                       backgroundColor: `${activeTab.accent}15`,
                       color: activeTab.accent
@@ -248,29 +246,29 @@ export default function OdooValuePropositionSection({ onOpenExpertModal, onSelec
                     {activeTab.badge}
                   </span>
                   {activeTab.name && activeTab.name !== activeTab.badge && (
-                    <span className="text-[11px] xs:text-xs font-semibold text-slate-400">
+                    <span className="text-[11px] xs:text-xs font-semibold text-[#475569]">
                       {activeTab.name}
                     </span>
                   )}
                 </div>
 
-                <h3 className="text-[17px] xs:text-[18px] sm:text-2xl lg:text-3xl font-bold sm:font-extrabold text-slate-900 tracking-tight leading-snug mb-2.5 sm:mb-4">
+                <h3 className="text-[17px] xs:text-[18px] sm:text-2xl lg:text-3xl font-bold sm:font-extrabold text-[#0F172A] tracking-tight leading-snug mb-2.5 sm:mb-4">
                   {activeTab.headline}
                 </h3>
 
-                <p className="text-[12.5px] xs:text-[13px] sm:text-base text-slate-600 leading-relaxed mb-4 sm:mb-6">
+                <p className="text-[12.5px] xs:text-[13px] sm:text-base text-[#475569] leading-relaxed mb-4 sm:mb-6">
                   {activeTab.description}
                 </p>
 
                 {/* Key Features List */}
                 <div className="space-y-2 sm:space-y-2.5 mb-5 sm:mb-8">
                   {activeTab.features.map((feat, i) => (
-                    <div key={i} className="flex items-start gap-2 sm:gap-2.5 text-[11.5px] xs:text-[12px] sm:text-sm text-slate-700 font-medium">
+                    <div key={i} className="flex items-start gap-2 sm:gap-2.5 text-[11.5px] xs:text-[12px] sm:text-sm text-[#0F172A] font-medium">
                       <span
                         className="w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5"
                         style={{ backgroundColor: `${activeTab.accent}15` }}
                       >
-                        <Check className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" style={{ color: activeTab.accent }} />
+                        <Check className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" strokeWidth={2.5} style={{ color: activeTab.accent }} />
                       </span>
                       <span>{feat}</span>
                     </div>
@@ -286,7 +284,7 @@ export default function OdooValuePropositionSection({ onOpenExpertModal, onSelec
                         onSelectApp({ id: activeTab.id, name: activeTab.name });
                       }
                     }}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold text-white rounded-lg shadow-sm hover:shadow-md hover:bg-[#E84E4E] transition-all cursor-pointer bg-[#F45D5D]"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold text-white rounded-lg shadow-sm hover:shadow-md hover:bg-[#BE123C] transition-all cursor-pointer bg-[#E11D48]"
                   >
                     <span>Explore {activeTab.shortLabel}</span>
                     <ArrowRight className="w-4 h-4" />

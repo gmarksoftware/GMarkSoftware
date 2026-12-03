@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { ENTERPRISE_EASING } from './ui/scroll-reveal';
+import ProductIconBadge from './ui/ProductIconBadge';
 import {
   ShieldCheck,
   BarChart3,
@@ -9,12 +9,10 @@ import {
   CheckCircle2,
   Lock,
   Activity,
-  Sparkles,
-  ArrowUpRight,
-  Zap,
-  Shield,
-  ChevronRight
+  ArrowUpRight
 } from 'lucide-react';
+
+const SMOOTH_EASE = [0.22, 1, 0.36, 1];
 
 const VISION_FEATURES = [
   {
@@ -23,6 +21,8 @@ const VISION_FEATURES = [
     category: 'Data Security',
     tag: 'DATA SECURITY',
     icon: ShieldCheck,
+    badgeVariant: 'emerald',
+    topBorder: 'border-t-2 border-t-[#059669]',
     iconColor: '#10b981',
     iconBg: '#ecfdf5',
     iconBorder: '#a7f3d0',
@@ -46,6 +46,8 @@ const VISION_FEATURES = [
     category: 'Live Reports',
     tag: 'LIVE REPORTS',
     icon: BarChart3,
+    badgeVariant: 'blue',
+    topBorder: 'border-t-2 border-t-[#2563EB]',
     iconColor: '#0284c7',
     iconBg: '#f0f9ff',
     iconBorder: '#bae6fd',
@@ -69,6 +71,8 @@ const VISION_FEATURES = [
     category: 'Easy Integration',
     tag: 'EASY INTEGRATION',
     icon: Layers,
+    badgeVariant: 'amber',
+    topBorder: 'border-t-2 border-t-[#D97706]',
     iconColor: '#f97316',
     iconBg: '#fff7ed',
     iconBorder: '#fed7aa',
@@ -92,6 +96,8 @@ const VISION_FEATURES = [
     category: '24/7 Support',
     tag: '24/7 SUPPORT',
     icon: Headphones,
+    badgeVariant: 'crimson',
+    topBorder: 'border-t-2 border-t-[#E11D48]',
     iconColor: '#e11d48',
     iconBg: '#fff1f2',
     iconBorder: '#fecdd3',
@@ -227,21 +233,19 @@ function TelemetryDashboardCard({ isMobile = false }) {
 
 // Subcomponent: Zero-Trust Security / Active Feature Mockup Card
 function SecurityFeatureCard({ activeFeature, isMobile = false }) {
-  const ActiveIcon = activeFeature.icon;
   return (
     <div
-      className={`w-full bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xl ring-1 ring-slate-900/5 ${isMobile ? 'p-4 sm:p-5' : 'p-3.5 sm:p-5'} transition-all duration-300`}
+      className={`w-full bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-[0_14px_34px_-10px_rgba(15,23,42,0.14)] ring-1 ring-slate-900/5 ${isMobile ? 'p-4 sm:p-5' : 'p-3.5 sm:p-5'} transition-all duration-200`}
     >
       {/* Floating Card Header */}
       <div className="flex items-center justify-between pb-2 sm:pb-2.5 mb-2.5 sm:mb-3 border-b border-slate-100">
-        <div className="flex items-center gap-2">
-          <div
-            className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0"
-            style={{ backgroundColor: activeFeature.iconBg }}
-          >
-            <ActiveIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" style={{ color: activeFeature.iconColor }} />
-          </div>
-          <span className="text-[10.5px] sm:text-[11px] font-bold text-slate-800 truncate">
+        <div className="flex items-center gap-2.5">
+          <ProductIconBadge
+            icon={activeFeature.icon}
+            variant={activeFeature.badgeVariant || 'emerald'}
+            size="sm"
+          />
+          <span className="text-[11px] font-bold text-[#0F172A] truncate">
             {activeFeature.mockup.badge}
           </span>
         </div>
@@ -277,30 +281,35 @@ function SecurityFeatureCard({ activeFeature, isMobile = false }) {
 
 export default function DataVisionSection() {
   const [activeFeatureId, setActiveFeatureId] = useState('data-privacy');
+  const previewTopRef = useRef(null);
   const prefersReduced = useReducedMotion();
   const activeFeature = VISION_FEATURES.find((f) => f.id === activeFeatureId) || VISION_FEATURES[0];
+
+  const handleCardSelect = (featureId) => {
+    setActiveFeatureId(featureId);
+    requestAnimationFrame(() => {
+      previewTopRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
+  };
 
   return (
     <section
       id="data-vision-section"
-      className="relative w-full bg-white py-16 lg:py-20 overflow-hidden"
+      className="relative w-full bg-white py-16 lg:py-20 overflow-x-clip"
       style={{
         backgroundColor: '#FFFFFF',
         fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
       }}
     >
-      {/* Subtle Background Radial Ambient Glows matching Official Theme */}
+      {/* Lightweight GPU Radial Ambient Glow (Zero filter blur) */}
       <div
-        className="absolute top-1/4 right-0 w-[450px] sm:w-[650px] h-[450px] sm:h-[650px] rounded-full blur-3xl pointer-events-none -z-10"
+        className="absolute inset-0 pointer-events-none -z-10"
         style={{
-          background: 'radial-gradient(ellipse 70% 50% at 50% 50%, rgba(252, 120, 125, 0.04) 0%, transparent 80%)'
-        }}
-        aria-hidden="true"
-      />
-      <div
-        className="absolute bottom-10 left-0 w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] rounded-full blur-3xl pointer-events-none -z-10"
-        style={{
-          background: 'radial-gradient(ellipse 70% 50% at 50% 50%, rgba(15, 118, 110, 0.03) 0%, transparent 80%)'
+          background:
+            'radial-gradient(ellipse 50% 45% at 88% 30%, rgba(225, 29, 72, 0.04) 0%, transparent 75%), radial-gradient(ellipse 45% 40% at 12% 85%, rgba(5, 150, 105, 0.03) 0%, transparent 75%)'
         }}
         aria-hidden="true"
       />
@@ -313,12 +322,12 @@ export default function DataVisionSection() {
         {/* ========================================================================= */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-14 xl:gap-20 items-center">
 
-          {/* LEFT COLUMN: Fluid Typography, High-Impact Heading (Smooth Slow Slide Up from Bottom) */}
+          {/* LEFT COLUMN */}
           <motion.div
-            initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 55 }}
+            initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 1.05, ease: ENTERPRISE_EASING }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.42, ease: SMOOTH_EASE }}
             className="lg:col-span-5 xl:col-span-6 flex flex-col justify-center text-left"
           >
 
@@ -384,13 +393,14 @@ export default function DataVisionSection() {
 
           </motion.div>
 
-          {/* RIGHT COLUMN: Responsive Presentation (Smooth Slow Slide Up from Bottom) */}
+          {/* RIGHT COLUMN */}
           <motion.div
-            initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 65 }}
+            ref={previewTopRef}
+            initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 1.1, delay: 0.15, ease: ENTERPRISE_EASING }}
-            className="lg:col-span-7 xl:col-span-6 relative w-full pt-1 sm:pt-4 lg:pt-0"
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.42, delay: 0.08, ease: SMOOTH_EASE }}
+            className="lg:col-span-7 xl:col-span-6 relative w-full pt-1 sm:pt-4 lg:pt-0 scroll-mt-24"
           >
             {/* =================================================================== */}
             {/* A. MOBILE / TABLET OPTIMIZED INTERACTIVE SHOWCASE VIEW (<lg)        */}
@@ -486,13 +496,13 @@ export default function DataVisionSection() {
 
           {/* Section Divider Bar */}
           <motion.div
-            initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+            initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, ease: ENTERPRISE_EASING }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.42, ease: SMOOTH_EASE }}
             className="flex items-center gap-3 sm:gap-4 mb-3.5 sm:mb-4"
           >
-            <span className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+            <span className="text-[10px] sm:text-[11px] font-bold text-[#475569] uppercase tracking-widest">
               Why Businesses Trust Our Platform
             </span>
             <div className="h-px flex-1 bg-slate-200/80" />
@@ -506,23 +516,29 @@ export default function DataVisionSection() {
               return (
                 <motion.div
                   key={item.id}
-                  onClick={() => setActiveFeatureId(item.id)}
-                  initial={prefersReduced ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 55, scale: 0.98 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  onClick={() => handleCardSelect(item.id)}
+                  initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.12 }}
                   transition={{
-                    duration: 0.95,
-                    delay: index * 0.12,
-                    ease: ENTERPRISE_EASING
+                    duration: 0.42,
+                    delay: index * 0.06,
+                    ease: SMOOTH_EASE
                   }}
-                  className={`group relative rounded-2xl p-4 sm:p-4.5 border transition-all duration-300 cursor-pointer flex flex-col justify-between select-none ${isActive
-                    ? 'bg-white border-blue-500/40 ring-2 ring-blue-500/15 shadow-lg -translate-y-1'
-                    : 'bg-white border-slate-200/90 shadow-xs hover:shadow-md hover:-translate-y-1 hover:border-slate-300/90'
+                  className={`group relative rounded-2xl p-4 sm:p-5 border ${item.topBorder} transition-all duration-200 ease-out cursor-pointer flex flex-col justify-between select-none ${isActive
+                    ? 'bg-white border-blue-500/40 ring-2 ring-blue-500/15 shadow-[0_12px_28px_-8px_rgba(37,99,235,0.16)] -translate-y-1'
+                    : 'bg-white border-slate-200/90 shadow-xs hover:shadow-[0_12px_28px_-8px_rgba(15,23,42,0.12)] hover:-translate-y-1 hover:border-slate-300/90'
                     }`}
                 >
                   <div>
-                    {/* Top Row: Category Tag Badge */}
-                    <div className="mb-2.5 sm:mb-3">
+                    {/* Top Row: ProductIconBadge & Category Tag Badge */}
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <ProductIconBadge
+                        icon={item.icon}
+                        variant={item.badgeVariant}
+                        size="sm"
+                        className="transition-transform duration-200 group-hover:scale-105"
+                      />
                       <span
                         className="inline-block text-[8.5px] sm:text-[9px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border shadow-2xs"
                         style={{
@@ -535,13 +551,13 @@ export default function DataVisionSection() {
                       </span>
                     </div>
 
-                    {/* Feature Title (100% Exact Text) */}
-                    <h3 className="text-slate-900 font-bold text-[14.5px] sm:text-[15.5px] tracking-tight leading-snug mb-1.5 group-hover:text-blue-600 transition-colors">
+                    {/* Feature Title */}
+                    <h3 className="text-[#0F172A] font-bold text-[14.5px] sm:text-[15.5px] tracking-tight leading-snug mb-1.5 group-hover:text-blue-600 transition-colors">
                       {item.title}
                     </h3>
 
-                    {/* Feature Description (100% Exact Text) */}
-                    <p className="text-slate-600 text-[11px] sm:text-[11.5px] leading-relaxed mb-3 sm:mb-3.5">
+                    {/* Feature Description */}
+                    <p className="text-[#475569] text-[11.5px] sm:text-[12px] leading-relaxed mb-3 sm:mb-3.5">
                       {item.description}
                     </p>
                   </div>

@@ -16,15 +16,41 @@ import {
   Lock,
   CheckCircle2,
   MapPin,
-  FileCheck
+  FileCheck,
+  IndianRupee,
+  ChevronRight,
+  ChevronDown
 } from 'lucide-react';
+
+const TACTILE_SHADOW =
+  'shadow-[0_2px_6px_-1px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,0.95)]';
 
 export default function GstInvoicingPage({ app, onBack, onOpenExpertModal, onSelectApp }) {
   const metricPills = [
-    { label: '100% Tax Accuracy', sub: 'CGST, SGST & IGST Engine', icon: BadgePercent },
-    { label: 'E-Way Bill Ready', sub: 'Automated Transport Ingest', icon: Truck },
-    { label: 'Pre-Seeded HSN Codes', sub: 'Complete Statutory Catalog', icon: FileText },
-    { label: 'Immutable Lock', sub: 'Audit-Safe Invoicing Records', icon: Lock }
+    {
+      label: '100% Tax Accuracy',
+      sub: 'CGST, SGST & IGST Engine',
+      icon: BadgePercent,
+      iconTone: 'bg-gradient-to-b from-emerald-50 to-emerald-100/70 text-emerald-700 border border-emerald-200/80'
+    },
+    {
+      label: 'E-Way Bill Ready',
+      sub: 'Automated Transport Ingest',
+      icon: Truck,
+      iconTone: 'bg-gradient-to-b from-amber-50 to-amber-100/70 text-amber-700 border border-amber-200/80'
+    },
+    {
+      label: 'Pre-Seeded HSN Codes',
+      sub: 'Complete Statutory Catalog',
+      icon: FileText,
+      iconTone: 'bg-gradient-to-b from-indigo-50 to-indigo-100/70 text-indigo-700 border border-indigo-200/80'
+    },
+    {
+      label: 'Immutable Lock',
+      sub: 'Audit-Safe Invoicing Records',
+      icon: Lock,
+      iconTone: 'bg-gradient-to-b from-rose-50 to-rose-100/70 text-[#E11D48] border border-rose-200/80'
+    }
   ];
 
   const hsnTiers = [
@@ -62,24 +88,40 @@ export default function GstInvoicingPage({ app, onBack, onOpenExpertModal, onSel
 
   const eWaySteps = [
     {
-      step: '1',
+      step: '01',
       title: 'Consignment Threshold Trigger',
-      desc: 'System automatically flags dispatches exceeding ₹50,000 statutory consignment value requiring mandatory E-Way Bill documentation.'
+      desc: 'Flags dispatches over ₹50,000 that require an E-Way Bill before leaving the gate.',
+      icon: IndianRupee,
+      topBorder: 'border-t-emerald-500',
+      iconBg: 'bg-gradient-to-b from-emerald-50 to-emerald-100/70 text-emerald-700 border border-emerald-200/80',
+      badgeBg: 'bg-slate-100 text-slate-700 border-slate-200/80'
     },
     {
-      step: '2',
+      step: '02',
       title: 'Transporter ID & Vehicle Mapping',
-      desc: 'Binds registered GSTIN Transporter ID, vehicle registration number, and GPS odometer reading to the approved delivery challan.'
+      desc: 'Links the transporter GSTIN, truck number, and odometer reading to the delivery challan.',
+      icon: Truck,
+      topBorder: 'border-t-amber-500',
+      iconBg: 'bg-gradient-to-b from-amber-50 to-amber-100/70 text-amber-700 border border-amber-200/80',
+      badgeBg: 'bg-slate-100 text-slate-700 border-slate-200/80'
     },
     {
-      step: '3',
+      step: '03',
       title: '12-Digit E-Way Bill Generation',
-      desc: 'Engine compiles Part-A (consignor/consignee, HSN codes, invoice value) and Part-B (vehicle & route data) into compliant digital slip.'
+      desc: 'Builds Part-A item details and Part-B vehicle data into a ready-to-file E-Way slip.',
+      icon: FileCheck,
+      topBorder: 'border-t-indigo-500',
+      iconBg: 'bg-gradient-to-b from-indigo-50 to-indigo-100/70 text-indigo-700 border border-indigo-200/80',
+      badgeBg: 'bg-slate-100 text-slate-700 border-slate-200/80'
     },
     {
-      step: '4',
+      step: '04',
       title: 'QR Code & Gate Pass Verification',
-      desc: 'Generates print-ready tax invoice embedded with dynamic verification QR code for physical inspection at highway checkpoints.'
+      desc: 'Prints a scannable QR code on the tax invoice for quick highway checkpoint checks.',
+      icon: QrCode,
+      topBorder: 'border-t-[#E11D48]',
+      iconBg: 'bg-gradient-to-b from-rose-50 to-rose-100/70 text-[#E11D48] border border-rose-200/80',
+      badgeBg: 'bg-slate-100 text-slate-700 border-slate-200/80'
     }
   ];
 
@@ -128,8 +170,25 @@ export default function GstInvoicingPage({ app, onBack, onOpenExpertModal, onSel
             }}
           >
             <span>GST &amp; </span>
-            <span className="text-[#FC787D]">
-              E-Way Invoicing
+            <span className="relative inline-block text-[#E11D48]">
+              <span className="relative z-10">E-Way Invoicing</span>
+              <svg
+                className="absolute -bottom-2 sm:-bottom-2.5 left-0 w-full h-3 sm:h-3.5 pointer-events-none z-0 overflow-visible"
+                viewBox="0 0 220 18"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M 4 12 C 55 3, 140 2, 216 10 C 150 14, 80 16, 25 15"
+                  stroke="#E11D48"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="animate-svg-draw opacity-90"
+                />
+              </svg>
             </span>
             <br className="hidden sm:inline" />
             <span> Engine</span>
@@ -147,27 +206,14 @@ export default function GstInvoicingPage({ app, onBack, onOpenExpertModal, onSel
             Automated statutory tax compliance with state-based CGST, SGST, and IGST computation. Comprehensive HSN &amp; SAC directories, digital E-Way Bill generation, and immutable invoice locking for complete audit readiness.
           </p>
 
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '0.85rem', marginBottom: '3.75rem', flexWrap: 'wrap' }}>
+          <div className="flex justify-center gap-3.5 mb-12 flex-wrap">
             <button
+              type="button"
               onClick={onOpenExpertModal}
-              style={{
-                padding: '0.75rem 1.75rem',
-                borderRadius: '6px',
-                fontSize: '0.9rem',
-                fontWeight: '600',
-                backgroundColor: '#FC787D',
-                color: '#FFFFFF',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 4px 16px rgba(252, 120, 125, 0.25)'
-              }}
-              className="hover:bg-[#E86368] active:scale-[0.98] transition-all"
+              className="group inline-flex items-center justify-center gap-2 bg-[#E11D48] hover:bg-[#BE123C] text-white font-semibold px-7 py-3.5 rounded-full shadow-md shadow-rose-600/20 opacity-100 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
             >
               <span>Request GST &amp; E-Way Demo</span>
-              <ArrowRight size={16} />
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </button>
           </div>
 
@@ -186,27 +232,16 @@ export default function GstInvoicingPage({ app, onBack, onOpenExpertModal, onSel
               return (
                 <div
                   key={idx}
-                  style={{
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #E2E8F0',
-                    borderRadius: '16px',
-                    padding: '0.95rem 0.85rem',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.75rem',
-                    justifyContent: 'center',
-                    boxShadow: '0 4px 14px rgba(0, 0, 0, 0.03)',
-                    transition: 'transform 0.2s ease'
-                  }}
+                  className="bg-white border border-slate-200/90 rounded-2xl p-4 flex items-center gap-3.5 shadow-sm hover:border-slate-300 transition-colors"
                 >
-                  <div style={{ width: '34px', height: '34px', borderRadius: '8px', backgroundColor: '#FFF1F2', color: '#FC787D', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <IconC size={16} />
+                  <div className={`w-10 h-10 rounded-xl ${pill.iconTone} ${TACTILE_SHADOW} flex items-center justify-center shrink-0`}>
+                    <IconC className="w-5 h-5" strokeWidth={2.1} />
                   </div>
-                  <div style={{ textAlign: 'left' }}>
-                    <div style={{ fontSize: '0.85rem', fontWeight: '600', color: '#0F172A', lineHeight: 1.15 }}>
+                  <div className="text-left">
+                    <div className="text-sm font-bold text-[#0F172A] leading-tight">
                       {pill.label}
                     </div>
-                    <div style={{ fontSize: '0.72rem', color: '#64748B', marginTop: '2px' }}>
+                    <div className="text-xs text-slate-500 mt-0.5">
                       {pill.sub}
                     </div>
                   </div>
@@ -231,7 +266,7 @@ export default function GstInvoicingPage({ app, onBack, onOpenExpertModal, onSel
               State-Based Tax Rule Comparison
             </h2>
             <p style={{ color: '#64748B', fontSize: '0.94rem', maxWidth: '680px', margin: '0.5rem auto 0', lineHeight: '1.6' }}>
-              The system automatically compares the company's operating state code with the customer/supplier GSTIN state code to select statutory tax rules.
+              Compares your company's state code with the customer or supplier GSTIN to pick the right tax rule automatically.
             </p>
           </div>
 
@@ -343,98 +378,65 @@ export default function GstInvoicingPage({ app, onBack, onOpenExpertModal, onSel
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '1rem' }}>
-            {eWaySteps.map((step) => (
-              <div
-                key={step.step}
-                style={{
-                  backgroundColor: '#FFFFFF',
-                  border: '1px solid #E2E8F0',
-                  borderRadius: '16px',
-                  padding: '1.25rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '0.5rem',
-                  boxShadow: '0 4px 14px rgba(0,0,0,0.02)'
-                }}
-              >
-                <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#FC787D', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.85rem', fontWeight: '700' }}>
-                  {step.step}
-                </div>
-                <h4 style={{ fontSize: '0.98rem', fontWeight: '700', color: '#0F172A', margin: 0 }}>
-                  {step.title}
-                </h4>
-                <p style={{ fontSize: '0.82rem', color: '#64748B', lineHeight: '1.55', margin: 0 }}>
-                  {step.desc}
-                </p>
-              </div>
-            ))}
+          <div className="relative">
+            {/* Horizontal connector line on desktop */}
+            <div
+              className="hidden lg:block absolute top-12 left-[10%] right-[10%] h-[3px] bg-gradient-to-r from-emerald-200 via-amber-200 to-rose-200 rounded-full z-0 pointer-events-none"
+              aria-hidden="true"
+            />
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10 items-stretch">
+              {eWaySteps.map((step, idx) => {
+                const StepIcon = step.icon;
+                return (
+                  <div key={step.step} className="relative flex flex-col">
+                    <motion.div
+                      initial={{ opacity: 0, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.05 }}
+                      transition={{ duration: 0.38, delay: idx * 0.08 }}
+                      className={`h-full bg-white border border-slate-200/90 ${step.topBorder} border-t-2 rounded-2xl p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-200 flex flex-col justify-between`}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between mb-4">
+                          <div className={`w-10 h-10 rounded-xl ${step.iconBg} ${TACTILE_SHADOW} flex items-center justify-center shrink-0`}>
+                            <StepIcon className="w-5 h-5" strokeWidth={2.1} />
+                          </div>
+                          <span className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${step.badgeBg}`}>
+                            STEP {step.step}
+                          </span>
+                        </div>
+                        <h4 className="text-base font-bold text-[#0F172A] mb-2 leading-snug">
+                          {step.title}
+                        </h4>
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                          {step.desc}
+                        </p>
+                      </div>
+                    </motion.div>
+
+                    {/* Desktop connector arrow badge */}
+                    {idx < eWaySteps.length - 1 && (
+                      <div
+                        className="hidden lg:flex absolute -right-3 top-10 w-8 h-8 rounded-full bg-white border-2 border-slate-200 shadow-sm items-center justify-center text-[#E11D48] z-20 pointer-events-none"
+                        aria-hidden="true"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </div>
+                    )}
+
+                    {/* Mobile downward connector */}
+                    {idx < eWaySteps.length - 1 && (
+                      <div className="flex lg:hidden justify-center my-2 text-slate-400">
+                        <ChevronDown className="w-5 h-5 text-slate-300" />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 4. BOTTOM CTA */}
-      {/* ========================================================================= */}
-      <section style={{ maxWidth: '1240px', margin: '0 auto 4rem', padding: '0 1.5rem' }}>
-        <div style={{
-          backgroundColor: '#0F172A',
-          borderRadius: '2rem',
-          padding: '3.5rem 2rem',
-          color: '#FFFFFF',
-          textAlign: 'center',
-          boxShadow: '0 20px 40px -15px rgba(15, 23, 42, 0.25)'
-        }}>
-          <h3 style={{ fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize: '1.85rem', fontWeight: 800, color: '#FFFFFF', marginBottom: '0.75rem', letterSpacing: '-0.02em' }}>
-            Automate Your Statutory Tax Invoicing
-          </h3>
-          <p style={{ fontSize: '0.98rem', color: 'rgba(255,255,255,0.85)', lineHeight: '1.6', marginBottom: '1.75rem', maxWidth: '620px', margin: '0 auto 1.75rem' }}>
-            Deploy G Mark ERP's statutory tax calculation and automated E-Way generation today.
-          </p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
-            <button
-              onClick={onOpenExpertModal}
-              style={{
-                padding: '0.75rem 1.75rem',
-                borderRadius: '6px',
-                fontSize: '0.9rem',
-                fontWeight: '600',
-                backgroundColor: '#FC787D',
-                color: '#FFFFFF',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                boxShadow: '0 4px 16px rgba(252, 120, 125, 0.35)'
-              }}
-              className="hover:bg-[#E86368] active:scale-[0.98] transition-all"
-            >
-              <span>Schedule Tax Engine Consultation</span>
-              <ArrowRight size={14} />
-            </button>
-            <button
-              onClick={onBack}
-              style={{
-                padding: '0.75rem 1.5rem',
-                borderRadius: '6px',
-                fontSize: '0.9rem',
-                fontWeight: '500',
-                backgroundColor: 'transparent',
-                color: '#FFFFFF',
-                border: '1px solid rgba(255,255,255,0.3)',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px'
-              }}
-              className="hover:bg-white/10 active:scale-[0.98] transition-all"
-            >
-              <ArrowLeft size={14} />
-              <span>Back to Solutions</span>
-            </button>
-          </div>
         </div>
       </section>
     </div>

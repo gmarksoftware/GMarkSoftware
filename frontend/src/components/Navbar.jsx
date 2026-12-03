@@ -33,7 +33,6 @@ import {
   Users,
   Settings,
   ClipboardList,
-  Package,
   TrendingUp,
   Leaf,
   ShoppingCart,
@@ -48,7 +47,6 @@ import {
   MessageSquareQuote,
   Video,
   SlidersHorizontal,
-  Edit3,
   ChevronDown,
   ChevronUp,
   ChevronRight
@@ -620,13 +618,26 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
     closeAllMenus();
     setIsVisible(true);
     lastScrollYRef.current = 0;
+
+    const scrollToTarget = () => {
+      if (onScrollToSection) {
+        onScrollToSection(sectionId || 'solutions');
+        return;
+      }
+      const el =
+        document.getElementById(sectionId) ||
+        document.getElementById('software-products-section') ||
+        document.getElementById('value-proposition-section');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+
     if (currentPage !== 'home' && onNavigate) {
       onNavigate('home');
-      setTimeout(() => {
-        if (onScrollToSection) onScrollToSection(sectionId || 'solutions');
-      }, 150);
-    } else if (onScrollToSection) {
-      onScrollToSection(sectionId || 'solutions');
+      setTimeout(scrollToTarget, 180);
+    } else {
+      scrollToTarget();
     }
   };
 
@@ -836,95 +847,135 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
 
                 <div className="solutions-mega-menu-inner w-full box-border" style={{ maxWidth: '1240px', margin: '0 auto', backgroundColor: '#FFFFFF' }}>
 
-                  {/* Desktop Directory Header */}
-                  <div className="hidden lg:flex items-center justify-between pb-3.5 mb-5 border-b border-slate-100">
-                    <div>
-                      <h2 className="text-sm font-bold text-slate-900 tracking-wide uppercase">
-                        Solutions & Application Directory
-                      </h2>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        Explore our complete suite of connected business, industrial, and field operations software
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={closeMenu}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
-                      aria-label="Close Solutions Menu"
-                    >
-                      <span>Close</span>
-                      <X size={14} />
-                    </button>
-                  </div>
+                  {/* Desktop/Laptop Clean Minimalist 4-Top + 3-Centered-Bottom Directory Grid */}
+                  {(() => {
+                    const SOLUTION_SUITES = [
+                      {
+                        title: 'CORE ERP & FINANCE',
+                        route: 'solutions/core-erp-finance',
+                        summary: 'Unified accounting, GST & e-way billing, multi-warehouse stock, and branch cashflow control.'
+                      },
+                      {
+                        title: '4M SMART MAINTENANCE',
+                        route: '4m-platform',
+                        summary: 'Connect Man, Machine, Method, and Material with preventive maintenance, digital SOPs, and zero stockouts.'
+                      },
+                      {
+                        title: 'G-NOVA SMART IOT',
+                        route: 'solutions/g-nova-smart-iot',
+                        summary: 'Real-time 50Hz sensor telemetry, pump automation, fire hydrant safety, and machine vibration alerts.'
+                      },
+                      {
+                        title: 'SUPPLY CHAIN & LOGISTICS',
+                        route: 'solutions/supply-chain-logistics',
+                        summary: 'End-to-end fleet routing, QR scan tracking, rural delivery hubs, and 4-digit buyer OTP verification.'
+                      },
+                      {
+                        title: 'FIELD & FLEET TRACKING',
+                        route: 'solutions/field-fleet-tracking',
+                        summary: 'Live GPS route trails, geo-fenced selfie attendance, beat planning, and on-field digital order booking.'
+                      },
+                      {
+                        title: 'TASK & PROJECT SUITE',
+                        subLabel: '(SYNKRO BOARD)',
+                        configKey: 'TASK & PROJECT SUITE',
+                        route: 'solutions/task-project-suite',
+                        summary: 'Kanban sprints, Gantt timelines, role approval matrices, leave scheduling, and executive dashboards.'
+                      },
+                      {
+                        title: 'CLOUD & INTEGRATIONS',
+                        route: 'solutions/cloud-integrations',
+                        summary: 'Real-time WebSocket data sync, multi-channel alerts, historical logs, document vault, and REST APIs.'
+                      }
+                    ];
 
-                  {/* Desktop/Laptop Clean Minimalist 4-Column Directory Grid (4x2 Card Layout) */}
-                  <div className="solutions-directory-grid hidden lg:grid lg:grid-cols-4 gap-4 py-1">
-                    {SOLUTION_CATEGORIES.map((cat, catIdx) => {
-                      const config = SOLUTION_CATEGORY_CONFIG[cat.title] || {
+                    const renderSuiteCard = (cat, catIdx) => {
+                      const config = SOLUTION_CATEGORY_CONFIG[cat.configKey || cat.title] || {
                         icon: Layers,
                         color: 'text-slate-700',
-                        dotColor: 'bg-slate-400',
                         topBar: 'border-t-slate-400',
                         badgeRing: 'ring-slate-200/80',
                         bg: 'bg-slate-50 border-slate-200/70',
-                        headerBg: 'bg-slate-50/40',
-                        arrowColor: 'text-slate-500',
-                        hoverBorder: 'hover:border-slate-300'
+                        hoverBorder: 'hover:border-rose-300'
                       };
                       const CatIcon = config.icon;
+                      const goToCategory = (e) => {
+                        e?.stopPropagation?.();
+                        setActiveMenu(null);
+                        setMobileMenuOpen(false);
+                        onNavigate(cat.route);
+                      };
+
+                      const isCurrentSuite =
+                        typeof window !== 'undefined' &&
+                        window.location.pathname.toLowerCase().endsWith(`/${cat.route}`);
 
                       return (
-                        <div
+                        <button
+                          type="button"
                           key={catIdx}
+                          onClick={goToCategory}
                           style={{ animationDelay: `${catIdx * 25}ms` }}
-                          className={`animate-mega-card flex flex-col group/category min-w-0 rounded-2xl p-4 bg-white border border-slate-100 border-t-2 ${config.topBar} ${config.hoverBorder} hover:shadow-md transition-shadow duration-200`}
+                          className={`animate-mega-card lg:col-span-2 ${catIdx === 4 ? 'lg:col-start-2' : ''
+                            } h-full w-full text-left flex flex-col justify-between group/category min-w-0 rounded-2xl p-5 border ${isCurrentSuite
+                              ? 'border-rose-400 bg-rose-50/20'
+                              : 'bg-white hover:bg-slate-50/70 border-slate-200/90 hover:border-rose-300'
+                            } border-t-2 ${config.topBar} shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer`}
                         >
-                          {/* Category Header with subtle tint */}
-                          <div className={`flex items-center pb-2.5 mb-2.5 border-b border-slate-100/90 gap-2.5 -mx-4 -mt-4 px-4 pt-3.5 rounded-t-2xl ${config.headerBg}`}>
-                            <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ring-1 ${config.badgeRing} ${config.bg} ${config.color} transition-transform duration-200 shadow-2xs`}>
-                              <CatIcon className="w-4 h-4" />
+                          <div>
+                            <div className="flex items-center gap-3.5">
+                              <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border shadow-[0_2px_6px_-1px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,0.95)] ${config.bg} ${config.color}`}>
+                                <CatIcon className="w-5 h-5" />
+                              </div>
+                              <div>
+                                <h3 className="text-xs sm:text-[13px] font-extrabold tracking-wide text-[#0F172A] group-hover/category:text-[#E11D48] transition-colors uppercase font-sans leading-tight">
+                                  {cat.title}
+                                </h3>
+                                {cat.subLabel && (
+                                  <span className="block text-[11px] font-bold tracking-wider text-[#E11D48] mt-0.5">
+                                    {cat.subLabel}
+                                  </span>
+                                )}
+                              </div>
                             </div>
-                            <h3 className="text-[12.5px] font-extrabold tracking-wide text-slate-900 uppercase font-sans leading-tight">
-                              {cat.title}
-                            </h3>
+                            <p className="text-[13px] text-slate-600 leading-relaxed mt-3">
+                              {cat.summary}
+                            </p>
                           </div>
 
-                          {/* Associated Apps List with animated subpoints */}
-                          <div className="space-y-0.5">
-                            {cat.items.map((item, idx) => (
-                              <div
-                                key={idx}
-                                onClick={() => handleAppItemClick(item.appId, 'solutions')}
-                                onKeyDown={(e) => {
-                                  if (e.key === 'Enter' || e.key === ' ') {
-                                    e.preventDefault();
-                                    handleAppItemClick(item.appId, 'solutions');
-                                  }
-                                }}
-                                className="group/item flex items-center justify-between py-1 px-2 -mx-2 rounded-lg hover:bg-slate-100/80 transition-all duration-200 cursor-pointer select-none min-w-0"
-                                role="button"
-                                tabIndex={0}
-                              >
-                                <div className="flex items-center gap-2 min-w-0 flex-1">
-                                  <span className={`w-1.5 h-1.5 rounded-full ${config.dotColor || 'bg-slate-300'} group-hover/item:scale-125 transition-transform duration-200 shrink-0`} />
-                                  <span className="text-[12.5px] font-medium text-slate-600 group-hover/item:text-slate-900 group-hover/item:translate-x-1.5 transition-all duration-200 truncate leading-tight">
-                                    {item.name}
-                                  </span>
-                                </div>
-                                <span className={`text-xs font-bold ${config.arrowColor} opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all duration-200 shrink-0 pl-1`}>
-                                  →
-                                </span>
-                              </div>
-                            ))}
+                          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E11D48] group-hover/category:translate-x-0.5 transition-transform mt-4 pt-3 border-t border-slate-100 w-full">
+                            <span>Explore Suite</span>
+                            <span>→</span>
+                          </div>
+                        </button>
+                      );
+                    };
+
+                    return (
+                      <div className="hidden lg:block max-w-7xl mx-auto">
+                        {/* Executive Mega-Menu Header Strip */}
+                        <div className="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+                          <div>
+                            <span className="text-[11px] font-bold uppercase tracking-widest text-[#E11D48]">
+                              ENTERPRISE SOFTWARE SUITES
+                            </span>
+                            <h2 className="text-base font-extrabold text-[#0F172A] mt-0.5">
+                              Modular Platforms Built for Real-World Operations
+                            </h2>
                           </div>
                         </div>
-                      );
-                    })}
-                  </div>
+
+                        {/* Unified 8-Column Grid (4 Top + 3 Centered Bottom, Identical Card Widths) */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-8 gap-4 items-stretch">
+                          {SOLUTION_SUITES.map((cat, idx) => renderSuiteCard(cat, idx))}
+                        </div>
+                      </div>
+                    );
+                  })()}
 
                   {/* Mobile Interactive Category Accordion (Targeted for mobile screens) */}
                   <div className="lg:hidden category-accordion-container w-full max-w-full min-w-0 box-border flex flex-col gap-2.5 sm:gap-3 py-1 sm:py-2">
-                    {SOLUTION_CATEGORIES.map((cat, catIdx) => {
+                    {SOLUTION_CATEGORIES.filter((c) => c.title !== 'AGRI-COMMERCE & RURAL').map((cat, catIdx) => {
                       const isExpanded = activeCategoryIndex === catIdx;
                       const config = SOLUTION_CATEGORY_CONFIG[cat.title] || {
                         icon: Layers,
@@ -1054,31 +1105,6 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                     })}
                   </div>
 
-                  {/* Bottom Utility Row (Exact Odoo Style for MarkG) */}
-                  <div className="solutions-bottom-utility stagger-bottom w-full max-w-full min-w-0 box-border">
-                    <div
-                      onClick={() => { closeMenu(); handleSolutionNav('solutions'); }}
-                      className="solutions-utility-link hover:text-slate-900 transition-colors min-w-0 box-border"
-                    >
-                      <Package size={16} className="solutions-utility-icon shrink-0" />
-                      <span className="solutions-utility-text truncate">Connected Ecosystem Apps</span>
-                    </div>
-                    <div
-                      onClick={() => { closeMenu(); onOpenExpertModal?.(); }}
-                      className="solutions-utility-link hover:text-slate-900 transition-colors min-w-0 box-border"
-                    >
-                      <Edit3 size={16} className="solutions-utility-icon shrink-0" />
-                      <span className="solutions-utility-text truncate">G Mark Studio & Custom ERP</span>
-                    </div>
-                    <div
-                      onClick={() => { closeMenu(); handleSolutionNav('solutions'); }}
-                      className="solutions-utility-link hover:text-slate-900 transition-colors min-w-0 box-border"
-                    >
-                      <Cloud size={16} className="solutions-utility-icon shrink-0" />
-                      <span className="solutions-utility-text truncate">G Mark Edge & Cloud Platform</span>
-                    </div>
-                  </div>
-
                 </div>
               </div>
             )}
@@ -1203,42 +1229,6 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                     })}
                   </div>
 
-                  {/* Bottom Highlight Pills (Interactive Sleek Row) */}
-                  <div className="pt-4 mt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <div
-                        onClick={() => { closeMenu(); handleSolutionNav('solutions'); }}
-                        className="inline-flex items-center gap-2 bg-slate-50 hover:bg-rose-50/60 border border-slate-200/70 rounded-full px-4 py-1.5 transition-colors cursor-pointer text-slate-700 hover:text-slate-900 font-medium"
-                      >
-                        <Zap size={14} className="text-amber-500 shrink-0" />
-                        <span>Live 50Hz Sensor Streams</span>
-                      </div>
-                      <div
-                        onClick={() => { closeMenu(); onOpenExpertModal?.(); }}
-                        className="inline-flex items-center gap-2 bg-slate-50 hover:bg-rose-50/60 border border-slate-200/70 rounded-full px-4 py-1.5 transition-colors cursor-pointer text-slate-700 hover:text-slate-900 font-medium"
-                      >
-                        <ShieldCheck size={14} className="text-emerald-500 shrink-0" />
-                        <span>Enterprise Multi-Tenant Security</span>
-                      </div>
-                      <div
-                        onClick={() => { closeMenu(); handleSolutionNav('solutions'); }}
-                        className="inline-flex items-center gap-2 bg-slate-50 hover:bg-rose-50/60 border border-slate-200/70 rounded-full px-4 py-1.5 transition-colors cursor-pointer text-slate-700 hover:text-slate-900 font-medium"
-                      >
-                        <Cloud size={14} className="text-blue-500 shrink-0" />
-                        <span>Open Third-Party Integrations</span>
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => { closeMenu(); onOpenExpertModal?.(); }}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FC787D] hover:text-[#E86368] transition-colors cursor-pointer"
-                    >
-                      <span>Explore Technical Architecture</span>
-                      <ArrowRight size={13} />
-                    </button>
-                  </div>
-
                 </div>
               </div>
             )}
@@ -1361,42 +1351,6 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                         </div>
                       );
                     })}
-                  </div>
-
-                  {/* Bottom Highlight Pills (Interactive Sleek Row) */}
-                  <div className="pt-4 mt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <div
-                        onClick={() => { closeMenu(); handleSolutionNav('solutions'); }}
-                        className="inline-flex items-center gap-2 bg-slate-50 hover:bg-rose-50/60 border border-slate-200/70 rounded-full px-4 py-1.5 transition-colors cursor-pointer text-slate-700 hover:text-slate-900 font-medium"
-                      >
-                        <Building2 size={14} className="text-sky-500 shrink-0" />
-                        <span>50+ Smart Facility Deployments</span>
-                      </div>
-                      <div
-                        onClick={() => { closeMenu(); handleAppItemClick('gram-unnati'); }}
-                        className="inline-flex items-center gap-2 bg-slate-50 hover:bg-rose-50/60 border border-slate-200/70 rounded-full px-4 py-1.5 transition-colors cursor-pointer text-slate-700 hover:text-slate-900 font-medium"
-                      >
-                        <Sprout size={14} className="text-emerald-500 shrink-0" />
-                        <span>100k+ Farmers & Rural SHGs</span>
-                      </div>
-                      <div
-                        onClick={() => { closeMenu(); handleAppItemClick('g-track'); }}
-                        className="inline-flex items-center gap-2 bg-slate-50 hover:bg-rose-50/60 border border-slate-200/70 rounded-full px-4 py-1.5 transition-colors cursor-pointer text-slate-700 hover:text-slate-900 font-medium"
-                      >
-                        <Truck size={14} className="text-blue-500 shrink-0" />
-                        <span>10M+ Live Fleet Trips Tracked</span>
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => { closeMenu(); onOpenExpertModal?.(); }}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FC787D] hover:text-[#E86368] transition-colors cursor-pointer"
-                    >
-                      <span>Explore Industry Deployments</span>
-                      <ArrowRight size={13} />
-                    </button>
                   </div>
 
                 </div>
@@ -2155,8 +2109,11 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
           align-items: center;
           cursor: pointer;
           user-select: none;
-          transition: all 0.15s ease;
+          transition: all 0.2s ease;
           -webkit-tap-highlight-color: transparent;
+          background: transparent;
+          border: none;
+          padding: 0;
         }
 
         .solutions-utility-icon,
@@ -2164,6 +2121,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
         .industries-utility-icon {
           color: #475569;
           flex-shrink: 0;
+          transition: color 0.2s ease;
         }
 
         .solutions-utility-text,
@@ -2203,7 +2161,11 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
             border-radius: 4px;
           }
 
-          .solutions-mega-menu-inner,
+          .solutions-mega-menu-inner {
+            padding: 1.25rem 2rem 1.5rem;
+            max-width: 1240px !important;
+          }
+
           .technology-mega-menu-inner,
           .industries-mega-menu-inner {
             padding: 1.75rem 2rem 2rem;
@@ -2327,6 +2289,10 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
           }
 
           .solutions-utility-link:hover,
+          .solutions-utility-link:hover .solutions-utility-icon {
+            color: #E11D48;
+          }
+
           .technology-utility-link:hover,
           .industries-utility-link:hover {
             color: #0F172A;

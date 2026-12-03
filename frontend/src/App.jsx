@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -7,6 +7,8 @@ import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import HelpPage from './pages/HelpPage';
 import AppDetailPage from './pages/AppDetailPage';
+import FourMPlatformPage from './pages/FourMPlatformPage';
+import SolutionCategoryPage from './pages/SolutionCategoryPage';
 import { APPLICATIONS, findAppOrModule } from './components/ApplicationsGridSection';
 import { getModuleById } from './data/modulesRegistry';
 import { useAuth } from './lib/AuthContext.jsx';
@@ -52,6 +54,11 @@ function PublicWebsite() {
 
     if (full === 'about') return { page: 'about', app: null };
     if (full === 'help') return { page: 'help', app: null };
+    if (full === '4m-platform') return { page: '4m-platform', app: null };
+    if (full.startsWith('solutions/')) {
+      const slug = full.split('/')[1];
+      return { page: 'solution-category', app: slug };
+    }
     if (full.startsWith('app/') || full.startsWith('technology/') || full.startsWith('module/')) {
       const parts = full.split('/');
       const slug = parts[1];
@@ -73,6 +80,13 @@ function PublicWebsite() {
     setCurrentPage(route.page);
     setSelectedApp(route.app);
   }, [location.pathname, location.hash, getRouteInfo]);
+
+  // Instant scroll-to-top synchronously on every route/view change
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [currentPage, selectedApp?.id, location.pathname, location.hash]);
 
   // Helper to build canonical URL respecting base
   const getTargetUrl = (target) => {
@@ -99,14 +113,24 @@ function PublicWebsite() {
 
   // Update page and browser history
   const handleNavigate = (page) => {
-    if (page === currentPage && page !== 'app-detail') return;
+    const cleanPage = (page || '').replace(/^\/+/, '');
+    if (cleanPage.startsWith('solutions/')) {
+      const slug = cleanPage.split('/')[1];
+      setSelectedApp(slug);
+      setCurrentPage('solution-category');
+      window.history.pushState({ page: 'solution-category', slug }, '', getTargetUrl(cleanPage));
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      return;
+    }
 
-    setCurrentPage(page);
+    if (cleanPage === currentPage && cleanPage !== 'app-detail') return;
+
+    setCurrentPage(cleanPage);
     setSelectedApp(null);
-    const targetUrl = getTargetUrl(page);
+    const targetUrl = getTargetUrl(cleanPage);
 
-    window.history.pushState({ page }, '', targetUrl);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.history.pushState({ page: cleanPage }, '', targetUrl);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   };
 
   const handleSelectApp = (app) => {
@@ -115,7 +139,7 @@ function PublicWebsite() {
     setCurrentPage('app-detail');
     const targetUrl = getTargetUrl(`app/${app.id}`);
     window.history.pushState({ page: 'app-detail', appId: app.id, navigationOrigin: origin }, '', targetUrl);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   };
 
   return (
@@ -155,8 +179,18 @@ function PublicWebsite() {
             />
           )}
 
+          {currentPage === '4m-platform' && (
+            <FourMPlatformPage
+              onOpenExpertModal={() => setIsExpertModalOpen(true)}
+            />
+          )}
+
+          {currentPage === 'solution-category' && (
+            <SolutionCategoryPage categorySlug={selectedApp} />
+          )}
+
           {/* Default to HomePage for 'home' or any unrecognized route */}
-          {currentPage !== 'app-detail' && currentPage !== 'about' && currentPage !== 'help' && (
+          {currentPage !== 'app-detail' && currentPage !== 'about' && currentPage !== 'help' && currentPage !== '4m-platform' && currentPage !== 'solution-category' && (
             <HomePage
               onOpenExpertModal={() => setIsExpertModalOpen(true)}
               onNavigate={handleNavigate}

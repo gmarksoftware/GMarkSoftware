@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { getAssetUrl } from '@/utils/asset';
@@ -96,14 +97,14 @@ export default function SoftwareProductsSection({ onSelectApp }) {
   };
 
   return (
-    <div className="w-full bg-gradient-to-br from-blue-50/30 via-white to-emerald-50/40 py-16 lg:py-24 relative overflow-hidden border-y border-slate-200/60">
-      {/* Decorative ambient radial glows */}
+    <div className="w-full bg-gradient-to-br from-blue-50/30 via-white to-emerald-50/40 py-16 lg:py-20 relative overflow-hidden border-y border-slate-200/80">
+      {/* Lightweight GPU radial ambient glows (zero filter blur) */}
       <div
-        className="absolute -top-24 -left-24 w-96 h-96 rounded-full pointer-events-none bg-blue-400/10 blur-3xl -z-10"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full pointer-events-none bg-emerald-400/10 blur-3xl -z-10"
+        className="absolute inset-0 pointer-events-none -z-10"
+        style={{
+          background:
+            'radial-gradient(circle 420px at 5% 10%, rgba(37, 99, 235, 0.06) 0%, transparent 70%), radial-gradient(circle 420px at 95% 90%, rgba(16, 185, 129, 0.06) 0%, transparent 70%)',
+        }}
         aria-hidden="true"
       />
 
@@ -156,10 +157,10 @@ export default function SoftwareProductsSection({ onSelectApp }) {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
               {/* Left Column (Bold Editorial Anchor) */}
               <motion.div
-                initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.6, ease: SMOOTH_SLOW_EASING }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
                 className="lg:col-span-5 flex flex-col items-start text-left"
               >
                 {/* Visual Flow Divider Between Upper (Benefits) & Lower (Product Details) */}
@@ -171,11 +172,11 @@ export default function SoftwareProductsSection({ onSelectApp }) {
 
                 <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0F172A] tracking-tight leading-[1.12] relative">
                   Meet 4M —{' '}
-                  <span className="text-[#F45D5D] relative inline-block">
+                  <span className="text-[#E11D48] relative inline-block">
                     Smart Manufacturing &amp; Maintenance
                     {/* Hand-drawn coral underline stroke */}
                     <svg
-                      className="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#F45D5D]/70 pointer-events-none select-none overflow-visible"
+                      className="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#E11D48]/75 pointer-events-none select-none overflow-visible"
                       viewBox="0 0 260 12"
                       fill="none"
                       xmlns="http://www.w3.org/2000/svg"
@@ -194,14 +195,18 @@ export default function SoftwareProductsSection({ onSelectApp }) {
                   </span>
                 </h2>
 
-                <p className="text-base sm:text-lg text-slate-600 mt-5 mb-8 font-normal leading-relaxed">
+                <p className="text-base sm:text-lg text-[#475569] mt-5 mb-8 font-normal leading-relaxed">
                   Engineered for modern factories to track assets, preventive maintenance, and shop-floor efficiency.
                 </p>
 
                 <button
                   type="button"
-                  onClick={() => handleAppClick(fourMApp)}
-                  className="group/btn inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-[#F45D5D] to-[#E11D48] hover:from-[#E84E4E] hover:to-[#BE123C] active:brightness-95 text-white font-bold text-sm sm:text-base shadow-[0_12px_28px_-5px_rgba(244,93,93,0.38)] hover:shadow-[0_16px_34px_-5px_rgba(244,93,93,0.48)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
+                  onClick={() => {
+                    window.history.pushState({ page: '4m-platform' }, '', `${import.meta.env.BASE_URL || '/'}4m-platform`.replace(/\/+/g, '/'));
+                    window.dispatchEvent(new PopStateEvent('popstate'));
+                    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+                  }}
+                  className="group/btn inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-[#E11D48] to-[#BE123C] hover:from-[#BE123C] hover:to-[#9F1239] active:brightness-95 text-white font-bold text-sm sm:text-base shadow-[0_12px_28px_-5px_rgba(225,29,72,0.35)] hover:shadow-[0_16px_34px_-5px_rgba(225,29,72,0.45)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
                 >
                   <span>Explore 4M Platform</span>
                   <ArrowRight className="w-4 h-4 stroke-[2.5] transition-transform duration-200 group-hover/btn:translate-x-1" />
@@ -210,11 +215,11 @@ export default function SoftwareProductsSection({ onSelectApp }) {
 
               {/* Right Column (Rich Full-Width 4M Interactive Visual Card) */}
               <motion.div
-                initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 25 }}
+                initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.75, ease: SMOOTH_SLOW_EASING }}
-                className="lg:col-span-7 group w-full bg-white rounded-3xl border border-slate-200/80 shadow-[0_24px_60px_-15px_rgba(16,185,129,0.14)] hover:shadow-[0_30px_70px_-15px_rgba(16,185,129,0.20)] hover:border-emerald-300/80 hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.42, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="lg:col-span-7 group w-full bg-white rounded-3xl border border-slate-200/90 border-t-2 border-t-[#059669] shadow-[0_18px_45px_-15px_rgba(15,23,42,0.1)] hover:shadow-[0_22px_50px_-15px_rgba(5,150,105,0.18)] hover:border-emerald-300/80 hover:-translate-y-1 transition-all duration-200 ease-out overflow-hidden"
               >
                 {/* Top Brand Header Strip */}
                 <div className="relative bg-gradient-to-r from-emerald-50/90 via-teal-50/50 to-white px-7 py-6 border-b border-emerald-100/80 flex items-center">

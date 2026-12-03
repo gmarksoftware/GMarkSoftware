@@ -342,81 +342,30 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
               <br className="hidden sm:inline" />
               <span>Logistics of </span>
               <span className="relative inline-block whitespace-nowrap">
-                <span className="relative z-10 font-extrabold" style={{ color: '#FC787D' }}>
+                <span className="relative z-10 font-extrabold text-[#E11D48]">
                   Transporter
                 </span>
-                {/* Hand-drawn marker brush stroke highlight */}
+                {/* Signature curved crimson SVG underline */}
                 <svg
-                  className="absolute -bottom-2 sm:-bottom-3 left-0 w-full h-3 sm:h-4.5 pointer-events-none z-0 overflow-visible"
-                  viewBox="0 0 260 22"
+                  className="absolute -bottom-2 sm:-bottom-2.5 left-0 w-full h-3 sm:h-3.5 pointer-events-none z-0 overflow-visible"
+                  viewBox="0 0 260 18"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                   preserveAspectRatio="none"
+                  aria-hidden="true"
                 >
                   <path
-                    d="M 4,14 Q 130,5 256,12 Q 130,20 6,17"
-                    fill="#FC787D"
-                    fillOpacity="0.25"
+                    d="M 4 12 C 65 3, 165 2, 256 10 C 175 14, 95 16, 28 15"
+                    stroke="#E11D48"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="animate-svg-draw opacity-90"
                   />
                 </svg>
               </span>
               <span className="text-slate-900 font-extrabold"> Network</span>
             </h1>
-
-            {/* Floating App Logo Square Card with Hand-drawn Curved Arrow */}
-            <div className="hidden sm:flex absolute -right-24 sm:-right-28 md:-right-36 lg:-right-44 top-[26%] sm:top-[28%] md:top-[30%] items-center z-20 pointer-events-none">
-              <svg
-                className="w-14 h-10 md:w-16 md:h-12 lg:w-20 lg:h-14 pointer-events-none overflow-visible -mr-1"
-                viewBox="0 0 80 50"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M 76 26 C 52 40, 24 34, 8 16"
-                  stroke="#FC787D"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  fill="none"
-                />
-                <path
-                  d="M 20 10 L 8 16 L 16 28"
-                  stroke="#FC787D"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="none"
-                />
-              </svg>
-
-              <div
-                style={{
-                  width: '92px',
-                  height: '92px',
-                  borderRadius: '22px',
-                  backgroundColor: '#FFFFFF',
-                  border: '1.5px solid #CBD5E1',
-                  padding: '6px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: '0 12px 30px -4px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.04)',
-                  flexShrink: 0,
-                  overflow: 'hidden'
-                }}
-              >
-                <img
-                  src={getAssetUrl("/transporter-clean.png")}
-                  alt="Transporter App Logo"
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'contain',
-                    transform: 'scale(1.22)',
-                    borderRadius: '14px'
-                  }}
-                />
-              </div>
-            </div>
           </div>
 
           <p
@@ -435,27 +384,14 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
           </p>
 
           {/* Action Button */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '3.75rem', position: 'relative', zIndex: 1 }}>
+          <div className="flex justify-center gap-4 mb-12 relative z-10">
             <button
+              type="button"
               onClick={onOpenExpertModal}
-              style={{
-                padding: '0.85rem 2.25rem',
-                borderRadius: '8px',
-                fontSize: '0.95rem',
-                fontWeight: '600',
-                backgroundColor: '#E11D48',
-                color: '#FFFFFF',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 4px 16px rgba(225, 29, 72, 0.35)'
-              }}
-              className="hover:bg-[#BE123C] hover:scale-[1.02] active:scale-[0.98] transition-all"
+              className="group inline-flex items-center justify-center gap-2 bg-[#E11D48] hover:bg-[#BE123C] text-white font-semibold px-7 py-3.5 rounded-full shadow-md shadow-rose-600/20 opacity-100 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
             >
-              <span>Schedule Fleet Demo</span>
-              <ArrowRight size={16} />
+              <span>Request Transporter Demo</span>
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </button>
           </div>
 
@@ -579,23 +515,10 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                 gap: '0.35em'
               }}>
                 <span>Haul with</span>
-
-                {/* "precision" with blue highlighter brush background */}
-                <span className="relative inline-block px-3 py-0.5 my-1">
-                  <span
-                    className="absolute inset-0 rounded-md"
-                    style={{
-                      backgroundColor: '#0284C7',
-                      transform: 'skewX(-4deg) rotate(-1.5deg)',
-                      opacity: 0.95
-                    }}
-                  />
-                  <span className="relative z-10 text-white font-bold">
-                    precision
-                  </span>
+                <span className="text-[#E11D48] font-bold">
+                  precision
                 </span>
-
-                <span>& real-time</span>
+                <span>&amp; real-time</span>
 
                 {/* "visibility" with cyan brush underline */}
                 <span className="relative inline-block">
@@ -1748,31 +1671,6 @@ export default function TransporterAppDetailPage({ onBack, onOpenExpertModal, on
                 />
               </div>
             ))}
-          </div>
-
-          {/* Bottom Action Controls */}
-          <div style={{ display: 'flex', justifyContent: 'center', marginTop: '3.5rem' }}>
-            <button
-              onClick={onOpenExpertModal}
-              style={{
-                padding: '0.85rem 2.25rem',
-                borderRadius: '8px',
-                fontSize: '0.95rem',
-                fontWeight: '600',
-                backgroundColor: '#E11D48',
-                color: '#FFFFFF',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 4px 16px rgba(225, 29, 72, 0.35)'
-              }}
-              className="hover:bg-[#BE123C] hover:scale-[1.02] active:scale-[0.98] transition-all"
-            >
-              <span>Schedule Fleet Consultation</span>
-              <ArrowRight size={16} />
-            </button>
           </div>
 
         </div>

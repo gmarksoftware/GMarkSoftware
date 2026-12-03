@@ -352,80 +352,30 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
               <span>Gkart – Self-Help Group </span>
               <br className="hidden sm:inline" />
               <span className="relative inline-block whitespace-nowrap">
-                <span className="relative z-10 font-extrabold" style={{ color: '#FC787D' }}>
+                <span className="relative z-10 font-extrabold text-[#E11D48]">
                   Delivery Partner App
                 </span>
-                {/* Hand-drawn marker brush stroke highlight */}
+                {/* Signature curved crimson SVG underline */}
                 <svg
-                  className="absolute -bottom-2 sm:-bottom-3 left-0 w-full h-3 sm:h-4.5 pointer-events-none z-0 overflow-visible"
-                  viewBox="0 0 260 22"
+                  className="absolute -bottom-2 sm:-bottom-2.5 left-0 w-full h-3 sm:h-3.5 pointer-events-none z-0 overflow-visible"
+                  viewBox="0 0 260 18"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                   preserveAspectRatio="none"
+                  aria-hidden="true"
                 >
                   <path
-                    d="M 4,14 Q 130,5 256,12 Q 130,20 6,17"
-                    fill="#FC787D"
-                    fillOpacity="0.25"
+                    d="M 4 12 C 65 3, 165 2, 256 10 C 175 14, 95 16, 28 15"
+                    stroke="#E11D48"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="animate-svg-draw opacity-90"
                   />
                 </svg>
               </span>
             </h1>
 
-            {/* Floating App Logo Square Card with Hand-drawn Curved Arrow */}
-            <div className="hidden sm:flex absolute -right-28 md:-right-36 lg:-right-44 bottom-1 md:bottom-2 items-end z-20 pointer-events-none">
-              <svg
-                className="w-14 h-10 md:w-16 md:h-12 lg:w-20 lg:h-14 pointer-events-none overflow-visible -mr-1 mb-2"
-                viewBox="0 0 80 50"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M 76 38 C 55 46, 24 38, 8 14"
-                  stroke="#FC787D"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  fill="none"
-                />
-                <path
-                  d="M 6 24 L 8 12 L 20 16"
-                  stroke="#FC787D"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="none"
-                />
-              </svg>
-
-              <div
-                style={{
-                  width: '92px',
-                  height: '92px',
-                  borderRadius: '22px',
-                  backgroundColor: '#FFFFFF',
-                  border: '1.5px solid #CBD5E1',
-                  padding: '6px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: '0 12px 30px -4px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.04)',
-                  flexShrink: 0,
-                  overflow: 'hidden'
-                }}
-              >
-                <img
-                  src={getAssetUrl("/shg-clean.png")}
-                  alt="SHG App Logo"
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'contain',
-                    transform: 'scale(1.22)',
-                    borderRadius: '14px'
-                  }}
-                />
-              </div>
-            </div>
           </div>
 
           <p
@@ -444,27 +394,14 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
           </p>
 
           {/* Action Buttons */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '3.75rem', position: 'relative', zIndex: 1 }}>
+          <div className="flex justify-center gap-4 mb-12 relative z-10">
             <button
+              type="button"
               onClick={onOpenExpertModal}
-              style={{
-                padding: '0.85rem 2.25rem',
-                borderRadius: '8px',
-                fontSize: '0.95rem',
-                fontWeight: '600',
-                backgroundColor: '#E11D48',
-                color: '#FFFFFF',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 4px 16px rgba(225, 29, 72, 0.35)'
-              }}
-              className="hover:bg-[#BE123C] hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200"
+              className="group inline-flex items-center justify-center gap-2 bg-[#E11D48] hover:bg-[#BE123C] text-white font-semibold px-7 py-3.5 rounded-full shadow-md shadow-rose-600/20 opacity-100 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
             >
-              <span>Schedule Gkart App Demo</span>
-              <ArrowRight size={16} />
+              <span>Request Gkart Demo</span>
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </button>
           </div>
 
@@ -591,23 +528,10 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                 gap: '0.35em'
               }}>
                 <span>Deliver with</span>
-
-                {/* "confidence" with green highlighter brush background */}
-                <span className="relative inline-block px-3 py-0.5 my-1">
-                  <span
-                    className="absolute inset-0 rounded-md"
-                    style={{
-                      backgroundColor: '#16A34A',
-                      transform: 'skewX(-4deg) rotate(-1.5deg)',
-                      opacity: 0.95
-                    }}
-                  />
-                  <span className="relative z-10 text-white font-bold">
-                    confidence
-                  </span>
+                <span className="text-[#E11D48] font-bold">
+                  confidence
                 </span>
-
-                <span>& real-time</span>
+                <span>&amp; real-time</span>
 
                 {/* "clarity" with cyan brush underline */}
                 <span className="relative inline-block">
@@ -1454,115 +1378,64 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
         <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 1.5rem' }}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
-            {/* LEFT: Section B Process Steps (lg:col-span-7) order-2 lg:order-1 */}
+            {/* LEFT: Doorstep OTP & Digital Receipt Verification Preview Card (lg:col-span-7) order-2 lg:order-1 */}
             <div className="lg:col-span-7 relative min-w-0 order-2 lg:order-1">
-              <div
-                className="absolute left-[16px] sm:left-[20px] top-[24px] bottom-[24px] w-[2px] bg-emerald-200 pointer-events-none"
-              />
+              <div className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-sm">
+                <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                      Live Handover Proof
+                    </span>
+                    <h4 className="text-lg font-bold text-[#0F172A] mt-2">
+                      Doorstep OTP &amp; Digital Receipt
+                    </h4>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-xs font-semibold text-slate-500 block">Order ID</span>
+                    <span className="text-sm font-bold text-[#0F172A]">#GK-84920</span>
+                  </div>
+                </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-                {phase2Steps.map((step, index) => {
-                  const isActive = activeStepP2 === index;
-                  const IconComp = step.icon;
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                  <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">
+                      Customer Name
+                    </span>
+                    <span className="text-sm font-bold text-[#0F172A] mt-1 block">
+                      Sunita Deshmukh (Baramati)
+                    </span>
+                    <span className="text-xs text-slate-500 mt-1 block">
+                      GPS Drop-off: 11:42 AM • Verified
+                    </span>
+                  </div>
 
-                  return (
-                    <motion.div
-                      key={step.num}
-                      style={{ position: 'relative', display: 'flex', cursor: 'pointer', alignItems: 'flex-start' }}
-                      className="gap-2.5 sm:gap-4"
-                      initial={{ opacity: 0, y: 15 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.35, delay: index * 0.05 }}
-                      onClick={() => setActiveStepP2(prev => prev === index ? -1 : index)}
-                    >
-                      <div
-                        className="w-[34px] h-[34px] sm:w-[42px] sm:h-[42px] text-xs sm:text-sm font-semibold"
-                        style={{
-                          position: 'relative',
-                          zIndex: 10,
-                          borderRadius: '50%',
-                          border: '2px solid',
-                          borderColor: isActive ? '#059669' : '#CBD5E1',
-                          backgroundColor: isActive ? '#059669' : '#FFFFFF',
-                          color: isActive ? '#FFFFFF' : '#475569',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          flexShrink: 0,
-                          transition: 'all 0.25s ease',
-                          boxShadow: isActive ? '0 4px 12px rgba(5, 150, 105, 0.25)' : '0 2px 6px rgba(0,0,0,0.04)'
-                        }}
-                      >
-                        <span>{step.num}</span>
-                      </div>
+                  <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 block">
+                      4-Digit Customer OTP
+                    </span>
+                    <div className="flex items-center gap-2 mt-1.5">
+                      {['4', '8', '2', '9'].map((digit, i) => (
+                        <span
+                          key={i}
+                          className="w-8 h-8 rounded-lg bg-white border border-emerald-300 text-emerald-700 font-extrabold text-sm flex items-center justify-center shadow-2xs"
+                        >
+                          {digit}
+                        </span>
+                      ))}
+                      <span className="text-xs font-bold text-emerald-700 ml-1">Verified</span>
+                    </div>
+                  </div>
+                </div>
 
-                      <div
-                        className="flex-1 min-w-0 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl transition-all duration-200"
-                        style={{
-                          border: `1.5px solid ${isActive ? '#059669' : '#CBD5E1'}`,
-                          backgroundColor: '#F8FAFC',
-                          boxShadow: isActive ? '0 8px 24px -4px rgba(5, 150, 105, 0.12)' : '0 2px 8px rgba(0, 0, 0, 0.03)',
-                        }}
-                      >
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', minWidth: 0, flex: 1 }}>
-                            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg" style={{ backgroundColor: isActive ? '#059669' : '#DCFCE7', color: isActive ? '#FFFFFF' : '#059669', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                              <IconComp size={15} />
-                            </div>
-                            <div style={{ minWidth: 0, flex: 1 }}>
-                              <span style={{ fontSize: '0.65rem', color: '#059669', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: '600', display: 'block' }}>
-                                {step.tag}
-                              </span>
-                              <h3 style={{ fontSize: 'clamp(0.88rem, 2vw, 1.02rem)', fontWeight: 600, color: '#0F172A', margin: 0, lineHeight: '1.3' }}>
-                                {step.title}
-                              </h3>
-                            </div>
-                          </div>
-
-                          <div
-                            className="w-6 h-6 sm:w-[26px] sm:h-[26px]"
-                            style={{
-                              borderRadius: '50%',
-                              backgroundColor: '#FFFFFF',
-                              border: '1px solid #E2E8F0',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              color: '#64748B',
-                              transform: isActive ? 'rotate(180deg)' : 'rotate(0deg)',
-                              transition: 'transform 0.25s ease',
-                              flexShrink: 0
-                            }}
-                          >
-                            <ChevronDown size={13} />
-                          </div>
-                        </div>
-
-                        <AnimatePresence initial={false}>
-                          {isActive && (
-                            <motion.div
-                              initial={{ height: 0, opacity: 0 }}
-                              animate={{ height: 'auto', opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
-                              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                              style={{ overflow: 'hidden' }}
-                            >
-                              <div style={{ paddingTop: '0.75rem', marginTop: '0.7rem', borderTop: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                                <p style={{ fontSize: '0.85rem', color: '#334155', lineHeight: '1.6', margin: 0 }}>
-                                  {step.desc}
-                                </p>
-                                <p style={{ fontSize: '0.80rem', color: '#64748B', lineHeight: '1.55', margin: 0 }}>
-                                  {step.desc2}
-                                </p>
-                              </div>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    </motion.div>
-                  );
-                })}
+                <div className="flex flex-wrap items-center justify-between gap-3 bg-[#0F172A] text-white rounded-2xl p-4">
+                  <div>
+                    <span className="text-xs text-slate-300 block">Instant Partner Commission</span>
+                    <span className="text-base font-extrabold text-white">₹15 / Order Payout Credited</span>
+                  </div>
+                  <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                    T+1 Bank Sync
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -1761,31 +1634,6 @@ export default function ShgAppDetailPage({ onBack, onOpenExpertModal, onSelectAp
                 />
               </div>
             ))}
-          </div>
-
-          {/* Bottom Action Controls */}
-          <div style={{ display: 'flex', justifyContent: 'center', marginTop: '3.5rem' }}>
-            <button
-              onClick={onOpenExpertModal}
-              style={{
-                padding: '0.85rem 2.25rem',
-                borderRadius: '8px',
-                fontSize: '0.95rem',
-                fontWeight: '600',
-                backgroundColor: '#E11D48',
-                color: '#FFFFFF',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 4px 16px rgba(225, 29, 72, 0.35)'
-              }}
-              className="hover:bg-[#BE123C] hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200"
-            >
-              <span>Schedule Gkart App Demo</span>
-              <ArrowRight size={16} />
-            </button>
           </div>
 
         </div>
