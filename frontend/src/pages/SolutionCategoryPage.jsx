@@ -48,17 +48,10 @@ export default function SolutionCategoryPage({ categorySlug }) {
           </motion.div>
 
           <motion.h1
-<<<<<<< HEAD
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.28, ease: 'easeOut' }}
-            className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-[#0F172A] tracking-tight leading-[1.12] mb-5"
-=======
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.38, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
             className="text-3xl sm:text-5xl lg:text-[52px] xl:text-[56px] font-extrabold tracking-tight leading-[1.12] text-slate-900 lg:whitespace-nowrap mb-5"
->>>>>>> ef02bdc (Refine Task & Project Suite hero layout and add modern SynkroBoard CTA button)
           >
             {category.titlePrefix && <span>{category.titlePrefix}</span>}
             <span className="relative inline-block">
