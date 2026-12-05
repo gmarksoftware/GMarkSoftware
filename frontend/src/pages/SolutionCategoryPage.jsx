@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { CheckCircle2, Clock, Layers, Zap } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Clock, Kanban, Layers, Zap } from 'lucide-react';
 import { SOLUTION_CATEGORIES_DATA } from '../data/solutionsCategories';
 
 export default function SolutionCategoryPage({ categorySlug }) {
@@ -35,8 +35,8 @@ export default function SolutionCategoryPage({ categorySlug }) {
       {/* ===================================================================== */}
       {/* 1. HERO SECTION */}
       {/* ===================================================================== */}
-      <section className="relative bg-white border-b border-slate-200/80 pt-10 pb-14 md:pt-14 md:pb-16 overflow-hidden">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-10">
+      <section className="relative bg-white border-b border-slate-200/80 pt-12 sm:pt-16 lg:pt-20 pb-12 overflow-hidden">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center relative z-10 mt-0 pt-0">
           <motion.div
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -48,10 +48,17 @@ export default function SolutionCategoryPage({ categorySlug }) {
           </motion.div>
 
           <motion.h1
+<<<<<<< HEAD
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.28, ease: 'easeOut' }}
             className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-[#0F172A] tracking-tight leading-[1.12] mb-5"
+=======
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.38, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+            className="text-3xl sm:text-5xl lg:text-[52px] xl:text-[56px] font-extrabold tracking-tight leading-[1.12] text-slate-900 lg:whitespace-nowrap mb-5"
+>>>>>>> ef02bdc (Refine Task & Project Suite hero layout and add modern SynkroBoard CTA button)
           >
             {category.titlePrefix && <span>{category.titlePrefix}</span>}
             <span className="relative inline-block">
@@ -83,6 +90,31 @@ export default function SolutionCategoryPage({ categorySlug }) {
           >
             {category.subtitle}
           </motion.p>
+
+          {category.externalAppUrl && (
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-6 mb-10 flex justify-center"
+            >
+              <a
+                href={category.externalAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-xl cursor-pointer select-none bg-[#F97316] hover:bg-[#EA580C] px-6 py-3 text-sm sm:text-[15px] font-semibold tracking-tight text-white shadow-[0_8px_20px_-4px_rgba(249,115,22,0.45)] hover:shadow-[0_12px_26px_-4px_rgba(234,88,12,0.55)] ring-1 ring-inset ring-white/20 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-400/40 transition-all duration-200"
+              >
+                <span
+                  className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                  aria-hidden="true"
+                />
+                <span className="relative z-10 whitespace-nowrap">Get Started with SynkroBoard</span>
+                <span className="relative z-10 w-7 h-7 rounded-lg bg-white/15 group-hover:bg-white group-hover:text-[#EA580C] text-white flex items-center justify-center transition-all duration-200 shrink-0">
+                  <ArrowUpRight className="w-4 h-4 stroke-[2.25] group-hover:rotate-45 transition-transform duration-200" />
+                </span>
+              </a>
+            </motion.div>
+          )}
 
           {/* 4-Card Key Business Benefits Strip */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch max-w-5xl mx-auto text-left">

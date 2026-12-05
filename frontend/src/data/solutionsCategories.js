@@ -1054,6 +1054,8 @@ export const SOLUTION_CATEGORIES_DATA = {
     highlight: 'Task & Project Suite (Synkro Board)',
     titleSuffix: '',
     subtitle: 'Kanban sprints, Gantt timelines, role approval matrices, leave scheduling, and executive dashboards.',
+    externalAppUrl: 'https://www.synkroboard.com/auth/login',
+    externalAppLabel: 'Get Started with SynkroBoard',
     benefits: [
       {
         pill: 'Visual Sprints',
