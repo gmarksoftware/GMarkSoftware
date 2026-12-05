@@ -247,17 +247,6 @@ export default function SubSecondTelemetryPage({ app, onBack, onOpenExpertModal,
             >
               High-speed sensor monitoring built for heavy industrial motors and power panels. Captures 50 live readings every second to spot sudden voltage spikes, startup power surges, and abnormal machine vibration before equipment gets damaged.
             </p>
-
-            {/* Hero CTA Button */}
-            <div className="flex justify-center mb-10">
-              <button
-                onClick={onOpenExpertModal}
-                className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 text-base font-bold text-white rounded-xl shadow-lg shadow-rose-600/25 bg-[#E11D48] hover:bg-[#BE123C] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 cursor-pointer select-none"
-              >
-                <span>Schedule Architecture Review</span>
-                <ArrowRight className="w-4 h-4 ml-0.5 transition-transform duration-200 group-hover:translate-x-1" />
-              </button>
-            </div>
           </div>
 
           {/* 4 Hero Metric Cards */}

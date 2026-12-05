@@ -149,7 +149,14 @@ const VALUE_TABS = [
   }
 ];
 
-export default function OdooValuePropositionSection({ onOpenExpertModal, onSelectApp, activeTabId: controlledActiveTabId, onTabChange }) {
+const TAB_ROUTES = {
+  'erp-finance': 'solutions/core-erp-finance',
+  '4m-cmms': 'solutions/4m-smart-maintenance',
+  'g-nova-iot': 'solutions/g-nova-smart-iot',
+  'field-fleet': 'solutions/field-fleet-tracking',
+};
+
+export default function OdooValuePropositionSection({ onOpenExpertModal, onNavigate, onSelectApp, activeTabId: controlledActiveTabId, onTabChange }) {
   const prefersReduced = useReducedMotion();
   const [internalActiveTabId, setInternalActiveTabId] = useState('erp-finance');
   const activeTabId = controlledActiveTabId !== undefined ? controlledActiveTabId : internalActiveTabId;
@@ -280,7 +287,10 @@ export default function OdooValuePropositionSection({ onOpenExpertModal, onSelec
                   <button
                     type="button"
                     onClick={() => {
-                      if (onSelectApp) {
+                      const targetRoute = TAB_ROUTES[activeTab.id];
+                      if (onNavigate && targetRoute) {
+                        onNavigate(targetRoute);
+                      } else if (onSelectApp) {
                         onSelectApp({ id: activeTab.id, name: activeTab.name });
                       }
                     }}

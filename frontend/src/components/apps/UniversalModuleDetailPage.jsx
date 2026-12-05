@@ -115,29 +115,6 @@ export default function UniversalModuleDetailPage({ module, onBack, onOpenExpert
           )}
 
           {/* Action Buttons */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
-            <button
-              onClick={onOpenExpertModal}
-              style={{
-                backgroundColor: '#FC787D',
-                color: '#FFFFFF',
-                padding: '0.75rem 1.75rem',
-                borderRadius: '6px',
-                fontWeight: 600,
-                fontSize: '0.9rem',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 4px 16px rgba(252, 120, 125, 0.25)'
-              }}
-              className="hover:bg-[#E86368] active:scale-[0.98] transition-all"
-            >
-              <span>Schedule Architecture Review</span>
-              <ArrowRight size={16} />
-            </button>
-          </div>
         </div>
       </section>
 

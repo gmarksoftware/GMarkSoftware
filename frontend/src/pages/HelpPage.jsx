@@ -21,7 +21,8 @@ import {
   Zap,
   Activity,
   Loader2,
-  AlertCircle
+  AlertCircle,
+  X
 } from 'lucide-react';
 import { sendContactEmail } from '../utils/emailService';
 
@@ -90,7 +91,6 @@ function Reveal({ children, delay = 0, direction = 'up', style = {}, className =
 
 export default function HelpPage({ onOpenExpertModal }) {
   const [heroMounted, setHeroMounted] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState('advisor'); // 'advisor' | 'developments' | 'partner' | 'bug'
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', subject: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
@@ -407,92 +407,20 @@ export default function HelpPage({ onOpenExpertModal }) {
           Get fast answers, request custom features, or connect directly with our product and support specialists.
         </p>
 
-        {/* Search Bar + Ask a Human CTA */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.85rem',
-            justifyContent: 'center',
-            flexWrap: 'wrap',
-            opacity: heroMounted ? 1 : 0,
-            transform: heroMounted ? 'translateY(0) scale(1)' : 'translateY(24px) scale(0.97)',
-            transition: 'opacity 0.85s ease-out 0.45s, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.45s',
-            position: 'relative',
-            zIndex: 1
-          }}
-        >
-          <div
-            className="help-search-input-box"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              backgroundColor: '#FFFFFF',
-              border: '1.5px solid #CBD5E1',
-              borderRadius: '12px',
-              padding: '0.75rem 1.25rem',
-              width: '100%',
-              maxWidth: '480px',
-              boxShadow: '0 2px 10px rgba(15, 23, 42, 0.04)',
-              transition: 'all 0.25s ease'
-            }}
-          >
-            <Search size={18} style={{ color: '#64748B', marginRight: '10px', flexShrink: 0 }} />
-            <input
-              type="text"
-              placeholder="Ask G-Mark AI or search guides..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              style={{
-                border: 'none',
-                outline: 'none',
-                width: '100%',
-                fontSize: '0.92rem',
-                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                color: '#1E293B',
-                backgroundColor: 'transparent'
-              }}
-            />
-            <button
-              type="button"
-              style={{
-                background: 'rgba(252, 120, 125, 0.08)',
-                border: 'none',
-                color: '#FC787D',
-                cursor: 'pointer',
-                padding: '7px 11px',
-                borderRadius: '8px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                transition: 'background-color 0.2s ease'
-              }}
-              aria-label="Search"
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(252, 120, 125, 0.16)'}
-              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'rgba(252, 120, 125, 0.08)'}
-            >
-              <Send size={15} />
-            </button>
-          </div>
-
-          <span style={{ fontSize: '0.92rem', color: '#64748B', fontWeight: '600', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>or</span>
-
+        {/* Centered Ask a Human CTA */}
+        <div className="mt-8 mb-10 flex justify-center relative z-10">
           <button
             onClick={handleScrollToForm}
-            className="group inline-flex items-center justify-center gap-2 text-white font-bold transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] select-none text-center"
+            className="group inline-flex items-center justify-center gap-2 bg-[#E11D48] hover:bg-[#BE123C] active:bg-[#9F1239] text-white font-semibold shadow-md shadow-[#E11D48]/25 transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] select-none text-center"
             style={{
-              backgroundColor: '#FC787D',
               fontFamily: "'Plus Jakarta Sans', sans-serif",
               padding: '0.8rem 1.75rem',
               borderRadius: '12px',
               fontSize: '0.95rem',
               border: 'none',
-              boxShadow: '0 2px 6px rgba(252, 120, 125, 0.25)'
             }}
-            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#E86368'}
-            onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#FC787D'}
           >
-            <span>Ask a Human</span>
+            <span>Talk to Support</span>
             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-200" />
           </button>
         </div>

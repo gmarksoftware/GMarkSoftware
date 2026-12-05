@@ -276,6 +276,15 @@ export function Hero({
   return (
     <section
       id="hero"
+      onMouseMove={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        e.currentTarget.style.setProperty('--mouse-x', `${x}px`);
+        e.currentTarget.style.setProperty('--mouse-y', `${y}px`);
+        e.currentTarget.style.setProperty('--px', `${(x / rect.width - 0.5) * 2}`);
+        e.currentTarget.style.setProperty('--py', `${(y / rect.height - 0.5) * 2}`);
+      }}
       className="relative w-full bg-white text-center"
       style={{
         backgroundColor: '#ffffff',
@@ -622,7 +631,7 @@ export function Hero({
       `}</style>
 
       <div
-        className="relative w-full overflow-hidden text-center pt-16 xs:pt-18 sm:pt-20 lg:pt-20 pb-2 xs:pb-3 sm:pb-4 lg:pb-6 min-h-[100svh] lg:min-h-screen flex flex-col justify-between"
+        className="relative w-full overflow-x-clip text-center min-h-[calc(100dvh-72px)] flex flex-col justify-between"
         style={{
           background: '#ffffff'
         }}
@@ -641,6 +650,15 @@ export function Hero({
           <div className="absolute top-2 left-1/6 w-[28rem] h-[28rem] rounded-full bg-[#F45D5D]/8 blur-3xl pointer-events-none -translate-x-1/2" />
           <div className="absolute bottom-10 right-1/8 w-[30rem] h-[28rem] rounded-full bg-[#F59E0B]/6 blur-3xl pointer-events-none translate-x-1/4" />
         </div>
+
+        {/* Interactive Cursor Spotlight */}
+        <div
+          className="hidden lg:block pointer-events-none absolute inset-0 z-[2] transition-opacity duration-300"
+          style={{
+            background: 'radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 40%), rgba(225, 29, 72, 0.06), transparent 70%)',
+          }}
+          aria-hidden="true"
+        />
 
         {/* LEFT WING: TOP-LEFT ABSTRACT WAVES, ORBITAL RINGS & MULTI-COLOR ACCENT DOTS */}
         <div
@@ -791,21 +809,38 @@ export function Hero({
         </div>
 
         {/* HERO STAGE WITH FLOATING FEATURE CARDS ON LEFT & RIGHT */}
-        <div className="relative w-full max-w-[1240px] xl:max-w-[1360px] 2xl:max-w-[1460px] mx-auto flex-1 flex flex-col items-center justify-center px-2 sm:px-4">
+        <div className="relative w-full max-w-[1600px] mx-auto flex-1 flex flex-col items-center justify-center px-6 lg:px-12">
 
           {/* LEFT FLOATING CARDS */}
-          {FLOATING_CARDS_LEFT.map((card) => (
-            <div
+          {FLOATING_CARDS_LEFT.map((card, idx) => {
+            const routes = {
+              erp: 'solutions/core-erp-finance',
+              cmms: 'solutions/4m-smart-maintenance',
+              logistics: 'solutions/field-fleet-tracking',
+            };
+            return (
+            <motion.div
               key={card.id}
-              className={`hidden lg:inline-flex w-fit absolute z-20 scale-[0.66] lg:scale-[0.70] xl:scale-[0.85] 2xl:scale-[0.96] ${card.animationClass}`}
+              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, x: -48, rotate: -2 }}
+              animate={{ opacity: 1, x: 0, rotate: 0 }}
+              transition={{ duration: 0.55, delay: 0.48 + idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              onClick={() => {
+                window.history.pushState({}, '', `/${routes[card.id] || 'solutions/core-erp-finance'}`);
+                window.dispatchEvent(new PopStateEvent('popstate'));
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="hidden lg:inline-flex w-fit absolute z-20 scale-[0.66] lg:scale-[0.70] xl:scale-[0.85] 2xl:scale-[0.96]"
               style={{
                 top: card.top,
                 left: card.left,
                 transformOrigin: 'left center',
+                transform: 'translate3d(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -6px), 0)',
               }}
             >
-              <div
-                className={`group inline-flex w-fit items-center gap-3 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-lg shadow-slate-900/5 border border-slate-100 ${card.hoverBorder} hover:bg-white hover:-translate-y-1.5 hover:scale-[1.03] hover:shadow-xl transition-all duration-300 pointer-events-auto cursor-pointer select-none`}
+              <motion.div
+                animate={prefersReduced ? {} : { x: [0, 5, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                className={`group inline-flex w-fit items-center gap-3 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-lg shadow-slate-900/5 border border-slate-100 ${card.hoverBorder} hover:bg-white hover:translate-x-1.5 hover:shadow-md hover:border-slate-300 transition-all duration-200 pointer-events-auto cursor-pointer select-none`}
               >
                 <div
                   className={`w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-full flex items-center justify-center shrink-0 shadow-2xs ring-1 ${card.badgeRing} ${card.badgeBg} ${card.badgeText} transition-transform duration-300 group-hover:scale-105`}
@@ -813,67 +848,112 @@ export function Hero({
                   {renderCardIcon(card.iconType, card.iconColor)}
                 </div>
                 <div className="text-left select-none whitespace-nowrap">
-                  <div className="text-[12px] sm:text-[12.5px] font-bold text-slate-900 tracking-tight leading-tight whitespace-nowrap">
-                    {card.title}
+                  <div className="text-[12px] sm:text-[12.5px] font-bold text-slate-900 tracking-tight leading-tight whitespace-nowrap flex items-center gap-1.5">
+                    <span>{card.title}</span>
+                    <ArrowRight className="w-3 h-3 text-slate-400 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />
                   </div>
                   <div className="text-[9.5px] sm:text-[10px] font-medium text-slate-400 leading-tight whitespace-nowrap mt-0.5">
                     {card.subtitle}
                   </div>
                 </div>
-              </div>
-            </div>
-          ))}
+              </motion.div>
+            </motion.div>
+            );
+          })}
 
           {/* RIGHT FLOATING CARDS */}
-          {FLOATING_CARDS_RIGHT.map((card) => (
-            <div
+          {FLOATING_CARDS_RIGHT.map((card, idx) => {
+            const routes = {
+              telemetry: 'solutions/g-nova-smart-iot',
+              analytics: 'solutions/core-erp-finance',
+              operations: 'solutions/task-project-suite',
+            };
+            return (
+            <motion.div
               key={card.id}
-              className={`hidden lg:inline-flex w-fit absolute z-20 scale-[0.66] lg:scale-[0.70] xl:scale-[0.85] 2xl:scale-[0.96] ${card.animationClass}`}
+              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, x: 48, rotate: 2 }}
+              animate={{ opacity: 1, x: 0, rotate: 0 }}
+              transition={{ duration: 0.55, delay: 0.52 + idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              onClick={() => {
+                window.history.pushState({}, '', `/${routes[card.id] || 'solutions/g-nova-smart-iot'}`);
+                window.dispatchEvent(new PopStateEvent('popstate'));
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="hidden lg:inline-flex w-fit absolute z-20 scale-[0.66] lg:scale-[0.70] xl:scale-[0.85] 2xl:scale-[0.96]"
               style={{
                 top: card.top,
                 right: card.right,
                 transformOrigin: 'right center',
+                transform: 'translate3d(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -6px), 0)',
               }}
             >
-              <div
-                className={`group inline-flex w-fit items-center gap-3 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-lg shadow-slate-900/5 border border-slate-100 ${card.hoverBorder} hover:bg-white hover:-translate-y-1.5 hover:scale-[1.03] hover:shadow-xl transition-all duration-300 pointer-events-auto cursor-pointer select-none`}
+              <motion.div
+                animate={prefersReduced ? {} : { x: [0, -5, 0] }}
+                transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+                className={`group inline-flex w-fit items-center gap-3 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-lg shadow-slate-900/5 border border-slate-100 ${card.hoverBorder} hover:bg-white hover:-translate-x-1.5 hover:shadow-md hover:border-slate-300 transition-all duration-200 pointer-events-auto cursor-pointer select-none`}
               >
                 <div
-                  className={`w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-full flex items-center justify-center shrink-0 shadow-2xs ring-1 ${card.badgeRing} ${card.badgeBg} ${card.badgeText} transition-transform duration-300 group-hover:scale-105`}
+                  className={`relative w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-full flex items-center justify-center shrink-0 shadow-2xs ring-1 ${card.badgeRing} ${card.badgeBg} ${card.badgeText} transition-transform duration-300 group-hover:scale-105`}
                 >
                   {renderCardIcon(card.iconType, card.iconColor)}
                 </div>
                 <div className="text-left select-none whitespace-nowrap">
-                  <div className="text-[12px] sm:text-[12.5px] font-bold text-slate-900 tracking-tight leading-tight whitespace-nowrap">
-                    {card.title}
+                  <div className="text-[12px] sm:text-[12.5px] font-bold text-slate-900 tracking-tight leading-tight whitespace-nowrap flex items-center gap-1.5">
+                    <span>{card.title}</span>
+                    <ArrowRight className="w-3 h-3 text-slate-400 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />
                   </div>
                   <div className="text-[9.5px] sm:text-[10px] font-medium text-slate-400 leading-tight whitespace-nowrap mt-0.5">
                     {card.subtitle}
                   </div>
                 </div>
-              </div>
-            </div>
-          ))}
+              </motion.div>
+            </motion.div>
+            );
+          })}
 
           {/* CENTERED HERO HEADLINE, SUBTITLE & ACTION BUTTONS */}
-          <div className="relative z-10 w-full max-w-2xl lg:max-w-[760px] xl:max-w-[860px] 2xl:max-w-[940px] mx-auto px-3 sm:px-4 flex flex-col items-center justify-center my-auto pt-1 pb-2 sm:py-2">
+          <div className="relative z-10 w-full max-w-2xl lg:max-w-[760px] xl:max-w-[860px] 2xl:max-w-[940px] mx-auto px-3 sm:px-4 flex flex-col items-center justify-center my-auto py-[clamp(1.5rem,4vh,3.5rem)]">
 
-            {/* Headline with animated hand-drawn SVG underline in signature G-Mark Reddish/Coral */}
+            {/* Headline with Masked Word-by-Word Reveal & Animated SVG Underline */}
             <h1
               className="text-center font-extrabold tracking-tight select-none w-full max-w-[340px] xs:max-w-[360px] sm:max-w-none mx-auto"
               style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
             >
-              <span className="block text-slate-900 text-[31px] xs:text-[34px] sm:text-[38px] md:text-[44px] lg:text-[48px] xl:text-[54px] 2xl:text-[60px] leading-[1.14] sm:leading-[1.12]">
-                {title || "All your enterprise"}
+              <span className="block text-slate-900 text-[clamp(2.25rem,4.2vw,4rem)] leading-[1.12] overflow-hidden">
+                {(title || "All your enterprise").split(" ").map((word, wIdx) => (
+                  <span key={wIdx} className="inline-block overflow-hidden mr-[0.26em] last:mr-0 align-bottom">
+                    <motion.span
+                      initial={prefersReduced ? { y: 0 } : { y: "100%" }}
+                      animate={{ y: 0 }}
+                      transition={{ duration: 0.65, delay: wIdx * 0.045, ease: [0.22, 1, 0.36, 1] }}
+                      className="inline-block"
+                    >
+                      {word}
+                    </motion.span>
+                  </span>
+                ))}
               </span>
               <span className="relative inline-block mt-1.5 sm:mt-2">
-                <span
-                  className="block text-[31px] xs:text-[34px] sm:text-[38px] md:text-[44px] lg:text-[48px] xl:text-[54px] 2xl:text-[60px] leading-[1.14] sm:leading-[1.12] font-extrabold text-balance text-[#F45D5D]"
-                >
-                  {typeof highlightText === 'string' ? highlightText.trim() : highlightText}
+                <span className="block text-[clamp(2.25rem,4.2vw,4rem)] leading-[1.12] font-extrabold text-balance text-[#E11D48] overflow-hidden">
+                  {(typeof highlightText === 'string' ? highlightText.trim() : "software on one platform.").split(" ").map((word, wIdx) => (
+                    <span key={wIdx} className="inline-block overflow-hidden mr-[0.26em] last:mr-0 align-bottom">
+                      <motion.span
+                        initial={prefersReduced ? { y: 0 } : { y: "100%" }}
+                        animate={{ y: 0 }}
+                        transition={{ duration: 0.65, delay: 0.14 + wIdx * 0.045, ease: [0.22, 1, 0.36, 1] }}
+                        className="inline-block"
+                      >
+                        {word}
+                      </motion.span>
+                    </span>
+                  ))}
                 </span>
                 {/* Hand-drawn curved SVG brush underline with signature G-Mark Reddish/Coral stroke */}
-                <svg
+                <motion.svg
+                  initial={prefersReduced ? { scaleX: 1 } : { scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.5, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                  style={{ originX: 0 }}
                   className="absolute -bottom-2 sm:-bottom-3 left-0 w-full h-3 sm:h-4 overflow-visible pointer-events-none"
                   viewBox="0 0 320 18"
                   fill="none"
@@ -883,33 +963,48 @@ export function Hero({
                 >
                   <path
                     d="M 4 12 C 70 3, 190 2, 316 10 C 240 14, 120 16, 40 15"
-                    stroke="#F45D5D"
+                    stroke="#E11D48"
                     strokeWidth="3.2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="animate-svg-draw opacity-90"
+                    className="opacity-90"
                   />
-                </svg>
+                </motion.svg>
               </span>
             </h1>
 
-            {/* Subtitle: Clean 5-line mobile layout matching Image 1 & 3-line desktop layout */}
-            <div className="px-2 mt-3 xs:mt-4 sm:mt-4 mb-0 w-full max-w-[295px] xs:max-w-[310px] sm:max-w-xl lg:max-w-[660px] xl:max-w-[670px] mx-auto text-center">
+            {/* Subtitle */}
+            <motion.div
+              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.46, ease: [0.22, 1, 0.36, 1] }}
+              className="px-2 mt-3 xs:mt-4 sm:mt-4 mb-0 w-full max-w-[295px] xs:max-w-[310px] sm:max-w-xl lg:max-w-[660px] xl:max-w-[670px] mx-auto text-center"
+            >
               <p
-                className="text-[13px] xs:text-[13.5px] sm:text-[14.5px] lg:text-[15.5px] text-slate-600 leading-relaxed font-normal"
+                className="text-[clamp(0.95rem,1.15vw,1.15rem)] text-slate-600 leading-relaxed font-normal"
                 style={{ color: '#64748B' }}
               >
                 {subtitle}
               </p>
-            </div>
+            </motion.div>
 
             {/* ACTION BUTTONS: Desktop (lg+) horizontal, Mobile (<lg) stacked with perfectly managed gaps */}
-            <div className="hidden lg:flex flex-row items-center justify-center z-20 w-full mt-6 sm:mt-7 mb-0">
+            <motion.div
+              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.4, delay: 0.54, ease: [0.22, 1, 0.36, 1] }}
+              className="hidden lg:flex flex-row items-center justify-center z-20 w-full mt-6 sm:mt-7 mb-0"
+            >
               {renderActionButtons(false)}
-            </div>
-            <div className="lg:hidden flex flex-col items-center justify-center z-20 w-full max-w-[310px] xs:max-w-[325px] sm:max-w-sm mx-auto px-2 mt-5 xs:mt-6 sm:mt-7 mb-2">
+            </motion.div>
+            <motion.div
+              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.4, delay: 0.54, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:hidden flex flex-col items-center justify-center z-20 w-full max-w-[310px] xs:max-w-[325px] sm:max-w-sm mx-auto px-2 mt-5 xs:mt-6 sm:mt-7 mb-2"
+            >
               {renderActionButtons(true)}
-            </div>
+            </motion.div>
 
           </div>
 

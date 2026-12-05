@@ -4,7 +4,7 @@ import { Marquee } from "@/components/ui/marquee";
 export const Logos = {
   tailwindcss: () => (
     <svg
-      className="h-4 sm:h-5 md:h-5.5 w-auto transition-transform duration-300 hover:scale-108 shrink-0"
+      className="h-5 sm:h-6 md:h-6.5 w-auto transition-transform duration-300 hover:scale-108 shrink-0"
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
       viewBox="0 0 262 33"
@@ -25,7 +25,7 @@ export const Logos = {
   ),
   nextjs: () => (
     <svg
-      className="h-3.5 sm:h-4.5 md:h-5 w-auto fill-[#0F172A] transition-transform duration-300 hover:scale-108 shrink-0"
+      className="h-4.5 sm:h-5.5 md:h-6 w-auto fill-[#0F172A] transition-transform duration-300 hover:scale-108 shrink-0"
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 394 79"
     >
@@ -44,11 +44,11 @@ export const Logos = {
     </svg>
   ),
   framer: () => (
-    <div className="h-fit flex items-center justify-start font-bold text-xs sm:text-[13px] md:text-sm text-[#0F172A] gap-1.5 transition-transform duration-300 hover:scale-108 shrink-0">
+    <div className="inline-flex items-center justify-start gap-3.5 h-10 font-bold text-lg sm:text-[20px] tracking-[0.01em] text-slate-800 transition-transform duration-300 hover:scale-108 shrink-0">
       <svg
         viewBox="0 0 14 21"
         role="presentation"
-        className="h-3 sm:h-3.5 md:h-4 fill-current text-[#0F172A] shrink-0"
+        className="h-5 w-5 sm:h-6 sm:w-6 fill-current text-[#0F172A] shrink-0"
       >
         <path d="M0 0h14v7H7zm0 7h7l7 7H7v7l-7-7z" fill="currentColor"></path>
       </svg>
@@ -57,7 +57,7 @@ export const Logos = {
   ),
   aws: () => (
     <svg
-      className="h-4 sm:h-5 md:h-5.5 w-auto transition-transform duration-300 hover:scale-108 shrink-0"
+      className="h-5 sm:h-6 md:h-6.5 w-auto transition-transform duration-300 hover:scale-108 shrink-0"
       version="1.1"
       viewBox="-45.101 -44.95 390.872 269.7"
     >
@@ -80,6 +80,151 @@ export const Logos = {
       </g>
     </svg>
   ),
+  react: () => (
+    <div className="inline-flex items-center gap-3.5 h-10 shrink-0">
+      <svg
+        className="h-6 w-6 sm:h-7 sm:w-7 shrink-0"
+        viewBox="-11.5 -10.23174 23 20.46348"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle cx="0" cy="0" r="2.05" fill="#087EA4" />
+        <g stroke="#087EA4" strokeWidth="1" fill="none">
+          <ellipse rx="11" ry="4.2" />
+          <ellipse rx="11" ry="4.2" transform="rotate(60)" />
+          <ellipse rx="11" ry="4.2" transform="rotate(120)" />
+        </g>
+      </svg>
+      <span className="text-lg sm:text-[20px] font-bold tracking-[0.01em] text-slate-800">
+        React
+      </span>
+    </div>
+  ),
+  typescript: () => (
+    <div className="inline-flex items-center gap-3.5 h-10 shrink-0">
+      <svg
+        className="h-6 w-6 sm:h-7 sm:w-7 shrink-0 rounded-[4px]"
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect width="24" height="24" rx="4" fill="#3178C6" />
+        <path
+          d="M11.6 11.2H8.8V19H6.8V11.2H4V9.5H11.6V11.2ZM19.5 16.4C19.5 18.1 18.2 19.2 16.1 19.2C14.6 19.2 13.4 18.6 12.6 17.6L14 16.3C14.5 17 15.3 17.4 16.1 17.4C17 17.4 17.5 17 17.5 16.5C17.5 15.9 17 15.6 15.8 15.2C14.1 14.7 13 13.9 13 12.2C13 10.6 14.3 9.4 16.2 9.4C17.6 9.4 18.7 10 19.4 10.9L18 12.1C17.5 11.5 16.9 11.2 16.2 11.2C15.4 11.2 15 11.6 15 12.1C15 12.7 15.5 12.9 16.7 13.3C18.4 13.8 19.5 14.6 19.5 16.4Z"
+          fill="#FFFFFF"
+        />
+      </svg>
+      <span className="text-lg sm:text-[20px] font-bold tracking-[0.01em] text-slate-800">
+        TypeScript
+      </span>
+    </div>
+  ),
+  nodejs: () => (
+    <div className="inline-flex items-center gap-3.5 h-10 shrink-0">
+      <svg
+        className="h-6 w-6 sm:h-7 sm:w-7 shrink-0"
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M12 2L20.66 7V17L12 22L3.34 17V7L12 2Z"
+          fill="#339933"
+        />
+        <text
+          x="12"
+          y="15"
+          textAnchor="middle"
+          fill="#FFFFFF"
+          fontSize="7.5"
+          fontWeight="800"
+          fontFamily="sans-serif"
+        >
+          JS
+        </text>
+      </svg>
+      <span className="text-lg sm:text-[20px] font-bold tracking-[0.01em] text-slate-800">
+        Node.js
+      </span>
+    </div>
+  ),
+  postgresql: () => (
+    <div className="inline-flex items-center gap-3.5 h-10 shrink-0">
+      <svg
+        className="h-6 w-6 sm:h-7 sm:w-7 shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <ellipse cx="12" cy="6.5" rx="7.5" ry="3.2" fill="#336791" />
+        <path
+          d="M4.5 6.5V12C4.5 13.77 7.86 15.2 12 15.2C16.14 15.2 19.5 13.77 19.5 12V6.5"
+          stroke="#336791"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <path
+          d="M4.5 12V17.5C4.5 19.27 7.86 20.7 12 20.7C16.14 20.7 19.5 19.27 19.5 17.5V12"
+          stroke="#336791"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+      </svg>
+      <span className="text-lg sm:text-[20px] font-bold tracking-[0.01em] text-slate-800">
+        PostgreSQL
+      </span>
+    </div>
+  ),
+  mqtt: () => (
+    <div className="inline-flex items-center gap-3.5 h-10 shrink-0">
+      <svg
+        className="h-6 w-6 sm:h-7 sm:w-7 shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect width="24" height="24" rx="5" fill="#4F46E5" fillOpacity="0.1" />
+        <circle cx="6.5" cy="17.5" r="2.2" fill="#4F46E5" />
+        <path
+          d="M6.5 11.5C9.81 11.5 12.5 14.19 12.5 17.5"
+          stroke="#4F46E5"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+        />
+        <path
+          d="M6.5 6.5C12.58 6.5 17.5 11.42 17.5 17.5"
+          stroke="#660066"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+        />
+      </svg>
+      <span className="text-lg sm:text-[20px] font-bold tracking-[0.01em] text-slate-800">
+        MQTT
+      </span>
+    </div>
+  ),
+  docker: () => (
+    <div className="inline-flex items-center gap-3.5 h-10 shrink-0">
+      <svg
+        className="h-6 w-6 sm:h-7 sm:w-7 shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect x="6" y="7" width="3" height="2.6" rx="0.4" fill="#2496ED" />
+        <rect x="10" y="7" width="3" height="2.6" rx="0.4" fill="#2496ED" />
+        <rect x="10" y="3.8" width="3" height="2.6" rx="0.4" fill="#2496ED" />
+        <rect x="2" y="10.2" width="3" height="2.6" rx="0.4" fill="#2496ED" />
+        <rect x="6" y="10.2" width="3" height="2.6" rx="0.4" fill="#2496ED" />
+        <rect x="10" y="10.2" width="3" height="2.6" rx="0.4" fill="#2496ED" />
+        <rect x="14" y="10.2" width="3" height="2.6" rx="0.4" fill="#2496ED" />
+        <path
+          d="M21.5 12.2C20.8 11.7 19.5 11.5 18.5 11.7C18.3 10.6 17.6 9.6 16.8 9C16.4 9.8 16.4 11 16.8 11.9C16.1 12.3 15.1 12.5 14.3 12.5H1.5C1.2 16.2 4.1 19.5 8.8 19.5C14.7 19.5 19.4 16.7 21.3 12.8C21.5 12.6 21.7 12.4 21.5 12.2Z"
+          fill="#2496ED"
+        />
+      </svg>
+      <span className="text-lg sm:text-[20px] font-bold tracking-[0.01em] text-slate-800">
+        docker
+      </span>
+    </div>
+  ),
 };
 
 export function MarqueeDemo({ 
@@ -89,23 +234,34 @@ export function MarqueeDemo({
   className?: string;
   title?: string;
 }) {
-  const arr = [Logos.tailwindcss, Logos.framer, Logos.nextjs, Logos.aws];
+  const arr = [
+    Logos.nextjs,
+    Logos.react,
+    Logos.typescript,
+    Logos.tailwindcss,
+    Logos.framer,
+    Logos.nodejs,
+    Logos.postgresql,
+    Logos.mqtt,
+    Logos.docker,
+    Logos.aws,
+  ];
 
   return (
     <div className={`w-full max-w-full overflow-hidden flex flex-col items-center justify-center ${className}`}>
       {title && (
-        <p className="text-[10px] xs:text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.18em] sm:tracking-[0.22em] text-slate-400 mb-3 sm:mb-4 text-center px-4 w-full mx-auto leading-normal select-none">
+        <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-slate-400 mb-3 sm:mb-4 text-center px-4 w-full mx-auto leading-normal select-none">
           {title}
         </p>
       )}
 
       {/* Continuous Scrolling Technology Logo Marquee across all screen sizes */}
       <div className="w-full max-w-full overflow-hidden">
-        <Marquee pauseOnHover={true} speed={28} className="!mt-0 !pt-0 !pb-0 w-full max-w-full">
-          {[...arr, ...arr, ...arr, ...arr].map((Logo, index) => (
+        <Marquee pauseOnHover={true} speed={85} className="!mt-0 !pt-0 !pb-0 w-full max-w-full">
+          {[...arr, ...arr].map((Logo, index) => (
             <div
               key={index}
-              className="relative cursor-pointer transition-transform duration-300 hover:scale-108 inline-flex items-center justify-center shrink-0 px-6 sm:px-8 md:px-12 mx-1 select-none"
+              className="relative cursor-pointer transition-transform duration-300 hover:scale-108 inline-flex items-center justify-center shrink-0 px-8 sm:px-12 lg:px-14 select-none"
             >
               <Logo />
             </div>

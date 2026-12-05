@@ -55,7 +55,6 @@ import FourMAssetGovernancePage from '../components/apps/FourMAssetGovernancePag
 import RestApiWebhookWebbusPage from '../components/apps/RestApiWebhookWebbusPage';
 import UniversalModuleDetailPage from '../components/apps/UniversalModuleDetailPage';
 import { getModuleById } from '../data/modulesRegistry';
-import DetailSubNavBar from '../components/DetailSubNavBar';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -1033,7 +1032,6 @@ export default function AppDetailPage({ app, onBack, onOpenExpertModal, onSelect
 
   return (
     <div className="app-detail-root-container min-h-screen bg-white overflow-x-clip" style={{ minHeight: '100vh', backgroundColor: '#FFFFFF', paddingTop: '64px', overflowX: 'clip' }}>
-      <DetailSubNavBar app={app} onBack={onBack} onNavigate={onNavigate} onSelectApp={onSelectApp} />
       {renderDetailContent()}
     </div>
   );

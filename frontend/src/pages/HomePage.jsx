@@ -106,6 +106,7 @@ export default function HomePage({ onOpenExpertModal, onNavigate, onSelectApp })
       >
         <OdooValuePropositionSection
           onOpenExpertModal={onOpenExpertModal}
+          onNavigate={onNavigate}
           onSelectApp={onSelectApp}
           activeTabId={activeValueTabId}
           onTabChange={setActiveValueTabId}
@@ -134,6 +135,63 @@ export default function HomePage({ onOpenExpertModal, onNavigate, onSelectApp })
         className="w-full min-h-0 flex flex-col items-center overflow-x-clip"
       >
         <ImpactStatsStrip />
+      </motion.section>
+
+      {/* LOWER SECTION 7.5 — 3-Step Enterprise Rollout Strip */}
+      <motion.section
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+        id="rollout-steps-section"
+        className="w-full py-14 sm:py-16 bg-slate-50/70 border-y border-slate-200/70 overflow-x-clip"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.18em] text-[#E11D48] mb-2">
+              ENTERPRISE DEPLOYMENT
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              From Audit to Live Operations in Weeks
+            </h2>
+          </div>
+
+          <div className="relative grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+            <div className="hidden lg:block absolute top-7 left-[16%] right-[16%] h-[1px] bg-slate-200 z-0" aria-hidden="true" />
+            {[
+              {
+                num: '01',
+                title: 'Operational & Edge Audit',
+                desc: 'Map existing ERP workflows, GST touchpoints, and shop-floor PLC/sensor nodes.',
+              },
+              {
+                num: '02',
+                title: 'Modular Deployment',
+                desc: 'Configure only the suites you need with zero-downtime data migration.',
+              },
+              {
+                num: '03',
+                title: 'Role Training & Direct Support',
+                desc: 'On-site/remote operator onboarding backed by direct engineering support.',
+              },
+            ].map((step) => (
+              <div
+                key={step.num}
+                className="relative z-10 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col items-start"
+              >
+                <span className="w-10 h-10 rounded-full bg-rose-50 border border-rose-200/80 text-[#E11D48] font-extrabold text-sm flex items-center justify-center mb-4">
+                  {step.num}
+                </span>
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2">
+                  {step.title}
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {step.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
       </motion.section>
 
       {/* BOTTOM SECTION 8 — Conversion CTA Banner ("Unleash your enterprise growth.") */}

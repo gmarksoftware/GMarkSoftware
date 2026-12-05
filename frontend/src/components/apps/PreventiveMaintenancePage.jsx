@@ -247,17 +247,6 @@ export default function PreventiveMaintenancePage({ app, onBack, onOpenExpertMod
             >
               Replace last-minute breakdown firefighting with scheduled preventive care. Automatically schedule daily, weekly, and overhaul maintenance tasks based on calendar dates or actual machine run-hours.
             </p>
-
-            {/* Hero CTA Button */}
-            <div className="flex justify-center mb-10">
-              <button
-                onClick={onOpenExpertModal}
-                className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 text-base font-bold text-white rounded-xl shadow-lg shadow-rose-600/25 bg-[#E11D48] hover:bg-[#BE123C] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 cursor-pointer select-none"
-              >
-                <span>Schedule Architecture Review</span>
-                <ArrowRight className="w-4 h-4 ml-0.5 transition-transform duration-200 group-hover:translate-x-1" />
-              </button>
-            </div>
           </div>
 
           {/* 4 Hero Metric Cards */}

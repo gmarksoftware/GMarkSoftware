@@ -215,15 +215,6 @@ export default function QrBarcodeScanPage({ app, onBack, onOpenExpertModal, onSe
           </p>
 
           {/* Primary CTA button */}
-          <div className="flex justify-center gap-3.5 flex-wrap mb-10">
-            <button
-              onClick={onOpenExpertModal}
-              className="group inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-[#E11D48] hover:bg-[#BE123C] text-white font-semibold text-sm shadow-lg shadow-rose-600/25 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-200 cursor-pointer"
-            >
-              <span>Schedule Architecture Review</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </button>
-          </div>
 
           {/* 4 Hero Metric Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto">

@@ -145,7 +145,7 @@ function PublicWebsite() {
   return (
     <div className="min-h-screen bg-white text-slate-900 w-full overflow-x-clip" style={{ fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}>
       {/* Fixed 1440px Desktop Viewport Container */}
-      <div className="w-full max-w-[1440px] mx-auto min-h-screen relative flex flex-col bg-white">
+      <div className="w-full min-h-screen relative flex flex-col bg-white">
         {/* Sticky Enterprise Navigation Bar */}
         <Navbar
           currentPage={currentPage}

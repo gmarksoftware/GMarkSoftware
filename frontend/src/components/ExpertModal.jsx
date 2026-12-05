@@ -360,30 +360,23 @@ export default function ExpertModal({
                 />
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '0.5rem' }}>
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.78rem', color: '#64748B', fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: '500' }}>
-                  <Shield size={15} style={{ color: '#FC787D' }} />
+                  <Shield size={15} style={{ color: '#E11D48' }} />
                   <span>Enterprise NDA protected</span>
                 </div>
 
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center justify-center gap-2 text-white font-bold transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md active:scale-[0.98] select-none"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 whitespace-nowrap px-6 py-3 rounded-xl bg-[#E11D48] hover:bg-[#BE123C] text-white font-semibold transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md active:scale-[0.98] select-none"
                   style={{
-                    backgroundColor: '#FC787D',
                     fontFamily: "'Plus Jakarta Sans', sans-serif",
                     fontSize: '0.92rem',
-                    fontWeight: '700',
-                    padding: '0.72rem 1.6rem',
-                    borderRadius: '8px',
                     border: 'none',
                     opacity: isSubmitting ? 0.7 : 1,
                     cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                    boxShadow: '0 2px 6px rgba(252, 120, 125, 0.25)'
                   }}
-                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#E86368'}
-                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#FC787D'}
                 >
                   {isSubmitting ? (
                     <>

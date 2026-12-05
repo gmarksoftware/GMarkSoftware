@@ -1,5 +1,7 @@
 import {
   Building2,
+  Wrench,
+  Zap,
   BookOpen,
   FileSpreadsheet,
   ShoppingCart,
@@ -42,6 +44,188 @@ import {
 } from 'lucide-react';
 
 export const SOLUTION_CATEGORIES_DATA = {
+  '4m-smart-maintenance': {
+    slug: '4m-smart-maintenance',
+    badge: '4M SMART MAINTENANCE · INDUSTRIAL CMMS SUITE',
+    titlePrefix: 'Unified ',
+    highlight: '4M Smart Maintenance',
+    titleSuffix: ' Operations',
+    subtitle: 'Eliminate unplanned downtime with preventive maintenance schedules, digital SOPs, spare-parts control, and real-time machine health.',
+    benefits: [
+      {
+        pill: 'Uptime Impact',
+        title: '42% Less Unplanned Downtime',
+        desc: 'Prevent critical breakdowns with runtime-triggered PM schedules.',
+        icon: Activity,
+        borderTop: 'border-t-emerald-500',
+        iconWrap: 'bg-gradient-to-b from-emerald-50 to-emerald-100/80 text-emerald-600 border-emerald-200/80'
+      },
+      {
+        pill: 'Faster MTTR',
+        title: '-38% Faster Breakdown Repair',
+        desc: 'Dispatch technicians with mobile QR asset history and spare availability.',
+        icon: Clock,
+        borderTop: 'border-t-indigo-500',
+        iconWrap: 'bg-gradient-to-b from-indigo-50 to-indigo-100/80 text-indigo-600 border-indigo-200/80'
+      },
+      {
+        pill: 'Shop-Floor Proof',
+        title: '100% Digital SOP & Audit Trail',
+        desc: 'Enforce photo-verified checklists and shift handovers on every machine.',
+        icon: ClipboardList,
+        borderTop: 'border-t-amber-500',
+        iconWrap: 'bg-gradient-to-b from-amber-50 to-amber-100/80 text-amber-600 border-amber-200/80'
+      },
+      {
+        pill: 'Enterprise Ready',
+        title: 'ISO 55000 Maintenance Standards',
+        desc: 'Maintain complete asset lifecycle, calibration, and compliance logs.',
+        icon: ShieldCheck,
+        borderTop: 'border-t-rose-500',
+        iconWrap: 'bg-gradient-to-b from-rose-50 to-rose-100/80 text-rose-600 border-rose-200/80'
+      }
+    ],
+    modules: [
+      {
+        id: 'cmms-suite',
+        shortLabel: '4M Smart CMMS Core',
+        shortDesc: 'Man, Machine, Material & Method',
+        icon: Wrench,
+        badge: 'Core CMMS',
+        title: '4M Smart CMMS Core',
+        description: 'Centralized work orders, QR asset registry, and automated technician dispatch across every plant.',
+        workflow: [
+          'Scan machine QR code to log breakdown or inspection',
+          'Auto-assign work order to certified shift technician',
+          'Close ticket with spare-part consumption and sign-off'
+        ],
+        capabilities: [
+          'Unified asset hierarchy & QR equipment tagging',
+          'Automated breakdown & preventive work-order routing',
+          'Live technician assignment and SLA tracking'
+        ],
+        metrics: [
+          { label: 'Work Order Closure', value: '3.2x Faster' },
+          { label: 'Asset Coverage', value: '100%' }
+        ]
+      },
+      {
+        id: 'machine-health-mtbf',
+        shortLabel: 'Machine Health & MTBF/MTTR',
+        shortDesc: 'Live Uptime & Telemetry',
+        icon: Activity,
+        badge: 'Reliability',
+        title: 'Machine Health & MTBF/MTTR',
+        description: 'Real-time MTBF, MTTR, and OEE monitoring across production lines with early anomaly alerts.',
+        workflow: [
+          'Stream runtime & stoppage events from shop-floor machines',
+          'Compute live MTBF, MTTR, and shift-wise OEE',
+          'Trigger early alerts before critical component failure'
+        ],
+        capabilities: [
+          'Automated MTBF and MTTR calculation per machine',
+          'Live shift-wise OEE and downtime reason coding',
+          'Early anomaly alerts before critical failures'
+        ],
+        metrics: [
+          { label: 'OEE Gain', value: '+18%' },
+          { label: 'Unplanned Stops', value: '-42%' }
+        ]
+      },
+      {
+        id: 'preventive-maintenance',
+        shortLabel: 'Preventive Maintenance',
+        shortDesc: 'Run-Hour Auto-Scheduling',
+        icon: Calendar,
+        badge: 'Zero Breakdown',
+        title: 'Preventive Maintenance',
+        description: 'Calendar, meter-based, and runtime-triggered PM schedules with automated spare reservation.',
+        workflow: [
+          'Define calendar or running-hour PM intervals per asset',
+          'Auto-generate PM work orders and reserve required spares',
+          'Verify completion with digital sign-off and audit logs'
+        ],
+        capabilities: [
+          'Time-based and running-hour PM triggers',
+          'Automated pre-maintenance spare reservation',
+          'Compliance audit trail for ISO & safety'
+        ],
+        metrics: [
+          { label: 'PM Compliance', value: '98.4%' },
+          { label: 'Schedule Drift', value: '< 2%' }
+        ]
+      },
+      {
+        id: 'digital-sops-checklists',
+        shortLabel: 'Digital SOPs & Checklists',
+        shortDesc: 'Photo-Verified Shop Floor',
+        icon: ClipboardList,
+        badge: 'Standardized',
+        title: 'Digital SOPs & Checklists',
+        description: 'Mobile step-by-step inspection checklists with mandatory photo proof and offline support.',
+        workflow: [
+          'Open shift-handover or safety checklist on mobile',
+          'Capture mandatory photos and parameter readings',
+          'Sync verified audit trail to plant leadership'
+        ],
+        capabilities: [
+          'Interactive shift-handover & safety checklists',
+          'Mandatory photo capture and sign-off stamps',
+          'Offline-ready mobile execution on the shop floor'
+        ],
+        metrics: [
+          { label: 'Audit Readiness', value: '100%' },
+          { label: 'Paperwork Saved', value: '100%' }
+        ]
+      },
+      {
+        id: 'spare-parts-inventory',
+        shortLabel: 'Spare Parts & Inventory',
+        shortDesc: 'Min-Max Reorder Control',
+        icon: Package,
+        badge: 'Zero Stockout',
+        title: 'Spare Parts & Inventory',
+        description: 'Min-max stock alerts, vendor POs, and barcode-tracked part consumption per asset.',
+        workflow: [
+          'Scan spare part barcode against active work order',
+          'Auto-deduct store stock and update asset maintenance cost',
+          'Trigger reorder-level alerts when min stock is reached'
+        ],
+        capabilities: [
+          'Barcode/QR issue & return tracking per work order',
+          'Automated reorder-level alerts for critical spares',
+          'Cost-per-machine spare consumption analytics'
+        ],
+        metrics: [
+          { label: 'Stockout Rate', value: '0.2%' },
+          { label: 'Holding Cost', value: '-24%' }
+        ]
+      },
+      {
+        id: 'downtime-reduction-engine',
+        shortLabel: 'Downtime Reduction Engine',
+        shortDesc: 'Root-Cause Pareto Analytics',
+        icon: Zap,
+        badge: 'Analytics',
+        title: 'Downtime Reduction Engine',
+        description: 'Root-cause Pareto analysis and recurring failure elimination across shifts and plants.',
+        workflow: [
+          'Tag every stoppage with standardized 5-Why root causes',
+          'Rank top-10 bottleneck machines by downtime hours',
+          'Track corrective actions to permanently eliminate repeats'
+        ],
+        capabilities: [
+          '5-Why and root-cause tagging on every breakdown',
+          'Top-10 recurring bottleneck machine reports',
+          'Shift-level escalation workflows to plant heads'
+        ],
+        metrics: [
+          { label: 'MTTR Drop', value: '-38%' },
+          { label: 'ROI Window', value: '< 90 Days' }
+        ]
+      }
+    ]
+  },
   'core-erp-finance': {
     slug: 'core-erp-finance',
     badge: 'Core ERP & Finance · Enterprise Suite',
@@ -245,15 +429,15 @@ export const SOLUTION_CATEGORIES_DATA = {
 
   'g-nova-smart-iot': {
     slug: 'g-nova-smart-iot',
-    badge: 'G-Nova Smart IoT · Industrial & Building Telemetry',
-    titlePrefix: '',
+    badge: 'G-NOVA SMART IOT · EDGE TELEMETRY SUITE',
+    titlePrefix: 'Unified ',
     highlight: 'G-Nova Smart IoT',
-    titleSuffix: ' & Automation',
-    subtitle: 'Real-time 50Hz sensor telemetry, pump automation, fire hydrant safety, and machine vibration alerts.',
+    titleSuffix: ' Operations',
+    subtitle: 'Connect shop-floor machines, booster pump stations, energy meters, and fire safety lines into one real-time edge telemetry dashboard.',
     benefits: [
       {
         pill: 'High-Speed Data',
-        title: '50Hz Live Telemetry',
+        title: '50/sec Live Sensor Refresh',
         desc: 'Stream 50 readings per second with sub-second anomaly detection.',
         icon: Radio,
         borderTop: 'border-t-emerald-500',
@@ -261,27 +445,27 @@ export const SOLUTION_CATEGORIES_DATA = {
       },
       {
         pill: 'Pump Automation',
-        title: 'Zero Dry-Run Damage',
+        title: '< 200ms Dry-Run Auto Shutoff',
         desc: 'Automate booster and STP pumps based on real-time tank levels and pressure.',
         icon: Droplets,
         borderTop: 'border-t-indigo-500',
         iconWrap: 'bg-gradient-to-b from-indigo-50 to-indigo-100/80 text-indigo-600 border-indigo-200/80'
       },
       {
-        pill: 'Life Safety',
-        title: '24/7 Fire Hydrant Watch',
-        desc: 'Monitor jockey pump pressure and line readiness for instant emergency response.',
-        icon: Flame,
+        pill: 'Cloud Reliability',
+        title: '99.99% Encrypted Cloud Uptime',
+        desc: 'Enterprise-grade MQTT/TLS telemetry with automatic local edge buffering.',
+        icon: ShieldCheck,
         borderTop: 'border-t-amber-500',
         iconWrap: 'bg-gradient-to-b from-amber-50 to-amber-100/80 text-amber-600 border-amber-200/80'
       },
       {
-        pill: 'Predictive Care',
-        title: 'Vibration Diagnostics',
-        desc: 'Catch bearing wear and motor imbalance weeks before a breakdown.',
-        icon: Activity,
+        pill: 'Industrial Sync',
+        title: '24/7 Direct PLC & Modbus Sync',
+        desc: 'Connect Siemens, Allen-Bradley, and Modbus RTU/TCP controllers seamlessly.',
+        icon: Cpu,
         borderTop: 'border-t-rose-500',
-        iconWrap: 'bg-gradient-to-b from-rose-50 to-rose-100/80 text-[#E11D48] border-rose-200/80'
+        iconWrap: 'bg-gradient-to-b from-rose-50 to-rose-100/80 text-rose-600 border-rose-200/80'
       }
     ],
     modules: [
@@ -647,10 +831,10 @@ export const SOLUTION_CATEGORIES_DATA = {
 
   'field-fleet-tracking': {
     slug: 'field-fleet-tracking',
-    badge: 'Field & Fleet Tracking · Workforce Intelligence',
-    titlePrefix: 'Smart ',
+    badge: 'FIELD & FLEET TRACKING · MOBILITY SUITE',
+    titlePrefix: 'Unified ',
     highlight: 'Field & Fleet Tracking',
-    titleSuffix: ' Suite',
+    titleSuffix: ' Operations',
     subtitle: 'Live GPS route trails, geo-fenced selfie attendance, beat planning, and on-field digital order booking.',
     benefits: [
       {
@@ -1050,12 +1234,10 @@ export const SOLUTION_CATEGORIES_DATA = {
   'task-project-suite': {
     slug: 'task-project-suite',
     badge: 'Task & Project Suite (Synkro Board)',
-    titlePrefix: '',
-    highlight: 'Task & Project Suite (Synkro Board)',
+    titlePrefix: 'Task & Project Suite ',
+    highlight: '(Synkro Board)',
     titleSuffix: '',
     subtitle: 'Kanban sprints, Gantt timelines, role approval matrices, leave scheduling, and executive dashboards.',
-    externalAppUrl: 'https://www.synkroboard.com/auth/login',
-    externalAppLabel: 'Get Started with SynkroBoard',
     benefits: [
       {
         pill: 'Visual Sprints',

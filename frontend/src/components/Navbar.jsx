@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import logoBlack from '../assets/G Mark-black.png';
 import {
@@ -145,67 +146,91 @@ const SOLUTION_CATEGORIES = [
   }
 ];
 
-const TECHNOLOGY_CATEGORIES = [
-  {
-    title: 'CORE STACK & CLOUD PLATFORM',
-    items: [
-      { label: 'Modern Fast Web Interface', desc: 'Fast, responsive web interface with smooth real-time interactions', appId: 'tech-react-vite' },
-      { label: 'Modular Enterprise Cloud Backend', desc: 'Scalable cloud architecture built for high reliability', appId: 'tech-nestjs-backend' },
-      { label: 'Dual Financial & Sensor Databases', desc: 'Secure financial database paired with high-speed sensor logs', appId: 'tech-postgresql-timescaledb' },
-      { label: 'High-Speed Live Cache & Alerts', desc: 'Instant live notifications and ultra-fast data caching', appId: 'tech-redis-streaming' },
-      { label: 'Isolated Multi-Company Data Security', desc: 'Strict company-level data isolation and safe data access', appId: 'tech-prisma-multitenancy' }
-    ]
+const menuContainerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.045,
+      delayChildren: 0.03,
+    },
   },
-  {
-    title: 'EDGE IOT & CONNECTIVITY',
-    items: [
-      { label: 'Real-Time Sensor Messaging Hub', desc: 'Reliable live sensor messaging for pumps, tanks & fire lines', appId: 'tech-mqtt-broker' },
-      { label: 'Direct PLC & Machine Connectivity', desc: 'Direct plug-and-play connection to shop-floor machines and meters', appId: 'tech-modbus-fieldbus' },
-      { label: 'Live Two-Way Dashboard Sync', desc: 'Instant live dashboard updates without refreshing the page', appId: 'tech-websocket-engine' },
-      { label: 'Smart On-Site Edge Gateways', desc: 'Local hardware capture with automatic motor protection relays', appId: 'tech-aipcu-hardware' },
-      { label: 'Live GPS & Location Verification', desc: 'Accurate vehicle route tracking and location-verified check-ins', appId: 'tech-gps-telemetry' }
-    ]
+};
+
+const columnSlideVariants = {
+  hidden: { opacity: 0, x: -20 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.36,
+      ease: [0.22, 1, 0.36, 1],
+      staggerChildren: 0.025,
+    },
   },
-  {
-    title: 'ENTERPRISE LOGIC & GOVERNANCE',
-    items: [
-      { label: 'Role-Based Task & Project Engine', desc: 'Structured team ownership, task boards & timeline sync', appId: 'tech-raci-governance' },
-      { label: '4M Maintenance & Asset Framework', desc: 'Connected Man, Machine, Material & Method maintenance tracking', appId: 'tech-4m-asset-framework' },
-      { label: 'QR Code Scanning & OTP Delivery', desc: 'Verified package tracking and secure doorstep customer handover', appId: 'tech-qrcode-otp-dispatch' },
-      { label: 'Automated GST & Invoicing Engine', desc: 'Automated tax calculation, E-Way bills & live financial accounts', appId: 'tech-double-entry-gst' },
-      { label: 'Open ERP & Third-Party Integrations', desc: 'Seamless connections with SAP, Tally & external business software', appId: 'tech-restful-webhooks' }
-    ]
-  }
-];
+};
+
+const itemSlideVariants = {
+  hidden: { opacity: 0, x: -12 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.28,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
 
 const INDUSTRY_CATEGORIES = [
   {
-    title: 'FACILITIES & INFRASTRUCTURE',
-    items: [
-      { label: 'Residential Societies & Townships', desc: 'Automated water booster pumps, sewage treatment & tank monitoring', appId: 'g-nova-iot' },
-      { label: 'Commercial Complexes & IT Parks', desc: '24/7 energy monitoring, cooling optimization & multi-building dashboards', appId: 'g-nova-iot' },
-      { label: 'Life Safety & Fire Protection', desc: 'Live fire hydrant pressure monitoring, backup pump checks & instant alerts', appId: 'g-nova-iot' },
-      { label: 'Water & Sewage Treatment (STP)', desc: 'Live tank level monitoring, automated pump cycling & water quality logs', appId: 'g-nova-iot' }
-    ]
+    title: 'MANUFACTURING',
+    headerClass: 'text-[#E11D48] border-[#E11D48]/25',
+    description: 'End-to-end ERP, 4M preventive maintenance, and live shop-floor machine telemetry for discrete and process plants.',
+    route: 'solutions/4m-smart-maintenance',
   },
   {
-    title: 'RURAL COMMERCE & AGRI-SUPPLY',
-    items: [
-      { label: 'Farmers & Producer Groups (FPOs)', desc: 'Direct market price discovery, bundled products & bulk crop trade', appId: 'gram-unnati' },
-      { label: 'Self-Help Groups (SHG Networks)', desc: 'Order collection & doorstep delivery powered by rural women entrepreneurs', appId: 'shg-app' },
-      { label: 'Agri-Inputs & Rural Distribution', desc: 'Verified supplier onboarding, bulk purchasing & next-day direct bank payouts', appId: 'gram-unnati' },
-      { label: 'Cold Chain & Perishables Storage', desc: 'Live temperature & humidity tracking during farm-to-market transit', appId: 'g-track' }
-    ]
+    title: 'FACILITIES & CAMPUSES',
+    headerClass: 'text-[#0284C7] border-[#0284C7]/25',
+    description: 'Automated STP, booster pump, fire hydrant monitoring, and AMC workflows for societies and commercial parks.',
+    route: 'solutions/g-nova-smart-iot',
   },
   {
-    title: 'MANUFACTURING & FLEET',
-    items: [
-      { label: 'Industrial Manufacturing Plants', desc: 'Preventive maintenance scheduling, faster repair tracking & less downtime', appId: 'cmms' },
-      { label: 'Middle-Mile Transporter Fleets', desc: 'Smart batch routing, full vehicle load planning & barcode dispatch lists', appId: 'transporter-app' },
-      { label: 'Field Force & Sales Operations', desc: 'Location-verified staff attendance, daily route planning & on-site order booking', appId: 'g-track' },
-      { label: 'Multi-Branch Corporate Enterprises', desc: 'Unified company accounting, branch financial reports & team task boards', appId: 'erp' }
-    ]
-  }
+    title: 'AGRI & RURAL COMMERCE',
+    headerClass: 'text-[#059669] border-[#059669]/25',
+    description: 'Multi-center procurement, inventory, and member accounting built for FPOs, SHG networks, and mandi hubs.',
+    route: 'solutions/supply-chain-logistics',
+  },
+  {
+    title: 'LOGISTICS & FLEET',
+    headerClass: 'text-[#7C3AED] border-[#7C3AED]/25',
+    description: 'Live GPS fleet tracking, secondary sales beat planning, multi-warehouse dispatch, and OTP proof of delivery.',
+    route: 'solutions/field-fleet-tracking',
+  },
+  {
+    title: 'ENERGY & UTILITIES',
+    headerClass: 'text-[#D97706] border-[#D97706]/25',
+    description: '50Hz electrical sub-metering, solar microgrid analytics, and automated booster pump dry-run protection.',
+    route: 'solutions/g-nova-smart-iot',
+  },
+  {
+    title: 'RETAIL & DISTRIBUTION',
+    headerClass: 'text-[#0D9488] border-[#0D9488]/25',
+    description: 'Multi-branch GST billing, E-Way bill automation, batch stock transfers, and distributor order management.',
+    route: 'solutions/core-erp-finance',
+  },
+  {
+    title: 'FOOD & COLD STORAGE',
+    headerClass: 'text-[#E11D48] border-[#E11D48]/25',
+    description: 'Continuous cold-chain temperature alerts, dairy chilling telemetry, and batch-traceable processing ERP.',
+    route: 'solutions/g-nova-smart-iot',
+  },
+  {
+    title: 'ENTERPRISE & SERVICES',
+    headerClass: 'text-[#1E293B] border-slate-300',
+    description: 'Multi-company consolidation, field service AMC ticketing, project tracking, and custom API integrations.',
+    route: 'solutions/core-erp-finance',
+  },
 ];
 
 const SOLUTION_CATEGORY_CONFIG = {
@@ -654,24 +679,21 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
 
       <header
         ref={navRef}
-        className="fixed top-0 left-0 right-0 z-50 max-w-[1440px] mx-auto"
+        className={`sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_12px_rgba(15,23,42,0.04)] transition-shadow duration-200 ${scrolled ? 'shadow-sm' : ''}`}
         style={{
           fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
           backgroundColor: (activeMenu || mobileMenuOpen)
             ? '#FFFFFF'
-            : (scrolled ? 'rgba(255, 255, 255, 0.95)' : 'transparent'),
-          backdropFilter: (scrolled && !activeMenu && !mobileMenuOpen) ? 'blur(12px)' : 'none',
-          WebkitBackdropFilter: (scrolled && !activeMenu && !mobileMenuOpen) ? 'blur(12px)' : 'none',
+            : 'rgba(255, 255, 255, 0.95)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
           borderBottom: (activeMenu || mobileMenuOpen)
             ? '1px solid #E2E8F0'
-            : (scrolled ? '1px solid rgba(226, 232, 240, 0.8)' : '1px solid transparent'),
+            : '1px solid rgba(241, 245, 249, 0.9)',
           boxShadow: activeMenu
             ? '0 16px 36px -4px rgba(15, 23, 42, 0.12)'
-            : (scrolled ? '0 4px 16px -2px rgba(15, 23, 42, 0.08)' : 'none'),
-          transform: isVisible ? 'translateY(0)' : 'translateY(-100%)',
-          pointerEvents: isVisible ? 'auto' : 'none',
-          transition: 'transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease',
-          zIndex: 60
+            : (scrolled ? '0 1px 2px 0 rgba(15, 23, 42, 0.05)' : 'none'),
+          zIndex: 50
         }}
       >
         <div
@@ -683,7 +705,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
           }}
         >
           <div className="nav-header-full">
-            <div className="nav-header-inner">
+            <div className="nav-header-inner max-w-[1380px] mx-auto px-6 lg:px-10 h-20 flex items-center justify-between gap-8">
 
               {/* Left Side Brand Logo */}
               <div
@@ -727,19 +749,6 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                   />
                 </button>
 
-                {/* TECHNOLOGY (Dropdown) */}
-                <button
-                  type="button"
-                  onClick={() => toggleMenu('technology')}
-                  className={`nav-link-odoo ${activeMenu === 'technology' ? 'nav-link-odoo-active' : ''}`}
-                  aria-expanded={activeMenu === 'technology'}
-                >
-                  <span>Technology</span>
-                  <ChevronDown
-                    size={13}
-                    className={`nav-link-chevron ${activeMenu === 'technology' ? 'nav-link-chevron-open' : ''}`}
-                  />
-                </button>
 
                 {/* INDUSTRIES (Dropdown) */}
                 <button
@@ -779,7 +788,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                 <button
                   type="button"
                   onClick={onOpenExpertModal}
-                  className="nav-action-primary-btn"
+                  className="nav-action-primary-btn px-6 py-2.5 text-[14.5px] font-semibold rounded-xl bg-[#E11D48] hover:bg-[#BE123C] active:bg-[#9F1239] text-white shadow-sm shadow-[#E11D48]/25 hover:shadow-md hover:shadow-[#BE123C]/30 transition-all duration-200"
                 >
                   <span>Contact Us</span>
                 </button>
@@ -857,7 +866,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                       },
                       {
                         title: '4M SMART MAINTENANCE',
-                        route: '4m-platform',
+                        route: 'solutions/4m-smart-maintenance',
                         summary: 'Connect Man, Machine, Method, and Material with preventive maintenance, digital SOPs, and zero stockouts.'
                       },
                       {
@@ -1110,128 +1119,6 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
             )}
 
             {/* 2. TECHNOLOGY MEGA-MENU (AUTHENTIC MARKG ENTERPRISE TECH STACK) */}
-            {activeMenu === 'technology' && (
-              <div className="mega-menu-content-fade technology-mega-menu-wrapper" style={{ backgroundColor: '#FFFFFF', borderTop: '1px solid #F1F5F9', borderBottom: '1px solid #E2E8F0' }}>
-                {/* Mobile Navigation Header Bar */}
-                <div className="mega-menu-mobile-nav-bar lg:hidden">
-                  <button
-                    type="button"
-                    onClick={handleBackToMobileMenu}
-                    className="mega-menu-nav-back-btn"
-                    aria-label="Back to main navigation menu"
-                  >
-                    <ArrowLeft size={16} className="shrink-0 text-slate-600" />
-                    <span>Back to Menu</span>
-                  </button>
-                  <div className="mega-menu-nav-right">
-                    <span className="mega-menu-nav-badge">Technology</span>
-                    <button
-                      type="button"
-                      onClick={closeMenu}
-                      className="mega-menu-nav-close-btn"
-                      aria-label="Close Technology Menu"
-                    >
-                      <X size={16} />
-                    </button>
-                  </div>
-                </div>
-
-                <div className="technology-mega-menu-inner" style={{ maxWidth: '1240px', margin: '0 auto', backgroundColor: '#FFFFFF' }}>
-
-                  {/* Desktop Tech Header */}
-                  <div className="hidden lg:flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100">
-                    <div>
-                      <h2 className="text-sm font-bold text-slate-900 tracking-wide uppercase">
-                        Enterprise Technology &amp; Cloud Stack
-                      </h2>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        Modern, scalable cloud architecture, real-time IoT connectivity, and enterprise automation engines
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={closeMenu}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
-                      aria-label="Close Technology Menu"
-                    >
-                      <span>Close</span>
-                      <X size={14} />
-                    </button>
-                  </div>
-
-                  {/* 3 Color-Coded Stationary Cards Grid (NO movement on hover) */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 py-2">
-                    {TECHNOLOGY_CATEGORIES.map((cat, catIdx) => {
-                      const config = TECH_CATEGORY_CONFIG[cat.title] || {
-                        icon: Server,
-                        color: 'text-blue-600',
-                        dotColor: 'bg-blue-500',
-                        topBar: 'border-t-blue-500',
-                        badgeRing: 'ring-blue-200/80',
-                        bg: 'bg-blue-50 border-blue-200/70',
-                        headerBg: 'bg-blue-50/40',
-                        arrowColor: 'text-blue-600',
-                        hoverBorder: 'hover:border-blue-200'
-                      };
-                      const CatIcon = config.icon;
-
-                      return (
-                        <div
-                          key={catIdx}
-                          style={{ animationDelay: `${catIdx * 35 + 150}ms` }}
-                          className={`animate-mega-card flex flex-col min-w-0 rounded-2xl p-5 bg-white border border-slate-100 border-t-2 ${config.topBar} ${config.hoverBorder} shadow-sm hover:shadow-md transition-shadow duration-200`}
-                        >
-                          {/* Category Header with subtle pastel tint & NO repetitive pill */}
-                          <div className={`flex items-center pb-3 mb-3 border-b border-slate-100/90 gap-2.5 -mx-5 -mt-5 px-5 pt-4 rounded-t-2xl ${config.headerBg}`}>
-                            <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ring-1 ${config.badgeRing} ${config.bg} ${config.color} shadow-2xs`}>
-                              <CatIcon className="w-4 h-4" />
-                            </div>
-                            <h3 className="text-xs sm:text-[13px] font-extrabold tracking-wide text-slate-900 uppercase font-sans leading-tight">
-                              {cat.title}
-                            </h3>
-                          </div>
-
-                          {/* Associated Tech Items (Only the individual subpoints animate on hover) */}
-                          <div className="space-y-1">
-                            {cat.items.map((item, idx) => (
-                              <div
-                                key={idx}
-                                onClick={() => handleAppItemClick(item.appId, 'technology')}
-                                onKeyDown={(e) => {
-                                  if (e.key === 'Enter' || e.key === ' ') {
-                                    e.preventDefault();
-                                    handleAppItemClick(item.appId, 'technology');
-                                  }
-                                }}
-                                className="group/tech flex items-start justify-between gap-3 p-2.5 -mx-2.5 rounded-xl hover:bg-slate-50/90 transition-all duration-200 cursor-pointer select-none"
-                                role="button"
-                                tabIndex={0}
-                              >
-                                <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                                  <span className={`w-1.5 h-1.5 rounded-full ${config.dotColor} group-hover/tech:scale-125 transition-transform duration-200 shrink-0 mt-1.5`} />
-                                  <div className="min-w-0 flex-1 group-hover/tech:translate-x-1.5 transition-transform duration-200">
-                                    <span className="text-[13px] font-semibold text-slate-800 group-hover/tech:text-slate-950 transition-colors block leading-snug">
-                                      {item.label}
-                                    </span>
-                                    <p className="text-[11.5px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">
-                                      {item.desc}
-                                    </p>
-                                  </div>
-                                </div>
-                                <span className={`text-xs font-bold ${config.arrowColor} opacity-0 -translate-x-1 group-hover/tech:opacity-100 group-hover/tech:translate-x-0 transition-all duration-200 shrink-0 mt-1 pl-1`}>
-                                  →
-                                </span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                </div>
-              </div>
-            )}
 
             {/* 3. INDUSTRIES MEGA-MENU (AUTHENTIC MARKG ENTERPRISE VERTICALS) */}
             {activeMenu === 'industries' && (
@@ -1262,96 +1149,40 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
 
                 <div className="industries-mega-menu-inner" style={{ maxWidth: '1240px', margin: '0 auto', backgroundColor: '#FFFFFF' }}>
 
-                  {/* Desktop Industry Header */}
-                  <div className="hidden lg:flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100">
-                    <div>
-                      <h2 className="text-sm font-bold text-slate-900 tracking-wide uppercase">
-                        Industry Verticals & Deployments
-                      </h2>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        Proven software solutions tailored for smart buildings, rural commerce, and manufacturing operations
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={closeMenu}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
-                      aria-label="Close Industries Menu"
-                    >
-                      <span>Close</span>
-                      <X size={14} />
-                    </button>
-                  </div>
-
-                  {/* Odoo-Inspired 3-Column Card Layout (Cards stay stationary, only subpoints animate) */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 py-2">
-                    {INDUSTRY_CATEGORIES.map((cat, catIdx) => {
-                      const config = INDUSTRY_CATEGORY_CONFIG[cat.title] || {
-                        icon: Building2,
-                        color: 'text-sky-600',
-                        dotColor: 'bg-sky-500',
-                        topBar: 'border-t-sky-500',
-                        badgeRing: 'ring-sky-200/80',
-                        bg: 'bg-sky-50 border-sky-200/70',
-                        headerBg: 'bg-sky-50/40',
-                        arrowColor: 'text-sky-600',
-                        hoverBorder: 'hover:border-sky-200'
-                      };
-                      const CatIcon = config.icon;
-
-                      return (
-                        <div
-                          key={catIdx}
-                          style={{ animationDelay: `${catIdx * 35 + 150}ms` }}
-                          className={`animate-mega-card flex flex-col min-w-0 rounded-2xl p-5 bg-white border border-slate-100 border-t-2 ${config.topBar} ${config.hoverBorder} shadow-sm hover:shadow-md transition-shadow duration-200`}
-                        >
-                          {/* Category Header with subtle pastel tint & NO repetitive pill */}
-                          <div className={`flex items-center pb-3 mb-3 border-b border-slate-100/90 gap-2.5 -mx-5 -mt-5 px-5 pt-4 rounded-t-2xl ${config.headerBg}`}>
-                            <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ring-1 ${config.badgeRing} ${config.bg} ${config.color} shadow-2xs`}>
-                              <CatIcon className="w-4 h-4" />
+                  {/* Spacious, Borderless 4x2 Odoo-Style Industries Directory */}
+                  <motion.div
+                    key="industries-menu"
+                    variants={menuContainerVariants}
+                    initial="hidden"
+                    animate="visible"
+                    exit="hidden"
+                    className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 py-12 lg:py-14"
+                  >
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7 items-stretch">
+                      {INDUSTRY_CATEGORIES.map((cat, catIdx) => (
+                        <motion.div key={catIdx} variants={columnSlideVariants} className="min-w-0 flex">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              closeMenu();
+                              if (onNavigate) onNavigate(cat.route);
+                            }}
+                            className="group block h-full w-full text-left cursor-pointer rounded-xl p-4 border border-slate-200/70 bg-slate-50/40 hover:bg-white hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+                          >
+                            <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-200/80">
+                              <h3 className={`whitespace-nowrap text-[13.5px] sm:text-sm font-bold tracking-[0.06em] uppercase ${cat.headerClass.split(' ')[0]}`}>
+                                {cat.title}
+                              </h3>
+                              <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#E11D48] group-hover:translate-x-0.5 transition-all duration-200 shrink-0" />
                             </div>
-                            <h3 className="text-xs sm:text-[13px] font-extrabold tracking-wide text-slate-900 uppercase font-sans leading-tight">
-                              {cat.title}
-                            </h3>
-                          </div>
-
-                          {/* Associated Industry Items (Only the individual subpoints animate on hover) */}
-                          <div className="space-y-1">
-                            {cat.items.map((item, idx) => (
-                              <div
-                                key={idx}
-                                onClick={() => handleAppItemClick(item.appId, 'industries')}
-                                onKeyDown={(e) => {
-                                  if (e.key === 'Enter' || e.key === ' ') {
-                                    e.preventDefault();
-                                    handleAppItemClick(item.appId, 'industries');
-                                  }
-                                }}
-                                className="group/ind flex items-start justify-between gap-3 p-2.5 -mx-2.5 rounded-xl hover:bg-slate-50/90 transition-all duration-200 cursor-pointer select-none"
-                                role="button"
-                                tabIndex={0}
-                              >
-                                <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                                  <span className={`w-1.5 h-1.5 rounded-full ${config.dotColor} group-hover/ind:scale-125 transition-transform duration-200 shrink-0 mt-1.5`} />
-                                  <div className="min-w-0 flex-1 group-hover/ind:translate-x-1.5 transition-transform duration-200">
-                                    <span className="text-[13px] font-semibold text-slate-800 group-hover/ind:text-slate-950 transition-colors block leading-snug">
-                                      {item.label}
-                                    </span>
-                                    <p className="text-[11.5px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">
-                                      {item.desc}
-                                    </p>
-                                  </div>
-                                </div>
-                                <span className={`text-xs font-bold ${config.arrowColor} opacity-0 -translate-x-1 group-hover/ind:opacity-100 group-hover/ind:translate-x-0 transition-all duration-200 shrink-0 mt-1 pl-1`}>
-                                  →
-                                </span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
+                            <p className="text-[14px] leading-[1.6] text-slate-600 group-hover:text-slate-800">
+                              {cat.description}
+                            </p>
+                          </button>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </motion.div>
 
                 </div>
               </div>
@@ -1381,14 +1212,6 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
             >
               <span>Solutions</span>
               <span className="mobile-nav-badge">Directory →</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => { toggleMenu('technology'); setMobileMenuOpen(false); }}
-              className={`mobile-nav-link ${activeMenu === 'technology' ? 'mobile-nav-link-active' : ''}`}
-            >
-              <span>Technology</span>
-              <span className="mobile-nav-badge">Stack →</span>
             </button>
             <button
               type="button"
@@ -1499,10 +1322,8 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
           left: 0;
           right: 0;
           bottom: 0;
-          background-color: rgba(15, 23, 42, 0.45);
-          backdrop-filter: blur(2.5px);
-          -webkit-backdrop-filter: blur(2.5px);
-          z-index: 55;
+          background-color: rgba(15, 23, 42, 0.15);
+          z-index: 30;
           opacity: 0;
           pointer-events: none;
           touch-action: none;

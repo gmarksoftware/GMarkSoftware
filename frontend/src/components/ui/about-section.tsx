@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, type Variants } from "framer-motion";
+import { useLocation } from "react-router-dom";
+import { motion, useMotionValue, useSpring, type Variants } from "framer-motion";
 import { TimelineContent } from "@/components/ui/timeline-animation";
 import { VerticalCutReveal } from "@/components/ui/vertical-cut-reveal";
 import { ArrowRight } from "lucide-react";
@@ -10,6 +11,36 @@ import logoBlack from "@/assets/G Mark-black.png";
 
 export function AboutSection3({ onCollaborateClick }: { onCollaborateClick?: () => void }) {
   const heroRef = useRef<HTMLDivElement>(null);
+  const location = useLocation();
+
+  // 60fps 3D Parallax Hover motion values
+  const rawRotateX = useMotionValue(0);
+  const rawRotateY = useMotionValue(0);
+  const rawTranslateX = useMotionValue(0);
+  const rawTranslateY = useMotionValue(0);
+
+  const springConfig = { stiffness: 180, damping: 24, mass: 0.5 };
+  const tiltRotateX = useSpring(rawRotateX, springConfig);
+  const tiltRotateY = useSpring(rawRotateY, springConfig);
+  const tiltTranslateX = useSpring(rawTranslateX, springConfig);
+  const tiltTranslateY = useSpring(rawTranslateY, springConfig);
+
+  const handlePhotoMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const xPct = (e.clientX - rect.left) / rect.width - 0.5;
+    const yPct = (e.clientY - rect.top) / rect.height - 0.5;
+    rawRotateX.set(-yPct * 5); // +/- 2.5deg
+    rawRotateY.set(xPct * 5);  // +/- 2.5deg
+    rawTranslateX.set(xPct * 6);
+    rawTranslateY.set(yPct * 6);
+  };
+
+  const handlePhotoMouseLeave = () => {
+    rawRotateX.set(0);
+    rawRotateY.set(0);
+    rawTranslateX.set(0);
+    rawTranslateY.set(0);
+  };
   const revealVariants: Variants = {
     visible: (i: number) => ({
       y: 0,
@@ -137,10 +168,6 @@ export function AboutSection3({ onCollaborateClick }: { onCollaborateClick?: () 
           className="about-floating-wave absolute top-16 right-[9.5%] w-24 h-24 rounded-full border border-sky-200/35 pointer-events-none hidden md:block"
           style={{ animation: 'aboutWaveMotion2 16s ease-in-out infinite' }}
         />
-        <div
-          className="about-floating-wave absolute bottom-24 left-[5%] w-28 h-28 rounded-full border border-indigo-200/35 pointer-events-none hidden md:block"
-          style={{ animation: 'aboutWaveMotion1 15s ease-in-out infinite' }}
-        />
 
         {/* Elegant Animated Vector Waves (Upper & Lower Flank Ribbons) */}
         <svg
@@ -191,140 +218,143 @@ export function AboutSection3({ onCollaborateClick }: { onCollaborateClick?: () 
 
         {/* Ambient Top Light Beam Accent */}
         <div
-          className="absolute -top-12 left-1/2 -translate-x-1/2 w-[700px] h-[240px] pointer-events-none"
-          style={{
-            background: 'radial-gradient(ellipse 65% 50% at 50% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(243, 232, 255, 0.35) 50%, transparent 80%)'
-          }}
-        />
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+          aria-hidden="true"
+        >
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_0%,rgba(251,191,36,0.16),rgba(225,29,72,0.06)_55%,transparent_80%)]" />
+          {/* Subtle Geometric Node-and-Line Tech Mesh on Margins */}
+          <svg
+            className="absolute left-0 top-12 w-64 h-64 opacity-[0.18] text-slate-400 hidden lg:block"
+            viewBox="0 0 200 200"
+            fill="none"
+          >
+            <circle cx="30" cy="40" r="2.5" fill="currentColor" />
+            <circle cx="95" cy="28" r="2" fill="currentColor" />
+            <circle cx="60" cy="105" r="2.5" fill="currentColor" />
+            <circle cx="130" cy="90" r="2" fill="currentColor" />
+            <circle cx="40" cy="165" r="2" fill="currentColor" />
+            <path d="M30 40L95 28L130 90L60 105L30 40ZM60 105L40 165" stroke="currentColor" strokeWidth="1" />
+          </svg>
+          <svg
+            className="absolute right-0 top-12 w-64 h-64 opacity-[0.18] text-slate-400 hidden lg:block"
+            viewBox="0 0 200 200"
+            fill="none"
+          >
+            <circle cx="170" cy="40" r="2.5" fill="currentColor" />
+            <circle cx="105" cy="28" r="2" fill="currentColor" />
+            <circle cx="140" cy="105" r="2.5" fill="currentColor" />
+            <circle cx="70" cy="90" r="2" fill="currentColor" />
+            <circle cx="160" cy="165" r="2" fill="currentColor" />
+            <path d="M170 40L105 28L70 90L140 105L170 40ZM140 105L160 165" stroke="currentColor" strokeWidth="1" />
+          </svg>
+        </div>
       </div>
 
       <div className="relative z-10 w-full max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1536px] mx-auto">
         <div className="relative max-w-5xl xl:max-w-[1040px] mx-auto">
-          {/* Header Bar: WHO WE ARE badge + Social Media Icons */}
-          <div className="flex justify-end items-center gap-3 w-full mb-3 sm:mb-3.5 px-1 z-20">
-
-
-            <div className="flex items-center gap-2 sm:gap-2.5">
-              <TimelineContent
-                as="a"
-                animationNum={0}
-                timelineRef={heroRef}
-                customVariants={revealVariants}
-                href="https://www.facebook.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="w-8 h-8 sm:w-8.5 sm:h-8.5 border border-slate-200/90 bg-white/95 rounded-full flex items-center justify-center cursor-pointer hover:bg-[#1877F2]/10 hover:border-[#1877F2]/40 hover:scale-105 transition-all shadow-xs backdrop-blur-sm"
-              >
-                <svg className="w-4 h-4" viewBox="0 0 24 24">
-                  <path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                </svg>
-              </TimelineContent>
-              <TimelineContent
-                as="a"
-                animationNum={1}
-                timelineRef={heroRef}
-                customVariants={revealVariants}
-                href="https://www.instagram.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="w-8 h-8 sm:w-8.5 sm:h-8.5 border border-slate-200/90 bg-white/95 rounded-full flex items-center justify-center cursor-pointer hover:bg-[#E1306C]/10 hover:border-[#E1306C]/40 hover:scale-105 transition-all shadow-xs backdrop-blur-sm"
-              >
-                <svg className="w-4 h-4" viewBox="0 0 24 24">
-                  <defs>
-                    <linearGradient id="ig-official-color" x1="0%" y1="100%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#f09433" />
-                      <stop offset="25%" stopColor="#e6683c" />
-                      <stop offset="50%" stopColor="#dc2743" />
-                      <stop offset="75%" stopColor="#cc2366" />
-                      <stop offset="100%" stopColor="#bc1888" />
-                    </linearGradient>
-                  </defs>
-                  <path fill="url(#ig-official-color)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                </svg>
-              </TimelineContent>
-              <TimelineContent
-                as="a"
-                animationNum={2}
-                timelineRef={heroRef}
-                customVariants={revealVariants}
-                href="https://www.linkedin.com/company/g-mark-software/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="w-8 h-8 sm:w-8.5 sm:h-8.5 border border-slate-200/90 bg-white/95 rounded-full flex items-center justify-center cursor-pointer hover:bg-[#0A66C2]/10 hover:border-[#0A66C2]/40 hover:scale-105 transition-all shadow-xs backdrop-blur-sm"
-              >
-                <svg className="w-4 h-4" viewBox="0 0 24 24">
-                  <path fill="#0A66C2" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                </svg>
-              </TimelineContent>
-              <TimelineContent
-                as="a"
-                animationNum={3}
-                timelineRef={heroRef}
-                customVariants={revealVariants}
-                href="https://www.youtube.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-                className="w-8 h-8 sm:w-8.5 sm:h-8.5 border border-slate-200/90 bg-white/95 rounded-full flex items-center justify-center cursor-pointer hover:bg-[#FF0000]/10 hover:border-[#FF0000]/40 hover:scale-105 transition-all shadow-xs backdrop-blur-sm"
-              >
-                <svg className="w-4 h-4" viewBox="0 0 24 24">
-                  <path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                </svg>
-              </TimelineContent>
-            </div>
-          </div>
 
           {/* ========================================================================= */}
-          {/* 2. REDESIGNED IMAGE BORDER: ORGANIC ASYMMETRIC SHAPE & GRADIENT OUTLINE */}
+          {/* 2. LAYERED GLASS FRAME STACK, CORNER RIPPLES & ROUTE-KEYED APERTURE REVEAL */}
           {/* ========================================================================= */}
-          <TimelineContent
-            as="figure"
-            animationNum={4}
-            timelineRef={heroRef}
-            customVariants={scaleVariants}
-            className="relative w-full group"
+          <div
+            key={location.pathname}
+            style={{ perspective: "1200px" }}
+            className="relative max-w-5xl mx-auto w-full"
           >
-            {/* Outer Elegant Gradient Border Wrapper with Soft Glow */}
-            <div
-              className="about-image-wrapper relative w-full p-[1.75px] sm:p-[2px] transition-all duration-500 ease-out"
-              style={{
-                background: 'linear-gradient(135deg, rgba(233, 213, 255, 0.95) 0%, rgba(192, 132, 252, 0.85) 22%, rgba(165, 180, 252, 0.8) 45%, rgba(125, 211, 252, 0.9) 70%, rgba(244, 114, 182, 0.65) 88%, rgba(233, 213, 255, 0.95) 100%)',
-                backgroundSize: '250% 250%',
-                animation: 'aboutBorderShift 12s ease-in-out infinite',
-                boxShadow: '0 16px 40px -10px rgba(252, 120, 125, 0.14), 0 0 30px -4px rgba(147, 197, 253, 0.38), 0 0 16px -2px rgba(192, 132, 252, 0.26)'
-              }}
+            {/* Top-Left Concentric Crimson/Rose Ripple Arcs */}
+            <motion.div
+              animate={{ scale: [0.95, 1.04, 0.95], opacity: [0.45, 0.8, 0.45] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+              className="pointer-events-none absolute -top-8 -left-8 w-44 h-44 z-0"
+              aria-hidden="true"
             >
-              {/* Inner Clipped Container with Matching Organic Radii */}
-              <div className="about-image-inner relative w-full overflow-hidden bg-slate-900/5">
-                {/* Original team photograph preserved with 100% quality and content */}
-                <img
+              <div className="absolute inset-4 rounded-full bg-[#E11D48]/15 blur-2xl" />
+              <div className="absolute inset-0 rounded-full border border-[#E11D48]/10" />
+              <div className="absolute inset-4 rounded-full border border-[#E11D48]/20" />
+              <div className="absolute inset-8 rounded-full border border-[#E11D48]/35" />
+            </motion.div>
+
+            {/* Bottom-Right Concentric Crimson/Rose Ripple Arcs */}
+            <motion.div
+              animate={{ scale: [0.95, 1.04, 0.95], opacity: [0.45, 0.8, 0.45] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
+              className="pointer-events-none absolute -bottom-8 -right-8 w-44 h-44 z-0"
+              aria-hidden="true"
+            >
+              <div className="absolute inset-4 rounded-full bg-[#E11D48]/15 blur-2xl" />
+              <div className="absolute inset-0 rounded-full border border-[#E11D48]/10" />
+              <div className="absolute inset-4 rounded-full border border-[#E11D48]/20" />
+              <div className="absolute inset-8 rounded-full border border-[#E11D48]/35" />
+            </motion.div>
+
+            {/* Outer Stepped Translucent Glass Backing Layer */}
+            <motion.div
+              initial={{ scaleX: 0.9, opacity: 0 }}
+              animate={{ scaleX: 1, opacity: 1 }}
+              transition={{ duration: 0.85, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="pointer-events-none hidden sm:block absolute -inset-x-6 inset-y-6 rounded-[32px] border border-slate-300/60 bg-white/35 backdrop-blur-sm shadow-sm z-0"
+              aria-hidden="true"
+            />
+
+            {/* Inner Stepped Translucent Glass Backing Layer */}
+            <motion.div
+              initial={{ scaleX: 0.94, opacity: 0 }}
+              animate={{ scaleX: 1, opacity: 1 }}
+              transition={{ duration: 0.75, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              className="pointer-events-none hidden sm:block absolute -inset-x-3 inset-y-3 rounded-[30px] border border-slate-200/80 bg-white/55 backdrop-blur-md shadow-md z-0"
+              aria-hidden="true"
+            />
+
+            <motion.figure
+              initial={{ opacity: 0, scale: 0.92, y: -14, clipPath: "inset(8% 6% 8% 6% round 28px)" }}
+              animate={{ opacity: 1, scale: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 28px)" }}
+              transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
+              onMouseMove={handlePhotoMouseMove}
+              onMouseLeave={handlePhotoMouseLeave}
+              className="relative z-10 w-full group"
+            >
+              {/* Crisp Frame Border with 3D Parallax Tilt */}
+              <motion.div
+                style={{
+                  rotateX: tiltRotateX,
+                  rotateY: tiltRotateY,
+                  x: tiltTranslateX,
+                  y: tiltTranslateY,
+                  transformStyle: "preserve-3d",
+                }}
+                className="relative z-10 rounded-[28px] overflow-hidden border-[3px] border-white/90 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.22)] bg-slate-900/5"
+              >
+                {/* Original team photograph with subtle zoom-settle */}
+                <motion.img
+                  initial={{ scale: 1.08 }}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
                   src={getAssetUrl("/group.jpeg")}
                   alt="G-Mark Team"
-                  className="w-full h-[190px] xs:h-[230px] sm:h-[280px] md:h-[320px] lg:h-[350px] object-cover object-[center_42%] transition-transform duration-700 ease-out group-hover:scale-[1.015]"
+                  className="w-full h-[190px] xs:h-[230px] sm:h-[280px] md:h-[320px] lg:h-[350px] object-cover object-[center_42%]"
                   loading="eager"
                 />
 
-                {/* Ambient glass sheen edge for seamless blending */}
-                <div
-                  className="absolute inset-0 pointer-events-none rounded-[inherit]"
-                  style={{
-                    boxShadow: 'inset 0 0 0 1px rgba(255, 255, 255, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.45)'
-                  }}
+                {/* Diagonal Light-Sheen Sweep */}
+                <motion.div
+                  initial={{ x: "-100%" }}
+                  animate={{ x: "200%" }}
+                  transition={{ duration: 1.6, ease: "easeOut", delay: 0.75 }}
+                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none -skew-x-12"
+                  aria-hidden="true"
                 />
-              </div>
-            </div>
-          </TimelineContent>
+              </motion.div>
+            </motion.figure>
+          </div>
 
-          {/* Top 4 Proof Stats Strip: Title Case, Even Spacing, Desktop Vertical Dividers */}
-          <div className="w-full mt-4 sm:mt-5 mb-8 sm:mb-10 pb-5 border-b border-slate-200/70">
-            <TimelineContent
-              as="div"
-              animationNum={5}
-              timelineRef={heroRef}
-              customVariants={revealVariants}
+          {/* Top 4 Proof Stats Strip: Staggered Entrance */}
+          <motion.div
+            initial={{ y: 14, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: 0.45 }}
+            className="w-full mt-4 sm:mt-5 mb-8 sm:mb-10 pb-5 border-b border-slate-200/70"
+          >
+            <div
               className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x lg:divide-slate-200/80 items-center justify-between"
             >
               {/* Stat 1 */}
@@ -366,8 +396,8 @@ export function AboutSection3({ onCollaborateClick }: { onCollaborateClick?: () 
                   Less Machine Downtime
                 </span>
               </div>
-            </TimelineContent>
-          </div>
+            </div>
+          </motion.div>
         </div>
 
         {/* Main Content: 12-Column Balanced Grid */}
