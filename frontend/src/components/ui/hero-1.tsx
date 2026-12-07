@@ -247,7 +247,7 @@ export function Hero({
         <a
           href={ctaHref}
           onClick={onCtaClick}
-          className="group inline-flex items-center justify-center gap-2 px-6 py-3 xs:py-3.5 sm:px-7 sm:py-3 text-[14.5px] xs:text-[15px] font-bold text-white rounded-xl transition-all duration-200 cursor-pointer shadow-lg shadow-[#F45D5D]/25 bg-[#F45D5D] hover:bg-[#E84E4E] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] select-none text-center w-full sm:w-auto"
+          className="group inline-flex items-center justify-center gap-2 px-6 py-3 xs:py-3.5 sm:px-7 sm:py-3 text-[14.5px] xs:text-[15px] font-bold text-white rounded-xl transition-all duration-200 cursor-pointer shadow-[0_10px_25px_-5px_rgba(220,38,38,0.4)] hover:shadow-[0_14px_30px_-5px_rgba(220,38,38,0.55)] bg-[#DC2626] hover:bg-[#B91C1C] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] select-none text-center w-full sm:w-auto"
           style={{
             fontFamily: "'Plus Jakarta Sans', sans-serif"
           }}
@@ -819,45 +819,45 @@ export function Hero({
               logistics: 'solutions/field-fleet-tracking',
             };
             return (
-            <motion.div
-              key={card.id}
-              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, x: -48, rotate: -2 }}
-              animate={{ opacity: 1, x: 0, rotate: 0 }}
-              transition={{ duration: 0.55, delay: 0.48 + idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              onClick={() => {
-                window.history.pushState({}, '', `/${routes[card.id] || 'solutions/core-erp-finance'}`);
-                window.dispatchEvent(new PopStateEvent('popstate'));
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="hidden lg:inline-flex w-fit absolute z-20 scale-[0.66] lg:scale-[0.70] xl:scale-[0.85] 2xl:scale-[0.96]"
-              style={{
-                top: card.top,
-                left: card.left,
-                transformOrigin: 'left center',
-                transform: 'translate3d(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -6px), 0)',
-              }}
-            >
               <motion.div
-                animate={prefersReduced ? {} : { x: [0, 5, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                className={`group inline-flex w-fit items-center gap-3 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-lg shadow-slate-900/5 border border-slate-100 ${card.hoverBorder} hover:bg-white hover:translate-x-1.5 hover:shadow-md hover:border-slate-300 transition-all duration-200 pointer-events-auto cursor-pointer select-none`}
+                key={card.id}
+                initial={prefersReduced ? { opacity: 1 } : { opacity: 0, x: -48, rotate: -2 }}
+                animate={{ opacity: 1, x: 0, rotate: 0 }}
+                transition={{ duration: 0.55, delay: 0.48 + idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                onClick={() => {
+                  window.history.pushState({}, '', `/${routes[card.id] || 'solutions/core-erp-finance'}`);
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="hidden lg:inline-flex w-fit absolute z-20 scale-[0.66] lg:scale-[0.70] xl:scale-[0.85] 2xl:scale-[0.96]"
+                style={{
+                  top: card.top,
+                  left: card.left,
+                  transformOrigin: 'left center',
+                  transform: 'translate3d(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -6px), 0)',
+                }}
               >
-                <div
-                  className={`w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-full flex items-center justify-center shrink-0 shadow-2xs ring-1 ${card.badgeRing} ${card.badgeBg} ${card.badgeText} transition-transform duration-300 group-hover:scale-105`}
+                <motion.div
+                  animate={prefersReduced ? {} : { x: [0, 5, 0] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                  className={`group inline-flex w-fit items-center gap-3 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-lg shadow-slate-900/5 border border-slate-100 ${card.hoverBorder} hover:bg-white hover:translate-x-1.5 hover:shadow-md hover:border-slate-300 transition-all duration-200 pointer-events-auto cursor-pointer select-none`}
                 >
-                  {renderCardIcon(card.iconType, card.iconColor)}
-                </div>
-                <div className="text-left select-none whitespace-nowrap">
-                  <div className="text-[12px] sm:text-[12.5px] font-bold text-slate-900 tracking-tight leading-tight whitespace-nowrap flex items-center gap-1.5">
-                    <span>{card.title}</span>
-                    <ArrowRight className="w-3 h-3 text-slate-400 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />
+                  <div
+                    className={`w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-full flex items-center justify-center shrink-0 shadow-2xs ring-1 ${card.badgeRing} ${card.badgeBg} ${card.badgeText} transition-transform duration-300 group-hover:scale-105`}
+                  >
+                    {renderCardIcon(card.iconType, card.iconColor)}
                   </div>
-                  <div className="text-[9.5px] sm:text-[10px] font-medium text-slate-400 leading-tight whitespace-nowrap mt-0.5">
-                    {card.subtitle}
+                  <div className="text-left select-none whitespace-nowrap">
+                    <div className="text-[12px] sm:text-[12.5px] font-bold text-slate-900 tracking-tight leading-tight whitespace-nowrap flex items-center gap-1.5">
+                      <span>{card.title}</span>
+                      <ArrowRight className="w-3 h-3 text-slate-400 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />
+                    </div>
+                    <div className="text-[9.5px] sm:text-[10px] font-medium text-slate-400 leading-tight whitespace-nowrap mt-0.5">
+                      {card.subtitle}
+                    </div>
                   </div>
-                </div>
+                </motion.div>
               </motion.div>
-            </motion.div>
             );
           })}
 
@@ -869,45 +869,45 @@ export function Hero({
               operations: 'solutions/task-project-suite',
             };
             return (
-            <motion.div
-              key={card.id}
-              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, x: 48, rotate: 2 }}
-              animate={{ opacity: 1, x: 0, rotate: 0 }}
-              transition={{ duration: 0.55, delay: 0.52 + idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              onClick={() => {
-                window.history.pushState({}, '', `/${routes[card.id] || 'solutions/g-nova-smart-iot'}`);
-                window.dispatchEvent(new PopStateEvent('popstate'));
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="hidden lg:inline-flex w-fit absolute z-20 scale-[0.66] lg:scale-[0.70] xl:scale-[0.85] 2xl:scale-[0.96]"
-              style={{
-                top: card.top,
-                right: card.right,
-                transformOrigin: 'right center',
-                transform: 'translate3d(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -6px), 0)',
-              }}
-            >
               <motion.div
-                animate={prefersReduced ? {} : { x: [0, -5, 0] }}
-                transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
-                className={`group inline-flex w-fit items-center gap-3 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-lg shadow-slate-900/5 border border-slate-100 ${card.hoverBorder} hover:bg-white hover:-translate-x-1.5 hover:shadow-md hover:border-slate-300 transition-all duration-200 pointer-events-auto cursor-pointer select-none`}
+                key={card.id}
+                initial={prefersReduced ? { opacity: 1 } : { opacity: 0, x: 48, rotate: 2 }}
+                animate={{ opacity: 1, x: 0, rotate: 0 }}
+                transition={{ duration: 0.55, delay: 0.52 + idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                onClick={() => {
+                  window.history.pushState({}, '', `/${routes[card.id] || 'solutions/g-nova-smart-iot'}`);
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="hidden lg:inline-flex w-fit absolute z-20 scale-[0.66] lg:scale-[0.70] xl:scale-[0.85] 2xl:scale-[0.96]"
+                style={{
+                  top: card.top,
+                  right: card.right,
+                  transformOrigin: 'right center',
+                  transform: 'translate3d(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -6px), 0)',
+                }}
               >
-                <div
-                  className={`relative w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-full flex items-center justify-center shrink-0 shadow-2xs ring-1 ${card.badgeRing} ${card.badgeBg} ${card.badgeText} transition-transform duration-300 group-hover:scale-105`}
+                <motion.div
+                  animate={prefersReduced ? {} : { x: [0, -5, 0] }}
+                  transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+                  className={`group inline-flex w-fit items-center gap-3 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-lg shadow-slate-900/5 border border-slate-100 ${card.hoverBorder} hover:bg-white hover:-translate-x-1.5 hover:shadow-md hover:border-slate-300 transition-all duration-200 pointer-events-auto cursor-pointer select-none`}
                 >
-                  {renderCardIcon(card.iconType, card.iconColor)}
-                </div>
-                <div className="text-left select-none whitespace-nowrap">
-                  <div className="text-[12px] sm:text-[12.5px] font-bold text-slate-900 tracking-tight leading-tight whitespace-nowrap flex items-center gap-1.5">
-                    <span>{card.title}</span>
-                    <ArrowRight className="w-3 h-3 text-slate-400 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />
+                  <div
+                    className={`relative w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-full flex items-center justify-center shrink-0 shadow-2xs ring-1 ${card.badgeRing} ${card.badgeBg} ${card.badgeText} transition-transform duration-300 group-hover:scale-105`}
+                  >
+                    {renderCardIcon(card.iconType, card.iconColor)}
                   </div>
-                  <div className="text-[9.5px] sm:text-[10px] font-medium text-slate-400 leading-tight whitespace-nowrap mt-0.5">
-                    {card.subtitle}
+                  <div className="text-left select-none whitespace-nowrap">
+                    <div className="text-[12px] sm:text-[12.5px] font-bold text-slate-900 tracking-tight leading-tight whitespace-nowrap flex items-center gap-1.5">
+                      <span>{card.title}</span>
+                      <ArrowRight className="w-3 h-3 text-slate-400 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />
+                    </div>
+                    <div className="text-[9.5px] sm:text-[10px] font-medium text-slate-400 leading-tight whitespace-nowrap mt-0.5">
+                      {card.subtitle}
+                    </div>
                   </div>
-                </div>
+                </motion.div>
               </motion.div>
-            </motion.div>
             );
           })}
 
@@ -934,7 +934,7 @@ export function Hero({
                 ))}
               </span>
               <span className="relative inline-block mt-1.5 sm:mt-2">
-                <span className="block text-[clamp(2.25rem,4.2vw,4rem)] leading-[1.12] font-extrabold text-balance text-[#E11D48] overflow-hidden">
+                <span className="block text-[clamp(2.25rem,4.2vw,4rem)] leading-[1.12] font-extrabold text-balance text-[#DC2626] overflow-hidden">
                   {(typeof highlightText === 'string' ? highlightText.trim() : "software on one platform.").split(" ").map((word, wIdx) => (
                     <span key={wIdx} className="inline-block overflow-hidden mr-[0.26em] last:mr-0 align-bottom">
                       <motion.span

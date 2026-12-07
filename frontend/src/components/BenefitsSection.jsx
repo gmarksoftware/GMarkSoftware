@@ -91,11 +91,11 @@ export default function BenefitsSection() {
           </span>
 
           <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#0F172A] tracking-tight leading-tight">
-            Built to Save Time, <span className="text-[#F45D5D] relative inline-block">
+            Built to Save Time, <span className="text-[#DC2626] relative inline-block">
               Cut Downtime
-              {/* Hand-drawn coral underline stroke */}
+              {/* Hand-drawn crimson underline stroke */}
               <svg
-                className="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#F45D5D]/70 pointer-events-none select-none overflow-visible"
+                className="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#DC2626]/80 pointer-events-none select-none overflow-visible"
                 viewBox="0 0 160 12"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"

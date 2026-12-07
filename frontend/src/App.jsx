@@ -9,6 +9,7 @@ import HelpPage from './pages/HelpPage';
 import AppDetailPage from './pages/AppDetailPage';
 import FourMPlatformPage from './pages/FourMPlatformPage';
 import SolutionCategoryPage from './pages/SolutionCategoryPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import { APPLICATIONS, findAppOrModule } from './components/ApplicationsGridSection';
 import { getModuleById } from './data/modulesRegistry';
 import { useAuth } from './lib/AuthContext.jsx';
@@ -54,6 +55,7 @@ function PublicWebsite() {
 
     if (full === 'about') return { page: 'about', app: null };
     if (full === 'help') return { page: 'help', app: null };
+    if (full === 'privacy-policy') return { page: 'privacy-policy', app: null };
     if (full === '4m-platform') return { page: '4m-platform', app: null };
     if (full.startsWith('solutions/')) {
       const slug = full.split('/')[1];
@@ -73,6 +75,12 @@ function PublicWebsite() {
   const [currentPage, setCurrentPage] = useState(initialRoute.page);
   const [selectedApp, setSelectedApp] = useState(initialRoute.app);
   const [isExpertModalOpen, setIsExpertModalOpen] = useState(false);
+  const [expertModalInitialData, setExpertModalInitialData] = useState({});
+
+  const openExpertModal = (initialData = {}) => {
+    setExpertModalInitialData(initialData);
+    setIsExpertModalOpen(true);
+  };
 
   // Keep public view synced when React Router navigates back to public routes
   useEffect(() => {
@@ -186,11 +194,20 @@ function PublicWebsite() {
           )}
 
           {currentPage === 'solution-category' && (
-            <SolutionCategoryPage categorySlug={selectedApp} />
+            <SolutionCategoryPage
+              categorySlug={selectedApp}
+              onOpenExpertModal={openExpertModal}
+            />
+          )}
+
+          {currentPage === 'privacy-policy' && (
+            <PrivacyPolicyPage
+              onOpenExpertModal={() => openExpertModal()}
+            />
           )}
 
           {/* Default to HomePage for 'home' or any unrecognized route */}
-          {currentPage !== 'app-detail' && currentPage !== 'about' && currentPage !== 'help' && currentPage !== '4m-platform' && currentPage !== 'solution-category' && (
+          {currentPage !== 'app-detail' && currentPage !== 'about' && currentPage !== 'help' && currentPage !== '4m-platform' && currentPage !== 'solution-category' && currentPage !== 'privacy-policy' && (
             <HomePage
               onOpenExpertModal={() => setIsExpertModalOpen(true)}
               onNavigate={handleNavigate}
@@ -209,7 +226,12 @@ function PublicWebsite() {
       {/* Interactive Consultation Modal */}
       <ExpertModal
         isOpen={isExpertModalOpen}
-        onClose={() => setIsExpertModalOpen(false)}
+        onClose={() => {
+          setIsExpertModalOpen(false);
+          setExpertModalInitialData({});
+        }}
+        initialSolutionArea={expertModalInitialData.solutionArea}
+        initialMessage={expertModalInitialData.message}
       />
     </div>
   );

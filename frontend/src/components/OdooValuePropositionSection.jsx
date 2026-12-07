@@ -183,7 +183,7 @@ export default function OdooValuePropositionSection({ onOpenExpertModal, onNavig
 
           <h2 className="text-[22px] xs:text-[25px] sm:text-4xl lg:text-[2.65rem] font-extrabold text-[#0F172A] tracking-tight leading-tight">
             Everything you need with{' '}
-            <span className="text-[#E11D48]">top-notch user experience.</span>
+            <span className="text-[#DC2626]">top-notch user experience.</span>
           </h2>
           <p className="mt-2.5 sm:mt-4 text-[13px] xs:text-[14px] sm:text-lg text-[#475569] font-normal leading-relaxed max-w-2xl mx-auto">
             Our apps work together in one cloud workspace—letting you automate workflows, track live data, and manage operations from any device.

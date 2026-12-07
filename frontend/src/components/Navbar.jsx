@@ -730,7 +730,13 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                 <button
                   type="button"
                   onClick={() => handlePageNav('home')}
-                  className={`nav-link-odoo ${currentPage === 'home' && !activeMenu ? 'nav-link-odoo-active' : ''}`}
+                  className={`nav-link-odoo ${
+                    currentPage === 'home' &&
+                    !activeMenu &&
+                    (typeof window === 'undefined' || !window.location.pathname.toLowerCase().includes('/solutions'))
+                      ? 'nav-link-odoo-active'
+                      : ''
+                  }`}
                 >
                   <span>Home</span>
                 </button>
@@ -739,7 +745,11 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                 <button
                   type="button"
                   onClick={() => toggleMenu('solutions')}
-                  className={`nav-link-odoo ${activeMenu === 'solutions' ? 'nav-link-odoo-active' : ''}`}
+                  className={`nav-link-odoo ${
+                    activeMenu === 'solutions' || currentPage === 'solution-category' || currentPage === '4m-platform'
+                      ? 'nav-link-odoo-active'
+                      : ''
+                  }`}
                   aria-expanded={activeMenu === 'solutions'}
                 >
                   <span>Solutions</span>
@@ -748,7 +758,6 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                     className={`nav-link-chevron ${activeMenu === 'solutions' ? 'nav-link-chevron-open' : ''}`}
                   />
                 </button>
-
 
                 {/* INDUSTRIES (Dropdown) */}
                 <button
@@ -788,7 +797,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                 <button
                   type="button"
                   onClick={onOpenExpertModal}
-                  className="nav-action-primary-btn px-6 py-2.5 text-[14.5px] font-semibold rounded-xl bg-[#E11D48] hover:bg-[#BE123C] active:bg-[#9F1239] text-white shadow-sm shadow-[#E11D48]/25 hover:shadow-md hover:shadow-[#BE123C]/30 transition-all duration-200"
+                  className="nav-action-primary-btn px-6 py-2.5 text-[14.5px] font-semibold rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] active:bg-[#991B1B] text-white shadow-sm shadow-[#DC2626]/25 hover:shadow-md hover:shadow-[#B91C1C]/30 transition-all duration-200"
                 >
                   <span>Contact Us</span>
                 </button>
@@ -862,17 +871,12 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                       {
                         title: 'CORE ERP & FINANCE',
                         route: 'solutions/core-erp-finance',
-                        summary: 'Unified accounting, GST & e-way billing, multi-warehouse stock, and branch cashflow control.'
+                        summary: 'Unified accounting, GST billing, multi-warehouse stock, and automated plant & pump telemetry in one real-time ledger.'
                       },
                       {
                         title: '4M SMART MAINTENANCE',
                         route: 'solutions/4m-smart-maintenance',
-                        summary: 'Connect Man, Machine, Method, and Material with preventive maintenance, digital SOPs, and zero stockouts.'
-                      },
-                      {
-                        title: 'G-NOVA SMART IOT',
-                        route: 'solutions/g-nova-smart-iot',
-                        summary: 'Real-time 50Hz sensor telemetry, pump automation, fire hydrant safety, and machine vibration alerts.'
+                        summary: 'Preventive maintenance, work orders, live 50Hz sensor telemetry, vibration alerts, and fire hydrant safety monitoring.'
                       },
                       {
                         title: 'SUPPLY CHAIN & LOGISTICS',
@@ -880,16 +884,16 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                         summary: 'End-to-end fleet routing, QR scan tracking, rural delivery hubs, and 4-digit buyer OTP verification.'
                       },
                       {
-                        title: 'FIELD & FLEET TRACKING',
-                        route: 'solutions/field-fleet-tracking',
-                        summary: 'Live GPS route trails, geo-fenced selfie attendance, beat planning, and on-field digital order booking.'
-                      },
-                      {
                         title: 'TASK & PROJECT SUITE',
                         subLabel: '(SYNKRO BOARD)',
                         configKey: 'TASK & PROJECT SUITE',
                         route: 'solutions/task-project-suite',
                         summary: 'Kanban sprints, Gantt timelines, role approval matrices, leave scheduling, and executive dashboards.'
+                      },
+                      {
+                        title: 'FIELD & FLEET TRACKING',
+                        route: 'solutions/field-fleet-tracking',
+                        summary: 'Live GPS route trails, geo-fenced selfie attendance, beat planning, and on-field digital order booking.'
                       },
                       {
                         title: 'CLOUD & INTEGRATIONS',
@@ -925,10 +929,9 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                           key={catIdx}
                           onClick={goToCategory}
                           style={{ animationDelay: `${catIdx * 25}ms` }}
-                          className={`animate-mega-card lg:col-span-2 ${catIdx === 4 ? 'lg:col-start-2' : ''
-                            } h-full w-full text-left flex flex-col justify-between group/category min-w-0 rounded-2xl p-5 border ${isCurrentSuite
-                              ? 'border-rose-400 bg-rose-50/20'
-                              : 'bg-white hover:bg-slate-50/70 border-slate-200/90 hover:border-rose-300'
+                          className={`animate-mega-card h-full w-full text-left flex flex-col justify-between group/category min-w-0 rounded-2xl p-5 border ${isCurrentSuite
+                            ? 'border-rose-400 bg-rose-50/20'
+                            : 'bg-white hover:bg-slate-50/70 border-slate-200/90 hover:border-rose-300'
                             } border-t-2 ${config.topBar} shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer`}
                         >
                           <div>
@@ -974,8 +977,8 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                           </div>
                         </div>
 
-                        {/* Unified 8-Column Grid (4 Top + 3 Centered Bottom, Identical Card Widths) */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-8 gap-4 items-stretch">
+                        {/* Unified 3x2 Grid */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
                           {SOLUTION_SUITES.map((cat, idx) => renderSuiteCard(cat, idx))}
                         </div>
                       </div>
@@ -984,7 +987,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
 
                   {/* Mobile Interactive Category Accordion (Targeted for mobile screens) */}
                   <div className="lg:hidden category-accordion-container w-full max-w-full min-w-0 box-border flex flex-col gap-2.5 sm:gap-3 py-1 sm:py-2">
-                    {SOLUTION_CATEGORIES.filter((c) => c.title !== 'AGRI-COMMERCE & RURAL').map((cat, catIdx) => {
+                    {SOLUTION_CATEGORIES.filter((c) => c.title !== 'AGRI-COMMERCE & RURAL' && c.title !== 'G-NOVA SMART IOT').map((cat, catIdx) => {
                       const isExpanded = activeCategoryIndex === catIdx;
                       const config = SOLUTION_CATEGORY_CONFIG[cat.title] || {
                         icon: Layers,
@@ -1117,8 +1120,6 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                 </div>
               </div>
             )}
-
-            {/* 2. TECHNOLOGY MEGA-MENU (AUTHENTIC MARKG ENTERPRISE TECH STACK) */}
 
             {/* 3. INDUSTRIES MEGA-MENU (AUTHENTIC MARKG ENTERPRISE VERTICALS) */}
             {activeMenu === 'industries' && (

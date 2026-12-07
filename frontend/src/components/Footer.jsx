@@ -89,7 +89,7 @@ export default function Footer({ onSelectTab, onNavigate, onOpenExpertModal }) {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleNav('home', 'value-proposition-section')}
+                  onClick={() => onNavigate('4m-platform')}
                   className="hover:text-white hover:translate-x-0.5 transition-all text-left cursor-pointer py-0.5 md:py-0 min-h-[26px] md:min-h-0 flex items-center"
                 >
                   4M Maintenance CMMS
@@ -98,16 +98,7 @@ export default function Footer({ onSelectTab, onNavigate, onOpenExpertModal }) {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleNav('home', 'value-proposition-section')}
-                  className="hover:text-white hover:translate-x-0.5 transition-all text-left cursor-pointer py-0.5 md:py-0 min-h-[26px] md:min-h-0 flex items-center"
-                >
-                  Smart Factory Monitoring
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleNav('home', 'value-proposition-section')}
+                  onClick={() => onNavigate('solutions/supply-chain-logistics')}
                   className="hover:text-white hover:translate-x-0.5 transition-all text-left cursor-pointer py-0.5 md:py-0 min-h-[26px] md:min-h-0 flex items-center"
                 >
                   GramUnnati Smart Agri-Tech
@@ -116,10 +107,19 @@ export default function Footer({ onSelectTab, onNavigate, onOpenExpertModal }) {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleNav('home', 'data-vision-section')}
+                  onClick={() => onNavigate('solutions/core-erp-finance')}
                   className="hover:text-white hover:translate-x-0.5 transition-all text-left cursor-pointer py-0.5 md:py-0 min-h-[26px] md:min-h-0 flex items-center"
                 >
                   Cloud ERP & Operations
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('solutions/task-project-suite')}
+                  className="hover:text-white hover:translate-x-0.5 transition-all text-left cursor-pointer py-0.5 md:py-0 min-h-[26px] md:min-h-0 flex items-center"
+                >
+                  Task & Project Suite (SynkroBoard)
                 </button>
               </li>
             </ul>
@@ -152,37 +152,10 @@ export default function Footer({ onSelectTab, onNavigate, onOpenExpertModal }) {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleNav('home', 'transformation-section')}
-                  className="hover:text-white hover:translate-x-0.5 transition-all text-left cursor-pointer py-0.5 min-h-[26px] flex items-center"
-                >
-                  Workflow Blueprint
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleNav('home', 'community-section')}
-                  className="hover:text-white hover:translate-x-0.5 transition-all text-left cursor-pointer py-0.5 min-h-[26px] flex items-center"
-                >
-                  Case Studies
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
                   onClick={() => handleNav('help')}
                   className="hover:text-white hover:translate-x-0.5 transition-all text-left cursor-pointer py-0.5 min-h-[26px] flex items-center"
                 >
                   Support
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={handleContactAction}
-                  className="hover:text-white hover:translate-x-0.5 transition-all text-left cursor-pointer py-0.5 min-h-[26px] flex items-center"
-                >
-                  Contact Us
                 </button>
               </li>
             </ul>
@@ -221,17 +194,10 @@ export default function Footer({ onSelectTab, onNavigate, onOpenExpertModal }) {
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-6 gap-y-1.5 sm:gap-6">
             <button
               type="button"
-              onClick={() => handleNav('help')}
+              onClick={() => handleNav('privacy-policy')}
               className="hover:text-white transition-colors cursor-pointer py-0.5"
             >
               Privacy Policy
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNav('help')}
-              className="hover:text-white transition-colors cursor-pointer py-0.5"
-            >
-              Terms of Service
             </button>
           </div>
         </motion.div>

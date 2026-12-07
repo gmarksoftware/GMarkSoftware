@@ -342,11 +342,11 @@ export default function DataVisionSection() {
               }}
             >
               Let Your Data Take Your Business to{' '}
-              <span className="text-[#F45D5D] relative inline-block">
+              <span className="text-[#DC2626] relative inline-block">
                 Higher Grounds.
-                {/* Hand-drawn coral underline stroke */}
+                {/* Hand-drawn crimson underline stroke */}
                 <svg
-                  className="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#F45D5D]/70 pointer-events-none select-none overflow-visible"
+                  className="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#DC2626]/80 pointer-events-none select-none overflow-visible"
                   viewBox="0 0 220 12"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
@@ -557,34 +557,9 @@ export default function DataVisionSection() {
                     </h3>
 
                     {/* Feature Description */}
-                    <p className="text-[#475569] text-[11.5px] sm:text-[12px] leading-relaxed mb-3 sm:mb-3.5">
+                    <p className="text-[#475569] text-[11.5px] sm:text-[12px] leading-relaxed">
                       {item.description}
                     </p>
-                  </div>
-
-                  {/* Interactive Status Indicator at Bottom of Card */}
-                  <div className="pt-2.5 sm:pt-3 border-t border-slate-100 flex items-center justify-between text-[10.5px] sm:text-[11px] font-semibold">
-                    <span className={`flex items-center gap-1.5 transition-colors ${isActive ? 'text-blue-600 font-bold' : 'text-slate-400 group-hover:text-slate-700'
-                      }`}>
-                      {isActive ? (
-                        <>
-                          <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />
-                          <span>Currently Viewing</span>
-                        </>
-                      ) : (
-                        <span>View Preview</span>
-                      )}
-                    </span>
-                    <span
-                      className={`w-6 h-6 rounded-full flex items-center justify-center transition-all duration-200 ${isActive
-                        ? 'text-white shadow-xs'
-                        : 'bg-slate-100 text-slate-400 group-hover:bg-blue-600 group-hover:text-white'
-                        }`}
-                      style={isActive ? { backgroundColor: '#2563EB' } : undefined}
-                    >
-                      <ArrowUpRight className={`w-3.5 h-3.5 transition-transform duration-200 ${isActive ? 'translate-x-0.5 -translate-y-0.5' : 'group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
-                        }`} />
-                    </span>
                   </div>
                 </motion.div>
               );

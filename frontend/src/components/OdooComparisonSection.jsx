@@ -45,10 +45,10 @@ export default function OdooComparisonSection() {
 
           <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-[#0F172A] tracking-tight leading-tight">
             No more{' '}
-            <span className="text-[#E11D48] relative inline-block">
+            <span className="text-[#DC2626] relative inline-block">
               integration headaches.
               <svg
-                className="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#E11D48]/75 pointer-events-none select-none overflow-visible"
+                className="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#DC2626]/80 pointer-events-none select-none overflow-visible"
                 viewBox="0 0 240 12"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"

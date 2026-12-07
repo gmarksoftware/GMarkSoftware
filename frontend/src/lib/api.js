@@ -210,9 +210,14 @@ export const authApi = {
   login: (email, password) => request('/auth/login', { method: 'POST', body: { email, password } }),
   register: (fullName, email, password) => request('/auth/register', { method: 'POST', body: { fullName, email, password } }),
   google: (fullName, email, password, googleId) => request('/auth/google', { method: 'POST', body: { fullName, email, password, googleId } }),
-  me: (token) => {
+  me: async (token) => {
     const t = token || (typeof window !== 'undefined' ? (localStorage.getItem('gramguru_token') || '') : '');
-    return request('/auth/me', { headers: t ? { Authorization: `Bearer ${t}` } : {} });
+    if (!t) return null;
+    try {
+      return await request('/auth/me', { headers: { Authorization: `Bearer ${t}` } });
+    } catch {
+      return null;
+    }
   },
 };
 

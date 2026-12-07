@@ -172,11 +172,11 @@ export default function SoftwareProductsSection({ onSelectApp }) {
 
                 <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0F172A] tracking-tight leading-[1.12] relative">
                   Meet 4M —{' '}
-                  <span className="text-[#E11D48] relative inline-block">
+                  <span className="text-[#DC2626] relative inline-block">
                     Smart Manufacturing &amp; Maintenance
-                    {/* Hand-drawn coral underline stroke */}
+                    {/* Hand-drawn crimson underline stroke */}
                     <svg
-                      className="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#E11D48]/75 pointer-events-none select-none overflow-visible"
+                      className="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#DC2626]/80 pointer-events-none select-none overflow-visible"
                       viewBox="0 0 260 12"
                       fill="none"
                       xmlns="http://www.w3.org/2000/svg"

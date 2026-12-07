@@ -445,23 +445,33 @@ export function AboutSection3({ onCollaborateClick }: { onCollaborateClick?: () 
               </span>
             </h1>
 
-            {/* Side-by-Side Paragraphs Grid (Starting on the exact same baseline) */}
+            {/* Balanced Equal-Height Two-Column Cards */}
             <TimelineContent
               as="div"
               animationNum={9}
               timelineRef={heroRef}
               customVariants={revealVariants}
-              className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start mt-6 text-slate-600 text-sm sm:text-[15px] leading-relaxed"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch mt-6 text-slate-600 text-sm sm:text-[15px] leading-relaxed"
             >
-              <div className="flex flex-col">
-                <p className="leading-relaxed text-slate-600">
-                  <strong className="text-slate-900 font-semibold">G Mark Software Private Limited</strong> builds practical business and industrial software—covering enterprise ERP, preventive maintenance, rural agri-commerce, and live sensor monitoring.
-                </p>
+              <div className="h-full rounded-2xl bg-white/80 border border-slate-200/70 p-7 shadow-sm flex flex-col justify-between">
+                <div>
+                  <span className="block text-xs font-bold uppercase tracking-wider text-[#DC2626] mb-2.5">
+                    What We Build
+                  </span>
+                  <p className="text-pretty leading-relaxed text-slate-600">
+                    <strong className="text-slate-900 font-semibold">G Mark Software Private Limited</strong> builds practical business and industrial software—covering enterprise ERP, preventive maintenance, rural agri-commerce, and live sensor monitoring.
+                  </p>
+                </div>
               </div>
-              <div className="flex flex-col">
-                <p className="leading-relaxed text-slate-600">
-                  We create reliable, easy-to-use platforms that deploy quickly and give you real-time visibility across factories, farms, and field teams.
-                </p>
+              <div className="h-full rounded-2xl bg-white/80 border border-slate-200/70 p-7 shadow-sm flex flex-col justify-between">
+                <div>
+                  <span className="block text-xs font-bold uppercase tracking-wider text-[#DC2626] mb-2.5">
+                    How We Deliver
+                  </span>
+                  <p className="text-pretty leading-relaxed text-slate-600">
+                    <strong className="text-slate-900 font-semibold">Rapid, Turnkey Deployment</strong> with reliable, easy-to-use platforms that launch quickly—giving your teams real-time visibility across factories, farms, warehouses, and field operations.
+                  </p>
+                </div>
               </div>
             </TimelineContent>
           </div>

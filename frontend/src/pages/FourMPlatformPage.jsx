@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
+  Calendar,
   Wrench,
   Activity,
   CalendarClock,
@@ -12,7 +13,6 @@ import {
   Users,
   Cpu,
   CheckCircle2,
-  Zap,
   Clock,
   Layers
 } from 'lucide-react';
@@ -234,18 +234,8 @@ export default function FourMPlatformPage({ onOpenExpertModal }) {
       {/* ===================================================================== */}
       {/* 1. HERO SECTION */}
       {/* ===================================================================== */}
-      <section className="relative bg-white border-b border-slate-200/80 pt-10 pb-14 md:pt-14 md:pb-18 overflow-hidden">
+      <section className="relative bg-white border-b border-slate-200/80 pt-8 md:pt-10 pb-12 overflow-hidden">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.28, ease: 'easeOut' }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-200/80 text-[#E11D48] text-xs font-bold uppercase tracking-wider mb-5"
-          >
-            <Zap className="w-3.5 h-3.5" />
-            <span>4M Platform · Industrial Operations</span>
-          </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -278,10 +268,39 @@ export default function FourMPlatformPage({ onOpenExpertModal }) {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.28, ease: 'easeOut' }}
-            className="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed mb-10"
+            className="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed mb-6"
           >
-            Connect <strong className="text-slate-900">Man, Machine, Method, and Material</strong> across your entire shop floor in real time—eliminating unplanned downtime, paper checklists, and spare-part stockouts.
+            Connect <strong className="text-slate-900">Man, Machine, Method, and Material</strong> with preventive maintenance, live 50Hz sensor telemetry, vibration alerts, and fire hydrant safety monitoring.
           </motion.p>
+
+          <div className="mt-6 mb-8 flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="https://4mindia.com/login"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-rose-600 via-red-600 to-red-700 text-white px-7 py-3.5 text-base font-semibold whitespace-nowrap shadow-[0_10px_25px_-5px_rgba(220,38,38,0.4)] hover:shadow-[0_14px_30px_-5px_rgba(220,38,38,0.55)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
+            >
+              <span>Get Started with 4M</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" />
+            </a>
+
+            <button
+              type="button"
+              onClick={() =>
+                onOpenExpertModal?.({
+                  solutionArea: '4M Maintenance CMMS - Demo Request',
+                  message: 'Requesting a live demo of 4M Maintenance CMMS.'
+                })
+              }
+              className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-rose-600 via-red-600 to-red-700 text-white border border-red-500/40 px-7 py-3.5 text-base font-semibold whitespace-nowrap shadow-[0_10px_25px_-5px_rgba(220,38,38,0.4)] hover:shadow-[0_14px_30px_-5px_rgba(220,38,38,0.55)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
+            >
+              <span className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+                <Calendar className="w-3.5 h-3.5 text-white" />
+              </span>
+              <span>Request Demo</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" />
+            </button>
+          </div>
 
           {/* Position 2: Key Business Benefits Strip (4-Column Equal-Height) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch max-w-5xl mx-auto text-left">
@@ -341,14 +360,14 @@ export default function FourMPlatformPage({ onOpenExpertModal }) {
                 onClick={() => setActiveModuleId(mod.id)}
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
                 className={`group h-full rounded-2xl px-4 py-3.5 flex items-center gap-3.5 text-left border transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48] ${isActive
-                    ? 'bg-[#E11D48] text-white border-[#E11D48] shadow-md shadow-rose-600/20'
-                    : 'bg-white hover:bg-rose-50/50 text-[#0F172A] border-slate-200/90 hover:border-rose-300 shadow-sm hover:shadow-md hover:-translate-y-0.5'
+                  ? 'bg-[#E11D48] text-white border-[#E11D48] shadow-md shadow-rose-600/20'
+                  : 'bg-white hover:bg-rose-50/50 text-[#0F172A] border-slate-200/90 hover:border-rose-300 shadow-sm hover:shadow-md hover:-translate-y-0.5'
                   }`}
               >
                 <div
                   className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${isActive
-                      ? 'bg-white/15 text-white'
-                      : `border shadow-[0_2px_6px_-1px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,0.95)] ${mod.iconWrap}`
+                    ? 'bg-white/15 text-white'
+                    : `border shadow-[0_2px_6px_-1px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,0.95)] ${mod.iconWrap}`
                     }`}
                 >
                   <TabIcon className="w-5 h-5 stroke-[2.1]" />

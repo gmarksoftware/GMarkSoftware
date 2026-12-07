@@ -366,7 +366,7 @@ export default function HelpPage({ onOpenExpertModal }) {
           }}
         >
           <span>How can we </span>
-          <span className="relative inline-block text-[#FC787D]">
+          <span className="relative inline-block text-[#DC2626]">
             <span>help you?</span>
             {/* Hand-drawn pure-CSS stroke animated curved underline */}
             <svg
@@ -379,7 +379,7 @@ export default function HelpPage({ onOpenExpertModal }) {
             >
               <path
                 d="M 4 12 C 55 3, 140 2, 216 10 C 150 14, 80 16, 25 15"
-                stroke="#F45D5D"
+                stroke="#DC2626"
                 strokeWidth="3.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -493,7 +493,7 @@ export default function HelpPage({ onOpenExpertModal }) {
                 marginBottom: '0.4rem'
               }}>
                 <span>Contact Us &amp; </span>
-                <span style={{ color: '#FC787D' }}>Inquiries</span>
+                <span style={{ color: '#DC2626' }}>Inquiries</span>
               </h2>
               <p style={{
                 fontSize: 'clamp(0.88rem, 1.5vw, 1rem)',

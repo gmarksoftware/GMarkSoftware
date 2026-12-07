@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { X, CheckCircle2, Building2, Mail, Phone, ArrowRight, Shield, Clock, Loader2, AlertCircle } from 'lucide-react';
+import { X, CheckCircle2, Building2, Mail, Phone, ArrowRight, Clock, Loader2, AlertCircle } from 'lucide-react';
 import { sendContactEmail } from '../utils/emailService';
 
 export default function ExpertModal({
@@ -26,17 +26,21 @@ export default function ExpertModal({
     if (isOpen) {
       setSubmitted(false);
       setErrorMessage('');
-      setFormData((prev) => ({
-        name: initialName || prev.name || '',
-        workEmail: initialWorkEmail || prev.workEmail || '',
-        company: initialCompany || prev.company || '',
-        solutionArea: initialSolutionArea || prev.solutionArea || 'Smart Maintenance Management',
-        message: initialMessage || prev.message || '',
-      }));
+      setFormData({
+        name: initialName || '',
+        workEmail: initialWorkEmail || '',
+        company: initialCompany || '',
+        solutionArea: initialSolutionArea || 'Smart Maintenance Management',
+        message: initialMessage || '',
+      });
     }
   }, [isOpen, initialName, initialWorkEmail, initialCompany, initialSolutionArea, initialMessage]);
 
   if (!isOpen) return null;
+
+  const isDemoMode = Boolean(
+    initialSolutionArea && initialSolutionArea.toLowerCase().includes('demo')
+  );
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -121,7 +125,7 @@ export default function ExpertModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[560px] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col"
+        className="w-full max-w-[560px] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-y-auto md:overflow-hidden max-h-[95vh] md:max-h-none flex flex-col [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
         style={{
           fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
           animation: 'scaleUp 0.2s ease-out'
@@ -140,11 +144,11 @@ export default function ExpertModal({
                 fontWeight: '700',
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
-                color: '#FC787D',
+                color: '#DC2626',
                 marginBottom: '0.25rem'
               }}
             >
-              DIRECT ENGINEERING CONSULTATION
+              {isDemoMode ? 'LIVE PRODUCT DEMO' : 'DIRECT ENGINEERING CONSULTATION'}
             </div>
             <h3
               style={{
@@ -158,7 +162,7 @@ export default function ExpertModal({
               }}
             >
               <span>Talk to a </span>
-              <span style={{ color: '#FC787D' }}>Solutions Architect</span>
+              <span style={{ color: '#DC2626' }}>Solutions Architect</span>
             </h3>
             <p
               style={{
@@ -310,28 +314,22 @@ export default function ExpertModal({
                   <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: '#1E293B', marginBottom: '0.35rem', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
                     Target Solution *
                   </label>
-                  <select
-                    value={formData.solutionArea}
-                    onChange={e => setFormData({ ...formData, solutionArea: e.target.value })}
-                    className="modal-form-field"
-                    style={{
-                      width: '100%',
-                      padding: '0.68rem 0.85rem',
-                      borderRadius: '8px',
-                      border: '1.5px solid #CBD5E1',
-                      fontSize: '0.875rem',
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
-                      color: '#1E293B',
-                      backgroundColor: '#FFFFFF',
-                      outline: 'none',
-                      transition: 'border-color 0.2s ease, box-shadow 0.2s ease'
-                    }}
-                  >
-                    <option value="Smart Maintenance Management">Smart Maintenance (CMMS)</option>
-                    <option value="Industrial IoT Telemetry">Industrial IoT & Telemetry</option>
-                    <option value="Smart Agricultural Management">Smart Agricultural Management</option>
-                    <option value="Unified Platform Architecture">Unified Platform Architecture</option>
-                  </select>
+                  {isDemoMode ? (
+                    <div className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-100/80 text-sm font-medium text-slate-700 whitespace-nowrap truncate select-none">
+                      {(formData.solutionArea || '').replace(/\s*-\s*Demo Request$/i, '')}
+                    </div>
+                  ) : (
+                    <select
+                      value={formData.solutionArea}
+                      onChange={e => setFormData({ ...formData, solutionArea: e.target.value })}
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm text-slate-800 focus:bg-white focus:border-red-500 focus:ring-4 focus:ring-red-500/10 outline-none transition-all"
+                    >
+                      <option value="Smart Maintenance Management">Smart Maintenance (CMMS)</option>
+                      <option value="Industrial IoT Telemetry">Industrial IoT &amp; Telemetry</option>
+                      <option value="Smart Agricultural Management">Smart Agricultural Management</option>
+                      <option value="Unified Platform Architecture">Unified Platform Architecture</option>
+                    </select>
+                  )}
                 </div>
               </div>
 
@@ -344,39 +342,15 @@ export default function ExpertModal({
                   placeholder="Describe your current asset fleet, sensor integration requirements, or deployment timeline..."
                   value={formData.message}
                   onChange={e => setFormData({ ...formData, message: e.target.value })}
-                  className="modal-form-field"
-                  style={{
-                    width: '100%',
-                    padding: '0.68rem 0.85rem',
-                    borderRadius: '8px',
-                    border: '1.5px solid #CBD5E1',
-                    fontSize: '0.875rem',
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    color: '#1E293B',
-                    outline: 'none',
-                    resize: 'none',
-                    transition: 'border-color 0.2s ease, box-shadow 0.2s ease'
-                  }}
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm text-slate-800 focus:bg-white focus:border-red-500 focus:ring-4 focus:ring-red-500/10 outline-none resize-none transition-all"
                 />
               </div>
 
-              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.78rem', color: '#64748B', fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: '500' }}>
-                  <Shield size={15} style={{ color: '#E11D48' }} />
-                  <span>Enterprise NDA protected</span>
-                </div>
-
+              <div className="flex justify-end pt-2">
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 whitespace-nowrap px-6 py-3 rounded-xl bg-[#E11D48] hover:bg-[#BE123C] text-white font-semibold transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md active:scale-[0.98] select-none"
-                  style={{
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    fontSize: '0.92rem',
-                    border: 'none',
-                    opacity: isSubmitting ? 0.7 : 1,
-                    cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                  }}
+                  className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white font-semibold rounded-xl px-7 py-3.5 shadow-[0_10px_25px_-5px_rgba(239,68,68,0.4)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed shrink-0"
                 >
                   {isSubmitting ? (
                     <>
@@ -385,7 +359,7 @@ export default function ExpertModal({
                     </>
                   ) : (
                     <>
-                      <span>Submit Inquiry</span>
+                      <span>{isDemoMode ? 'Request Live Demo' : 'Submit Inquiry'}</span>
                       <ArrowRight size={16} />
                     </>
                   )}

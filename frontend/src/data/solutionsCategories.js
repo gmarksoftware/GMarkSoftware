@@ -51,6 +51,11 @@ export const SOLUTION_CATEGORIES_DATA = {
     highlight: '4M Smart Maintenance',
     titleSuffix: ' Operations',
     subtitle: 'Eliminate unplanned downtime with preventive maintenance schedules, digital SOPs, spare-parts control, and real-time machine health.',
+    externalAppUrl: 'https://4mindia.com/login',
+    externalAppLabel: 'Get Started with 4M',
+    ctaTheme: 'red-crimson',
+    demoSolutionArea: 'Smart Maintenance (CMMS) - Demo Request',
+    demoMessage: 'Requesting a live demo of Smart Maintenance (CMMS).',
     benefits: [
       {
         pill: 'Uptime Impact',
@@ -232,7 +237,12 @@ export const SOLUTION_CATEGORIES_DATA = {
     titlePrefix: 'Unified ',
     highlight: 'Core ERP & Finance',
     titleSuffix: ' Operations',
-    subtitle: 'Unified accounting, GST & e-way billing, multi-warehouse stock, and branch cashflow control in one real-time ledger.',
+    subtitle: 'Unified accounting, GST billing, multi-warehouse stock, and automated plant & pump telemetry in one real-time ledger.',
+    externalAppUrl: 'https://www.bizdrona.com/landing',
+    externalAppLabel: 'Get Started with BizDrona',
+    ctaTheme: 'emerald',
+    demoSolutionArea: 'Core ERP & Finance Operations (BizDrona) - Demo Request',
+    demoMessage: 'Requesting a live demo of Core ERP & Finance Operations (BizDrona).',
     benefits: [
       {
         pill: 'Ledger Accuracy',
@@ -635,6 +645,11 @@ export const SOLUTION_CATEGORIES_DATA = {
     highlight: 'Supply Chain & Logistics',
     titleSuffix: ' Network',
     subtitle: 'End-to-end fleet routing, QR scan tracking, rural delivery hubs, and 4-digit buyer OTP verification.',
+    externalAppUrl: 'https://gramunnati.com/sign-in',
+    externalAppLabel: 'Get Started with GramUnnati',
+    ctaTheme: 'crimson',
+    demoSolutionArea: 'Supply Chain & Logistics (GramUnnati) - Demo Request',
+    demoMessage: 'Requesting a live demo of Supply Chain & Logistics (GramUnnati).',
     benefits: [
       {
         pill: 'Fleet Visibility',
@@ -1238,6 +1253,7 @@ export const SOLUTION_CATEGORIES_DATA = {
     highlight: '(Synkro Board)',
     titleSuffix: '',
     subtitle: 'Kanban sprints, Gantt timelines, role approval matrices, leave scheduling, and executive dashboards.',
+    externalAppUrl: 'https://www.synkroboard.com/auth/login',
     benefits: [
       {
         pill: 'Visual Sprints',
