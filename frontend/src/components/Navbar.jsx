@@ -184,52 +184,49 @@ const itemSlideVariants = {
 
 const INDUSTRY_CATEGORIES = [
   {
-    title: 'MANUFACTURING',
-    headerClass: 'text-[#E11D48] border-[#E11D48]/25',
-    description: 'End-to-end ERP, 4M preventive maintenance, and live shop-floor machine telemetry for discrete and process plants.',
-    route: 'solutions/4m-smart-maintenance',
-  },
-  {
-    title: 'FACILITIES & CAMPUSES',
-    headerClass: 'text-[#0284C7] border-[#0284C7]/25',
-    description: 'Automated STP, booster pump, fire hydrant monitoring, and AMC workflows for societies and commercial parks.',
-    route: 'solutions/g-nova-smart-iot',
+    title: 'MANUFACTURING & PLANTS',
+    titleColor: 'text-[#DC2626]',
+    dotColor: 'bg-[#DC2626]',
+    hoverBorder: 'hover:border-rose-200',
+    description: 'Preventive maintenance schedules, digital QR SOPs, breakdown work orders, spare-parts control, and shop-floor ERP for discrete and process plants.',
+    subPoints: ['Multi-level BOM & WIP tracking', '4M preventive & breakdown CMMS'],
+    route: 'industries/manufacturing',
   },
   {
     title: 'AGRI & RURAL COMMERCE',
-    headerClass: 'text-[#059669] border-[#059669]/25',
-    description: 'Multi-center procurement, inventory, and member accounting built for FPOs, SHG networks, and mandi hubs.',
-    route: 'solutions/supply-chain-logistics',
+    titleColor: 'text-emerald-600',
+    dotColor: 'bg-emerald-600',
+    hoverBorder: 'hover:border-emerald-200',
+    description: 'Multi-center procurement, member and SHG accounting, batch stock tracking, and rural distribution built for FPOs, agri-enterprises, and mandi hubs.',
+    subPoints: ['Farm-gate weighing & farmer slips', 'SHG & member ledger settlements'],
+    route: 'industries/agri-rural-commerce',
   },
   {
-    title: 'LOGISTICS & FLEET',
-    headerClass: 'text-[#7C3AED] border-[#7C3AED]/25',
-    description: 'Live GPS fleet tracking, secondary sales beat planning, multi-warehouse dispatch, and OTP proof of delivery.',
-    route: 'solutions/field-fleet-tracking',
+    title: 'DISTRIBUTION & RETAIL',
+    titleColor: 'text-teal-600',
+    dotColor: 'bg-teal-600',
+    hoverBorder: 'hover:border-teal-200',
+    description: 'Multi-warehouse GST billing, E-Way bill automation, batch stock transfers, and secondary distributor order management.',
+    subPoints: ['Instant GST & E-Way generation', 'Batch & expiry-aware stock sync'],
+    route: 'industries/retail-distribution',
   },
   {
-    title: 'ENERGY & UTILITIES',
-    headerClass: 'text-[#D97706] border-[#D97706]/25',
-    description: '50Hz electrical sub-metering, solar microgrid analytics, and automated booster pump dry-run protection.',
-    route: 'solutions/g-nova-smart-iot',
+    title: 'LOGISTICS & FIELD OPERATIONS',
+    titleColor: 'text-violet-600',
+    dotColor: 'bg-violet-600',
+    hoverBorder: 'hover:border-violet-200',
+    description: 'Live GPS route trails, geo-fenced selfie attendance, sales beat planning, on-field digital order booking, and OTP proof of delivery.',
+    subPoints: ['Live GPS & territory beat planning', 'Geo-fenced selfie & OTP delivery'],
+    route: 'industries/logistics-fleet',
   },
   {
-    title: 'RETAIL & DISTRIBUTION',
-    headerClass: 'text-[#0D9488] border-[#0D9488]/25',
-    description: 'Multi-branch GST billing, E-Way bill automation, batch stock transfers, and distributor order management.',
-    route: 'solutions/core-erp-finance',
-  },
-  {
-    title: 'FOOD & COLD STORAGE',
-    headerClass: 'text-[#E11D48] border-[#E11D48]/25',
-    description: 'Continuous cold-chain temperature alerts, dairy chilling telemetry, and batch-traceable processing ERP.',
-    route: 'solutions/g-nova-smart-iot',
-  },
-  {
-    title: 'ENTERPRISE & SERVICES',
-    headerClass: 'text-[#1E293B] border-slate-300',
-    description: 'Multi-company consolidation, field service AMC ticketing, project tracking, and custom API integrations.',
-    route: 'solutions/core-erp-finance',
+    title: 'ENTERPRISE & PROJECT TEAMS',
+    titleColor: 'text-blue-600',
+    dotColor: 'bg-blue-600',
+    hoverBorder: 'hover:border-blue-200',
+    description: 'Kanban sprints, Gantt timelines, role-based approval matrices, employee leave scheduling, and executive SLA dashboards for project-driven organizations.',
+    subPoints: ['Kanban sprints & Gantt timelines', 'Role-based approvals & SLA tracking'],
+    route: 'industries/enterprise-services',
   },
 ];
 
@@ -763,7 +760,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                 <button
                   type="button"
                   onClick={() => toggleMenu('industries')}
-                  className={`nav-link-odoo ${activeMenu === 'industries' ? 'nav-link-odoo-active' : ''}`}
+                  className={`nav-link-odoo ${activeMenu === 'industries' || currentPage === 'industry' ? 'nav-link-odoo-active' : ''}`}
                   aria-expanded={activeMenu === 'industries'}
                 >
                   <span>Industries</span>
@@ -923,41 +920,46 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                         typeof window !== 'undefined' &&
                         window.location.pathname.toLowerCase().endsWith(`/${cat.route}`);
 
+                      const titleColorMap = {
+                        'CORE ERP & FINANCE': 'text-emerald-600',
+                        '4M SMART MAINTENANCE': 'text-amber-600',
+                        'SUPPLY CHAIN & LOGISTICS': 'text-sky-600',
+                        'TASK & PROJECT SUITE': 'text-[#DC2626]',
+                        'FIELD & FLEET TRACKING': 'text-violet-600',
+                        'CLOUD & INTEGRATIONS': 'text-indigo-600',
+                      };
+                      const titleColor = titleColorMap[cat.title] || 'text-[#DC2626]';
+
                       return (
                         <button
                           type="button"
                           key={catIdx}
                           onClick={goToCategory}
                           style={{ animationDelay: `${catIdx * 25}ms` }}
-                          className={`animate-mega-card h-full w-full text-left flex flex-col justify-between group/category min-w-0 rounded-2xl p-5 border ${isCurrentSuite
+                          className={`animate-mega-card group/category relative h-full w-full text-left flex flex-col justify-between min-w-0 rounded-2xl p-6 border ${isCurrentSuite
                             ? 'border-rose-400 bg-rose-50/20'
-                            : 'bg-white hover:bg-slate-50/70 border-slate-200/90 hover:border-rose-300'
-                            } border-t-2 ${config.topBar} shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer`}
+                            : 'bg-white border-slate-200/90 hover:border-slate-300'
+                            } shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer`}
                         >
                           <div>
-                            <div className="flex items-center gap-3.5">
-                              <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border shadow-[0_2px_6px_-1px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,0.95)] ${config.bg} ${config.color}`}>
-                                <CatIcon className="w-5 h-5" />
-                              </div>
-                              <div>
-                                <h3 className="text-xs sm:text-[13px] font-extrabold tracking-wide text-[#0F172A] group-hover/category:text-[#E11D48] transition-colors uppercase font-sans leading-tight">
-                                  {cat.title}
-                                </h3>
-                                {cat.subLabel && (
-                                  <span className="block text-[11px] font-bold tracking-wider text-[#E11D48] mt-0.5">
-                                    {cat.subLabel}
-                                  </span>
-                                )}
-                              </div>
+                            <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-slate-100">
+                              <h3 className={`text-xs font-bold tracking-wider uppercase leading-tight ${titleColor}`}>
+                                {cat.subLabel ? `${cat.title} (${cat.subLabel.replace(/^\(+|\)+$/g, '')})` : cat.title}
+                              </h3>
+                              <span className="text-slate-400 group-hover/category:text-slate-700 group-hover/category:translate-x-0.5 transition-all shrink-0">
+                                →
+                              </span>
                             </div>
-                            <p className="text-[13px] text-slate-600 leading-relaxed mt-3">
+                            <p className="mt-3.5 text-sm text-slate-600 leading-relaxed">
                               {cat.summary}
                             </p>
                           </div>
 
-                          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E11D48] group-hover/category:translate-x-0.5 transition-transform mt-4 pt-3 border-t border-slate-100 w-full">
-                            <span>Explore Suite</span>
-                            <span>→</span>
+                          <div className="mt-5 pt-1 mt-auto w-full">
+                            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-rose-50/90 group-hover/category:bg-rose-100 text-[#DC2626] border border-rose-200/80 group-hover/category:border-rose-300 font-semibold text-sm shadow-xs group-hover/category:shadow transition-all duration-200 cursor-pointer">
+                              <span>Explore Suite</span>
+                              <span className="group-hover/category:translate-x-0.5 transition-transform">→</span>
+                            </span>
                           </div>
                         </button>
                       );
@@ -965,20 +967,8 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
 
                     return (
                       <div className="hidden lg:block max-w-7xl mx-auto">
-                        {/* Executive Mega-Menu Header Strip */}
-                        <div className="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                          <div>
-                            <span className="text-[11px] font-bold uppercase tracking-widest text-[#E11D48]">
-                              ENTERPRISE SOFTWARE SUITES
-                            </span>
-                            <h2 className="text-base font-extrabold text-[#0F172A] mt-0.5">
-                              Modular Platforms Built for Real-World Operations
-                            </h2>
-                          </div>
-                        </div>
-
                         {/* Unified 3x2 Grid */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
                           {SOLUTION_SUITES.map((cat, idx) => renderSuiteCard(cat, idx))}
                         </div>
                       </div>
@@ -1159,7 +1149,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                     exit="hidden"
                     className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 py-12 lg:py-14"
                   >
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7 items-stretch">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7 items-stretch">
                       {INDUSTRY_CATEGORIES.map((cat, catIdx) => (
                         <motion.div key={catIdx} variants={columnSlideVariants} className="min-w-0 flex">
                           <button
@@ -1168,17 +1158,27 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                               closeMenu();
                               if (onNavigate) onNavigate(cat.route);
                             }}
-                            className="group block h-full w-full text-left cursor-pointer rounded-xl p-4 border border-slate-200/70 bg-slate-50/40 hover:bg-white hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+                            className={`group block h-full w-full text-left cursor-pointer rounded-xl p-4 border border-slate-200/70 bg-slate-50/40 hover:bg-white ${cat.hoverBorder} hover:shadow-md hover:-translate-y-0.5 transition-all duration-200`}
                           >
-                            <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-200/80">
-                              <h3 className={`whitespace-nowrap text-[13.5px] sm:text-sm font-bold tracking-[0.06em] uppercase ${cat.headerClass.split(' ')[0]}`}>
+                            <div className="flex items-start justify-between gap-2 pb-2.5 mb-3 border-b border-slate-200/80">
+                              <h3 className={`text-[13.5px] sm:text-sm font-bold tracking-[0.06em] uppercase ${cat.titleColor}`}>
                                 {cat.title}
                               </h3>
-                              <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#E11D48] group-hover:translate-x-0.5 transition-all duration-200 shrink-0" />
+                              <ArrowRight className={`w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-all duration-200 shrink-0 mt-0.5`} />
                             </div>
-                            <p className="text-[14px] leading-[1.6] text-slate-600 group-hover:text-slate-800">
+                            <p className="text-[14px] leading-[1.6] text-slate-600 group-hover:text-slate-800 mb-3">
                               {cat.description}
                             </p>
+                            {cat.subPoints && (
+                              <ul className="space-y-1.5 pt-2 border-t border-slate-100">
+                                {cat.subPoints.map((pt, idx) => (
+                                  <li key={idx} className="flex items-center gap-2 text-xs text-slate-600">
+                                    <span className={`w-1.5 h-1.5 rounded-full ${cat.dotColor} shrink-0`} />
+                                    <span>{pt}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                           </button>
                         </motion.div>
                       ))}
@@ -1217,7 +1217,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
             <button
               type="button"
               onClick={() => { toggleMenu('industries'); setMobileMenuOpen(false); }}
-              className={`mobile-nav-link ${activeMenu === 'industries' ? 'mobile-nav-link-active' : ''}`}
+              className={`mobile-nav-link ${activeMenu === 'industries' || currentPage === 'industry' ? 'mobile-nav-link-active' : ''}`}
             >
               <span>Industries</span>
               <span className="mobile-nav-badge">Verticals →</span>

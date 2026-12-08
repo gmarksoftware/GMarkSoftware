@@ -17,30 +17,35 @@ export default function ExpertModal({
   const [formData, setFormData] = useState({
     name: initialName || '',
     workEmail: initialWorkEmail || '',
+    phone: '',
     company: initialCompany || '',
-    solutionArea: initialSolutionArea || 'Smart Maintenance Management',
+    solutionArea: initialSolutionArea || 'SynkroBoard',
+    inquiryTopic: 'General Product Inquiry',
     message: initialMessage || ''
   });
+
+  const isDemoMode = Boolean(
+    initialSolutionArea && initialSolutionArea.toLowerCase().includes('demo')
+  );
 
   useEffect(() => {
     if (isOpen) {
       setSubmitted(false);
       setErrorMessage('');
+      const cleanSol = (initialSolutionArea || 'SynkroBoard').replace(/\s*-\s*Demo Request$/i, '');
       setFormData({
         name: initialName || '',
         workEmail: initialWorkEmail || '',
+        phone: '',
         company: initialCompany || '',
-        solutionArea: initialSolutionArea || 'Smart Maintenance Management',
-        message: initialMessage || '',
+        solutionArea: cleanSol,
+        inquiryTopic: 'General Product Inquiry',
+        message: initialMessage || (isDemoMode ? `Requesting a live demo of ${cleanSol}.` : ''),
       });
     }
-  }, [isOpen, initialName, initialWorkEmail, initialCompany, initialSolutionArea, initialMessage]);
+  }, [isOpen, initialName, initialWorkEmail, initialCompany, initialSolutionArea, initialMessage, isDemoMode]);
 
   if (!isOpen) return null;
-
-  const isDemoMode = Boolean(
-    initialSolutionArea && initialSolutionArea.toLowerCase().includes('demo')
-  );
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -66,7 +71,10 @@ export default function ExpertModal({
 
     setIsSubmitting(true);
 
-    const title = formData.solutionArea ? `Consultation: ${formData.solutionArea}` : 'Expert Consultation Request';
+    const targetSol = isDemoMode ? formData.solutionArea : formData.inquiryTopic;
+    const title = isDemoMode
+      ? `Demo Request: ${targetSol}`
+      : `General Inquiry: ${targetSol}`;
     const time = new Date().toLocaleString('en-US', {
       year: 'numeric',
       month: 'short',
@@ -80,13 +88,16 @@ export default function ExpertModal({
       name,
       email: workEmail,
       workEmail,
+      mobile: !isDemoMode ? formData.phone.trim() : undefined,
       title,
       subject: title,
       time,
-      company: formData.company.trim(),
-      solutionArea: formData.solutionArea,
+      company: isDemoMode ? formData.company.trim() : '',
+      solutionArea: targetSol,
+      targetSolution: targetSol,
+      requestType: isDemoMode ? 'Demo Request' : 'General Inquiry',
       message,
-      category: 'Expert Consultation Modal'
+      category: isDemoMode ? 'Live Product Demo Modal' : 'Contact Us Query Modal'
     });
 
     setIsSubmitting(false);
@@ -148,7 +159,7 @@ export default function ExpertModal({
                 marginBottom: '0.25rem'
               }}
             >
-              {isDemoMode ? 'LIVE PRODUCT DEMO' : 'DIRECT ENGINEERING CONSULTATION'}
+              {isDemoMode ? 'LIVE PRODUCT DEMO' : 'GET IN TOUCH • DIRECT EMAIL SUPPORT'}
             </div>
             <h3
               style={{
@@ -161,8 +172,17 @@ export default function ExpertModal({
                 margin: 0
               }}
             >
-              <span>Talk to a </span>
-              <span style={{ color: '#DC2626' }}>Solutions Architect</span>
+              {isDemoMode ? (
+                <>
+                  <span>Book a Live </span>
+                  <span style={{ color: '#DC2626' }}>Product Demo</span>
+                </>
+              ) : (
+                <>
+                  <span>Send Us </span>
+                  <span style={{ color: '#DC2626' }}>Your Query</span>
+                </>
+              )}
             </h3>
             <p
               style={{
@@ -174,8 +194,9 @@ export default function ExpertModal({
                 lineHeight: '1.45'
               }}
             >
-              <strong style={{ color: '#1E293B', fontWeight: '600' }}>Simple, efficient, yet fully integrated.</strong>{' '}
-              Connect directly with our enterprise engineering lead.
+              {isDemoMode
+                ? 'See G-Mark Software in action. Tell us which platform you want to explore and our product specialist will schedule a tailored walkthrough.'
+                : 'Have a question about pricing, custom integrations, partnerships, or support? Send us a message and our team will reply directly to your inbox within 1 business day.'}
             </p>
           </div>
           <button
@@ -235,12 +256,12 @@ export default function ExpertModal({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
                   <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: '#1E293B', marginBottom: '0.35rem', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                    Full Name *
+                    {isDemoMode ? 'Full Name *' : 'Your Name *'}
                   </label>
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Robert Chen"
+                    placeholder={isDemoMode ? 'e.g. Robert Chen' : 'e.g. Amit Kulkarni'}
                     value={formData.name}
                     onChange={e => setFormData({ ...formData, name: e.target.value })}
                     className="modal-form-field"
@@ -260,12 +281,12 @@ export default function ExpertModal({
 
                 <div>
                   <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: '#1E293B', marginBottom: '0.35rem', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                    Work Email *
+                    {isDemoMode ? 'Work Email *' : 'Email Address *'}
                   </label>
                   <input
                     type="email"
                     required
-                    placeholder="robert@enterprise.com"
+                    placeholder={isDemoMode ? 'robert@enterprise.com' : 'amit@company.com'}
                     value={formData.workEmail}
                     onChange={e => setFormData({ ...formData, workEmail: e.target.value })}
                     className="modal-form-field"
@@ -285,49 +306,93 @@ export default function ExpertModal({
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: '#1E293B', marginBottom: '0.35rem', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                    Organization / Company *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. Apex Industrial Group"
-                    value={formData.company}
-                    onChange={e => setFormData({ ...formData, company: e.target.value })}
-                    className="modal-form-field"
-                    style={{
-                      width: '100%',
-                      padding: '0.68rem 0.85rem',
-                      borderRadius: '8px',
-                      border: '1.5px solid #CBD5E1',
-                      fontSize: '0.88rem',
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
-                      color: '#1E293B',
-                      outline: 'none',
-                      transition: 'border-color 0.2s ease, box-shadow 0.2s ease'
-                    }}
-                  />
-                </div>
+                {isDemoMode ? (
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: '#1E293B', marginBottom: '0.35rem', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                      Organization / Company *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Apex Industrial Group"
+                      value={formData.company}
+                      onChange={e => setFormData({ ...formData, company: e.target.value })}
+                      className="modal-form-field"
+                      style={{
+                        width: '100%',
+                        padding: '0.68rem 0.85rem',
+                        borderRadius: '8px',
+                        border: '1.5px solid #CBD5E1',
+                        fontSize: '0.88rem',
+                        fontFamily: "'Plus Jakarta Sans', sans-serif",
+                        color: '#1E293B',
+                        outline: 'none',
+                        transition: 'border-color 0.2s ease, box-shadow 0.2s ease'
+                      }}
+                    />
+                  </div>
+                ) : (
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: '#1E293B', marginBottom: '0.35rem', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                      Phone / WhatsApp (Optional)
+                    </label>
+                    <input
+                      type="tel"
+                      placeholder="e.g. +91 98765 43210"
+                      value={formData.phone}
+                      onChange={e => setFormData({ ...formData, phone: e.target.value })}
+                      className="modal-form-field"
+                      style={{
+                        width: '100%',
+                        padding: '0.68rem 0.85rem',
+                        borderRadius: '8px',
+                        border: '1.5px solid #CBD5E1',
+                        fontSize: '0.88rem',
+                        fontFamily: "'Plus Jakarta Sans', sans-serif",
+                        color: '#1E293B',
+                        outline: 'none',
+                        transition: 'border-color 0.2s ease, box-shadow 0.2s ease'
+                      }}
+                    />
+                  </div>
+                )}
 
                 <div>
                   <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: '#1E293B', marginBottom: '0.35rem', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                    Target Solution *
+                    {isDemoMode ? 'Select Solution *' : 'Inquiry Topic *'}
                   </label>
                   {isDemoMode ? (
-                    <div className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-100/80 text-sm font-medium text-slate-700 whitespace-nowrap truncate select-none">
-                      {(formData.solutionArea || '').replace(/\s*-\s*Demo Request$/i, '')}
-                    </div>
-                  ) : (
                     <select
                       value={formData.solutionArea}
-                      onChange={e => setFormData({ ...formData, solutionArea: e.target.value })}
+                      onChange={e => {
+                        const nextSol = e.target.value;
+                        setFormData(prev => ({
+                          ...prev,
+                          solutionArea: nextSol,
+                          message: prev.message.startsWith('Requesting a live demo of')
+                            ? `Requesting a live demo of ${nextSol}.`
+                            : prev.message
+                        }));
+                      }}
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm text-slate-800 focus:bg-white focus:border-red-500 focus:ring-4 focus:ring-red-500/10 outline-none transition-all"
                     >
-                      <option value="Smart Maintenance Management">Smart Maintenance (CMMS)</option>
-                      <option value="Industrial IoT Telemetry">Industrial IoT &amp; Telemetry</option>
-                      <option value="Smart Agricultural Management">Smart Agricultural Management</option>
-                      <option value="Unified Platform Architecture">Unified Platform Architecture</option>
+                      <option value="SynkroBoard">SynkroBoard</option>
+                      <option value="BizDrona ERP">BizDrona ERP</option>
+                      <option value="4M Smart Maintenance">4M Smart Maintenance</option>
+                      <option value="GramUnnati">GramUnnati</option>
+                      <option value="Field & Fleet Tracking">Field &amp; Fleet Tracking</option>
+                    </select>
+                  ) : (
+                    <select
+                      value={formData.inquiryTopic}
+                      onChange={e => setFormData({ ...formData, inquiryTopic: e.target.value })}
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm text-slate-800 focus:bg-white focus:border-red-500 focus:ring-4 focus:ring-red-500/10 outline-none transition-all"
+                    >
+                      <option value="General Product Inquiry">General Product Inquiry</option>
+                      <option value="Pricing & Licensing Plans">Pricing &amp; Licensing Plans</option>
+                      <option value="Custom Software / API Integration">Custom Software / API Integration</option>
+                      <option value="Technical Support & Onboarding">Technical Support &amp; Onboarding</option>
+                      <option value="Partnership & Reseller Inquiry">Partnership &amp; Reseller Inquiry</option>
                     </select>
                   )}
                 </div>
@@ -335,22 +400,42 @@ export default function ExpertModal({
 
               <div>
                 <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: '#1E293B', marginBottom: '0.35rem', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                  Operational Scope / Technical Objectives
+                  {isDemoMode ? 'Demo Focus / Team Size' : 'Your Message / Query *'}
                 </label>
                 <textarea
                   rows="3"
-                  placeholder="Describe your current asset fleet, sensor integration requirements, or deployment timeline..."
+                  required={!isDemoMode}
+                  placeholder={
+                    isDemoMode
+                      ? 'Tell us about your team size or specific workflows you want to see...'
+                      : 'Write your question, project requirements, or how our team can help you...'
+                  }
                   value={formData.message}
                   onChange={e => setFormData({ ...formData, message: e.target.value })}
                   className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm text-slate-800 focus:bg-white focus:border-red-500 focus:ring-4 focus:ring-red-500/10 outline-none resize-none transition-all"
                 />
               </div>
 
+              {!isDemoMode && (
+                <div className="flex items-center gap-2 text-xs text-slate-500 bg-slate-50 border border-slate-200/70 rounded-lg px-3.5 py-2.5">
+                  <Mail size={14} className="text-[#DC2626] shrink-0" />
+                  <span>
+                    Prefer emailing directly? Reach us at{' '}
+                    <a
+                      href="mailto:gmarksoftware@gmail.com"
+                      className="font-semibold text-[#DC2626] hover:underline"
+                    >
+                      gmarksoftware@gmail.com
+                    </a>
+                  </span>
+                </div>
+              )}
+
               <div className="flex justify-end pt-2">
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white font-semibold rounded-xl px-7 py-3.5 shadow-[0_10px_25px_-5px_rgba(239,68,68,0.4)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed shrink-0"
+                  className="inline-flex items-center justify-center gap-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold rounded-xl px-7 py-3.5 shadow-[0_10px_25px_-5px_rgba(220,38,38,0.35)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed shrink-0"
                 >
                   {isSubmitting ? (
                     <>
@@ -359,7 +444,7 @@ export default function ExpertModal({
                     </>
                   ) : (
                     <>
-                      <span>{isDemoMode ? 'Request Live Demo' : 'Submit Inquiry'}</span>
+                      <span>{isDemoMode ? 'Request Live Demo' : 'Send Query via Email'}</span>
                       <ArrowRight size={16} />
                     </>
                   )}

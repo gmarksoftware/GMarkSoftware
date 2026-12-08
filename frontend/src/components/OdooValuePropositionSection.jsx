@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   Layers,
   Settings,
-  Cpu,
+  ClipboardList,
   Truck,
   ArrowRight,
   Check
@@ -80,36 +80,36 @@ const VALUE_TABS = [
     }
   },
   {
-    id: 'iot-telemetry',
-    name: 'G-Nova IoT Platform',
-    shortLabel: 'G-Nova IoT',
-    icon: Cpu,
+    id: 'synkro-board',
+    name: 'SynkroBoard',
+    shortLabel: 'SynkroBoard',
+    icon: ClipboardList,
     badgeVariant: 'amber',
     accent: '#D97706',
-    badge: 'G-Nova IoT Platform',
-    headline: 'Real-Time Machine & Utility Monitoring',
-    description: 'Connect shop-floor machines, water booster stations, and fire safety lines into one live visual dashboard. Detect voltage spikes early and automatically protect motors from dry-run damage in milliseconds.',
+    badge: 'SYNKRO BOARD SUITE',
+    headline: 'Unified Task, Sprint & Project Execution',
+    description: 'Plan sprints, track Gantt timelines, automate multi-level approvals, and manage team leave in one visual workspace. Give managers and field teams real-time clarity on every deadline and deliverable.',
     metrics: [
-      { label: 'Sensor Refresh', val: '50 / sec', sub: 'Live machine updates' },
-      { label: 'Dry-Run Protection', val: '< 200ms', sub: 'Auto pump shutoff' },
-      { label: 'System Uptime', val: '99.99%', sub: 'Encrypted cloud sync' }
+      { label: 'Active Sprints', val: '14 Live', sub: 'On schedule across teams' },
+      { label: 'Approval Turnaround', val: '< 2 hrs', sub: 'Automated role routing' },
+      { label: 'On-Time Delivery', val: '98.4%', sub: 'Real-time SLA tracking' }
     ],
     features: [
-      'Live visual diagrams of pumps, tanks, and shop-floor equipment',
-      'Early voltage spike and motor overload alerts before breakdowns',
-      'Automated multi-pump pressure and flow balancing',
-      '24/7 fire hydrant line pressure monitoring with instant leak alerts'
+      'Kanban sprint boards and interactive Gantt project timelines',
+      'Role-based approval matrices for tasks, budgets, and sign-offs',
+      'Integrated employee leave scheduling and workload capacity tracking',
+      'Executive SLA dashboards with real-time bottleneck alerts'
     ],
     preview: {
-      type: 'iot',
-      title: 'Live Plant & Utility Monitor',
+      type: 'synkro',
+      title: 'Live Workspace Monitor',
       status: 'Live Status',
-      footerLeft: 'Real-time sensor alerts and motor protection',
-      footerRight: 'Smart Factory Monitoring',
+      footerLeft: 'Real-time sprint tracking and role approvals',
+      footerRight: 'Task & Project Suite',
       rows: [
-        { desc: 'Booster Ring Pressure', acc: 'Set: 3.5 Bar | Actual: 3.48 Bar', amt: 'Auto Balanced', status: 'Holding' },
-        { desc: 'Pump 1 Motor Voltage', acc: '415V Three-Phase Supply', amt: 'Current: 14.2A', status: 'Normal' },
-        { desc: 'Fire Main Hydrant Loop', acc: 'Pressure: 7.4 Bar (Safety Code)', amt: 'Zero Leaks', status: 'Secure' }
+        { desc: 'Q4 ERP Rollout Sprint', acc: '18/20 Tasks Completed • Gantt Sync', amt: 'Progress: 90%', status: 'On Track' },
+        { desc: 'Procurement Approval Matrix', acc: 'Level-2 Manager Sign-Off Pending', amt: 'SLA: 24 mins', status: 'Active' },
+        { desc: 'Team Capacity & Leave Roster', acc: '32 Active • 2 Approved Leaves', amt: 'Load: 84%', status: 'Balanced' }
       ]
     }
   },
@@ -152,16 +152,29 @@ const VALUE_TABS = [
 const TAB_ROUTES = {
   'erp-finance': 'solutions/core-erp-finance',
   '4m-cmms': 'solutions/4m-smart-maintenance',
-  'g-nova-iot': 'solutions/g-nova-smart-iot',
+  'synkro-board': 'solutions/task-project-suite',
   'field-fleet': 'solutions/field-fleet-tracking',
 };
 
 export default function OdooValuePropositionSection({ onOpenExpertModal, onNavigate, onSelectApp, activeTabId: controlledActiveTabId, onTabChange }) {
   const prefersReduced = useReducedMotion();
+  const showcaseSlideRef = useRef(null);
   const [internalActiveTabId, setInternalActiveTabId] = useState('erp-finance');
   const activeTabId = controlledActiveTabId !== undefined ? controlledActiveTabId : internalActiveTabId;
   const setActiveTabId = onTabChange || setInternalActiveTabId;
   const activeTab = VALUE_TABS.find(t => t.id === activeTabId) || VALUE_TABS[0];
+
+  const handleSelectShowcaseTab = (tabId) => {
+    setActiveTabId(tabId);
+    requestAnimationFrame(() => {
+      const el = showcaseSlideRef.current || document.getElementById('product-showcase-slide');
+      if (el) {
+        const yOffset = -96; // clear fixed navbar
+        const y = el.getBoundingClientRect().top + window.scrollY + yOffset;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    });
+  };
 
   return (
     <section
@@ -206,7 +219,7 @@ export default function OdooValuePropositionSection({ onOpenExpertModal, onNavig
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setActiveTabId(tab.id)}
+                onClick={() => handleSelectShowcaseTab(tab.id)}
                 className={`w-full sm:w-auto flex items-center justify-center gap-1 sm:gap-2 px-1 xs:px-1.5 sm:px-5 py-2 sm:py-3 rounded-lg sm:rounded-xl text-[9.5px] xs:text-[10.5px] sm:text-sm font-bold transition-all duration-200 cursor-pointer select-none truncate ${isActive
                   ? 'bg-[#E11D48] text-white shadow-sm'
                   : 'bg-white text-[#475569] border border-slate-200/90 hover:border-slate-300 hover:bg-slate-50 hover:text-[#0F172A]'
@@ -226,6 +239,8 @@ export default function OdooValuePropositionSection({ onOpenExpertModal, onNavig
         {/* Tab Content: Odoo Split Layout with Interactive Preview */}
         <AnimatePresence mode="wait">
           <motion.div
+            ref={showcaseSlideRef}
+            id="product-showcase-slide"
             key={activeTab.id}
             initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}

@@ -182,6 +182,8 @@ export default function HelpPage({ onOpenExpertModal }) {
       subject: title,
       time,
       phone: formData.phone.trim(),
+      targetSolution: tabTitles[activeTab] || 'Website Support Inquiry',
+      requestType: 'General Inquiry',
       message,
       activeTab
     });
@@ -281,8 +283,8 @@ export default function HelpPage({ onOpenExpertModal }) {
 
   const supportPills = [
     {
-      label: '< 15 Mins',
-      sub: 'Fast Response Time',
+      label: 'Fast Response',
+      sub: 'Dedicated Support Team',
       icon: Clock,
       color: 'text-[#F45D5D]',
       bg: 'bg-rose-50',

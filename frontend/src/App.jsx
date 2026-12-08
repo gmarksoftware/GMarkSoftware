@@ -9,6 +9,7 @@ import HelpPage from './pages/HelpPage';
 import AppDetailPage from './pages/AppDetailPage';
 import FourMPlatformPage from './pages/FourMPlatformPage';
 import SolutionCategoryPage from './pages/SolutionCategoryPage';
+import IndustryPage from './pages/IndustryPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import { APPLICATIONS, findAppOrModule } from './components/ApplicationsGridSection';
 import { getModuleById } from './data/modulesRegistry';
@@ -60,6 +61,10 @@ function PublicWebsite() {
     if (full.startsWith('solutions/')) {
       const slug = full.split('/')[1];
       return { page: 'solution-category', app: slug };
+    }
+    if (full.startsWith('industries/')) {
+      const slug = full.split('/')[1];
+      return { page: 'industry', app: slug };
     }
     if (full.startsWith('app/') || full.startsWith('technology/') || full.startsWith('module/')) {
       const parts = full.split('/');
@@ -127,6 +132,15 @@ function PublicWebsite() {
       setSelectedApp(slug);
       setCurrentPage('solution-category');
       window.history.pushState({ page: 'solution-category', slug }, '', getTargetUrl(cleanPage));
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      return;
+    }
+
+    if (cleanPage.startsWith('industries/')) {
+      const slug = cleanPage.split('/')[1];
+      setSelectedApp(slug);
+      setCurrentPage('industry');
+      window.history.pushState({ page: 'industry', slug }, '', getTargetUrl(cleanPage));
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       return;
     }
@@ -200,6 +214,13 @@ function PublicWebsite() {
             />
           )}
 
+          {currentPage === 'industry' && (
+            <IndustryPage
+              industrySlug={selectedApp}
+              onOpenExpertModal={openExpertModal}
+            />
+          )}
+
           {currentPage === 'privacy-policy' && (
             <PrivacyPolicyPage
               onOpenExpertModal={() => openExpertModal()}
@@ -207,7 +228,7 @@ function PublicWebsite() {
           )}
 
           {/* Default to HomePage for 'home' or any unrecognized route */}
-          {currentPage !== 'app-detail' && currentPage !== 'about' && currentPage !== 'help' && currentPage !== '4m-platform' && currentPage !== 'solution-category' && currentPage !== 'privacy-policy' && (
+          {currentPage !== 'app-detail' && currentPage !== 'about' && currentPage !== 'help' && currentPage !== '4m-platform' && currentPage !== 'solution-category' && currentPage !== 'industry' && currentPage !== 'privacy-policy' && (
             <HomePage
               onOpenExpertModal={() => setIsExpertModalOpen(true)}
               onNavigate={handleNavigate}
