@@ -6,8 +6,11 @@ import {
 export class ContactMessage {
   @PrimaryGeneratedColumn('uuid') id: string;
   @Column() fullName: string;
-  @Column() mobile: string;
+  @Column({ type: 'varchar', nullable: true }) mobile: string | null;
   @Column() email: string;
+  @Column({ type: 'varchar', nullable: true }) organization: string | null;
+  @Column({ type: 'varchar', nullable: true }) targetSolution: string | null;
+  @Column({ type: 'varchar', nullable: true }) requestType: string | null;
   @Column() subject: string;
   @Column('text') message: string;
   @CreateDateColumn() createdAt: Date;

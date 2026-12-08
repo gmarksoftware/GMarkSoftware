@@ -9,7 +9,9 @@ import {
   ContactDto, DonationPledgeDto, NewsletterDto, TrackCourseViewDto, VolunteerDto, WorkshopRegistrationDto,
 } from '../dto';
 import { LABEL_TO_CATEGORY } from '../constants';
+import { ConfigService } from '@nestjs/config';
 import { SettingsService } from './settings.service';
+import { MailService } from './mail.service';
 
 // Stricter limit for anything that writes to the DB (per IP).
 const FORM_LIMIT = { default: { limit: 8, ttl: 60_000 } };
@@ -22,6 +24,8 @@ export class PublicController {
 
   constructor(
     private settings: SettingsService,
+    private mail: MailService,
+    private config: ConfigService,
     @InjectRepository(ContactMessage) private contacts: Repository<ContactMessage>,
     @InjectRepository(Volunteer) private volunteers: Repository<Volunteer>,
     @InjectRepository(WorkshopRegistration) private registrations: Repository<WorkshopRegistration>,
@@ -72,6 +76,38 @@ export class PublicController {
   @Throttle(FORM_LIMIT) @Post('contact') @HttpCode(201)
   async contact(@Body() dto: ContactDto) {
     await this.contacts.save(this.contacts.create(dto));
+
+    const receiver = (
+      this.config.get<string>('RECEIVER_EMAIL', '') ||
+      this.config.get<string>('SMTP_USER', '')
+    ).trim();
+
+    if (receiver && this.mail.isConfigured()) {
+      const requestType = dto.requestType || 'General Inquiry';
+      const lines = [
+        `Request Type: ${requestType}`,
+        `Full Name: ${dto.fullName}`,
+        `Work Email: ${dto.email}`,
+        dto.mobile ? `Phone: ${dto.mobile}` : null,
+        dto.organization ? `Organization: ${dto.organization}` : null,
+        dto.targetSolution ? `Target Solution: ${dto.targetSolution}` : null,
+        '',
+        'Message:',
+        dto.message,
+      ].filter((line) => line !== null);
+
+      const mailResult = await this.mail.sendMail({
+        to: receiver,
+        replyTo: dto.email,
+        subject: `[${requestType}] ${dto.subject}`,
+        text: lines.join('\n'),
+      });
+
+      if (!mailResult.ok && !mailResult.skipped) {
+        this.logger.warn(`Contact email delivery failed for ${receiver}: ${mailResult.error || 'unknown error'}`);
+      }
+    }
+
     return { ok: true };
   }
 

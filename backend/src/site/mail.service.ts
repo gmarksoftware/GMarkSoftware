@@ -259,6 +259,37 @@ export class MailService implements OnModuleInit {
   }
 
   /** Send a welcome email to a newly registered user */
+  async sendMail(opts: {
+    to: string;
+    subject: string;
+    text: string;
+    html?: string;
+    replyTo?: string;
+  }): Promise<{ ok: boolean; skipped?: boolean; error?: string }> {
+    if (!this.isConfigured()) {
+      return { ok: false, skipped: true };
+    }
+    try {
+      const transporter = await this.getTransporter();
+      const from =
+        this.config.get<string>('SMTP_FROM', '').trim() ||
+        this.config.get<string>('SMTP_USER', '').trim();
+      await transporter.sendMail({
+        from,
+        to: opts.to,
+        replyTo: opts.replyTo,
+        subject: opts.subject,
+        text: opts.text,
+        ...(opts.html ? { html: opts.html } : {}),
+      });
+      return { ok: true };
+    } catch (err: any) {
+      const error = this.sanitizeErrorMessage(err?.message || 'Failed to send email');
+      this.logger.warn(`[Email] sendMail failed: ${error}`);
+      return { ok: false, error };
+    }
+  }
+
   async sendWelcomeEmail(recipientEmail: string, fullName: string): Promise<void> {
     if (!this.isConfigured()) {
       this.logger.warn(`[Email] Skipping welcome email for ${recipientEmail}: SMTP configuration is missing.`);

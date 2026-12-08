@@ -11,8 +11,11 @@ const PHONE_MSG = 'mobile must be a valid phone number';
 
 export class ContactDto {
   @trim() @IsString() @MinLength(2) @MaxLength(100) fullName: string;
-  @trim() @Matches(PHONE_REGEX, { message: PHONE_MSG }) mobile: string;
+  @emptyToUndef() @IsOptional() @trim() @Matches(PHONE_REGEX, { message: PHONE_MSG }) mobile?: string;
   @trim() @IsEmail() @MaxLength(150) email: string;
+  @emptyToUndef() @IsOptional() @trim() @IsString() @MaxLength(150) organization?: string;
+  @emptyToUndef() @IsOptional() @trim() @IsString() @MaxLength(150) targetSolution?: string;
+  @emptyToUndef() @IsOptional() @trim() @IsString() @MaxLength(60) requestType?: string;
   @trim() @IsString() @MinLength(2) @MaxLength(150) subject: string;
   @trim() @IsString() @MinLength(5) @MaxLength(3000) message: string;
 }
