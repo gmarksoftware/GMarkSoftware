@@ -67,41 +67,32 @@ export default function ImpactStatsStrip() {
 
   const STATS = [
     {
-      targetValue: 10,
-      prefix: '',
-      suffix: '+',
-      decimals: 0,
-      appendSuffixAtEnd: true,
-      label: 'Enterprise Modules',
-      sub: 'One Unified Workspace',
+      targetValue: null,
+      staticText: 'All-in-One',
+      label: 'Unified Business Platform',
+      sub: 'ERP, Maintenance, Field & Projects',
       color: '#2563EB'
     },
     {
       targetValue: null,
       staticText: 'Real-Time',
-      label: 'Instant Data Sync',
-      sub: 'Zero Delay Across Branches',
+      label: 'Live Telemetry & Data Sync',
+      sub: 'Instant Multi-Branch Updates',
       color: '#059669'
     },
     {
-      targetValue: 100,
-      prefix: '',
-      suffix: '%',
-      decimals: 0,
-      appendSuffixAtEnd: false,
-      label: 'GST & Audit Ready',
-      sub: 'Automated Tax Compliance',
+      targetValue: null,
+      staticText: 'GST Ready',
+      label: 'Indian Tax & E-Way Compliance',
+      sub: 'Audit-Friendly Double-Entry Books',
       color: '#D97706'
     },
     {
-      targetValue: 99.99,
-      prefix: '',
-      suffix: '%',
-      decimals: 2,
-      appendSuffixAtEnd: false,
-      label: 'Platform Uptime',
-      sub: '24/7 Dedicated Support',
-      color: '#059669'
+      targetValue: null,
+      staticText: 'Modular',
+      label: 'Start Small & Scale Fast',
+      sub: 'Cloud-Hosted with Fast Onboarding',
+      color: '#DC2626'
     }
   ];
 
@@ -115,7 +106,7 @@ export default function ImpactStatsStrip() {
           transition={{ duration: 0.9, ease: SMOOTH_SLOW_EASING }}
           className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200/80 shadow-[0_14px_40px_-15px_rgba(15,23,42,0.08)]"
         >
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-center md:divide-x md:divide-slate-200/70">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-center md:divide-x md:divide-slate-200/70">
             {STATS.map((stat, i) => (
               <motion.div
                 key={i}
@@ -125,7 +116,7 @@ export default function ImpactStatsStrip() {
                 className="flex flex-col items-center group cursor-default px-2 sm:px-4"
               >
                 <span
-                  className="text-3xl sm:text-4xl font-extrabold tracking-tight select-none whitespace-nowrap"
+                  className="text-2xl sm:text-3xl font-extrabold tracking-tight select-none whitespace-nowrap"
                   style={{ color: stat.color }}
                 >
                   {stat.staticText ? (
@@ -143,7 +134,7 @@ export default function ImpactStatsStrip() {
                     />
                   )}
                 </span>
-                <span className="text-sm font-bold text-slate-800 mt-2 group-hover:text-[#F45D5D] transition-colors duration-200">
+                <span className="text-sm font-bold text-slate-900 mt-2">
                   {stat.label}
                 </span>
                 <span className="text-xs text-slate-500 mt-0.5 leading-relaxed">

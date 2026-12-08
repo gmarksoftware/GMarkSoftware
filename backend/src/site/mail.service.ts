@@ -271,12 +271,16 @@ export class MailService implements OnModuleInit {
     }
     try {
       const transporter = await this.getTransporter();
-      const from =
-        this.config.get<string>('SMTP_FROM', '').trim() ||
-        this.config.get<string>('SMTP_USER', '').trim();
+      const smtpUser =
+        this.config.get<string>('SMTP_USER', '').trim() || 'gmarksoftware@gmail.com';
+      const from = `"G-Mark Website" <${smtpUser}>`;
+      const to =
+        opts.to ||
+        this.config.get<string>('RECEIVER_EMAIL', '').trim() ||
+        'gmarksoftware@gmail.com';
       await transporter.sendMail({
         from,
-        to: opts.to,
+        to,
         replyTo: opts.replyTo,
         subject: opts.subject,
         text: opts.text,

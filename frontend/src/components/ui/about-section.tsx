@@ -8,6 +8,7 @@ import { VerticalCutReveal } from "@/components/ui/vertical-cut-reveal";
 import { ArrowRight } from "lucide-react";
 import { getAssetUrl } from "@/utils/asset";
 import logoBlack from "@/assets/G Mark-black.png";
+import aboutTeamImg from "../../../help_page_photo/groupphotoimage.jpeg";
 
 export function AboutSection3({ onCollaborateClick }: { onCollaborateClick?: () => void }) {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -329,7 +330,7 @@ export function AboutSection3({ onCollaborateClick }: { onCollaborateClick?: () 
                   initial={{ scale: 1.08 }}
                   animate={{ scale: 1 }}
                   transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-                  src={getAssetUrl("/group.jpeg")}
+                  src={aboutTeamImg}
                   alt="G-Mark Team"
                   className="w-full h-[190px] xs:h-[230px] sm:h-[280px] md:h-[320px] lg:h-[350px] object-cover object-[center_42%]"
                   loading="eager"
@@ -346,58 +347,6 @@ export function AboutSection3({ onCollaborateClick }: { onCollaborateClick?: () 
               </motion.div>
             </motion.figure>
           </div>
-
-          {/* Top 4 Proof Stats Strip: Staggered Entrance */}
-          <motion.div
-            initial={{ y: 14, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: 0.45 }}
-            className="w-full mt-4 sm:mt-5 mb-8 sm:mb-10 pb-5 border-b border-slate-200/70"
-          >
-            <div
-              className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x lg:divide-slate-200/80 items-center justify-between"
-            >
-              {/* Stat 1 */}
-              <div className="group/stat flex items-center justify-center lg:justify-start gap-2 px-3 py-1.5 rounded-xl transition-all duration-200 hover:bg-rose-50/60 cursor-default">
-                <span className="font-extrabold text-base sm:text-lg text-[#E11D48] tabular-nums transition-transform duration-200 group-hover/stat:scale-105">
-                  99.98%
-                </span>
-                <span className="text-slate-600 font-medium text-xs sm:text-sm whitespace-nowrap">
-                  System Uptime
-                </span>
-              </div>
-
-              {/* Stat 2 */}
-              <div className="group/stat flex items-center justify-center lg:justify-start gap-2 px-3 lg:pl-6 py-1.5 rounded-xl transition-all duration-200 hover:bg-rose-50/60 cursor-default">
-                <span className="font-extrabold text-base sm:text-lg text-[#E11D48] tabular-nums transition-transform duration-200 group-hover/stat:scale-105">
-                  50Hz
-                </span>
-                <span className="text-slate-600 font-medium text-xs sm:text-sm whitespace-nowrap">
-                  Live Sensor Speed
-                </span>
-              </div>
-
-              {/* Stat 3 */}
-              <div className="group/stat flex items-center justify-center lg:justify-start gap-2 px-3 lg:pl-6 py-1.5 rounded-xl transition-all duration-200 hover:bg-rose-50/60 cursor-default">
-                <span className="font-extrabold text-base sm:text-lg text-[#E11D48] tabular-nums transition-transform duration-200 group-hover/stat:scale-105">
-                  100+
-                </span>
-                <span className="text-slate-600 font-medium text-xs sm:text-sm whitespace-nowrap">
-                  Active Installations
-                </span>
-              </div>
-
-              {/* Stat 4 */}
-              <div className="group/stat flex items-center justify-center lg:justify-start gap-2 px-3 lg:pl-6 py-1.5 rounded-xl transition-all duration-200 hover:bg-rose-50/60 cursor-default">
-                <span className="font-extrabold text-base sm:text-lg text-[#E11D48] tabular-nums transition-transform duration-200 group-hover/stat:scale-105">
-                  42%
-                </span>
-                <span className="text-slate-600 font-medium text-xs sm:text-sm whitespace-nowrap">
-                  Less Machine Downtime
-                </span>
-              </div>
-            </div>
-          </motion.div>
         </div>
 
         {/* Main Content: 12-Column Balanced Grid */}

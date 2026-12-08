@@ -113,7 +113,7 @@ export default function SolutionCategoryPage({ categorySlug, onOpenExpertModal }
       {/* ===================================================================== */}
       {/* 1. HERO SECTION */}
       {/* ===================================================================== */}
-      <section className="relative bg-white border-b border-slate-200/80 pt-8 md:pt-10 pb-12 overflow-hidden">
+      <section className="relative bg-white border-b border-slate-200/80 pt-24 sm:pt-28 md:pt-32 pb-12 overflow-hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center relative z-10 mt-0 pt-0">
           <motion.h1
             initial={{ opacity: 0, x: -20 }}

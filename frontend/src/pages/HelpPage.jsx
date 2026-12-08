@@ -332,7 +332,7 @@ export default function HelpPage({ onOpenExpertModal }) {
       {/* ========================================================================= */}
       {/* 1. HERO HEADER WITH SMOOTH ENTRANCE MOTION */}
       {/* ========================================================================= */}
-      <section style={{ textAlign: 'center', padding: '2.5rem 1.5rem 2.75rem', maxWidth: '900px', margin: '0 auto', position: 'relative' }}>
+      <section className="w-full max-w-full overflow-x-hidden" style={{ textAlign: 'center', padding: '2.5rem 1rem 2.75rem', maxWidth: '900px', margin: '0 auto', position: 'relative' }}>
 
         {/* Soft multi-tone ambient radial glow */}
         <div
@@ -341,7 +341,8 @@ export default function HelpPage({ onOpenExpertModal }) {
             top: '-25%',
             left: '50%',
             transform: 'translateX(-50%)',
-            width: '850px',
+            width: '100%',
+            maxWidth: '850px',
             height: '420px',
             background: 'radial-gradient(ellipse 80% 60% at 50% 10%, rgba(254, 205, 211, 0.45) 0%, rgba(254, 243, 199, 0.3) 45%, rgba(255, 255, 255, 0) 75%)',
             pointerEvents: 'none',
@@ -354,7 +355,7 @@ export default function HelpPage({ onOpenExpertModal }) {
         <h1
           style={{
             fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-            fontSize: 'clamp(2.35rem, 4.8vw, 3.85rem)',
+            fontSize: 'clamp(1.85rem, 4.8vw, 3.85rem)',
             fontWeight: 800,
             letterSpacing: '-0.025em',
             color: '#1E293B',
@@ -413,7 +414,7 @@ export default function HelpPage({ onOpenExpertModal }) {
         <div className="mt-8 mb-10 flex justify-center relative z-10">
           <button
             onClick={handleScrollToForm}
-            className="group inline-flex items-center justify-center gap-2 bg-[#E11D48] hover:bg-[#BE123C] active:bg-[#9F1239] text-white font-semibold shadow-md shadow-[#E11D48]/25 transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] select-none text-center"
+            className="group w-full sm:w-auto max-w-xs sm:max-w-none inline-flex items-center justify-center gap-2 bg-[#E11D48] hover:bg-[#BE123C] active:bg-[#9F1239] text-white font-semibold shadow-md shadow-[#E11D48]/25 transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98] select-none text-center"
             style={{
               fontFamily: "'Plus Jakarta Sans', sans-serif",
               padding: '0.8rem 1.75rem',

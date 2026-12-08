@@ -743,7 +743,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                   type="button"
                   onClick={() => toggleMenu('solutions')}
                   className={`nav-link-odoo ${
-                    activeMenu === 'solutions' || currentPage === 'solution-category' || currentPage === '4m-platform'
+                    activeMenu === 'solutions' || (!activeMenu && (currentPage === 'solution-category' || currentPage === '4m-platform'))
                       ? 'nav-link-odoo-active'
                       : ''
                   }`}
@@ -760,7 +760,11 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                 <button
                   type="button"
                   onClick={() => toggleMenu('industries')}
-                  className={`nav-link-odoo ${activeMenu === 'industries' || currentPage === 'industry' ? 'nav-link-odoo-active' : ''}`}
+                  className={`nav-link-odoo ${
+                    activeMenu === 'industries' || (!activeMenu && currentPage === 'industry')
+                      ? 'nav-link-odoo-active'
+                      : ''
+                  }`}
                   aria-expanded={activeMenu === 'industries'}
                 >
                   <span>Industries</span>
@@ -930,35 +934,53 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                       };
                       const titleColor = titleColorMap[cat.title] || 'text-[#DC2626]';
 
+                      const hoverBorderMap = {
+                        'CORE ERP & FINANCE': 'hover:border-emerald-200',
+                        '4M SMART MAINTENANCE': 'hover:border-amber-200',
+                        'SUPPLY CHAIN & LOGISTICS': 'hover:border-sky-200',
+                        'TASK & PROJECT SUITE': 'hover:border-rose-200',
+                        'FIELD & FLEET TRACKING': 'hover:border-purple-200',
+                        'CLOUD & INTEGRATIONS': 'hover:border-indigo-200',
+                      };
+                      const hoverBorder = hoverBorderMap[cat.title] || 'hover:border-rose-200';
+
+                      const buttonColorMap = {
+                        'CORE ERP & FINANCE': 'bg-emerald-50 text-emerald-700 border-emerald-200 group-hover/category:bg-emerald-600 group-hover/category:text-white group-hover/category:border-emerald-600',
+                        '4M SMART MAINTENANCE': 'bg-amber-50 text-amber-700 border-amber-200 group-hover/category:bg-amber-600 group-hover/category:text-white group-hover/category:border-amber-600',
+                        'SUPPLY CHAIN & LOGISTICS': 'bg-sky-50 text-sky-700 border-sky-200 group-hover/category:bg-sky-600 group-hover/category:text-white group-hover/category:border-sky-600',
+                        'TASK & PROJECT SUITE': 'bg-rose-50 text-[#DC2626] border-rose-200 group-hover/category:bg-[#DC2626] group-hover/category:text-white group-hover/category:border-[#DC2626]',
+                        'FIELD & FLEET TRACKING': 'bg-purple-50 text-purple-700 border-purple-200 group-hover/category:bg-purple-600 group-hover/category:text-white group-hover/category:border-purple-600',
+                        'CLOUD & INTEGRATIONS': 'bg-indigo-50 text-indigo-700 border-indigo-200 group-hover/category:bg-indigo-600 group-hover/category:text-white group-hover/category:border-indigo-600',
+                      };
+                      const buttonColors = buttonColorMap[cat.title] || buttonColorMap['TASK & PROJECT SUITE'];
+
                       return (
                         <button
                           type="button"
                           key={catIdx}
                           onClick={goToCategory}
                           style={{ animationDelay: `${catIdx * 25}ms` }}
-                          className={`animate-mega-card group/category relative h-full w-full text-left flex flex-col justify-between min-w-0 rounded-2xl p-6 border ${isCurrentSuite
+                          className={`animate-mega-card group/category flex flex-col justify-between h-full w-full text-left cursor-pointer rounded-xl p-4 border ${isCurrentSuite
                             ? 'border-rose-400 bg-rose-50/20'
-                            : 'bg-white border-slate-200/90 hover:border-slate-300'
-                            } shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer`}
+                            : `border-slate-200/70 bg-slate-50/40 hover:bg-white ${hoverBorder}`
+                            } transition-all duration-300 hover:-translate-y-1 hover:shadow-lg`}
                         >
                           <div>
-                            <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-slate-100">
-                              <h3 className={`text-xs font-bold tracking-wider uppercase leading-tight ${titleColor}`}>
+                            <div className="flex items-start justify-between gap-2 pb-2.5 mb-3 border-b border-slate-200/80">
+                              <h3 className={`text-[13.5px] sm:text-sm font-bold tracking-[0.06em] uppercase leading-tight ${titleColor}`}>
                                 {cat.subLabel ? `${cat.title} (${cat.subLabel.replace(/^\(+|\)+$/g, '')})` : cat.title}
                               </h3>
-                              <span className="text-slate-400 group-hover/category:text-slate-700 group-hover/category:translate-x-0.5 transition-all shrink-0">
-                                →
-                              </span>
+                              <ArrowRight className="w-4 h-4 text-slate-400 group-hover/category:text-slate-700 group-hover/category:translate-x-0.5 transition-all duration-200 shrink-0 mt-0.5" />
                             </div>
-                            <p className="mt-3.5 text-sm text-slate-600 leading-relaxed">
+                            <p className="text-[14px] leading-[1.6] text-slate-600 group-hover/category:text-slate-800">
                               {cat.summary}
                             </p>
                           </div>
 
-                          <div className="mt-5 pt-1 mt-auto w-full">
-                            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-rose-50/90 group-hover/category:bg-rose-100 text-[#DC2626] border border-rose-200/80 group-hover/category:border-rose-300 font-semibold text-sm shadow-xs group-hover/category:shadow transition-all duration-200 cursor-pointer">
+                          <div className="mt-auto pt-4 w-full">
+                            <span className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-semibold transition-all duration-200 ${buttonColors}`}>
                               <span>Explore Suite</span>
-                              <span className="group-hover/category:translate-x-0.5 transition-transform">→</span>
+                              <span className="group-hover/category:translate-x-0.5 transition-transform">&rarr;</span>
                             </span>
                           </div>
                         </button>
@@ -966,146 +988,38 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
                     };
 
                     return (
-                      <div className="hidden lg:block max-w-7xl mx-auto">
-                        {/* Unified 3x2 Grid */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-                          {SOLUTION_SUITES.map((cat, idx) => renderSuiteCard(cat, idx))}
+                      <motion.div
+                        key="solutions-menu"
+                        variants={menuContainerVariants}
+                        initial="hidden"
+                        animate="visible"
+                        exit="hidden"
+                        className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 py-12 lg:py-14"
+                      >
+                        <div className="hidden lg:block">
+                          {/* Unified 3x2 Grid */}
+                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
+                            {SOLUTION_SUITES.map((cat, idx) => (
+                              <motion.div key={idx} variants={columnSlideVariants} className="min-w-0 flex">
+                                {renderSuiteCard(cat, idx)}
+                              </motion.div>
+                            ))}
+                          </div>
                         </div>
-                      </div>
+
+                        {/* Mobile Solutions Cards (matching desktop cards 1:1) */}
+                        <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-4 py-2">
+                          {SOLUTION_SUITES.map((cat, idx) => (
+                            <motion.div key={idx} variants={columnSlideVariants} className="min-w-0 flex">
+                              {renderSuiteCard(cat, idx)}
+                            </motion.div>
+                          ))}
+                        </div>
+                      </motion.div>
                     );
                   })()}
 
-                  {/* Mobile Interactive Category Accordion (Targeted for mobile screens) */}
-                  <div className="lg:hidden category-accordion-container w-full max-w-full min-w-0 box-border flex flex-col gap-2.5 sm:gap-3 py-1 sm:py-2">
-                    {SOLUTION_CATEGORIES.filter((c) => c.title !== 'AGRI-COMMERCE & RURAL' && c.title !== 'G-NOVA SMART IOT').map((cat, catIdx) => {
-                      const isExpanded = activeCategoryIndex === catIdx;
-                      const config = SOLUTION_CATEGORY_CONFIG[cat.title] || {
-                        icon: Layers,
-                        color: 'text-[#EF3A3E]',
-                        bg: 'bg-red-50 border-red-200/70',
-                        badgeText: `${cat.items.length} Apps`
-                      };
-                      const CatIcon = config.icon;
-
-                      return (
-                        <div
-                          key={catIdx}
-                          className={`category-accordion-card w-full max-w-full min-w-0 box-border rounded-xl border transition-all duration-200 overflow-hidden ${isExpanded
-                            ? 'border-[#EF3A3E]/50 bg-white shadow-md shadow-[#EF3A3E]/5 ring-1 ring-[#EF3A3E]/20'
-                            : 'border-slate-200/80 bg-white hover:border-slate-300 hover:shadow-xs'
-                            }`}
-                        >
-                          {/* Clickable Category Header Trigger */}
-                          <button
-                            type="button"
-                            onClick={() => setActiveCategoryIndex(isExpanded ? null : catIdx)}
-                            className={`w-full max-w-full min-w-0 box-border flex items-center justify-between px-3.5 py-3 sm:px-5 sm:py-3.5 text-left cursor-pointer transition-colors select-none ${isExpanded ? 'bg-gradient-to-r from-[#FFF5F5] via-white to-white' : 'bg-white hover:bg-slate-50/70'
-                              }`}
-                            aria-expanded={isExpanded}
-                            aria-controls={`solutions-cat-panel-${catIdx}`}
-                          >
-                            <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1 overflow-hidden">
-                              <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0 border ${config.bg} ${config.color} transition-transform duration-200 ${isExpanded ? 'scale-105' : ''}`}>
-                                <CatIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                              </div>
-                              <div className="flex flex-col min-w-0 flex-1 overflow-hidden">
-                                <span className={`text-[12px] sm:text-[13.5px] font-bold tracking-wide uppercase transition-colors truncate block ${isExpanded ? 'text-[#EF3A3E]' : 'text-slate-900'
-                                  }`}>
-                                  {cat.title}
-                                </span>
-                                <span className="text-[10px] sm:text-[11px] text-slate-500 font-normal truncate block mt-0.5">
-                                  {cat.title === 'CORE ERP & FINANCE'
-                                    ? 'Enterprise Resource Planning, Accounting & Financial Operations'
-                                    : `${cat.items.length} integrated modules & features`}
-                                </span>
-                              </div>
-                            </div>
-
-                            <div className="flex items-center gap-2 sm:gap-3 shrink-0 ml-2">
-                              <span className={`text-[10px] sm:text-[11.5px] font-semibold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full border transition-colors ${isExpanded
-                                ? 'bg-[#EF3A3E] text-white border-[#EF3A3E]'
-                                : 'bg-slate-100/80 text-slate-600 border-slate-200/80'
-                                }`}>
-                                {cat.items.length} Apps
-                              </span>
-                              <div className={`w-6 h-6 rounded-full flex items-center justify-center transition-transform duration-200 ${isExpanded ? 'rotate-180 text-[#EF3A3E] bg-[#FFF5F5]' : 'text-slate-400 bg-slate-50'
-                                }`}>
-                                <ChevronDown size={16} />
-                              </div>
-                            </div>
-                          </button>
-
-                          {/* Expanded 6-Module Display Layout */}
-                          {isExpanded && (
-                            <div
-                              id={`solutions-cat-panel-${catIdx}`}
-                              className="w-full max-w-full min-w-0 box-border p-3 sm:p-4 bg-slate-50/60 border-t border-slate-100 animate-fadeIn"
-                            >
-                              {/* Subtitle / Description header inside expanded view */}
-                              <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-200/60 min-w-0">
-                                <span className="text-[11px] sm:text-[12px] font-semibold text-slate-600 tracking-wide uppercase truncate min-w-0 flex-1">
-                                  {cat.title === 'CORE ERP & FINANCE' ? 'Core ERP & Finance Modules (6 Applications)' : `${cat.title} Applications`}
-                                </span>
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setActiveCategoryIndex(null);
-                                  }}
-                                  className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-[#EF3A3E] transition-colors px-2 py-0.5 rounded hover:bg-slate-200/50 cursor-pointer shrink-0"
-                                >
-                                  <span>Collapse</span>
-                                  <X size={12} />
-                                </button>
-                              </div>
-
-                              {/* Responsive Grid/List of the 6 Sub-Modules */}
-                              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-2.5 w-full max-w-full box-border">
-                                {cat.items.map((item, idx) => (
-                                  <div
-                                    key={idx}
-                                    onClick={() => handleAppItemClick(item.appId, 'solutions')}
-                                    onKeyDown={(e) => {
-                                      if (e.key === 'Enter' || e.key === ' ') {
-                                        e.preventDefault();
-                                        handleAppItemClick(item.appId, 'solutions');
-                                      }
-                                    }}
-                                    className="group/item flex items-center justify-between p-2.5 sm:p-3 rounded-xl bg-white border border-slate-200/90 hover:border-[#EF3A3E]/60 hover:bg-[#FFF5F5]/50 active:bg-[#FFF5F5] active:border-[#EF3A3E] hover:shadow-xs transition-all duration-150 cursor-pointer select-none active:scale-[0.99] min-w-0 box-border w-full"
-                                    role="button"
-                                    tabIndex={0}
-                                  >
-                                    <div className="flex items-center gap-2.5 min-w-0 flex-1 overflow-hidden">
-                                      <span className="w-2 h-2 rounded-full bg-[#EF3A3E]/40 group-hover/item:bg-[#EF3A3E] group-hover/item:scale-125 transition-all shrink-0" />
-                                      <span className="text-[12.5px] sm:text-[13px] font-medium text-slate-800 group-hover/item:text-[#EF3A3E] transition-colors truncate">
-                                        {item.name}
-                                      </span>
-                                    </div>
-                                    <ChevronRight size={14} className="text-slate-300 group-hover/item:text-[#EF3A3E] group-hover/item:translate-x-0.5 transition-all shrink-0 ml-2" />
-                                  </div>
-                                ))}
-                              </div>
-
-                              {/* Footer Action */}
-                              <div className="mt-3 pt-2.5 border-t border-slate-200/60 flex justify-end">
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setActiveCategoryIndex(null);
-                                  }}
-                                  className="inline-flex items-center gap-1.5 text-[11px] sm:text-[12px] font-semibold text-slate-500 hover:text-[#EF3A3E] transition-colors cursor-pointer py-1 px-2 rounded hover:bg-white"
-                                >
-                                  <ChevronUp size={14} />
-                                  <span>Collapse Section</span>
-                                </button>
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
+                  {/* Mobile Solutions cards are rendered above inside the SOLUTION_SUITES grid */}
 
                 </div>
               </div>
@@ -1212,7 +1126,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
               className={`mobile-nav-link ${activeMenu === 'solutions' ? 'mobile-nav-link-active' : ''}`}
             >
               <span>Solutions</span>
-              <span className="mobile-nav-badge">Directory →</span>
+              <span className="mobile-nav-badge">Directory &rarr;</span>
             </button>
             <button
               type="button"
@@ -1220,7 +1134,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
               className={`mobile-nav-link ${activeMenu === 'industries' || currentPage === 'industry' ? 'mobile-nav-link-active' : ''}`}
             >
               <span>Industries</span>
-              <span className="mobile-nav-badge">Verticals →</span>
+              <span className="mobile-nav-badge">Verticals &rarr;</span>
             </button>
             <button
               type="button"

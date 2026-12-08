@@ -79,7 +79,8 @@ export class PublicController {
 
     const receiver = (
       this.config.get<string>('RECEIVER_EMAIL', '') ||
-      this.config.get<string>('SMTP_USER', '')
+      this.config.get<string>('SMTP_USER', '') ||
+      'gmarksoftware@gmail.com'
     ).trim();
 
     if (receiver && this.mail.isConfigured()) {
