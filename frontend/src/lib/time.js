@@ -1,5 +1,5 @@
 /**
- * Canonical Video Time Utilities for GramGuru.
+ * Canonical Video Time Utilities for G-Mark Software.
  * ALWAYS format and parse using strict HH:MM:SS format across the entire application.
  */
 

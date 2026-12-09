@@ -151,6 +151,6 @@ async function bootstrap() {
       (server as any).headersTimeout = 0;
     }
   }
-  console.log(`Gram Guru API running on http://localhost:${port}/api`);
+  console.log(`G-Mark Software API running on http://localhost:${port}/api`);
 }
 bootstrap();
