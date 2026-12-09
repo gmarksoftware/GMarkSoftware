@@ -5,6 +5,7 @@ import { sendContactEmail } from '../utils/emailService';
 export default function ExpertModal({
   isOpen,
   onClose,
+  mode = '',
   initialName = '',
   initialWorkEmail = '',
   initialCompany = '',
@@ -21,12 +22,14 @@ export default function ExpertModal({
     company: initialCompany || '',
     solutionArea: initialSolutionArea || 'SynkroBoard',
     inquiryTopic: 'General Product Inquiry',
+    industry: 'Manufacturing & Engineering',
     message: initialMessage || ''
   });
 
-  const isDemoMode = Boolean(
+  const isConsultationMode = mode === 'consultation';
+  const isDemoMode = mode === 'demo' || (!isConsultationMode && Boolean(
     initialSolutionArea && initialSolutionArea.toLowerCase().includes('demo')
-  );
+  ));
 
   useEffect(() => {
     if (isOpen) {
@@ -40,10 +43,11 @@ export default function ExpertModal({
         company: initialCompany || '',
         solutionArea: cleanSol,
         inquiryTopic: 'General Product Inquiry',
+        industry: 'Manufacturing & Engineering',
         message: initialMessage || (isDemoMode ? `Requesting a live demo of ${cleanSol}.` : ''),
       });
     }
-  }, [isOpen, initialName, initialWorkEmail, initialCompany, initialSolutionArea, initialMessage, isDemoMode]);
+  }, [isOpen, mode, initialName, initialWorkEmail, initialCompany, initialSolutionArea, initialMessage, isDemoMode]);
 
   if (!isOpen) return null;
 
@@ -53,10 +57,15 @@ export default function ExpertModal({
 
     const name = formData.name.trim();
     const workEmail = formData.workEmail.trim();
+    const phone = formData.phone.trim();
     const message = formData.message.trim();
 
     if (!name) {
       setErrorMessage('Please enter your full name.');
+      return;
+    }
+    if (isConsultationMode && !phone) {
+      setErrorMessage('Please enter your phone or WhatsApp number.');
       return;
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -64,17 +73,26 @@ export default function ExpertModal({
       setErrorMessage('Please enter a valid work email address.');
       return;
     }
-    if (!message) {
+    if (!isConsultationMode && !message) {
       setErrorMessage('Please enter your consultation requirements.');
       return;
     }
 
     setIsSubmitting(true);
 
-    const targetSol = isDemoMode ? formData.solutionArea : formData.inquiryTopic;
-    const title = isDemoMode
-      ? `Demo Request: ${targetSol}`
-      : `General Inquiry: ${targetSol}`;
+    const targetSol = isConsultationMode
+      ? formData.industry
+      : isDemoMode
+        ? formData.solutionArea
+        : formData.inquiryTopic;
+    const title = isConsultationMode
+      ? `[Free Consultation] ${formData.industry}`
+      : isDemoMode
+        ? `[Schedule Demo] ${targetSol}`
+        : `General Inquiry: ${targetSol}`;
+    const compiledMessage = isConsultationMode
+      ? `Industry / Business Sector: ${formData.industry}\n\nRequirement Notes:\n${message || 'Requested a free business consultation.'}`
+      : message;
     const time = new Date().toLocaleString('en-US', {
       year: 'numeric',
       month: 'short',
@@ -88,16 +106,16 @@ export default function ExpertModal({
       name,
       email: workEmail,
       workEmail,
-      mobile: !isDemoMode ? formData.phone.trim() : undefined,
+      mobile: (isConsultationMode || !isDemoMode) ? phone : undefined,
       title,
       subject: title,
       time,
-      company: isDemoMode ? formData.company.trim() : '',
+      company: (isDemoMode || isConsultationMode) ? formData.company.trim() : '',
       solutionArea: targetSol,
       targetSolution: targetSol,
-      requestType: isDemoMode ? 'Demo Request' : 'General Inquiry',
-      message,
-      category: isDemoMode ? 'Live Product Demo Modal' : 'Contact Us Query Modal'
+      requestType: isConsultationMode ? 'Free Consultation' : isDemoMode ? 'Demo Request' : 'General Inquiry',
+      message: compiledMessage,
+      category: isConsultationMode ? 'Free Consultation Modal' : isDemoMode ? 'Live Product Demo Modal' : 'Contact Us Query Modal'
     });
 
     setIsSubmitting(false);
@@ -159,7 +177,11 @@ export default function ExpertModal({
                 marginBottom: '0.25rem'
               }}
             >
-              {isDemoMode ? 'LIVE PRODUCT DEMO' : 'GET IN TOUCH • DIRECT EMAIL SUPPORT'}
+              {isConsultationMode
+                ? 'FREE BUSINESS CONSULTATION'
+                : isDemoMode
+                  ? 'LIVE PRODUCT DEMO'
+                  : 'GET IN TOUCH • DIRECT EMAIL SUPPORT'}
             </div>
             <h3
               style={{
@@ -172,10 +194,15 @@ export default function ExpertModal({
                 margin: 0
               }}
             >
-              {isDemoMode ? (
+              {isConsultationMode ? (
                 <>
-                  <span>Book a Live </span>
-                  <span style={{ color: '#DC2626' }}>Product Demo</span>
+                  <span>Book a Free Business </span>
+                  <span style={{ color: '#B91C1C' }}>Consultation</span>
+                </>
+              ) : isDemoMode ? (
+                <>
+                  <span>Schedule a Live </span>
+                  <span style={{ color: '#DC2626' }}>Demo</span>
                 </>
               ) : (
                 <>
@@ -184,6 +211,11 @@ export default function ExpertModal({
                 </>
               )}
             </h3>
+            {isConsultationMode && (
+              <p className="text-xs sm:text-[13px] text-slate-500 mt-1.5 leading-relaxed max-w-md">
+                Discuss your operational bottlenecks, workflow automation goals, or custom software requirements with our solution architects.
+              </p>
+            )}
             <p
               style={{
                 fontFamily: "'Plus Jakarta Sans', sans-serif",
@@ -334,10 +366,11 @@ export default function ExpertModal({
                 ) : (
                   <div>
                     <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: '#1E293B', marginBottom: '0.35rem', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                      Phone / WhatsApp (Optional)
+                      {isConsultationMode ? 'Phone / WhatsApp *' : 'Phone / WhatsApp (Optional)'}
                     </label>
                     <input
                       type="tel"
+                      required={isConsultationMode}
                       placeholder="e.g. +91 98765 43210"
                       value={formData.phone}
                       onChange={e => setFormData({ ...formData, phone: e.target.value })}
@@ -359,9 +392,21 @@ export default function ExpertModal({
 
                 <div>
                   <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: '#1E293B', marginBottom: '0.35rem', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                    {isDemoMode ? 'Select Solution *' : 'Inquiry Topic *'}
+                    {isConsultationMode ? 'Industry / Business Sector' : isDemoMode ? 'Select Solution *' : 'Inquiry Topic *'}
                   </label>
-                  {isDemoMode ? (
+                  {isConsultationMode ? (
+                    <select
+                      value={formData.industry}
+                      onChange={e => setFormData({ ...formData, industry: e.target.value })}
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm text-slate-800 focus:bg-white focus:border-red-700 focus:ring-4 focus:ring-red-700/10 outline-none transition-all"
+                    >
+                      <option value="Manufacturing & Engineering">Manufacturing &amp; Engineering</option>
+                      <option value="Automotive">Automotive</option>
+                      <option value="Agriculture & Agri-Tech">Agriculture &amp; Agri-Tech</option>
+                      <option value="Distribution & Retail">Distribution &amp; Retail</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  ) : isDemoMode ? (
                     <select
                       value={formData.solutionArea}
                       onChange={e => {
@@ -397,6 +442,32 @@ export default function ExpertModal({
                   )}
                 </div>
               </div>
+
+              {isConsultationMode && (
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: '#1E293B', marginBottom: '0.35rem', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                    Company / Organization Name
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Bharat Precision Works"
+                    value={formData.company}
+                    onChange={e => setFormData({ ...formData, company: e.target.value })}
+                    className="modal-form-field"
+                    style={{
+                      width: '100%',
+                      padding: '0.68rem 0.85rem',
+                      borderRadius: '8px',
+                      border: '1.5px solid #CBD5E1',
+                      fontSize: '0.88rem',
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      color: '#1E293B',
+                      outline: 'none',
+                      transition: 'border-color 0.2s ease, box-shadow 0.2s ease'
+                    }}
+                  />
+                </div>
+              )}
 
               <div>
                 <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '700', color: '#1E293B', marginBottom: '0.35rem', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
@@ -444,7 +515,7 @@ export default function ExpertModal({
                     </>
                   ) : (
                     <>
-                      <span>{isDemoMode ? 'Request Live Demo' : 'Send Query via Email'}</span>
+                      <span>{isConsultationMode ? 'Request Free Consultation' : isDemoMode ? 'Request Live Demo' : 'Send Query via Email'}</span>
                       <ArrowRight size={16} />
                     </>
                   )}

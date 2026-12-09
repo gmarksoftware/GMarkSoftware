@@ -40,7 +40,7 @@ export default function ConversionCtaBanner({ onOpenExpertModal }) {
             <div className="flex justify-center w-full">
               <button
                 type="button"
-                onClick={onOpenExpertModal}
+                onClick={() => onOpenExpertModal?.({ mode: 'consultation' })}
                 className="group mx-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-white text-[#BE123C] font-semibold text-base shadow-[0_10px_25px_-5px_rgba(0,0,0,0.2)] hover:bg-rose-50 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-5px_rgba(0,0,0,0.25)] transition-all duration-200 cursor-pointer"
               >
                 <span>Request Free Consultation</span>

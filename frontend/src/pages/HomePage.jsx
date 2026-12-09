@@ -50,7 +50,7 @@ export default function HomePage({ onOpenExpertModal, onNavigate, onSelectApp })
         onCtaClick={scrollToSolutions}
         secondaryCtaLabel="Schedule a Demo"
         secondaryCtaHref="#software-products-section"
-        onSecondaryCtaClick={onOpenExpertModal || scrollToSolutions}
+        onSecondaryCtaClick={onOpenExpertModal ? () => onOpenExpertModal({ mode: 'demo', solutionArea: 'Live Product Demo' }) : scrollToSolutions}
         onSelectApp={onSelectApp}
         showMarquee={true}
       />

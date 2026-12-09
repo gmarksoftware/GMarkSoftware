@@ -177,33 +177,33 @@ function PublicWebsite() {
         />
 
         {/* Main View Router */}
-        <main style={{ minHeight: '100vh' }}>
+        <main className="pt-20" style={{ minHeight: '100vh' }}>
           {currentPage === 'app-detail' && (
             <AppDetailPage
               app={selectedApp}
               onBack={() => handleNavigate('home')}
               onNavigate={handleNavigate}
-              onOpenExpertModal={() => setIsExpertModalOpen(true)}
+              onOpenExpertModal={openExpertModal}
               onSelectApp={handleSelectApp}
             />
           )}
 
           {currentPage === 'about' && (
             <AboutPage
-              onOpenExpertModal={() => setIsExpertModalOpen(true)}
+              onOpenExpertModal={openExpertModal}
               onExploreSolutions={() => { }}
             />
           )}
 
           {currentPage === 'help' && (
             <HelpPage
-              onOpenExpertModal={() => setIsExpertModalOpen(true)}
+              onOpenExpertModal={openExpertModal}
             />
           )}
 
           {currentPage === '4m-platform' && (
             <FourMPlatformPage
-              onOpenExpertModal={() => setIsExpertModalOpen(true)}
+              onOpenExpertModal={openExpertModal}
             />
           )}
 
@@ -230,7 +230,7 @@ function PublicWebsite() {
           {/* Default to HomePage for 'home' or any unrecognized route */}
           {currentPage !== 'app-detail' && currentPage !== 'about' && currentPage !== 'help' && currentPage !== '4m-platform' && currentPage !== 'solution-category' && currentPage !== 'industry' && currentPage !== 'privacy-policy' && (
             <HomePage
-              onOpenExpertModal={() => setIsExpertModalOpen(true)}
+              onOpenExpertModal={openExpertModal}
               onNavigate={handleNavigate}
               onSelectApp={handleSelectApp}
             />
@@ -251,6 +251,7 @@ function PublicWebsite() {
           setIsExpertModalOpen(false);
           setExpertModalInitialData({});
         }}
+        mode={expertModalInitialData.mode}
         initialSolutionArea={expertModalInitialData.solutionArea}
         initialMessage={expertModalInitialData.message}
       />

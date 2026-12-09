@@ -676,7 +676,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
 
       <header
         ref={navRef}
-        className={`sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_12px_rgba(15,23,42,0.04)] transition-shadow duration-200 ${scrolled ? 'shadow-sm' : ''}`}
+        className={`fixed top-0 left-0 right-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_12px_rgba(15,23,42,0.04)] transition-shadow duration-200 ${scrolled ? 'shadow-sm' : ''}`}
         style={{
           fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
           backgroundColor: (activeMenu || mobileMenuOpen)
@@ -1126,7 +1126,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
               className={`mobile-nav-link ${activeMenu === 'solutions' ? 'mobile-nav-link-active' : ''}`}
             >
               <span>Solutions</span>
-              <span className="mobile-nav-badge">Directory &rarr;</span>
+              <span className="mobile-nav-badge">Software &rarr;</span>
             </button>
             <button
               type="button"
@@ -1134,7 +1134,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
               className={`mobile-nav-link ${activeMenu === 'industries' || currentPage === 'industry' ? 'mobile-nav-link-active' : ''}`}
             >
               <span>Industries</span>
-              <span className="mobile-nav-badge">Verticals &rarr;</span>
+              <span className="mobile-nav-badge">Domains &rarr;</span>
             </button>
             <button
               type="button"
@@ -1258,13 +1258,16 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
           border-top: 1px solid #E2E8F0;
           display: flex;
           flex-direction: column;
-          position: relative;
-          z-index: 62;
+          position: fixed;
+          top: 5rem;
+          left: 0;
+          right: 0;
+          z-index: 50;
           box-shadow: 0 16px 36px -4px rgba(15, 23, 42, 0.12);
           width: 100%;
           box-sizing: border-box;
-          max-height: calc(100vh - 64px);
-          max-height: calc(100dvh - 64px);
+          max-height: calc(100vh - 5rem);
+          max-height: calc(100dvh - 5rem);
           overflow-y: auto;
           overscroll-behavior: contain;
           -webkit-overflow-scrolling: touch;
@@ -1349,13 +1352,13 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
           width: 100%;
           padding: 0.55rem 1rem;
           border-radius: 9999px;
-          background-color: #FC787D;
+          background-color: #B91C1C;
           color: #FFFFFF;
           font-weight: 600;
           font-size: 0.875rem;
           border: none;
           cursor: pointer;
-          box-shadow: 0 4px 14px rgba(123, 88, 114, 0.35);
+          box-shadow: 0 4px 14px rgba(127, 29, 29, 0.25);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -1367,7 +1370,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
         }
 
         .mobile-nav-action-btn:hover {
-          background-color: #6F4C66;
+          background-color: #991B1B;
         }
 
         .mobile-nav-action-btn:active {
@@ -2388,18 +2391,18 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
           font-weight: 600;
           letter-spacing: -0.01em;
           color: #FFFFFF;
-          background-color: #F45D5D; /* G-Mark Reddish Coral */
+          background-color: #B91C1C;
           border: 1px solid transparent;
           border-radius: 8px;
           cursor: pointer;
           transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
-          box-shadow: 0 4px 14px rgba(244, 93, 93, 0.25);
+          box-shadow: 0 4px 14px rgba(127, 29, 29, 0.25);
           -webkit-font-smoothing: antialiased;
         }
 
         .nav-action-primary-btn:hover {
-          background-color: #E84E4E;
-          box-shadow: 0 6px 20px rgba(244, 93, 93, 0.35);
+          background-color: #991B1B;
+          box-shadow: 0 6px 20px rgba(127, 29, 29, 0.35);
           transform: translateY(-1px);
         }
 
