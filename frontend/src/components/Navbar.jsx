@@ -676,14 +676,14 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
 
       <header
         ref={navRef}
-        className={`fixed top-0 left-0 right-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_12px_rgba(15,23,42,0.04)] transition-shadow duration-200 ${scrolled ? 'shadow-sm' : ''}`}
+        className={`fixed top-0 left-0 right-0 z-50 w-full bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-[0_1px_12px_rgba(15,23,42,0.04)] transition-shadow duration-200 ${scrolled ? 'shadow-sm' : ''}`}
         style={{
           fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
           backgroundColor: (activeMenu || mobileMenuOpen)
             ? '#FFFFFF'
             : 'rgba(255, 255, 255, 0.95)',
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
+          backdropFilter: 'blur(4px)',
+          WebkitBackdropFilter: 'blur(4px)',
           borderBottom: (activeMenu || mobileMenuOpen)
             ? '1px solid #E2E8F0'
             : '1px solid rgba(241, 245, 249, 0.9)',
@@ -1172,10 +1172,10 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
           min-width: 0 !important;
           box-sizing: border-box !important;
           overflow: hidden !important;
-          transition: 
-            grid-template-rows 0.58s cubic-bezier(0.22, 1, 0.36, 1),
-            opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-            transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+          will-change: transform, opacity;
+          transition:
+            opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+            transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .mega-menu-expanded {
@@ -1199,7 +1199,8 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
         }
 
         .mega-menu-content-fade {
-          animation: contentGentleFade 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          will-change: transform, opacity;
+          animation: contentGentleFade 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         @keyframes contentGentleFade {
@@ -1274,7 +1275,8 @@ export default function Navbar({ currentPage = 'home', onNavigate, onOpenExpertM
           touch-action: pan-y;
           padding: 0.75rem 1rem max(1.25rem, calc(0.85rem + env(safe-area-inset-bottom, 0px)));
           gap: 0.3rem;
-          animation: mobileNavDrawerSlideDown 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          will-change: transform, opacity;
+          animation: mobileNavDrawerSlideDown 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         @keyframes mobileNavDrawerSlideDown {

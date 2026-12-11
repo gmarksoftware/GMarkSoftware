@@ -86,10 +86,6 @@ export default function BenefitsSection() {
           transition={{ duration: 0.6, ease: SMOOTH_SLOW_EASING }}
           className="text-center max-w-3xl mx-auto mb-10 sm:mb-14"
         >
-          <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-[#059669] bg-emerald-50 border border-emerald-200/80 px-3.5 py-1 rounded-full inline-block mb-3">
-            Why Businesses Choose G-Mark
-          </span>
-
           <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#0F172A] tracking-tight leading-tight">
             Built to Save Time, <span className="text-[#DC2626] relative inline-block">
               Cut Downtime

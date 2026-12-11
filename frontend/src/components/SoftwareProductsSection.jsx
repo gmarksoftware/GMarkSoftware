@@ -163,13 +163,6 @@ export default function SoftwareProductsSection({ onSelectApp }) {
                 transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
                 className="lg:col-span-5 flex flex-col items-start text-left"
               >
-                {/* Visual Flow Divider Between Upper (Benefits) & Lower (Product Details) */}
-                <div className="mb-4">
-                  <span className="text-[10.5px] sm:text-xs font-extrabold uppercase tracking-widest text-[#059669] bg-emerald-50 border border-emerald-200/80 px-3.5 py-1.5 rounded-full inline-block shadow-2xs">
-                    Explore Our Platform in Detail
-                  </span>
-                </div>
-
                 <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0F172A] tracking-tight leading-[1.12] relative">
                   Meet 4M —{' '}
                   <span className="text-[#DC2626] relative inline-block">

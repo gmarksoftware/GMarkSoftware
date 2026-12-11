@@ -82,16 +82,16 @@ export default function ImpactStatsStrip() {
     },
     {
       targetValue: null,
-      staticText: 'GST Ready',
-      label: 'Indian Tax & E-Way Compliance',
-      sub: 'Audit-Friendly Double-Entry Books',
+      staticText: 'Custom-Built',
+      label: 'Tailored to Your Exact Workflow',
+      sub: 'Web, Mobile & ERP Integration',
       color: '#D97706'
     },
     {
       targetValue: null,
-      staticText: 'Modular',
-      label: 'Start Small & Scale Fast',
-      sub: 'Cloud-Hosted with Fast Onboarding',
+      staticText: 'Turnkey Setup',
+      label: 'Rapid Deployment & Onboarding',
+      sub: 'Dedicated Pune Engineering Support',
       color: '#DC2626'
     }
   ];

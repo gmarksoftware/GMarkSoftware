@@ -389,9 +389,6 @@ export default function SolutionCategoryPage({ categorySlug, onOpenExpertModal }
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Column */}
             <div className="lg:col-span-5">
-              <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-50/90 text-[#E11D48] border border-rose-200/70 mb-3">
-                {activeModule.pill}
-              </span>
               <div className="flex items-center gap-3.5 mb-4">
                 <div className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 shadow-[0_2px_6px_-1px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,0.95)] ${activeModule.iconWrap}`}>
                   <ActiveIcon className="w-5 h-5 stroke-[2.1]" />

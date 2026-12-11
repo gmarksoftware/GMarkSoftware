@@ -10,11 +10,6 @@ export default function IndustryPage({ industrySlug, onOpenExpertModal }) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Hero Card */}
         <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-8 sm:p-12 mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold tracking-wider uppercase mb-5">
-            <Building2 className="w-3.5 h-3.5" style={{ color: industry.accent }} />
-            <span>{industry.badge}</span>
-          </div>
-
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
             <span>{industry.titlePrefix}</span>
             <span className="text-[#DC2626]">{industry.titleHighlight}</span>

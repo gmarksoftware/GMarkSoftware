@@ -39,10 +39,6 @@ export default function OdooComparisonSection() {
           transition={{ duration: 0.42, ease: SMOOTH_EASE }}
           className="text-center max-w-3xl mx-auto mb-12 sm:mb-16"
         >
-          <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-amber-700 bg-amber-50 border border-amber-200/80 px-3.5 py-1 rounded-full inline-block mb-3.5">
-            Clear Business Advantage
-          </span>
-
           <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-[#0F172A] tracking-tight leading-tight">
             No more{' '}
             <span className="text-[#DC2626] relative inline-block">
